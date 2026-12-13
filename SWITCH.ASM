@@ -27,13 +27,25 @@ swi_origY = objoff_30		; original y-axis position
 Swi_Main:	; Routine 0
 		addq.b	#2,r_no0(a0)
 		move.l	#Map_Swi,patbase(a0)
+	if CB_SwitchDoor
+		move.w	#make_art_tile(ArtTile_Level,2,0)-9,sproffset(a0)
+	else
 		move.w	#make_art_tile(ArtTile_Level,2,0),sproffset(a0)
+	endif
 		move.b	#4,actflg(a0)
 		move.w	yposi(a0),swi_origY(a0) ; save position on y-axis
 		move.b	#$10,sprhsize(a0)
 		move.b	#5,sprpri(a0)
 
 Swi_Action:	; Routine 2
+	if CB_SwitchDoor
+; Each switch releases its own contact. Multiple switches may share a gate.
+		tst.b	objoff_32(a0)
+		beq.s	.check
+		clr.b	objoff_32(a0)
+		subq.w	#1,(cbDoorSwitch).w
+.check:
+	endif
 		move.w	swi_origY(a0),yposi(a0) ; restore position on y-axis
 		move.w	#$10,d1
 		bsr.w	Swi_ChkTouch	; check if Sonic touches the switch
@@ -41,7 +53,12 @@ Swi_Action:	; Routine 2
 
 		addq.w	#2,yposi(a0)	; move object 2 pixels
 		moveq	#1,d0
-		move.w	d0,(switchflag).w	; set switch 0 as "pressed"
+	if CB_SwitchDoor
+		move.b	d0,objoff_32(a0)
+		add.w	d0,(cbDoorSwitch).w
+	else
+		move.w	d0,(switchflag).w
+	endif	; set switch 0 as "pressed"
 
 Swi_ChkDel:
 		bsr.w	actionsub
@@ -50,6 +67,12 @@ Swi_ChkDel:
 ; ===========================================================================
 
 Swi_Delete:	; Routine 4
+	if CB_SwitchDoor
+		tst.b	objoff_32(a0)
+		beq.s	.gone
+		subq.w	#1,(cbDoorSwitch).w
+.gone:
+	endif
 		bsr.w	frameout
 		rts
 

@@ -1,0 +1,797 @@
+﻿File,Table,Table address,Index,Entry,Frame address,Pieces,X,Y,W px,H px,Tile placements,Distinct relative IDs,IDs used twice or more
+Animals 1.asm,Map_Animal1_internal,$009CA4,0,byte_9472,$009CB0,1,-8,-12,16,24,6,6,
+Animals 1.asm,Map_Animal1_internal,$009CA4,1,byte_9478,$009CB6,1,-8,-12,16,24,6,6,
+Animals 1.asm,Map_Animal1_internal,$009CA4,2,byte_946C,$009CAA,1,-8,-12,16,24,6,6,
+Animals 2.asm,Map_Animal2_internal,$009CBC,0,byte_948A,$009CC8,1,-8,-4,16,16,4,4,
+Animals 2.asm,Map_Animal2_internal,$009CBC,1,byte_9490,$009CCE,1,-8,-4,16,16,4,4,
+Animals 2.asm,Map_Animal2_internal,$009CBC,2,byte_9484,$009CC2,1,-8,-12,16,24,6,6,
+Animals 3.asm,Map_Animal3_internal,$009CD4,0,byte_94A2,$009CE0,1,-12,-4,24,16,6,6,
+Animals 3.asm,Map_Animal3_internal,$009CD4,1,byte_94A8,$009CE6,1,-12,-4,24,16,6,6,
+Animals 3.asm,Map_Animal3_internal,$009CD4,2,byte_949C,$009CDA,1,-8,-12,16,24,6,6,
+Ball Hog.asm,Map_Hog_internal,$00969A,0,M_Hog_Stand,$0096A6,2,-12,-17,24,40,15,15,
+Ball Hog.asm,Map_Hog_internal,$00969A,1,M_Hog_Open,$0096B1,2,-12,-17,24,40,15,15,
+Ball Hog.asm,Map_Hog_internal,$00969A,2,M_Hog_Squat,$0096BC,2,-12,-12,24,32,12,12,
+Ball Hog.asm,Map_Hog_internal,$00969A,3,M_Hog_Leap,$0096C7,2,-12,-28,24,40,15,15,
+Ball Hog.asm,Map_Hog_internal,$00969A,4,M_Hog_Ball1,$0096D2,1,-8,-8,16,16,4,4,
+Ball Hog.asm,Map_Hog_internal,$00969A,5,M_Hog_Ball2,$0096D8,1,-8,-8,16,16,4,4,
+Basaran.asm,Map_Bas_internal,$010CCE,0,.still,$010CD6,1,-8,-12,16,24,6,6,
+Basaran.asm,Map_Bas_internal,$010CCE,1,.fly1,$010CDC,3,-12,-14,32,32,15,15,
+Basaran.asm,Map_Bas_internal,$010CCE,2,.fly2,$010CEC,4,-16,-8,36,24,9,9,
+Basaran.asm,Map_Bas_internal,$010CCE,3,.fly3,$010D01,4,-12,-10,32,32,12,12,
+Big Spiked Ball.asm,Map_BBall_internal,$011578,0,.ball,$01157E,5,-24,-24,48,48,24,24,
+Big Spiked Ball.asm,Map_BBall_internal,$011578,1,.chain,$011598,1,-8,-8,16,16,4,4,
+Big Spiked Ball.asm,Map_BBall_internal,$011578,2,.anchor,$01159E,2,-16,-24,32,32,16,8,$18 $19 $1A $1B $1C $1D $1E $1F
+Bomb Enemy.asm,Map_Bomb_internal,$012700,0,.stand1,$012718,3,-12,-25,24,42,14,14,
+Bomb Enemy.asm,Map_Bomb_internal,$012700,1,.stand2,$012728,3,-12,-25,24,42,14,14,
+Bomb Enemy.asm,Map_Bomb_internal,$012700,2,.walk1,$012738,3,-12,-26,24,42,14,14,
+Bomb Enemy.asm,Map_Bomb_internal,$012700,3,.walk2,$012748,3,-12,-25,24,42,14,14,
+Bomb Enemy.asm,Map_Bomb_internal,$012700,4,.walk3,$012758,3,-12,-26,24,42,14,14,
+Bomb Enemy.asm,Map_Bomb_internal,$012700,5,.walk4,$012768,3,-12,-25,24,42,14,14,
+Bomb Enemy.asm,Map_Bomb_internal,$012700,6,.activate1,$012778,2,-12,-15,24,32,12,12,
+Bomb Enemy.asm,Map_Bomb_internal,$012700,7,.activate2,$012783,2,-12,-15,24,32,12,12,
+Bomb Enemy.asm,Map_Bomb_internal,$012700,8,.fuse1,$01278E,1,-4,-25,8,16,2,2,
+Bomb Enemy.asm,Map_Bomb_internal,$012700,9,.fuse2,$012794,1,-4,-25,8,16,2,2,
+Bomb Enemy.asm,Map_Bomb_internal,$012700,10,.shrapnel1,$01279A,1,-4,-4,8,8,1,1,
+Bomb Enemy.asm,Map_Bomb_internal,$012700,11,.shrapnel2,$0127A0,1,-4,-4,8,8,1,1,
+Boss Items.asm,Map_BossItems_internal,$018BEE,0,.chainanchor1,$018BFE,1,-8,-8,16,16,4,4,
+Boss Items.asm,Map_BossItems_internal,$018BEE,1,.chainanchor2,$018C04,2,-8,-8,16,16,6,6,
+Boss Items.asm,Map_BossItems_internal,$018BEE,2,.cross,$018C10,1,-4,-4,8,8,1,1,
+Boss Items.asm,Map_BossItems_internal,$018BEE,3,.widepipe,$018C16,1,-12,20,24,16,6,6,
+Boss Items.asm,Map_BossItems_internal,$018BEE,4,.pipe,$018C1C,1,-8,20,16,16,4,4,
+Boss Items.asm,Map_BossItems_internal,$018BEE,5,.spike,$018C22,4,-8,-16,16,32,8,6,$13 $14
+Boss Items.asm,Map_BossItems_internal,$018BEE,6,.legmask,$018C38,2,0,0,24,16,5,5,
+Boss Items.asm,Map_BossItems_internal,$018BEE,7,.legs,$018C44,2,0,0,40,32,14,14,
+Bridge.asm,Map_Bri_internal,$008152,0,M_Bri_Log,$008158,1,-8,-8,16,16,4,4,
+Bridge.asm,Map_Bri_internal,$008152,1,M_Bri_Stump,$00815E,2,-16,-8,32,16,6,6,
+Bridge.asm,Map_Bri_internal,$008152,2,M_Bri_Rope,$008169,1,-8,-4,16,8,2,2,
+Bubbles.asm,Map_Bub_internal,$0134A4,0,.bubble1,$0134D2,1,-4,-4,8,8,1,1,
+Bubbles.asm,Map_Bub_internal,$0134A4,1,.bubble2,$0134D8,1,-4,-4,8,8,1,1,
+Bubbles.asm,Map_Bub_internal,$0134A4,2,.bubble3,$0134DE,1,-4,-4,8,8,1,1,
+Bubbles.asm,Map_Bub_internal,$0134A4,3,.bubble4,$0134E4,1,-8,-8,16,16,4,4,
+Bubbles.asm,Map_Bub_internal,$0134A4,4,.bubble5,$0134EA,1,-8,-8,16,16,4,4,
+Bubbles.asm,Map_Bub_internal,$0134A4,5,.bubble6,$0134F0,1,-12,-12,24,24,9,9,
+Bubbles.asm,Map_Bub_internal,$0134A4,6,.bubblefull,$0134F6,1,-16,-16,32,32,16,16,
+Bubbles.asm,Map_Bub_internal,$0134A4,7,.burst1,$0134FC,4,-16,-16,32,32,16,4,$24 $25 $26 $27
+Bubbles.asm,Map_Bub_internal,$0134A4,8,.burst2,$013511,4,-16,-16,32,32,16,4,$28 $29 $2A $2B
+Bubbles.asm,Map_Bub_internal,$0134A4,9,.zero_sm,$013526,1,-8,-12,16,24,6,6,
+Bubbles.asm,Map_Bub_internal,$0134A4,10,.five_sm,$01352C,1,-8,-12,16,24,6,6,
+Bubbles.asm,Map_Bub_internal,$0134A4,11,.three_sm,$013532,1,-8,-12,16,24,6,6,
+Bubbles.asm,Map_Bub_internal,$0134A4,12,.one_sm,$013538,1,-8,-12,16,24,6,6,
+Bubbles.asm,Map_Bub_internal,$0134A4,13,.zero,$01353E,1,-8,-12,16,24,6,6,
+Bubbles.asm,Map_Bub_internal,$0134A4,14,.five,$013544,1,-8,-12,16,24,6,6,
+Bubbles.asm,Map_Bub_internal,$0134A4,15,.four,$01354A,1,-8,-12,16,24,6,6,
+Bubbles.asm,Map_Bub_internal,$0134A4,16,.three,$013550,1,-8,-12,16,24,6,6,
+Bubbles.asm,Map_Bub_internal,$0134A4,17,.two,$013556,1,-8,-12,16,24,6,6,
+Bubbles.asm,Map_Bub_internal,$0134A4,18,.one,$01355C,1,-8,-12,16,24,6,6,
+Bubbles.asm,Map_Bub_internal,$0134A4,19,.bubmaker1,$013562,1,-8,-8,16,16,4,4,
+Bubbles.asm,Map_Bub_internal,$0134A4,20,.bubmaker2,$013568,1,-8,-8,16,16,4,4,
+Bubbles.asm,Map_Bub_internal,$0134A4,21,.bubmaker3,$01356E,1,-8,-8,16,16,4,4,
+Bubbles.asm,Map_Bub_internal,$0134A4,22,.blank,$013574,0,0,0,0,0,0,0,
+Bumper.asm,Map_Bump_internal,$00F42A,0,.normal,$00F430,2,-16,-16,32,32,16,8,$00 $01 $02 $03 $04 $05 $06 $07
+Bumper.asm,Map_Bump_internal,$00F42A,1,.bumped1,$00F43B,2,-12,-12,24,24,9,6,$08 $09 $0A
+Bumper.asm,Map_Bump_internal,$00F42A,2,.bumped2,$00F446,2,-16,-16,32,32,16,8,$0E $0F $10 $11 $12 $13 $14 $15
+Burrobot.asm,Map_Burro_internal,$00B768,0,.walk1,$00B776,2,-16,-20,28,40,15,15,
+Burrobot.asm,Map_Burro_internal,$00B768,1,.walk2,$00B781,2,-16,-20,28,40,15,15,
+Burrobot.asm,Map_Burro_internal,$00B768,2,.digging1,$00B78C,2,-12,-24,24,48,18,18,
+Burrobot.asm,Map_Burro_internal,$00B768,3,.digging2,$00B797,2,-12,-24,24,48,18,18,
+Burrobot.asm,Map_Burro_internal,$00B768,4,.fall,$00B7A2,2,-16,-24,28,48,18,18,
+Burrobot.asm,Map_Burro_internal,$00B768,5,.facedown,$00B7AD,2,-24,-12,40,24,15,15,
+Burrobot.asm,Map_Burro_internal,$00B768,6,.walk3,$00B7B8,2,-16,-20,28,40,15,15,
+Button.asm,Map_But_internal,$00C7B0,0,byte_BEAC,$00C7B8,2,-16,-11,32,16,8,4,$00 $01 $02 $03
+Button.asm,Map_But_internal,$00C7B0,1,byte_BEB7,$00C7C3,2,-16,-11,32,16,8,4,$04 $05 $06 $07
+Button.asm,Map_But_internal,$00C7B0,2,byte_BEC2,$00C7CE,2,-16,-11,32,16,8,4,$7FC $7FD $7FE $7FF
+Button.asm,Map_But_internal,$00C7B0,3,byte_BEB7,$00C7C3,2,-16,-11,32,16,8,4,$04 $05 $06 $07
+Buzz Bomber Missile Dissolve.asm,Map_MisDissolve_internal,$0096DE,0,byte_8EAE,$0096E6,1,-12,-12,24,24,9,9,
+Buzz Bomber Missile Dissolve.asm,Map_MisDissolve_internal,$0096DE,1,byte_8EB4,$0096EC,1,-12,-12,24,24,9,9,
+Buzz Bomber Missile Dissolve.asm,Map_MisDissolve_internal,$0096DE,2,byte_8EBA,$0096F2,1,-12,-12,24,24,9,9,
+Buzz Bomber Missile Dissolve.asm,Map_MisDissolve_internal,$0096DE,3,byte_8EC0,$0096F8,2,-12,-12,24,24,9,9,
+Buzz Bomber Missile.asm,Map_Missile_internal,$00A344,0,.Flare1,$00A34C,1,-8,-8,16,16,4,4,
+Buzz Bomber Missile.asm,Map_Missile_internal,$00A344,1,.Flare2,$00A352,1,-8,-8,16,16,4,4,
+Buzz Bomber Missile.asm,Map_Missile_internal,$00A344,2,.Ball1,$00A358,1,-8,-8,16,16,4,4,
+Buzz Bomber Missile.asm,Map_Missile_internal,$00A344,3,.Ball2,$00A35E,1,-8,-8,16,16,4,4,
+Buzz Bomber.asm,Map_Buzz_internal,$00A274,0,.Fly1,$00A280,6,-24,-15,48,27,22,22,
+Buzz Bomber.asm,Map_Buzz_internal,$00A274,1,.Fly2,$00A29F,6,-24,-12,48,24,22,22,
+Buzz Bomber.asm,Map_Buzz_internal,$00A274,2,.Fly3,$00A2BE,7,-24,-15,48,27,23,23,
+Buzz Bomber.asm,Map_Buzz_internal,$00A274,3,.Fly4,$00A2E2,7,-24,-12,52,24,24,24,
+Buzz Bomber.asm,Map_Buzz_internal,$00A274,4,.Fire1,$00A306,6,-20,-15,40,35,20,20,
+Buzz Bomber.asm,Map_Buzz_internal,$00A274,5,.Fire2,$00A325,4,-20,-12,40,32,15,15,
+Caterkiller.asm,Map_Cat_internal,$017B84,0,byte_16D9E,$017BB4,1,-8,-14,16,24,6,6,
+Caterkiller.asm,Map_Cat_internal,$017B84,1,byte_16DA4,$017BBA,1,-8,-15,16,24,6,6,
+Caterkiller.asm,Map_Cat_internal,$017B84,2,byte_16DAA,$017BC0,1,-8,-16,16,24,6,6,
+Caterkiller.asm,Map_Cat_internal,$017B84,3,byte_16DB0,$017BC6,1,-8,-17,16,24,6,6,
+Caterkiller.asm,Map_Cat_internal,$017B84,4,byte_16DB6,$017BCC,1,-8,-18,16,24,6,6,
+Caterkiller.asm,Map_Cat_internal,$017B84,5,byte_16DBC,$017BD2,1,-8,-19,16,24,6,6,
+Caterkiller.asm,Map_Cat_internal,$017B84,6,byte_16DC2,$017BD8,1,-8,-20,16,24,6,6,
+Caterkiller.asm,Map_Cat_internal,$017B84,7,byte_16DC8,$017BDE,1,-8,-21,16,24,6,6,
+Caterkiller.asm,Map_Cat_internal,$017B84,8,byte_16DCE,$017BE4,1,-8,-8,16,16,4,4,
+Caterkiller.asm,Map_Cat_internal,$017B84,9,byte_16DD4,$017BEA,1,-8,-9,16,16,4,4,
+Caterkiller.asm,Map_Cat_internal,$017B84,10,byte_16DDA,$017BF0,1,-8,-10,16,16,4,4,
+Caterkiller.asm,Map_Cat_internal,$017B84,11,byte_16DE0,$017BF6,1,-8,-11,16,16,4,4,
+Caterkiller.asm,Map_Cat_internal,$017B84,12,byte_16DE6,$017BFC,1,-8,-12,16,16,4,4,
+Caterkiller.asm,Map_Cat_internal,$017B84,13,byte_16DEC,$017C02,1,-8,-13,16,16,4,4,
+Caterkiller.asm,Map_Cat_internal,$017B84,14,byte_16DF2,$017C08,1,-8,-14,16,16,4,4,
+Caterkiller.asm,Map_Cat_internal,$017B84,15,byte_16DF8,$017C0E,1,-8,-15,16,16,4,4,
+Caterkiller.asm,Map_Cat_internal,$017B84,16,byte_16DFE,$017C14,1,-8,-14,16,24,6,6,
+Caterkiller.asm,Map_Cat_internal,$017B84,17,byte_16E04,$017C1A,1,-8,-15,16,24,6,6,
+Caterkiller.asm,Map_Cat_internal,$017B84,18,byte_16E0A,$017C20,1,-8,-16,16,24,6,6,
+Caterkiller.asm,Map_Cat_internal,$017B84,19,byte_16E10,$017C26,1,-8,-17,16,24,6,6,
+Caterkiller.asm,Map_Cat_internal,$017B84,20,byte_16E16,$017C2C,1,-8,-18,16,24,6,6,
+Caterkiller.asm,Map_Cat_internal,$017B84,21,byte_16E1C,$017C32,1,-8,-19,16,24,6,6,
+Caterkiller.asm,Map_Cat_internal,$017B84,22,byte_16E22,$017C38,1,-8,-20,16,24,6,6,
+Caterkiller.asm,Map_Cat_internal,$017B84,23,byte_16E28,$017C3E,1,-8,-21,16,24,6,6,
+Chained Stompers.asm,Map_CStom_internal,$00C45A,0,.wideblock,$00C470,5,-56,-20,112,32,46,31,$00 $01 $02 $03 $04 $05 $06 $07 $08 $09 $0A $0B $0C $0D $0E
+Chained Stompers.asm,Map_CStom_internal,$00C45A,1,.spikes,$00C48A,5,-44,-16,88,32,20,4,$21F $220 $221 $222
+Chained Stompers.asm,Map_CStom_internal,$00C45A,2,.ceiling,$00C4A4,1,-16,-36,32,32,16,16,
+Chained Stompers.asm,Map_CStom_internal,$00C45A,3,.chain1,$00C4AA,2,-4,0,8,32,4,2,$3F $40
+Chained Stompers.asm,Map_CStom_internal,$00C45A,4,.chain2,$00C4B5,4,-4,-32,8,64,8,2,$3F $40
+Chained Stompers.asm,Map_CStom_internal,$00C45A,5,.chain3,$00C4CA,6,-4,-64,8,96,12,2,$3F $40
+Chained Stompers.asm,Map_CStom_internal,$00C45A,6,.chain4,$00C4E9,8,-4,-96,8,128,16,2,$3F $40
+Chained Stompers.asm,Map_CStom_internal,$00C45A,7,.chain5,$00C512,10,-4,-128,8,160,20,2,$3F $40
+Chained Stompers.asm,Map_CStom_internal,$00C45A,8,.chain5,$00C512,10,-4,-128,8,160,20,2,$3F $40
+Chained Stompers.asm,Map_CStom_internal,$00C45A,9,.mediumblock,$00C545,5,-48,-20,96,32,46,31,$00 $01 $02 $03 $04 $05 $06 $07 $08 $09 $0A $0B $0C $0D $0E
+Chained Stompers.asm,Map_CStom_internal,$00C45A,10,.smallblock,$00C55F,1,-16,-20,32,32,16,16,
+Chopper.asm,Map_Chop_internal,$00B4D6,0,.mouthshut,$00B4DA,1,-16,-16,32,32,16,16,
+Chopper.asm,Map_Chop_internal,$00B4D6,1,.mouthopen,$00B4E0,1,-16,-16,32,32,16,16,
+Collapsing Floors.asm,Map_CFlo_internal,$008EFC,0,byte_874E,$008F04,4,-32,-8,64,32,32,8,$00 $01 $02 $03 $04 $05 $06 $07
+Collapsing Floors.asm,Map_CFlo_internal,$008EFC,1,byte_8763,$008F19,8,-32,-8,64,32,32,4,$00 $01 $02 $03
+Collapsing Floors.asm,Map_CFlo_internal,$008EFC,2,byte_878C,$008F42,4,-32,-8,64,32,32,16,$00 $01 $02 $03 $04 $05 $06 $07 $08 $09 $0A $0B $0C $0D $0E $0F
+Collapsing Floors.asm,Map_CFlo_internal,$008EFC,3,byte_87A1,$008F57,8,-32,-8,64,32,32,16,$00 $01 $02 $03 $04 $05 $06 $07 $08 $09 $0A $0B $0C $0D $0E $0F
+Collapsing Ledge.asm,Map_Ledge_internal,$008D56,0,.left,$008D5E,16,-48,-56,96,88,108,100,$AB $AC $AD $AE $AF $B0 $B1 $B2
+Collapsing Ledge.asm,Map_Ledge_internal,$008D56,1,.right,$008DAF,16,-48,-56,96,88,108,96,$AB $AC $AD $AE $AF $B0 $B1 $B2 $B7 $B8 $B9 $BA
+Collapsing Ledge.asm,Map_Ledge_internal,$008D56,2,.leftsmash,$008E00,25,-48,-56,96,88,108,88,$8B $8C $8D $8E $AB $AC $AD $AE
+Collapsing Ledge.asm,Map_Ledge_internal,$008D56,3,.rightsmash,$008E7E,25,-48,-56,96,88,108,84,$8B $8C $8D $8E $AB $AC $AD $AE $B7 $B8 $B9 $BA
+Continue Screen.asm,Map_ContScr_internal,$005214,0,M_Cont_text,$005224,11,-60,-8,120,80,42,34,$21 $22 $23 $24 $AE $AF $B0 $B1
+Continue Screen.asm,Map_ContScr_internal,$005214,1,M_Cont_Sonic1,$00525C,3,-20,-12,40,32,19,19,
+Continue Screen.asm,Map_ContScr_internal,$005214,2,M_Cont_Sonic2,$00526C,3,-20,-12,40,32,19,19,
+Continue Screen.asm,Map_ContScr_internal,$005214,3,M_Cont_Sonic3,$00527C,3,-20,-12,40,32,19,19,
+Continue Screen.asm,Map_ContScr_internal,$005214,4,M_Cont_oval,$00528C,2,-24,96,48,16,12,6,$00 $01 $02 $03 $04 $05
+Continue Screen.asm,Map_ContScr_internal,$005214,5,M_Cont_Mini1,$005297,1,0,0,16,24,6,6,
+Continue Screen.asm,Map_ContScr_internal,$005214,6,M_Cont_Mini1,$005297,1,0,0,16,24,6,6,
+Continue Screen.asm,Map_ContScr_internal,$005214,7,M_Cont_Mini2,$00529D,1,0,0,16,24,6,6,
+Crabmeat.asm,Map_Crab_internal,$009F8E,0,.stand,$009F9C,4,-24,-16,48,32,20,10,$00 $01 $02 $03 $04 $05 $06 $07 $08 $09
+Crabmeat.asm,Map_Crab_internal,$009F8E,1,.walk,$009FB1,4,-24,-16,48,32,22,22,
+Crabmeat.asm,Map_Crab_internal,$009F8E,2,.slope1,$009FC6,4,-24,-20,48,40,22,16,$00 $01 $02 $03 $04 $05
+Crabmeat.asm,Map_Crab_internal,$009F8E,3,.slope2,$009FDB,4,-24,-20,48,40,24,24,
+Crabmeat.asm,Map_Crab_internal,$009F8E,4,.firing,$009FF0,6,-24,-16,48,32,20,10,$32 $33 $34 $35 $36 $37 $38 $39 $3A $3B
+Crabmeat.asm,Map_Crab_internal,$009F8E,5,.ball1,$00A00F,1,-8,-8,16,16,4,4,
+Crabmeat.asm,Map_Crab_internal,$009F8E,6,.ball2,$00A015,1,-8,-8,16,16,4,4,
+Credits.asm,Map_Cred_internal,$0180F8,0,.staff,$01810E,14,-120,-8,240,16,56,40,$04 $05 $06 $07 $2E $2F $30 $31 $3E $3F $40 $41 $5C $5D $5E $5F
+Credits.asm,Map_Cred_internal,$0180F8,1,.gameplan,$018155,16,-128,-40,212,64,66,50,$04 $05 $06 $07 $16 $17 $18 $19
+Credits.asm,Map_Cred_internal,$0180F8,2,.program,$0181A6,10,-128,-40,152,64,42,38,$22 $23 $24 $25
+Credits.asm,Map_Cred_internal,$0180F8,3,.character,$0181D9,24,-120,-40,240,64,90,50,$00 $01 $02 $03 $04 $05 $06 $07 $0E $0F $10 $11 $1A $1B $1C $1D $1E $1F $20 $21 $22 $23 $24 $25 $2E $2F $30 $31 $42 $43 $44 $45 $46 $47
+Credits.asm,Map_Cred_internal,$0180F8,4,.design,$018252,20,-96,-48,184,96,72,50,$0E $0F $10 $11 $1A $1B $1C $1D $46 $47
+Credits.asm,Map_Cred_internal,$0180F8,5,.soundproduce,$0182B7,26,-120,-40,244,64,108,58,$04 $05 $06 $07 $08 $09 $0A $0B $0C $0D $1A $1B $1C $1D $22 $23 $24 $25 $26 $27 $28 $29 $2E $2F $30 $31 $32 $33 $34 $35
+Credits.asm,Map_Cred_internal,$0180F8,6,.soundprogram,$01833A,23,-104,-48,216,96,94,64,$04 $05 $06 $07 $08 $09 $0A $0B $0C $0D $22 $23 $24 $25 $26 $27 $28 $29 $46 $47
+Credits.asm,Map_Cred_internal,$0180F8,7,.thanks,$0183AE,31,-128,-40,252,88,116,68,$04 $05 $06 $07 $0E $0F $10 $11 $12 $13 $14 $15 $1A $1B $1C $1D $2E $2F $30 $31 $3A $3B $3C $3D $46 $47
+Credits.asm,Map_Cred_internal,$0180F8,8,.presentedby,$01844A,15,-128,-8,256,16,60,44,$0E $0F $10 $11 $2E $2F $30 $31
+Credits.asm,Map_Cred_internal,$0180F8,9,.tryagain,$018496,8,-64,48,128,16,30,26,$04 $05 $06 $07
+Credits.asm,Map_Cred_internal,$0180F8,10,.sonicteam,$0184BF,17,-76,-24,152,40,68,44,$0E $0F $10 $11 $1A $1B $1C $1D $2E $2F $30 $31 $3E $3F $40 $41
+Drowning Countdown.asm,Map_Drown_internal,$014F24,0,.num,$014F26,1,-14,-24,32,24,12,12,
+Eggman - Scrap Brain 2.asm,Map_SEgg_internal,$01A886,0,.stand,$01A89C,3,-24,-24,40,56,29,29,
+Eggman - Scrap Brain 2.asm,Map_SEgg_internal,$01A886,1,.laugh1,$01A8AC,4,-24,-24,40,56,37,37,
+Eggman - Scrap Brain 2.asm,Map_SEgg_internal,$01A886,2,.laugh2,$01A8C2,4,-24,-23,40,56,37,37,
+Eggman - Scrap Brain 2.asm,Map_SEgg_internal,$01A886,3,.jump1,$01A8D8,4,-16,-20,48,44,36,36,
+Eggman - Scrap Brain 2.asm,Map_SEgg_internal,$01A886,4,.jump2,$01A8EE,4,-16,-24,48,56,36,36,
+Eggman - Scrap Brain 2.asm,Map_SEgg_internal,$01A886,5,.surprise,$01A904,4,-20,-24,40,56,38,38,
+Eggman - Scrap Brain 2.asm,Map_SEgg_internal,$01A886,6,.starjump,$01A91A,7,-32,-24,64,44,40,38,$54 $55
+Eggman - Scrap Brain 2.asm,Map_SEgg_internal,$01A886,7,.running1,$01A93E,5,-24,-24,56,44,40,40,
+Eggman - Scrap Brain 2.asm,Map_SEgg_internal,$01A886,8,.running2,$01A958,6,-24,-26,56,53,40,40,
+Eggman - Scrap Brain 2.asm,Map_SEgg_internal,$01A886,9,.intube,$01A978,8,-20,-32,40,64,70,46,$6F0 $6F1 $6F2 $6F3 $6F4 $6F5 $6F6 $6F7
+Eggman - Scrap Brain 2.asm,Map_SEgg_internal,$01A886,10,.cockpit,$01A9A1,3,-28,-20,56,16,19,19,
+Eggman.asm,Map_Eggman_internal,$018B26,0,.ship,$018B40,6,-28,-20,64,48,35,35,
+Eggman.asm,Map_Eggman_internal,$018B26,1,.facenormal1,$018B5F,2,-20,-28,32,24,10,10,
+Eggman.asm,Map_Eggman_internal,$018B26,2,.facenormal2,$018B6A,2,-20,-28,32,24,10,10,
+Eggman.asm,Map_Eggman_internal,$018B26,3,.facelaugh1,$018B75,3,-20,-28,40,24,13,13,
+Eggman.asm,Map_Eggman_internal,$018B26,4,.facelaugh2,$018B85,3,-20,-28,40,24,13,13,
+Eggman.asm,Map_Eggman_internal,$018B26,5,.facehit,$018B95,3,-20,-28,40,24,13,13,
+Eggman.asm,Map_Eggman_internal,$018B26,6,.facepanic,$018BA5,3,-20,-28,40,24,12,12,
+Eggman.asm,Map_Eggman_internal,$018B26,7,.facedefeat,$018BB5,4,-20,-28,40,24,19,19,
+Eggman.asm,Map_Eggman_internal,$018B26,8,.flame1,$018BCA,1,34,4,16,16,4,4,
+Eggman.asm,Map_Eggman_internal,$018B26,9,.flame2,$018BD0,1,34,4,16,16,4,4,
+Eggman.asm,Map_Eggman_internal,$018B26,10,.blank,$018BD6,0,0,0,0,0,0,0,
+Eggman.asm,Map_Eggman_internal,$018B26,11,.escapeflame1,$018BD7,2,34,0,24,16,6,3,$12A $12B $12C
+Eggman.asm,Map_Eggman_internal,$018B26,12,.escapeflame2,$018BE2,2,34,-8,32,32,14,14,
+Electrocuter.asm,Map_Elec_internal,$016F96,0,.normal,$016FA2,2,-8,-8,16,32,8,8,
+Electrocuter.asm,Map_Elec_internal,$016F96,1,.zap1,$016FAD,3,-8,-8,16,32,12,12,
+Electrocuter.asm,Map_Elec_internal,$016F96,2,.zap2,$016FBD,5,-36,-10,76,34,28,20,$0C $0D $0E $0F $10 $11 $12 $13
+Electrocuter.asm,Map_Elec_internal,$016F96,3,.zap3,$016FD7,4,-36,-10,76,34,24,16,$0C $0D $0E $0F $10 $11 $12 $13
+Electrocuter.asm,Map_Elec_internal,$016F96,4,.zap4,$016FEC,6,-64,-10,132,34,40,16,$0C $0D $0E $0F $10 $11 $12 $13
+Electrocuter.asm,Map_Elec_internal,$016F96,5,.zap5,$01700B,4,-64,-10,132,34,24,16,$0C $0D $0E $0F $10 $11 $12 $13
+Ending Sequence Emeralds.asm,Map_ECha_internal,$00593E,0,M_ECha_1,$00594C,1,-8,-8,16,16,4,4,
+Ending Sequence Emeralds.asm,Map_ECha_internal,$00593E,1,M_ECha_2,$005952,1,-8,-8,16,16,4,4,
+Ending Sequence Emeralds.asm,Map_ECha_internal,$00593E,2,M_ECha_3,$005958,1,-8,-8,16,16,4,4,
+Ending Sequence Emeralds.asm,Map_ECha_internal,$00593E,3,M_ECha_4,$00595E,1,-8,-8,16,16,4,4,
+Ending Sequence Emeralds.asm,Map_ECha_internal,$00593E,4,M_ECha_5,$005964,1,-8,-8,16,16,4,4,
+Ending Sequence Emeralds.asm,Map_ECha_internal,$00593E,5,M_ECha_6,$00596A,1,-8,-8,16,16,4,4,
+Ending Sequence Emeralds.asm,Map_ECha_internal,$00593E,6,M_ECha_7,$005970,1,-8,-8,16,16,4,4,
+Ending Sequence Sonic.asm,Map_ESon_internal,$005844,0,M_ESon_Hold1,$005854,2,-16,-20,32,40,16,16,
+Ending Sequence Sonic.asm,Map_ESon_internal,$005844,1,M_ESon_Hold2,$00585F,3,-16,-20,32,40,24,24,
+Ending Sequence Sonic.asm,Map_ESon_internal,$005844,2,M_ESon_Up,$00586F,2,-16,-20,32,40,18,18,
+Ending Sequence Sonic.asm,Map_ESon_internal,$005844,3,M_ESon_Conf1,$00587A,2,-16,-20,32,40,18,18,
+Ending Sequence Sonic.asm,Map_ESon_internal,$005844,4,M_ESon_Conf2,$005885,2,-16,-20,32,40,18,18,
+Ending Sequence Sonic.asm,Map_ESon_internal,$005844,5,M_ESon_Leap1,$005890,3,-16,-20,32,40,20,14,$3C $3D $3E $3F $40 $41
+Ending Sequence Sonic.asm,Map_ESon_internal,$005844,6,M_ESon_Leap2,$0058A0,7,-16,-78,48,72,38,38,
+Ending Sequence Sonic.asm,Map_ESon_internal,$005844,7,M_ESon_Leap3,$0058C4,24,-56,-128,176,136,211,211,
+Ending Sequence STH.asm,Map_ESth_internal,$005976,0,M_ESth_1,$005978,3,-48,-16,96,32,48,48,
+Explosions.asm,Map_ExplodeItem,$009704,0,byte_8ED0,$00970E,1,-12,-8,24,16,6,6,
+Explosions.asm,Map_ExplodeItem,$009704,1,byte_8ED6,$009714,1,-16,-16,32,32,16,16,
+Explosions.asm,Map_ExplodeItem,$009704,2,byte_8EDC,$00971A,1,-16,-16,32,32,16,16,
+Explosions.asm,Map_ExplodeItem,$009704,3,byte_8EE2,$009720,4,-20,-20,40,40,26,13,$26 $27 $28 $29 $2A $2B $2C $2D $2E $2F $30 $31 $32
+Explosions.asm,Map_ExplodeItem,$009704,4,byte_8EF7,$009735,4,-20,-20,40,40,26,13,$33 $34 $35 $36 $37 $38 $39 $3A $3B $3C $3D $3E $3F
+Explosions.asm,Map_ExplodeBomb,$00974A,0,byte_8ED0,$00970E,1,-12,-8,24,16,6,6,
+Explosions.asm,Map_ExplodeBomb,$00974A,1,byte_8F16,$009754,1,-16,-16,32,32,16,16,
+Explosions.asm,Map_ExplodeBomb,$00974A,2,byte_8F1C,$00975A,1,-16,-16,32,32,16,16,
+Explosions.asm,Map_ExplodeBomb,$00974A,3,byte_8EE2,$009720,4,-20,-20,40,40,26,13,$26 $27 $28 $29 $2A $2B $2C $2D $2E $2F $30 $31 $32
+Explosions.asm,Map_ExplodeBomb,$00974A,4,byte_8EF7,$009735,4,-20,-20,40,40,26,13,$33 $34 $35 $36 $37 $38 $39 $3A $3B $3C $3D $3E $3F
+Fan.asm,Map_Fan_internal,$0120E8,0,.fan1,$0120F2,2,-16,-16,32,32,14,14,
+Fan.asm,Map_Fan_internal,$0120E8,1,.fan2,$0120FD,2,-16,-16,32,32,16,16,
+Fan.asm,Map_Fan_internal,$0120E8,2,.fan3,$012108,2,-16,-16,32,32,14,14,
+Fan.asm,Map_Fan_internal,$0120E8,3,.fan2,$0120FD,2,-16,-16,32,32,16,16,
+Fan.asm,Map_Fan_internal,$0120E8,4,.fan1,$0120F2,2,-16,-16,32,32,14,14,
+Fireballs.asm,Map_Fire_internal,$00BC7A,0,.vertical1,$00BC86,1,-8,-24,16,32,8,8,
+Fireballs.asm,Map_Fire_internal,$00BC7A,1,.vertical2,$00BC8C,1,-8,-24,16,32,8,8,
+Fireballs.asm,Map_Fire_internal,$00BC7A,2,.vertcollide,$00BC92,1,-8,-16,16,24,6,6,
+Fireballs.asm,Map_Fire_internal,$00BC7A,3,.horizontal1,$00BC98,1,-24,-8,32,16,8,8,
+Fireballs.asm,Map_Fire_internal,$00BC7A,4,.horizontal2,$00BC9E,1,-24,-8,32,16,8,8,
+Fireballs.asm,Map_Fire_internal,$00BC7A,5,.horicollide,$00BCA4,1,-16,-8,24,16,6,6,
+Flamethrower.asm,Map_Flame_internal,$00EF20,0,.pipe1,$00EF4C,1,-5,40,16,16,4,4,
+Flamethrower.asm,Map_Flame_internal,$00EF20,1,.pipe2,$00EF52,2,-5,32,16,24,6,6,
+Flamethrower.asm,Map_Flame_internal,$00EF20,2,.pipe3,$00EF5D,2,-5,32,16,24,6,6,
+Flamethrower.asm,Map_Flame_internal,$00EF20,3,.pipe4,$00EF68,3,-8,16,19,40,12,12,
+Flamethrower.asm,Map_Flame_internal,$00EF20,4,.pipe5,$00EF78,3,-8,16,19,40,12,12,
+Flamethrower.asm,Map_Flame_internal,$00EF20,5,.pipe6,$00EF88,4,-8,8,19,48,18,12,$02 $03 $04 $05 $06 $07
+Flamethrower.asm,Map_Flame_internal,$00EF20,6,.pipe7,$00EF9D,4,-8,8,19,48,18,12,$02 $03 $04 $05 $06 $07
+Flamethrower.asm,Map_Flame_internal,$00EF20,7,.pipe8,$00EFB2,5,-12,-8,24,64,30,24,$02 $03 $04 $05 $06 $07
+Flamethrower.asm,Map_Flame_internal,$00EF20,8,.pipe9,$00EFCC,5,-12,-8,24,64,30,24,$02 $03 $04 $05 $06 $07
+Flamethrower.asm,Map_Flame_internal,$00EF20,9,.pipe10,$00EFE6,6,-12,-24,24,80,42,24,$02 $03 $04 $05 $06 $07 $08 $09 $0A $0B $0C $0D $0E $0F $10 $11 $12 $13
+Flamethrower.asm,Map_Flame_internal,$00EF20,10,.pipe11,$00F005,6,-12,-25,24,81,42,24,$02 $03 $04 $05 $06 $07 $08 $09 $0A $0B $0C $0D $0E $0F $10 $11 $12 $13
+Flamethrower.asm,Map_Flame_internal,$00EF20,11,.valve1,$00F024,1,-7,40,16,16,4,4,
+Flamethrower.asm,Map_Flame_internal,$00EF20,12,.valve2,$00F02A,2,-7,32,16,24,6,6,
+Flamethrower.asm,Map_Flame_internal,$00EF20,13,.valve3,$00F035,2,-7,32,16,24,6,6,
+Flamethrower.asm,Map_Flame_internal,$00EF20,14,.valve4,$00F040,3,-8,16,17,40,12,12,
+Flamethrower.asm,Map_Flame_internal,$00EF20,15,.valve5,$00F050,3,-8,16,17,40,12,12,
+Flamethrower.asm,Map_Flame_internal,$00EF20,16,.valve6,$00F060,4,-8,8,17,48,18,12,$02 $03 $04 $05 $06 $07
+Flamethrower.asm,Map_Flame_internal,$00EF20,17,.valve7,$00F075,4,-8,8,17,48,18,12,$02 $03 $04 $05 $06 $07
+Flamethrower.asm,Map_Flame_internal,$00EF20,18,.valve8,$00F08A,5,-12,-8,24,64,30,24,$02 $03 $04 $05 $06 $07
+Flamethrower.asm,Map_Flame_internal,$00EF20,19,.valve9,$00F0A4,5,-12,-8,24,64,30,24,$02 $03 $04 $05 $06 $07
+Flamethrower.asm,Map_Flame_internal,$00EF20,20,.valve10,$00F0BE,6,-12,-24,24,80,42,24,$02 $03 $04 $05 $06 $07 $08 $09 $0A $0B $0C $0D $0E $0F $10 $11 $12 $13
+Flamethrower.asm,Map_Flame_internal,$00EF20,21,.valve11,$00F0DD,6,-12,-25,24,81,42,24,$02 $03 $04 $05 $06 $07 $08 $09 $0A $0B $0C $0D $0E $0F $10 $11 $12 $13
+Flapping Door.asm,Map_Flap_internal,$011ECA,0,.closed,$011ED0,2,-8,-32,16,64,16,8,$00 $01 $02 $03 $04 $05 $06 $07
+Flapping Door.asm,Map_Flap_internal,$011ECA,1,.halfway,$011EDB,2,-5,-38,32,76,32,16,$08 $09 $0A $0B $0C $0D $0E $0F $10 $11 $12 $13 $14 $15 $16 $17
+Flapping Door.asm,Map_Flap_internal,$011ECA,2,.open,$011EE6,2,0,-40,32,80,16,8,$18 $19 $1A $1B $1C $1D $1E $1F
+Floating Blocks and Doors.asm,Map_FBlock_internal,$0111D8,0,.syz1x1,$0111E8,1,-16,-16,32,32,16,16,
+Floating Blocks and Doors.asm,Map_FBlock_internal,$0111D8,1,.syz2x2,$0111EE,4,-32,-32,64,64,64,16,$61 $62 $63 $64 $65 $66 $67 $68 $69 $6A $6B $6C $6D $6E $6F $70
+Floating Blocks and Doors.asm,Map_FBlock_internal,$0111D8,2,.syz1x2,$011203,2,-16,-32,32,64,32,16,$61 $62 $63 $64 $65 $66 $67 $68 $69 $6A $6B $6C $6D $6E $6F $70
+Floating Blocks and Doors.asm,Map_FBlock_internal,$0111D8,3,.syzrect2x2,$01120E,4,-32,-26,64,58,64,16,$81 $82 $83 $84 $85 $86 $87 $88 $89 $8A $8B $8C $8D $8E $8F $90
+Floating Blocks and Doors.asm,Map_FBlock_internal,$0111D8,4,.syzrect1x3,$011223,3,-16,-39,32,84,48,16,$81 $82 $83 $84 $85 $86 $87 $88 $89 $8A $8B $8C $8D $8E $8F $90
+Floating Blocks and Doors.asm,Map_FBlock_internal,$0111D8,5,.slz,$011233,1,-16,-16,32,32,16,16,
+Floating Blocks and Doors.asm,Map_FBlock_internal,$0111D8,6,.lzvert,$011239,2,-8,-32,16,64,16,8,$00 $01 $02 $03 $04 $05 $06 $07
+Floating Blocks and Doors.asm,Map_FBlock_internal,$0111D8,7,.lzhoriz,$011244,4,-64,-16,128,32,64,16,$22 $23 $24 $25 $26 $27 $28 $29 $2A $2B $2C $2D $2E $2F $30 $31
+FZ Damaged Eggmobile.asm,Map_FZDamaged_internal,$01B232,0,.damage1,$01B236,6,-28,-28,64,56,35,35,
+FZ Damaged Eggmobile.asm,Map_FZDamaged_internal,$01B232,1,.damage2,$01B255,6,-28,-28,64,56,37,37,
+FZ Eggman's Cylinders.asm,Map_EggCyl_internal,$01B4CE,0,.flat,$01B4E6,6,-32,-96,64,56,56,32,$00 $01 $02 $03 $04 $05 $06 $07 $10 $11 $12 $13 $14 $15 $16 $17 $18 $19 $1A $1B $1C $1D $1E $1F
+FZ Eggman's Cylinders.asm,Map_EggCyl_internal,$01B4CE,1,.extending1,$01B505,8,-32,-96,64,88,88,48,$00 $01 $02 $03 $04 $05 $06 $07 $10 $11 $12 $13 $14 $15 $16 $17 $18 $19 $1A $1B $1C $1D $1E $1F $20 $21 $22 $23 $24 $25 $26 $27 $28 $29 $2A $2B $2C $2D $2E $2F
+FZ Eggman's Cylinders.asm,Map_EggCyl_internal,$01B4CE,2,.extending2,$01B52E,10,-32,-96,64,120,120,64,$00 $01 $02 $03 $04 $05 $06 $07 $10 $11 $12 $13 $14 $15 $16 $17 $18 $19 $1A $1B $1C $1D $1E $1F $20 $21 $22 $23 $24 $25 $26 $27 $28 $29 $2A $2B $2C $2D $2E $2F $30 $31 $32 $33 $34 $35 $36 $37 $38 $39 $3A $3B $3C $3D $3E $3F
+FZ Eggman's Cylinders.asm,Map_EggCyl_internal,$01B4CE,3,.extending3,$01B561,12,-32,-96,64,152,152,80,$00 $01 $02 $03 $04 $05 $06 $07 $10 $11 $12 $13 $14 $15 $16 $17 $18 $19 $1A $1B $1C $1D $1E $1F $20 $21 $22 $23 $24 $25 $26 $27 $28 $29 $2A $2B $2C $2D $2E $2F $30 $31 $32 $33 $34 $35 $36 $37 $38 $39 $3A $3B $3C $3D $3E $3F $40 $41 $42 $43 $44 $45 $46 $47 $48 $49 $4A $4B $4C $4D $4E $4F
+FZ Eggman's Cylinders.asm,Map_EggCyl_internal,$01B4CE,4,.extending4,$01B59E,13,-32,-96,64,184,168,96,$00 $01 $02 $03 $04 $05 $06 $07 $10 $11 $12 $13 $14 $15 $16 $17 $18 $19 $1A $1B $1C $1D $1E $1F $20 $21 $22 $23 $24 $25 $26 $27 $28 $29 $2A $2B $2C $2D $2E $2F $30 $31 $32 $33 $34 $35 $36 $37 $38 $39 $3A $3B $3C $3D $3E $3F $40 $41 $42 $43 $44 $45 $46 $47 $48 $49 $4A $4B $4C $4D $4E $4F
+FZ Eggman's Cylinders.asm,Map_EggCyl_internal,$01B4CE,5,.extendedfully,$01B5E0,14,-32,-96,64,216,184,96,$00 $01 $02 $03 $04 $05 $06 $07 $10 $11 $12 $13 $14 $15 $16 $17 $18 $19 $1A $1B $1C $1D $1E $1F $20 $21 $22 $23 $24 $25 $26 $27 $28 $29 $2A $2B $2C $2D $2E $2F $30 $31 $32 $33 $34 $35 $36 $37 $38 $39 $3A $3B $3C $3D $3E $3F $40 $41 $42 $43 $44 $45 $46 $47 $48 $49 $4A $4B $4C $4D $4E $4F $50 $51 $52 $53 $54 $55 $56 $57 $58 $59 $5A $5B $5C $5D $5E $5F
+FZ Eggman's Cylinders.asm,Map_EggCyl_internal,$01B4CE,6,.extendedfully,$01B5E0,14,-32,-96,64,216,184,96,$00 $01 $02 $03 $04 $05 $06 $07 $10 $11 $12 $13 $14 $15 $16 $17 $18 $19 $1A $1B $1C $1D $1E $1F $20 $21 $22 $23 $24 $25 $26 $27 $28 $29 $2A $2B $2C $2D $2E $2F $30 $31 $32 $33 $34 $35 $36 $37 $38 $39 $3A $3B $3C $3D $3E $3F $40 $41 $42 $43 $44 $45 $46 $47 $48 $49 $4A $4B $4C $4D $4E $4F $50 $51 $52 $53 $54 $55 $56 $57 $58 $59 $5A $5B $5C $5D $5E $5F
+FZ Eggman's Cylinders.asm,Map_EggCyl_internal,$01B4CE,7,.extendedfully,$01B5E0,14,-32,-96,64,216,184,96,$00 $01 $02 $03 $04 $05 $06 $07 $10 $11 $12 $13 $14 $15 $16 $17 $18 $19 $1A $1B $1C $1D $1E $1F $20 $21 $22 $23 $24 $25 $26 $27 $28 $29 $2A $2B $2C $2D $2E $2F $30 $31 $32 $33 $34 $35 $36 $37 $38 $39 $3A $3B $3C $3D $3E $3F $40 $41 $42 $43 $44 $45 $46 $47 $48 $49 $4A $4B $4C $4D $4E $4F $50 $51 $52 $53 $54 $55 $56 $57 $58 $59 $5A $5B $5C $5D $5E $5F
+FZ Eggman's Cylinders.asm,Map_EggCyl_internal,$01B4CE,8,.extendedfully,$01B5E0,14,-32,-96,64,216,184,96,$00 $01 $02 $03 $04 $05 $06 $07 $10 $11 $12 $13 $14 $15 $16 $17 $18 $19 $1A $1B $1C $1D $1E $1F $20 $21 $22 $23 $24 $25 $26 $27 $28 $29 $2A $2B $2C $2D $2E $2F $30 $31 $32 $33 $34 $35 $36 $37 $38 $39 $3A $3B $3C $3D $3E $3F $40 $41 $42 $43 $44 $45 $46 $47 $48 $49 $4A $4B $4C $4D $4E $4F $50 $51 $52 $53 $54 $55 $56 $57 $58 $59 $5A $5B $5C $5D $5E $5F
+FZ Eggman's Cylinders.asm,Map_EggCyl_internal,$01B4CE,9,.extendedfully,$01B5E0,14,-32,-96,64,216,184,96,$00 $01 $02 $03 $04 $05 $06 $07 $10 $11 $12 $13 $14 $15 $16 $17 $18 $19 $1A $1B $1C $1D $1E $1F $20 $21 $22 $23 $24 $25 $26 $27 $28 $29 $2A $2B $2C $2D $2E $2F $30 $31 $32 $33 $34 $35 $36 $37 $38 $39 $3A $3B $3C $3D $3E $3F $40 $41 $42 $43 $44 $45 $46 $47 $48 $49 $4A $4B $4C $4D $4E $4F $50 $51 $52 $53 $54 $55 $56 $57 $58 $59 $5A $5B $5C $5D $5E $5F
+FZ Eggman's Cylinders.asm,Map_EggCyl_internal,$01B4CE,10,.extendedfully,$01B5E0,14,-32,-96,64,216,184,96,$00 $01 $02 $03 $04 $05 $06 $07 $10 $11 $12 $13 $14 $15 $16 $17 $18 $19 $1A $1B $1C $1D $1E $1F $20 $21 $22 $23 $24 $25 $26 $27 $28 $29 $2A $2B $2C $2D $2E $2F $30 $31 $32 $33 $34 $35 $36 $37 $38 $39 $3A $3B $3C $3D $3E $3F $40 $41 $42 $43 $44 $45 $46 $47 $48 $49 $4A $4B $4C $4D $4E $4F $50 $51 $52 $53 $54 $55 $56 $57 $58 $59 $5A $5B $5C $5D $5E $5F
+FZ Eggman's Cylinders.asm,Map_EggCyl_internal,$01B4CE,11,.controlpanel,$01B627,2,-16,-8,32,16,6,6,
+FZ Eggmobile Legs.asm,Map_FZLegs_internal,$01B274,0,.extended,$01B27A,2,-20,20,40,24,13,13,
+FZ Eggmobile Legs.asm,Map_FZLegs_internal,$01B274,1,.halfway,$01B285,3,-20,12,48,24,13,13,
+FZ Eggmobile Legs.asm,Map_FZLegs_internal,$01B274,2,.retracted,$01B295,2,-20,12,40,16,6,6,
+Game Over.asm,Map_Over_internal,$00D4D0,0,.game,$00D4D8,2,-72,-8,64,16,16,16,
+Game Over.asm,Map_Over_internal,$00D4D0,1,.over1,$00D4E3,2,8,-8,64,16,16,16,
+Game Over.asm,Map_Over_internal,$00D4D0,2,.time,$00D4EE,2,-60,-8,56,16,14,14,
+Game Over.asm,Map_Over_internal,$00D4D0,3,.over2,$00D4F9,2,12,-8,64,16,16,16,
+Gargoyle.asm,Map_Gar_internal,$012DF0,0,.head,$012DF8,3,-16,-16,32,32,13,13,
+Gargoyle.asm,Map_Gar_internal,$012DF0,1,.head,$012DF8,3,-16,-16,32,32,13,13,
+Gargoyle.asm,Map_Gar_internal,$012DF0,2,.fireball1,$012E08,1,-8,-4,16,8,2,2,
+Gargoyle.asm,Map_Gar_internal,$012DF0,3,.fireball2,$012E0E,1,-8,-4,16,8,2,2,
+GHZ Ball.asm,Map_GBall_internal,$06B4A8,0,.shiny,$06B4B0,6,-24,-24,48,48,40,11,$00 $01 $02 $03 $04 $05 $06 $07 $08 $24 $25
+GHZ Ball.asm,Map_GBall_internal,$06B4A8,1,.check1,$06B4CF,4,-24,-24,48,48,36,9,$09 $0A $0B $0C $0D $0E $0F $10 $11
+GHZ Ball.asm,Map_GBall_internal,$06B4A8,2,.check2,$06B4E4,4,-24,-24,48,48,36,18,$12 $13 $14 $15 $16 $17 $18 $19 $1A $1B $1C $1D $1E $1F $20 $21 $22 $23
+GHZ Ball.asm,Map_GBall_internal,$06B4A8,3,.check3,$06B4F9,4,-24,-24,48,48,36,18,$12 $13 $14 $15 $16 $17 $18 $19 $1A $1B $1C $1D $1E $1F $20 $21 $22 $23
+GHZ Edge Walls.asm,Map_Edge_internal,$00EB7C,0,M_Edge_Shadow,$00EB82,4,-8,-32,16,64,16,8,$08 $09 $0A $0B
+GHZ Edge Walls.asm,Map_Edge_internal,$00EB7C,1,M_Edge_Light,$00EB97,4,-8,-32,16,64,16,4,$08 $09 $0A $0B
+GHZ Edge Walls.asm,Map_Edge_internal,$00EB7C,2,M_Edge_Dark,$00EBAC,4,-8,-32,16,64,16,4,$00 $01 $02 $03
+Giant Ring.asm,Map_GRing_internal,$00A864,0,byte_9FDA,$00A86C,10,-32,-32,64,64,44,44,
+Giant Ring.asm,Map_GRing_internal,$00A864,1,byte_A00D,$00A89F,8,-24,-32,48,64,38,38,
+Giant Ring.asm,Map_GRing_internal,$00A864,2,byte_A036,$00A8C8,4,-12,-32,24,64,24,16,$52 $53 $54 $55 $5A $5B $5C $5D
+Giant Ring.asm,Map_GRing_internal,$00A864,3,byte_A04B,$00A8DD,8,-24,-32,48,64,38,38,
+Girder Block.asm,Map_Gird_internal,$0173DE,0,.girder,$0173E0,12,-96,-24,192,48,144,18,$00 $01 $02 $03 $04 $05 $06 $07 $08 $09 $0A $0B $0C $0D $0E $0F $10 $11
+Harpoon.asm,Map_Harp_internal,$012A72,0,.h_retracted,$012A7E,1,-8,-4,16,8,2,2,
+Harpoon.asm,Map_Harp_internal,$012A72,1,.h_middle,$012A84,1,-8,-4,32,8,4,4,
+Harpoon.asm,Map_Harp_internal,$012A72,2,.h_extended,$012A8A,2,-8,-4,48,8,6,6,
+Harpoon.asm,Map_Harp_internal,$012A72,3,.v_retracted,$012A95,1,-4,-8,8,16,2,2,
+Harpoon.asm,Map_Harp_internal,$012A72,4,.v_middle,$012A9B,1,-4,-24,8,32,4,4,
+Harpoon.asm,Map_Harp_internal,$012A72,5,.v_extended,$012AA1,2,-4,-40,8,48,6,6,
+Hidden Bonuses.asm,Map_Bonus_internal,$01805E,0,.blank,$018066,0,0,0,0,0,0,0,
+Hidden Bonuses.asm,Map_Bonus_internal,$01805E,1,._10000,$018067,1,-16,-12,32,24,12,12,
+Hidden Bonuses.asm,Map_Bonus_internal,$01805E,2,._1000,$01806D,1,-16,-12,32,24,12,12,
+Hidden Bonuses.asm,Map_Bonus_internal,$01805E,3,._100,$018073,1,-16,-12,32,24,12,12,
+HUD.asm,Map_HUD_internal,$01D6D2,0,.allyellow,$01D6DA,10,0,-128,96,208,68,66,$00 $01
+HUD.asm,Map_HUD_internal,$01D6D2,1,.ringred,$01D70E,10,0,-128,96,208,68,66,$00 $01
+HUD.asm,Map_HUD_internal,$01D6D2,2,.timered,$01D742,10,0,-128,96,208,68,66,$00 $01
+HUD.asm,Map_HUD_internal,$01D6D2,3,.allred,$01D776,10,0,-128,96,208,68,66,$00 $01
+Invisible Barriers.asm,Map_Invis_internal,$011F8E,0,.solid,$011F94,4,-16,-16,32,32,16,4,$18 $19 $1A $1B
+Invisible Barriers.asm,Map_Invis_internal,$011F8E,1,.unused1,$011FA9,4,-64,-32,128,64,16,4,$18 $19 $1A $1B
+Invisible Barriers.asm,Map_Invis_internal,$011F8E,2,.unused2,$011FBE,4,-128,-32,256,64,16,4,$18 $19 $1A $1B
+Jaws.asm,Map_Jaws_internal,$00B57C,0,.open1,$00B584,2,-16,-12,48,24,16,16,
+Jaws.asm,Map_Jaws_internal,$00B57C,1,.shut1,$00B58F,2,-16,-12,48,24,16,16,
+Jaws.asm,Map_Jaws_internal,$00B57C,2,.open2,$00B59A,2,-16,-12,48,24,16,16,
+Jaws.asm,Map_Jaws_internal,$00B57C,3,.shut2,$00B5A5,2,-16,-12,48,24,16,16,
+Lamppost.asm,Map_Lamp_internal,$017F0E,0,.blue,$017F16,6,-8,-44,16,64,16,8,$00 $01 $02 $03 $04 $05 $06 $07
+Lamppost.asm,Map_Lamp_internal,$017F0E,1,.poleonly,$017F35,4,-8,-28,16,48,12,6,$00 $01 $02 $03 $04 $05
+Lamppost.asm,Map_Lamp_internal,$017F0E,2,.redballonly,$017F4A,2,-8,-8,16,16,4,2,$08 $09
+Lamppost.asm,Map_Lamp_internal,$017F0E,3,.red,$017F55,6,-8,-44,16,64,16,8,$00 $01 $02 $03 $04 $05 $08 $09
+Lava Geyser.asm,Map_Geyser_internal,$00FBE4,0,.bubble1,$00FC0C,2,-24,-20,48,32,24,12,$00 $01 $02 $03 $04 $05 $06 $07 $08 $09 $0A $0B
+Lava Geyser.asm,Map_Geyser_internal,$00FBE4,1,.bubble2,$00FC17,2,-24,-20,48,32,24,12,$18 $19 $1A $1B $1C $1D $1E $1F $20 $21 $22 $23
+Lava Geyser.asm,Map_Geyser_internal,$00FBE4,2,.bubble3,$00FC22,4,-56,-20,112,32,48,24,$00 $01 $02 $03 $04 $05 $06 $07 $08 $09 $0A $0B $0C $0D $0E $0F $10 $11 $12 $13 $14 $15 $16 $17
+Lava Geyser.asm,Map_Geyser_internal,$00FBE4,3,.bubble4,$00FC37,4,-56,-20,112,32,48,24,$18 $19 $1A $1B $1C $1D $1E $1F $20 $21 $22 $23 $24 $25 $26 $27 $28 $29 $2A $2B $2C $2D $2E $2F
+Lava Geyser.asm,Map_Geyser_internal,$00FBE4,4,.bubble5,$00FC4C,6,-56,-24,112,36,72,36,$00 $01 $02 $03 $04 $05 $06 $07 $08 $09 $0A $0B $0C $0D $0E $0F $10 $11 $12 $13 $14 $15 $16 $17 $90 $91 $92 $93 $94 $95 $96 $97 $98 $99 $9A $9B
+Lava Geyser.asm,Map_Geyser_internal,$00FBE4,5,.bubble6,$00FC6B,6,-56,-24,112,36,72,36,$18 $19 $1A $1B $1C $1D $1E $1F $20 $21 $22 $23 $24 $25 $26 $27 $28 $29 $2A $2B $2C $2D $2E $2F $90 $91 $92 $93 $94 $95 $96 $97 $98 $99 $9A $9B
+Lava Geyser.asm,Map_Geyser_internal,$00FBE4,6,.end1,$00FC8A,2,-32,-32,64,32,32,16,$30 $31 $32 $33 $34 $35 $36 $37 $38 $39 $3A $3B $3C $3D $3E $3F
+Lava Geyser.asm,Map_Geyser_internal,$00FBE4,7,.end2,$00FC95,2,-32,-32,64,32,32,16,$30 $31 $32 $33 $34 $35 $36 $37 $38 $39 $3A $3B $3C $3D $3E $3F
+Lava Geyser.asm,Map_Geyser_internal,$00FBE4,8,.medcolumn1,$00FCA0,10,-32,-112,64,160,160,16,$40 $41 $42 $43 $44 $45 $46 $47 $48 $49 $4A $4B $4C $4D $4E $4F
+Lava Geyser.asm,Map_Geyser_internal,$00FBE4,9,.medcolumn2,$00FCD3,10,-32,-112,64,160,160,16,$50 $51 $52 $53 $54 $55 $56 $57 $58 $59 $5A $5B $5C $5D $5E $5F
+Lava Geyser.asm,Map_Geyser_internal,$00FBE4,10,.medcolumn3,$00FD06,10,-32,-112,64,160,160,16,$60 $61 $62 $63 $64 $65 $66 $67 $68 $69 $6A $6B $6C $6D $6E $6F
+Lava Geyser.asm,Map_Geyser_internal,$00FBE4,11,.shortcolumn1,$00FD39,6,-32,-112,64,96,96,16,$40 $41 $42 $43 $44 $45 $46 $47 $48 $49 $4A $4B $4C $4D $4E $4F
+Lava Geyser.asm,Map_Geyser_internal,$00FBE4,12,.shortcolumn2,$00FD58,6,-32,-112,64,96,96,16,$50 $51 $52 $53 $54 $55 $56 $57 $58 $59 $5A $5B $5C $5D $5E $5F
+Lava Geyser.asm,Map_Geyser_internal,$00FBE4,13,.shortcolumn3,$00FD77,6,-32,-112,64,96,96,16,$60 $61 $62 $63 $64 $65 $66 $67 $68 $69 $6A $6B $6C $6D $6E $6F
+Lava Geyser.asm,Map_Geyser_internal,$00FBE4,14,.longcolumn1,$00FD96,16,-32,-112,64,256,256,16,$40 $41 $42 $43 $44 $45 $46 $47 $48 $49 $4A $4B $4C $4D $4E $4F
+Lava Geyser.asm,Map_Geyser_internal,$00FBE4,15,.longcolumn2,$00FDE7,16,-32,-112,64,256,256,16,$50 $51 $52 $53 $54 $55 $56 $57 $58 $59 $5A $5B $5C $5D $5E $5F
+Lava Geyser.asm,Map_Geyser_internal,$00FBE4,16,.longcolumn3,$00FE38,16,-32,-112,64,256,256,16,$60 $61 $62 $63 $64 $65 $66 $67 $68 $69 $6A $6B $6C $6D $6E $6F
+Lava Geyser.asm,Map_Geyser_internal,$00FBE4,17,.bubble7,$00FE89,6,-56,-40,112,40,72,36,$00 $01 $02 $03 $04 $05 $06 $07 $08 $09 $0A $0B $0C $0D $0E $0F $10 $11 $12 $13 $14 $15 $16 $17 $90 $91 $92 $93 $94 $95 $96 $97 $98 $99 $9A $9B
+Lava Geyser.asm,Map_Geyser_internal,$00FBE4,18,.bubble8,$00FEA8,6,-56,-40,112,40,72,36,$18 $19 $1A $1B $1C $1D $1E $1F $20 $21 $22 $23 $24 $25 $26 $27 $28 $29 $2A $2B $2C $2D $2E $2F $90 $91 $92 $93 $94 $95 $96 $97 $98 $99 $9A $9B
+Lava Geyser.asm,Map_Geyser_internal,$00FBE4,19,.blank,$00FEC7,0,0,0,0,0,0,0,
+Lava Tag.asm,Map_LTag_internal,$00FB68,0,.f0,$00FB6E,4,-32,-32,64,64,16,4,$18 $19 $1A $1B
+Lava Tag.asm,Map_LTag_internal,$00FB68,1,.f1,$00FB83,4,-64,-32,128,64,16,4,$18 $19 $1A $1B
+Lava Tag.asm,Map_LTag_internal,$00FB68,2,.f2,$00FB98,4,-128,-32,256,64,16,4,$18 $19 $1A $1B
+Light.asm,Map_Light_internal,$00F2AC,0,.f0,$00F2B8,2,-16,-8,32,16,8,4,$31 $32 $33 $34
+Light.asm,Map_Light_internal,$00F2AC,1,.f1,$00F2C3,2,-16,-8,32,16,8,4,$35 $36 $37 $38
+Light.asm,Map_Light_internal,$00F2AC,2,.f2,$00F2CE,2,-16,-8,32,16,8,4,$39 $3A $3B $3C
+Light.asm,Map_Light_internal,$00F2AC,3,.f3,$00F2D9,2,-16,-8,32,16,8,4,$3D $3E $3F $40
+Light.asm,Map_Light_internal,$00F2AC,4,.f4,$00F2E4,2,-16,-8,32,16,8,4,$41 $42 $43 $44
+Light.asm,Map_Light_internal,$00F2AC,5,.f5,$00F2EF,2,-16,-8,32,16,8,4,$45 $46 $47 $48
+LZ Blocks.asm,Map_LBlock_internal,$012C9A,0,.sinkblock,$012CA2,1,-16,-16,32,32,16,16,
+LZ Blocks.asm,Map_LBlock_internal,$012C9A,1,.riseplatform,$012CA8,2,-32,-12,64,24,24,24,
+LZ Blocks.asm,Map_LBlock_internal,$012C9A,2,.cork,$012CB3,1,-16,-16,32,32,16,16,
+LZ Blocks.asm,Map_LBlock_internal,$012C9A,3,.block,$012CB9,1,-16,-16,32,32,16,16,
+LZ Conveyor.asm,Map_LConv_internal,$013154,0,.wheel1,$01315E,1,-16,-16,32,32,16,16,
+LZ Conveyor.asm,Map_LConv_internal,$013154,1,.wheel2,$013164,1,-16,-16,32,32,16,16,
+LZ Conveyor.asm,Map_LConv_internal,$013154,2,.wheel3,$01316A,1,-16,-16,32,32,16,16,
+LZ Conveyor.asm,Map_LConv_internal,$013154,3,.wheel4,$013170,1,-16,-16,32,32,16,16,
+LZ Conveyor.asm,Map_LConv_internal,$013154,4,.platform,$013176,1,-16,-8,32,16,8,8,
+Monitor.asm,Map_Monitor_internal,$00AE96,0,.static0,$00AEAE,1,-16,-17,32,32,16,16,
+Monitor.asm,Map_Monitor_internal,$00AE96,1,.static1,$00AEB4,2,-16,-17,32,32,20,20,
+Monitor.asm,Map_Monitor_internal,$00AE96,2,.static2,$00AEBF,2,-16,-17,32,32,20,20,
+Monitor.asm,Map_Monitor_internal,$00AE96,3,.eggman,$00AECA,2,-16,-17,32,32,20,20,
+Monitor.asm,Map_Monitor_internal,$00AE96,4,.sonic,$00AED5,2,-16,-17,32,32,20,20,
+Monitor.asm,Map_Monitor_internal,$00AE96,5,.shoes,$00AEE0,2,-16,-17,32,32,20,20,
+Monitor.asm,Map_Monitor_internal,$00AE96,6,.shield,$00AEEB,2,-16,-17,32,32,20,20,
+Monitor.asm,Map_Monitor_internal,$00AE96,7,.invincible,$00AEF6,2,-16,-17,32,32,20,20,
+Monitor.asm,Map_Monitor_internal,$00AE96,8,.rings,$00AF01,2,-16,-17,32,32,20,20,
+Monitor.asm,Map_Monitor_internal,$00AE96,9,.s,$00AF0C,2,-16,-17,32,32,20,20,
+Monitor.asm,Map_Monitor_internal,$00AE96,10,.goggles,$00AF17,2,-16,-17,32,32,20,20,
+Monitor.asm,Map_Monitor_internal,$00AE96,11,.broken,$00AF22,1,-16,-1,32,16,8,8,
+Moto Bug.asm,Map_Moto_internal,$01013A,0,.moto1,$010148,4,-20,-16,40,32,17,17,
+Moto Bug.asm,Map_Moto_internal,$01013A,1,.moto2,$01015D,4,-20,-15,40,32,17,17,
+Moto Bug.asm,Map_Moto_internal,$01013A,2,.moto3,$010172,5,-20,-16,40,32,18,18,
+Moto Bug.asm,Map_Moto_internal,$01013A,3,.smoke1,$01018C,1,16,-6,8,8,1,1,
+Moto Bug.asm,Map_Moto_internal,$01013A,4,.smoke2,$010192,1,16,-6,8,8,1,1,
+Moto Bug.asm,Map_Moto_internal,$01013A,5,.smoke3,$010198,1,16,-6,8,8,1,1,
+Moto Bug.asm,Map_Moto_internal,$01013A,6,.blank,$01019E,0,0,0,0,0,0,0,
+Moving Blocks (LZ).asm,Map_MBlockLZ_internal,$010B30,0,.f0,$010B32,1,-16,-8,32,16,8,8,
+Moving Blocks (MZ and SBZ).asm,Map_MBlock_internal,$010ADA,0,.mz1,$010AE4,1,-16,-8,32,32,16,16,
+Moving Blocks (MZ and SBZ).asm,Map_MBlock_internal,$010ADA,1,.mz2,$010AEA,2,-32,-8,64,32,32,16,$08 $09 $0A $0B $0C $0D $0E $0F $10 $11 $12 $13 $14 $15 $16 $17
+Moving Blocks (MZ and SBZ).asm,Map_MBlock_internal,$010ADA,2,.sbz,$010AF5,4,-32,-8,64,24,24,12,$00 $01 $02 $03 $04 $05 $06 $07 $08 $09 $0A $0B
+Moving Blocks (MZ and SBZ).asm,Map_MBlock_internal,$010ADA,3,.sbzwide,$010B0A,4,-64,-8,128,24,48,15,$00 $01 $02 $03 $04 $05 $06 $07 $08 $09 $0A $0B $0C $0D $0E
+Moving Blocks (MZ and SBZ).asm,Map_MBlock_internal,$010ADA,4,.mz3,$010B1F,3,-48,-8,96,32,48,16,$08 $09 $0A $0B $0C $0D $0E $0F $10 $11 $12 $13 $14 $15 $16 $17
+MZ Bricks.asm,Map_Brick_internal,$00F22E,0,.brick,$00F230,1,-16,-16,32,32,16,16,
+MZ Large Grassy Platforms.asm,Map_LGrass_internal,$00BBE0,0,.wide,$00BBE6,13,-64,-48,128,80,148,86,$01 $02 $03 $04 $05 $06 $07 $08 $09 $0A $0B $0C $0D $0E $0F $10 $53 $54 $55 $56 $57 $58 $59 $5A $5B $5C
+MZ Large Grassy Platforms.asm,Map_LGrass_internal,$00BBE0,1,.sloped,$00BC28,10,-64,-64,128,96,136,80,$01 $02 $03 $04 $05 $06 $07 $08 $09 $0A $0B $0C $0D $0E $0F $10 $27 $28 $29 $2A $2B $2C $2D $2E $2F $30 $31 $32 $33 $34 $35 $36 $37 $38 $39 $3A $3B $3C $3D $3E
+MZ Large Grassy Platforms.asm,Map_LGrass_internal,$00BBE0,2,.narrow,$00BC5B,6,-32,-48,64,96,96,32,$01 $02 $03 $04 $05 $06 $07 $08 $09 $0A $0B $0C $0D $0E $0F $10 $11 $12 $13 $14 $15 $16 $17 $18 $19 $1A $1B $1C $1D $1E $1F $20
+MZ Large Green Glass Blocks.asm,Map_Glass_internal,$00BF06,0,.tall,$00BF0C,12,-32,-72,64,144,144,20,$00 $01 $02 $03 $04 $05 $06 $07 $08 $09 $0A $0B $0C $0D $0E $0F $10 $11 $12 $13
+MZ Large Green Glass Blocks.asm,Map_Glass_internal,$00BF06,1,.shine,$00BF49,2,-16,0,32,32,12,6,$14 $15 $16 $17 $18 $19
+MZ Large Green Glass Blocks.asm,Map_Glass_internal,$00BF06,2,.short,$00BF54,10,-32,-56,64,112,112,20,$00 $01 $02 $03 $04 $05 $06 $07 $08 $09 $0A $0B $0C $0D $0E $0F $10 $11 $12 $13
+Newtron.asm,Map_Newt_internal,$00E86E,0,M_Newt_Trans,$00E884,3,-20,-20,40,40,21,21,
+Newtron.asm,Map_Newt_internal,$00E86E,1,M_Newt_Norm,$00E894,3,-20,-20,40,40,21,21,
+Newtron.asm,Map_Newt_internal,$00E86E,2,M_Newt_Fires,$00E8A4,3,-20,-20,40,40,21,21,
+Newtron.asm,Map_Newt_internal,$00E86E,3,M_Newt_Drop1,$00E8B4,4,-20,-20,40,40,19,19,
+Newtron.asm,Map_Newt_internal,$00E86E,4,M_Newt_Drop2,$00E8C9,3,-20,-12,40,24,12,12,
+Newtron.asm,Map_Newt_internal,$00E86E,5,M_Newt_Drop3,$00E8D9,2,-20,-8,40,16,10,10,
+Newtron.asm,Map_Newt_internal,$00E86E,6,M_Newt_Fly1a,$00E8E4,3,-20,-8,48,16,11,11,
+Newtron.asm,Map_Newt_internal,$00E86E,7,M_Newt_Fly1b,$00E8F4,3,-20,-8,56,16,12,12,
+Newtron.asm,Map_Newt_internal,$00E86E,8,M_Newt_Fly2a,$00E904,3,-20,-8,48,16,11,11,
+Newtron.asm,Map_Newt_internal,$00E86E,9,M_Newt_Fly2b,$00E914,3,-20,-8,56,16,12,12,
+Newtron.asm,Map_Newt_internal,$00E86E,10,M_Newt_Blank,$00E924,0,0,0,0,0,0,0,
+Orbinaut.asm,Map_Orb_internal,$0129BC,0,.normal,$0129C4,1,-12,-12,24,24,9,9,
+Orbinaut.asm,Map_Orb_internal,$0129BC,1,.medium,$0129CA,1,-12,-12,24,24,9,9,
+Orbinaut.asm,Map_Orb_internal,$0129BC,2,.angry,$0129D0,1,-12,-12,24,24,9,9,
+Orbinaut.asm,Map_Orb_internal,$0129BC,3,.spikeball,$0129D6,1,-8,-8,16,16,4,4,
+Plasma Ball Launcher.asm,Map_PLaunch_internal,$01B8AE,0,.red,$01B8B6,1,-8,-8,16,16,4,4,
+Plasma Ball Launcher.asm,Map_PLaunch_internal,$01B8AE,1,.white,$01B8BC,1,-8,-8,16,16,4,4,
+Plasma Ball Launcher.asm,Map_PLaunch_internal,$01B8AE,2,.sparking1,$01B8C2,1,-8,-8,16,16,4,4,
+Plasma Ball Launcher.asm,Map_PLaunch_internal,$01B8AE,3,.sparking2,$01B8C8,1,-8,-8,16,16,4,4,
+Plasma Balls.asm,Map_Plasma_internal,$01B8FE,0,.fuzzy1,$01B914,2,-16,-16,32,32,16,8,$7A $7B $7C $7D $7E $7F $80 $81
+Plasma Balls.asm,Map_Plasma_internal,$01B8FE,1,.fuzzy2,$01B91F,2,-12,-12,24,24,9,6,$82 $83 $84
+Plasma Balls.asm,Map_Plasma_internal,$01B8FE,2,.white1,$01B92A,2,-8,-8,16,16,4,2,$88 $89
+Plasma Balls.asm,Map_Plasma_internal,$01B8FE,3,.white2,$01B935,2,-8,-8,16,16,4,2,$8A $8B
+Plasma Balls.asm,Map_Plasma_internal,$01B8FE,4,.white3,$01B940,2,-8,-8,16,16,4,2,$8C $8D
+Plasma Balls.asm,Map_Plasma_internal,$01B8FE,5,.white4,$01B94B,2,-12,-12,24,24,9,6,$8E $8F $90
+Plasma Balls.asm,Map_Plasma_internal,$01B8FE,6,.fuzzy3,$01B956,1,-8,-8,16,16,4,4,
+Plasma Balls.asm,Map_Plasma_internal,$01B8FE,7,.fuzzy4,$01B95C,1,-8,-8,16,16,4,4,
+Plasma Balls.asm,Map_Plasma_internal,$01B8FE,8,.fuzzy5,$01B962,2,-16,-16,32,32,16,8,$7A $7B $7C $7D $7E $7F $80 $81
+Plasma Balls.asm,Map_Plasma_internal,$01B8FE,9,.fuzzy6,$01B96D,2,-12,-12,24,24,9,6,$82 $83 $84
+Plasma Balls.asm,Map_Plasma_internal,$01B8FE,10,.blank,$01B978,0,0,0,0,0,0,0,
+Platforms (GHZ).asm,Map_Plat_GHZ_internal,$00895A,0,.small,$00895E,4,-32,-12,64,32,32,16,$3F $40 $41 $42 $43 $44 $45 $46
+Platforms (GHZ).asm,Map_Plat_GHZ_internal,$00895A,1,.large,$008973,10,-32,-12,64,144,160,32,$C5 $C6 $C7 $C8 $C9 $CA $CB $CC $CD $CE $CF $D0 $D1 $D2 $D3 $D4 $D5 $D6 $D7 $D8 $D9 $DA $DB $DC $DD $DE $DF $E0 $E1 $E2 $E3 $E4
+Platforms (SLZ).asm,Map_Plat_SLZ_internal,$0089B8,0,.platform,$0089BA,2,-32,-8,64,32,32,16,$21 $22 $23 $24 $25 $26 $27 $28 $29 $2A $2B $2C $2D $2E $2F $30
+Platforms (SYZ).asm,Map_Plat_SYZ_internal,$0089A6,0,.platform,$0089A8,3,-32,-10,64,32,32,24,$51 $52 $53 $54 $55 $56 $57 $58
+Platforms (unused).asm,Map_Plat_Unused_internal,$008918,0,.small,$00891C,2,-24,-12,48,32,24,24,
+Platforms (unused).asm,Map_Plat_Unused_internal,$008918,1,.large,$008927,10,-32,-12,64,144,160,32,$CA $CB $CC $CD $CE $CF $D0 $D1 $D2 $D3 $D4 $D5 $D6 $D7 $D8 $D9 $DA $DB $DC $DD $DE $DF $E0 $E1 $E2 $E3 $E4 $E5 $E6 $E7 $E8 $E9
+Points.asm,Map_Poi_internal,$009CEC,0,byte_94BC,$009CFA,1,-8,-4,16,8,2,2,
+Points.asm,Map_Poi_internal,$009CEC,1,byte_94C2,$009D00,1,-8,-4,16,8,2,2,
+Points.asm,Map_Poi_internal,$009CEC,2,byte_94C8,$009D06,1,-8,-4,16,8,2,2,
+Points.asm,Map_Poi_internal,$009CEC,3,byte_94CE,$009D0C,1,-8,-4,24,8,3,3,
+Points.asm,Map_Poi_internal,$009CEC,4,byte_94D4,$009D12,1,-4,-4,8,8,1,1,
+Points.asm,Map_Poi_internal,$009CEC,5,byte_94DA,$009D18,2,-12,-4,29,8,5,3,$07 $08
+Points.asm,Map_Poi_internal,$009CEC,6,byte_94E5,$009D23,2,-12,-4,34,8,5,3,$07 $08
+Pole that Breaks.asm,Map_Pole_internal,$011DFA,0,.normal,$011DFE,2,-4,-32,8,64,8,4,$00 $01 $02 $03
+Pole that Breaks.asm,Map_Pole_internal,$011DFA,1,.broken,$011E09,4,-4,-32,16,64,12,6,$00 $01 $04 $05 $06 $07
+Press Start and TM.asm,Map_PSB_internal,$00B0D0,0,byte_A7CD,$00B0D9,0,0,0,0,0,0,0,
+Press Start and TM.asm,Map_PSB_internal,$00B0D0,1,M_PSB_PSB,$00B0D8,6,0,0,144,8,16,14,$F3
+Press Start and TM.asm,Map_PSB_internal,$00B0D0,2,M_PSB_Limiter,$00B0F7,30,-128,-72,32,96,480,16,$00 $01 $02 $03 $04 $05 $06 $07 $08 $09 $0A $0B $0C $0D $0E $0F
+Press Start and TM.asm,Map_PSB_internal,$00B0D0,3,M_PSB_TM,$00B18E,1,-8,-4,16,8,2,2,
+Prison Capsule.asm,Map_Pri_internal,$01BC5E,0,.capsule,$01BC6C,7,-32,-32,64,64,60,60,
+Prison Capsule.asm,Map_Pri_internal,$01BC5E,1,.switch1,$01BC90,1,-12,-8,24,16,6,6,
+Prison Capsule.asm,Map_Pri_internal,$01BC5E,2,.broken,$01BC96,6,-32,0,64,32,29,29,
+Prison Capsule.asm,Map_Pri_internal,$01BC5E,3,.switch2,$01BCB5,1,-12,-8,24,16,6,6,
+Prison Capsule.asm,Map_Pri_internal,$01BC5E,4,.unusedthing1,$01BCBB,2,-16,-24,32,48,24,24,
+Prison Capsule.asm,Map_Pri_internal,$01BC5E,5,.unusedthing2,$01BCC6,1,-8,-16,16,32,8,8,
+Prison Capsule.asm,Map_Pri_internal,$01BC5E,6,.blank,$01BCCC,0,0,0,0,0,0,0,
+Purple Rock.asm,Map_PRock_internal,$00DA3A,0,byte_D110,$00DA3C,2,-24,-16,48,32,24,24,
+Pushable Blocks.asm,Map_Push_internal,$00CBF2,0,.single,$00CBF6,1,-16,-16,32,32,16,16,
+Pushable Blocks.asm,Map_Push_internal,$00CBF2,1,.four,$00CBFC,4,-64,-16,128,32,64,16,$08 $09 $0A $0B $0C $0D $0E $0F $10 $11 $12 $13 $14 $15 $16 $17
+Pylon.asm,Map_Pylon_internal,$011B6E,0,.pylon,$011B70,9,-16,-128,32,287,144,16,$00 $01 $02 $03 $04 $05 $06 $07 $08 $09 $0A $0B $0C $0D $0E $0F
+Ring Flash.asm,Map_Flash_internal,$00A906,0,byte_A084,$00A916,2,0,-32,32,64,32,16,$00 $01 $02 $03 $04 $05 $06 $07 $08 $09 $0A $0B $0C $0D $0E $0F
+Ring Flash.asm,Map_Flash_internal,$00A906,1,byte_A08F,$00A921,4,-16,-32,48,64,48,24,$10 $11 $12 $13 $14 $15 $16 $17 $18 $19 $1A $1B $1C $1D $1E $1F $20 $21 $22 $23 $24 $25 $26 $27
+Ring Flash.asm,Map_Flash_internal,$00A906,2,byte_A0A4,$00A936,4,-24,-32,56,64,56,28,$28 $29 $2A $2B $2C $2D $2E $2F $30 $31 $32 $33 $34 $35 $36 $37 $38 $39 $3A $3B $3C $3D $3E $3F $40 $41 $42 $43
+Ring Flash.asm,Map_Flash_internal,$00A906,3,byte_A0B9,$00A94B,4,-32,-32,64,64,64,16,$34 $35 $36 $37 $38 $39 $3A $3B $3C $3D $3E $3F $40 $41 $42 $43
+Ring Flash.asm,Map_Flash_internal,$00A906,4,byte_A0CE,$00A960,4,-32,-32,56,64,56,28,$28 $29 $2A $2B $2C $2D $2E $2F $30 $31 $32 $33 $34 $35 $36 $37 $38 $39 $3A $3B $3C $3D $3E $3F $40 $41 $42 $43
+Ring Flash.asm,Map_Flash_internal,$00A906,5,byte_A0E3,$00A975,4,-32,-32,48,64,48,24,$10 $11 $12 $13 $14 $15 $16 $17 $18 $19 $1A $1B $1C $1D $1E $1F $20 $21 $22 $23 $24 $25 $26 $27
+Ring Flash.asm,Map_Flash_internal,$00A906,6,byte_A0F8,$00A98A,2,-32,-32,32,64,32,16,$00 $01 $02 $03 $04 $05 $06 $07 $08 $09 $0A $0B $0C $0D $0E $0F
+Ring Flash.asm,Map_Flash_internal,$00A906,7,byte_A103,$00A995,4,-32,-32,64,64,64,16,$44 $45 $46 $47 $48 $49 $4A $4B $4C $4D $4E $4F $50 $51 $52 $53
+Rings (JP1).asm,Map_Ring_internal,$00A820,0,.front,$00A832,1,-8,-8,16,16,4,4,
+Rings (JP1).asm,Map_Ring_internal,$00A820,1,.angle1,$00A838,1,-8,-8,16,16,4,4,
+Rings (JP1).asm,Map_Ring_internal,$00A820,2,.edge,$00A83E,1,-4,-8,8,16,2,2,
+Rings (JP1).asm,Map_Ring_internal,$00A820,3,.angle2,$00A844,1,-8,-8,16,16,4,4,
+Rings (JP1).asm,Map_Ring_internal,$00A820,4,.sparkle1,$00A84A,1,-8,-8,16,16,4,4,
+Rings (JP1).asm,Map_Ring_internal,$00A820,5,.sparkle2,$00A850,1,-8,-8,16,16,4,4,
+Rings (JP1).asm,Map_Ring_internal,$00A820,6,.sparkle3,$00A856,1,-8,-8,16,16,4,4,
+Rings (JP1).asm,Map_Ring_internal,$00A820,7,.sparkle4,$00A85C,1,-8,-8,16,16,4,4,
+Rings (JP1).asm,Map_Ring_internal,$00A820,8,.blank,$00A862,0,0,0,0,0,0,0,
+Roller.asm,Map_Roll_internal,$00EACE,0,M_Roll_Stand,$00EAD8,2,-16,-34,32,48,24,24,
+Roller.asm,Map_Roll_internal,$00EACE,1,M_Roll_Fold,$00EAE3,2,-16,-26,32,40,20,20,
+Roller.asm,Map_Roll_internal,$00EACE,2,M_Roll_Roll1,$00EAEE,1,-16,-16,32,32,16,16,
+Roller.asm,Map_Roll_internal,$00EACE,3,M_Roll_Roll2,$00EAF4,1,-16,-16,32,32,16,16,
+Roller.asm,Map_Roll_internal,$00EACE,4,M_Roll_Roll3,$00EAFA,1,-16,-16,32,32,16,16,
+Rotating Junction.asm,Map_Jun_internal,$016066,0,.gap0,$016088,6,-56,-24,48,48,44,13,$00 $01 $02 $03 $04 $05 $06 $07 $08 $22 $23 $24 $25
+Rotating Junction.asm,Map_Jun_internal,$016066,1,.gap1,$0160A7,6,-54,-10,48,50,44,17,$00 $01 $02 $03 $04 $05 $06 $07 $08
+Rotating Junction.asm,Map_Jun_internal,$016066,2,.gap2,$0160C6,6,-48,0,48,48,48,21,$00 $01 $02 $03 $04 $05 $06 $07 $08
+Rotating Junction.asm,Map_Jun_internal,$016066,3,.gap3,$0160E5,6,-40,6,50,48,47,20,$00 $01 $02 $03 $04 $05 $06 $07 $08
+Rotating Junction.asm,Map_Jun_internal,$016066,4,.gap4,$016104,6,-24,8,48,48,44,13,$00 $01 $02 $03 $04 $05 $06 $07 $08 $45 $46 $47 $48
+Rotating Junction.asm,Map_Jun_internal,$016066,5,.gap5,$016123,6,-10,6,50,48,47,20,$00 $01 $02 $03 $04 $05 $06 $07 $08
+Rotating Junction.asm,Map_Jun_internal,$016066,6,.gap6,$016142,6,0,0,48,48,48,21,$00 $01 $02 $03 $04 $05 $06 $07 $08
+Rotating Junction.asm,Map_Jun_internal,$016066,7,.gap7,$016161,6,6,-10,48,50,44,17,$00 $01 $02 $03 $04 $05 $06 $07 $08
+Rotating Junction.asm,Map_Jun_internal,$016066,8,.gap8,$016180,6,8,-24,48,48,44,13,$00 $01 $02 $03 $04 $05 $06 $07 $08 $22 $23 $24 $25
+Rotating Junction.asm,Map_Jun_internal,$016066,9,.gap9,$01619F,6,6,-40,48,50,44,17,$00 $01 $02 $03 $04 $05 $06 $07 $08
+Rotating Junction.asm,Map_Jun_internal,$016066,10,.gapA,$0161BE,6,0,-48,48,48,48,21,$00 $01 $02 $03 $04 $05 $06 $07 $08
+Rotating Junction.asm,Map_Jun_internal,$016066,11,.gapB,$0161DD,6,-10,-54,50,48,47,20,$00 $01 $02 $03 $04 $05 $06 $07 $08
+Rotating Junction.asm,Map_Jun_internal,$016066,12,.gapC,$0161FC,6,-24,-56,48,48,44,13,$00 $01 $02 $03 $04 $05 $06 $07 $08 $45 $46 $47 $48
+Rotating Junction.asm,Map_Jun_internal,$016066,13,.gapD,$01621B,6,-40,-54,50,48,47,20,$00 $01 $02 $03 $04 $05 $06 $07 $08
+Rotating Junction.asm,Map_Jun_internal,$016066,14,.gapE,$01623A,6,-48,-48,48,48,48,21,$00 $01 $02 $03 $04 $05 $06 $07 $08
+Rotating Junction.asm,Map_Jun_internal,$016066,15,.gapF,$016259,6,-54,-40,48,50,44,17,$00 $01 $02 $03 $04 $05 $06 $07 $08
+Rotating Junction.asm,Map_Jun_internal,$016066,16,.circle,$016278,12,-56,-56,112,112,100,25,$09 $0A $0B $0C $0D $0E $0F $10 $11 $12 $13 $14 $15 $16 $17 $18 $19 $1A $1B $1C $1D $1E $1F $20 $21
+Running Disc.asm,Map_Disc_internal,$01645A,0,.spot,$01645C,1,-8,-8,16,16,4,4,
+Saws and Pizza Cutters.asm,Map_Saw_internal,$01696C,0,.pizzacutter1,$016974,7,-32,-60,64,92,72,20,$00 $01 $02 $03 $04 $05 $06 $07 $08 $09 $0A $0B $0C $0D $0E $0F $20 $21
+Saws and Pizza Cutters.asm,Map_Saw_internal,$01696C,1,.pizzacutter2,$016998,7,-32,-60,64,92,72,20,$10 $11 $12 $13 $14 $15 $16 $17 $18 $19 $1A $1B $1C $1D $1E $1F $20 $21
+Saws and Pizza Cutters.asm,Map_Saw_internal,$01696C,2,.groundsaw1,$0169BC,4,-32,-32,64,64,64,16,$00 $01 $02 $03 $04 $05 $06 $07 $08 $09 $0A $0B $0C $0D $0E $0F
+Saws and Pizza Cutters.asm,Map_Saw_internal,$01696C,3,.groundsaw2,$0169D1,4,-32,-32,64,64,64,16,$10 $11 $12 $13 $14 $15 $16 $17 $18 $19 $1A $1B $1C $1D $1E $1F
+SBZ Eggman's Crumbling Floor.asm,Map_FFloor_internal,$01AB64,0,.wholeblock,$01AB6E,1,-16,-16,32,32,16,16,
+SBZ Eggman's Crumbling Floor.asm,Map_FFloor_internal,$01AB64,1,.topleft,$01AB74,2,-8,-8,16,16,4,4,
+SBZ Eggman's Crumbling Floor.asm,Map_FFloor_internal,$01AB64,2,.topright,$01AB80,2,-8,-8,16,16,4,4,
+SBZ Eggman's Crumbling Floor.asm,Map_FFloor_internal,$01AB64,3,.bottomleft,$01AB8C,2,-8,-8,16,16,4,4,
+SBZ Eggman's Crumbling Floor.asm,Map_FFloor_internal,$01AB64,4,.bottomright,$01AB98,2,-8,-8,16,16,4,4,
+SBZ Small Door.asm,Map_ADoor_internal,$0091A2,0,.closed,$0091B4,2,-8,-32,16,64,16,8,$00 $01 $02 $03 $04 $05 $06 $07
+SBZ Small Door.asm,Map_ADoor_internal,$0091A2,1,.f01,$0091BF,2,-8,-36,16,72,16,8,$00 $01 $02 $03 $04 $05 $06 $07
+SBZ Small Door.asm,Map_ADoor_internal,$0091A2,2,.f02,$0091CA,2,-8,-40,16,80,16,8,$00 $01 $02 $03 $04 $05 $06 $07
+SBZ Small Door.asm,Map_ADoor_internal,$0091A2,3,.f03,$0091D5,2,-8,-44,16,88,16,8,$00 $01 $02 $03 $04 $05 $06 $07
+SBZ Small Door.asm,Map_ADoor_internal,$0091A2,4,.f04,$0091E0,2,-8,-48,16,96,16,8,$00 $01 $02 $03 $04 $05 $06 $07
+SBZ Small Door.asm,Map_ADoor_internal,$0091A2,5,.f05,$0091EB,2,-8,-52,16,104,16,8,$00 $01 $02 $03 $04 $05 $06 $07
+SBZ Small Door.asm,Map_ADoor_internal,$0091A2,6,.f06,$0091F6,2,-8,-56,16,112,16,8,$00 $01 $02 $03 $04 $05 $06 $07
+SBZ Small Door.asm,Map_ADoor_internal,$0091A2,7,.f07,$009201,2,-8,-60,16,120,16,8,$00 $01 $02 $03 $04 $05 $06 $07
+SBZ Small Door.asm,Map_ADoor_internal,$0091A2,8,.open,$00920C,2,-8,-64,16,128,16,8,$00 $01 $02 $03 $04 $05 $06 $07
+SBZ Spinning Platforms.asm,Map_Spin_internal,$01670E,0,.flat,$016718,2,-16,-8,32,16,8,4,$00 $01 $02 $03
+SBZ Spinning Platforms.asm,Map_Spin_internal,$01670E,1,.spin1,$016723,2,-16,-16,32,32,16,16,
+SBZ Spinning Platforms.asm,Map_Spin_internal,$01670E,2,.spin2,$01672E,2,-16,-16,32,32,12,12,
+SBZ Spinning Platforms.asm,Map_Spin_internal,$01670E,3,.spin3,$016739,2,-16,-16,32,32,12,12,
+SBZ Spinning Platforms.asm,Map_Spin_internal,$01670E,4,.spin4,$016744,2,-8,-16,16,32,8,4,$10 $11 $12 $13
+SBZ Stomper and Door.asm,Map_Stomp_internal,$016D3C,0,.door,$016D46,4,-64,-12,128,24,48,15,$1AF $1B0 $1B1 $1B2 $1B3 $1B4 $1B5 $1B6 $1B7 $1B8 $1B9 $1BA $1BB $1BC $1BD
+SBZ Stomper and Door.asm,Map_Stomp_internal,$016D3C,1,.stomper,$016D5B,8,-28,-32,56,64,56,28,$0C $0D $0E $0F $10 $11 $12 $13 $14 $15 $16 $17 $18 $19 $1A $1B $1C $1D $1E $1F $20 $21 $22 $23 $24 $25 $26 $27
+SBZ Stomper and Door.asm,Map_Stomp_internal,$016D3C,2,.stomper,$016D5B,8,-28,-32,56,64,56,28,$0C $0D $0E $0F $10 $11 $12 $13 $14 $15 $16 $17 $18 $19 $1A $1B $1C $1D $1E $1F $20 $21 $22 $23 $24 $25 $26 $27
+SBZ Stomper and Door.asm,Map_Stomp_internal,$016D3C,3,.stomper,$016D5B,8,-28,-32,56,64,56,28,$0C $0D $0E $0F $10 $11 $12 $13 $14 $15 $16 $17 $18 $19 $1A $1B $1C $1D $1E $1F $20 $21 $22 $23 $24 $25 $26 $27
+SBZ Stomper and Door.asm,Map_Stomp_internal,$016D3C,4,.bigdoor,$016D84,14,-128,-64,256,128,216,104,$10 $11 $12 $13 $14 $15 $16 $17 $18 $19 $1A $1B $1C $1D $1E $1F $20 $21 $22 $23 $24 $25 $26 $27 $28 $29 $2A $2B $2C $2D $2E $2F $48 $49 $4A $4B $4C $4D $4E $4F $50 $51 $52 $53 $54 $55 $56 $57 $58 $59 $5A $5B $5C $5D $5E $5F $60 $61 $62 $63 $64 $65 $66 $67
+SBZ Vanishing Platforms.asm,Map_VanP_internal,$016EE0,0,.whole,$016EE8,1,-16,-8,32,32,16,16,
+SBZ Vanishing Platforms.asm,Map_VanP_internal,$016EE0,1,.half,$016EEE,1,-8,-8,16,32,8,8,
+SBZ Vanishing Platforms.asm,Map_VanP_internal,$016EE0,2,.quarter,$016EF4,1,-4,-8,8,32,4,4,
+SBZ Vanishing Platforms.asm,Map_VanP_internal,$016EE0,3,.gone,$016EFA,0,0,0,0,0,0,0,
+Scenery.asm,Map_Scen_internal,$00900C,0,byte_8858,$00900E,1,-8,-16,16,32,8,8,
+Seesaw Ball.asm,Map_SSawBall_internal,$0124BE,0,.red,$0124C2,1,-12,-12,24,24,9,9,
+Seesaw Ball.asm,Map_SSawBall_internal,$0124BE,1,.silver,$0124C8,1,-12,-12,24,24,9,9,
+Seesaw.asm,Map_Seesaw_internal,$01247C,0,.sloping,$012484,7,-45,-44,96,56,35,29,$06 $07 $08 $09 $0A $0B
+Seesaw.asm,Map_Seesaw_internal,$01247C,1,.flat,$0124A8,4,-48,-26,96,24,36,15,$1D $1E $1F $20 $21 $22 $23 $24 $25 $26 $27 $28 $29 $2A $2B
+Seesaw.asm,Map_Seesaw_internal,$01247C,2,.sloping,$012484,7,-45,-44,96,56,35,29,$06 $07 $08 $09 $0A $0B
+Seesaw.asm,Map_Seesaw_internal,$01247C,3,.flat,$0124A8,4,-48,-26,96,24,36,15,$1D $1E $1F $20 $21 $22 $23 $24 $25 $26 $27 $28 $29 $2A $2B
+Shield and Invincibility.asm,Map_Shield_internal,$015186,0,.shield1,$0151A1,0,0,0,0,0,0,0,
+Shield and Invincibility.asm,Map_Shield_internal,$015186,1,.shield2,$015196,4,-24,-24,48,48,36,18,$00 $01 $02 $03 $04 $05 $06 $07 $08 $09 $0A $0B $0C $0D $0E $0F $10 $11
+Shield and Invincibility.asm,Map_Shield_internal,$015186,2,.shield3,$0151AB,4,-23,-24,47,48,36,9,$12 $13 $14 $15 $16 $17 $18 $19 $1A
+Shield and Invincibility.asm,Map_Shield_internal,$015186,3,.shield4,$0151C0,4,-24,-24,48,48,36,18,$00 $01 $02 $03 $04 $05 $06 $07 $08 $09 $0A $0B $0C $0D $0E $0F $10 $11
+Shield and Invincibility.asm,Map_Shield_internal,$015186,4,.stars1,$0151D5,4,-24,-24,48,48,36,18,$00 $01 $02 $03 $04 $05 $06 $07 $08 $09 $0A $0B $0C $0D $0E $0F $10 $11
+Shield and Invincibility.asm,Map_Shield_internal,$015186,5,.stars2,$0151EA,4,-24,-24,48,48,36,18,$00 $01 $02 $03 $04 $05 $06 $07 $08 $09 $0A $0B $0C $0D $0E $0F $10 $11
+Shield and Invincibility.asm,Map_Shield_internal,$015186,6,.stars3,$0151FF,4,-24,-24,48,48,36,18,$12 $13 $14 $15 $16 $17 $18 $19 $1A $1B $1C $1D $1E $1F $20 $21 $22 $23
+Shield and Invincibility.asm,Map_Shield_internal,$015186,7,.stars4,$015214,4,-24,-24,48,48,36,18,$12 $13 $14 $15 $16 $17 $18 $19 $1A $1B $1C $1D $1E $1F $20 $21 $22 $23
+Sideways Stomper.asm,Map_SStom_internal,$00C566,0,.block,$00C578,3,-12,-32,32,64,28,16,$1F $20 $21 $22 $23 $24 $25 $26 $27 $28 $29 $2A
+Sideways Stomper.asm,Map_SStom_internal,$00C566,1,.spikes,$00C588,3,-16,-24,32,48,12,4,$21B $21C $21D $21E
+Sideways Stomper.asm,Map_SStom_internal,$00C566,2,.wallbracket,$00C598,1,-4,-16,8,32,4,4,
+Sideways Stomper.asm,Map_SStom_internal,$00C566,3,.pole1,$00C59E,2,-32,-8,32,16,8,4,$41 $42 $43 $44
+Sideways Stomper.asm,Map_SStom_internal,$00C566,4,.pole2,$00C5A9,4,-32,-8,64,16,16,4,$41 $42 $43 $44
+Sideways Stomper.asm,Map_SStom_internal,$00C566,5,.pole3,$00C5BE,6,-32,-8,96,16,24,4,$41 $42 $43 $44
+Sideways Stomper.asm,Map_SStom_internal,$00C566,6,.pole4,$00C5DD,8,-32,-8,128,16,32,4,$41 $42 $43 $44
+Sideways Stomper.asm,Map_SStom_internal,$00C566,7,.pole5,$00C606,8,-32,-8,128,16,32,4,$41 $42 $43 $44
+Sideways Stomper.asm,Map_SStom_internal,$00C566,8,.pole5,$00C606,8,-32,-8,128,16,32,4,$41 $42 $43 $44
+Signpost.asm,Map_Sign_internal,$00F66C,0,.eggman,$00F676,3,-24,-16,48,48,26,14,$00 $01 $02 $03 $04 $05 $06 $07 $08 $09 $0A $0B
+Signpost.asm,Map_Sign_internal,$00F66C,1,.spin1,$00F686,2,-16,-16,32,48,18,18,
+Signpost.asm,Map_Sign_internal,$00F66C,2,.spin2,$00F691,2,-4,-16,8,48,6,6,
+Signpost.asm,Map_Sign_internal,$00F66C,3,.spin3,$00F69C,2,-16,-16,32,48,18,18,
+Signpost.asm,Map_Sign_internal,$00F66C,4,.sonic,$00F6A7,3,-24,-16,48,48,26,26,
+SLZ Boss Spikeball.asm,Map_BSBall_internal,$019F2C,0,.fireball1,$019F30,1,-4,-4,8,8,1,1,
+SLZ Boss Spikeball.asm,Map_BSBall_internal,$019F2C,1,.fireball2,$019F36,1,-4,-4,8,8,1,1,
+SLZ Circling Platform.asm,Map_Circ_internal,$01195A,0,.platform,$01195C,2,-24,-8,48,16,12,6,$51 $52 $53 $54 $55 $56
+SLZ Elevators.asm,Map_Elev_internal,$011820,0,.elevator,$011822,3,-40,-8,80,32,40,16,$41 $42 $43 $44 $45 $46 $47 $48 $49 $4A $4B $4C $4D $4E $4F $50
+Smashable Green Block.asm,Map_Smab_internal,$010864,0,.two,$010868,2,-16,-16,32,32,16,8,$00 $01 $02 $03 $04 $05 $06 $07
+Smashable Green Block.asm,Map_Smab_internal,$010864,1,.four,$010873,4,-16,-16,32,32,16,4,$00 $01 $02 $03
+Smashable Walls.asm,Map_Smash_internal,$00DBE2,0,.left,$00DBE8,8,-16,-32,32,64,32,8,$00 $01 $02 $03 $04 $05 $06 $07
+Smashable Walls.asm,Map_Smash_internal,$00DBE2,1,.middle,$00DC11,8,-16,-32,32,64,32,4,$04 $05 $06 $07
+Smashable Walls.asm,Map_Smash_internal,$00DBE2,2,.right,$00DC3A,8,-16,-32,32,64,32,8,$04 $05 $06 $07 $08 $09 $0A $0B
+Sonic.asm,Map_Sonic_internal,$022278,0,MS_Null,$022328,0,0,0,0,0,0,0,
+Sonic.asm,Map_Sonic_internal,$022278,1,MS_Stand,$022329,4,-16,-20,32,40,17,17,
+Sonic.asm,Map_Sonic_internal,$022278,2,MS_Wait1,$02233E,3,-16,-20,32,40,15,15,
+Sonic.asm,Map_Sonic_internal,$022278,3,MS_Wait2,$02234E,3,-16,-20,32,40,15,15,
+Sonic.asm,Map_Sonic_internal,$022278,4,MS_Wait3,$02235E,3,-16,-20,32,40,15,15,
+Sonic.asm,Map_Sonic_internal,$022278,5,MS_LookUp,$02236E,3,-16,-20,32,40,15,15,
+Sonic.asm,Map_Sonic_internal,$022278,6,MS_Walk11,$02237E,4,-20,-21,40,40,22,22,
+Sonic.asm,Map_Sonic_internal,$022278,7,MS_Walk12,$022393,2,-19,-20,40,40,20,20,
+Sonic.asm,Map_Sonic_internal,$022278,8,MS_Walk13,$02239E,2,-13,-19,24,40,15,15,
+Sonic.asm,Map_Sonic_internal,$022278,9,MS_Walk14,$0223A9,4,-20,-21,40,40,20,20,
+Sonic.asm,Map_Sonic_internal,$022278,10,MS_Walk15,$0223BE,2,-21,-20,32,40,18,18,
+Sonic.asm,Map_Sonic_internal,$022278,11,MS_Walk16,$0223C9,3,-20,-19,40,40,18,18,
+Sonic.asm,Map_Sonic_internal,$022278,12,MS_Walk21,$0223D9,5,-21,-21,40,48,22,22,
+Sonic.asm,Map_Sonic_internal,$022278,13,MS_Walk22,$0223F3,6,-20,-20,48,40,23,23,
+Sonic.asm,Map_Sonic_internal,$022278,14,MS_Walk23,$022412,4,-19,-19,40,40,19,19,
+Sonic.asm,Map_Sonic_internal,$022278,15,MS_Walk24,$022427,5,-21,-21,40,48,23,23,
+Sonic.asm,Map_Sonic_internal,$022278,16,MS_Walk25,$022441,4,-20,-20,40,40,19,19,
+Sonic.asm,Map_Sonic_internal,$022278,17,MS_Walk26,$022456,5,-19,-19,40,40,20,20,
+Sonic.asm,Map_Sonic_internal,$022278,18,MS_Walk31,$022470,4,-21,-20,40,40,22,22,
+Sonic.asm,Map_Sonic_internal,$022278,19,MS_Walk32,$022485,2,-20,-20,40,40,20,20,
+Sonic.asm,Map_Sonic_internal,$022278,20,MS_Walk33,$022490,2,-19,-12,40,24,15,15,
+Sonic.asm,Map_Sonic_internal,$022278,21,MS_Walk34,$02249B,4,-21,-20,40,40,20,20,
+Sonic.asm,Map_Sonic_internal,$022278,22,MS_Walk35,$0224B0,2,-20,-12,40,32,18,18,
+Sonic.asm,Map_Sonic_internal,$022278,23,MS_Walk36,$0224BB,3,-19,-20,40,40,18,18,
+Sonic.asm,Map_Sonic_internal,$022278,24,MS_Walk41,$0224CB,6,-21,-19,48,40,21,21,
+Sonic.asm,Map_Sonic_internal,$022278,25,MS_Walk42,$0224EA,6,-20,-28,40,48,23,23,
+Sonic.asm,Map_Sonic_internal,$022278,26,MS_Walk43,$022509,4,-19,-21,40,40,19,19,
+Sonic.asm,Map_Sonic_internal,$022278,27,MS_Walk44,$02251E,5,-21,-19,48,40,22,22,
+Sonic.asm,Map_Sonic_internal,$022278,28,MS_Walk45,$022538,4,-20,-20,40,40,19,19,
+Sonic.asm,Map_Sonic_internal,$022278,29,MS_Walk46,$02254D,5,-19,-21,40,40,20,20,
+Sonic.asm,Map_Sonic_internal,$022278,30,MS_Run11,$022567,2,-20,-18,32,40,18,18,
+Sonic.asm,Map_Sonic_internal,$022278,31,MS_Run12,$022572,2,-20,-18,32,40,18,18,
+Sonic.asm,Map_Sonic_internal,$022278,32,MS_Run13,$02257D,2,-20,-18,32,40,18,18,
+Sonic.asm,Map_Sonic_internal,$022278,33,MS_Run14,$022588,2,-20,-18,32,40,18,18,
+Sonic.asm,Map_Sonic_internal,$022278,34,MS_Run21,$022593,4,-18,-18,40,40,21,21,
+Sonic.asm,Map_Sonic_internal,$022278,35,MS_Run22,$0225A8,3,-18,-18,40,40,20,20,
+Sonic.asm,Map_Sonic_internal,$022278,36,MS_Run23,$0225B8,4,-18,-18,40,40,21,21,
+Sonic.asm,Map_Sonic_internal,$022278,37,MS_Run24,$0225CD,3,-18,-18,40,40,20,20,
+Sonic.asm,Map_Sonic_internal,$022278,38,MS_Run31,$0225DD,2,-18,-12,40,32,18,18,
+Sonic.asm,Map_Sonic_internal,$022278,39,MS_Run32,$0225E8,2,-18,-12,40,32,18,18,
+Sonic.asm,Map_Sonic_internal,$022278,40,MS_Run33,$0225F3,2,-18,-12,40,32,18,18,
+Sonic.asm,Map_Sonic_internal,$022278,41,MS_Run34,$0225FE,2,-18,-12,40,32,18,18,
+Sonic.asm,Map_Sonic_internal,$022278,42,MS_Run41,$022609,4,-18,-22,40,40,21,21,
+Sonic.asm,Map_Sonic_internal,$022278,43,MS_Run42,$02261E,2,-18,-22,40,40,20,20,
+Sonic.asm,Map_Sonic_internal,$022278,44,MS_Run43,$022629,4,-18,-22,40,40,21,21,
+Sonic.asm,Map_Sonic_internal,$022278,45,MS_Run44,$02263E,2,-18,-22,40,40,20,20,
+Sonic.asm,Map_Sonic_internal,$022278,46,MS_Roll1,$022649,1,-16,-16,32,32,16,16,
+Sonic.asm,Map_Sonic_internal,$022278,47,MS_Roll2,$02264F,1,-16,-16,32,32,16,16,
+Sonic.asm,Map_Sonic_internal,$022278,48,MS_Roll3,$022655,1,-16,-16,32,32,16,16,
+Sonic.asm,Map_Sonic_internal,$022278,49,MS_Roll4,$02265B,1,-16,-16,32,32,16,16,
+Sonic.asm,Map_Sonic_internal,$022278,50,MS_Roll5,$022661,1,-16,-16,32,32,16,16,
+Sonic.asm,Map_Sonic_internal,$022278,51,MS_Warp1,$022667,2,-20,-12,40,24,15,15,
+Sonic.asm,Map_Sonic_internal,$022278,52,MS_Warp2,$022672,1,-16,-16,32,32,16,16,
+Sonic.asm,Map_Sonic_internal,$022278,53,MS_Warp3,$022678,2,-12,-20,24,40,15,15,
+Sonic.asm,Map_Sonic_internal,$022278,54,MS_Warp4,$022683,1,-16,-16,32,32,16,16,
+Sonic.asm,Map_Sonic_internal,$022278,55,MS_Stop1,$022689,2,-16,-19,32,40,18,18,
+Sonic.asm,Map_Sonic_internal,$022278,56,MS_Stop2,$022694,4,-24,-19,40,40,17,17,
+Sonic.asm,Map_Sonic_internal,$022278,57,MS_Duck,$0226A9,4,-20,-12,40,32,14,14,
+Sonic.asm,Map_Sonic_internal,$022278,58,MS_Balance1,$0226BE,3,-32,-20,40,40,22,22,
+Sonic.asm,Map_Sonic_internal,$022278,59,MS_Balance2,$0226CE,3,-32,-20,40,40,21,21,
+Sonic.asm,Map_Sonic_internal,$022278,60,MS_Float1,$0226DE,3,-20,-12,48,24,15,15,
+Sonic.asm,Map_Sonic_internal,$022278,61,MS_Float2,$0226EE,2,-24,-12,48,24,18,9,$00 $01 $02 $03 $04 $05 $06 $07 $08
+Sonic.asm,Map_Sonic_internal,$022278,62,MS_Float3,$0226F9,3,-28,-12,40,24,13,13,
+Sonic.asm,Map_Sonic_internal,$022278,63,MS_Float4,$022709,3,-20,-12,48,24,15,15,
+Sonic.asm,Map_Sonic_internal,$022278,64,MS_Spring,$022719,3,-16,-24,24,48,15,15,
+Sonic.asm,Map_Sonic_internal,$022278,65,MS_Hang1,$022729,4,-24,-16,48,32,18,18,
+Sonic.asm,Map_Sonic_internal,$022278,66,MS_Hang2,$02273E,4,-24,-16,48,32,18,18,
+Sonic.asm,Map_Sonic_internal,$022278,67,MS_Leap1,$022753,5,-20,-24,40,48,20,20,
+Sonic.asm,Map_Sonic_internal,$022278,68,MS_Leap2,$02276D,5,-20,-24,40,48,20,20,
+Sonic.asm,Map_Sonic_internal,$022278,69,MS_Push1,$022787,2,-21,-19,32,40,17,17,
+Sonic.asm,Map_Sonic_internal,$022278,70,MS_Push2,$022792,3,-13,-20,24,40,14,14,
+Sonic.asm,Map_Sonic_internal,$022278,71,MS_Push3,$0227A2,2,-21,-19,32,40,17,17,
+Sonic.asm,Map_Sonic_internal,$022278,72,MS_Push4,$0227AD,3,-13,-20,24,40,14,14,
+Sonic.asm,Map_Sonic_internal,$022278,73,MS_Surf,$0227BD,2,-16,-20,32,40,18,18,
+Sonic.asm,Map_Sonic_internal,$022278,74,MS_BubStand,$0227C8,3,-16,-28,24,48,14,14,
+Sonic.asm,Map_Sonic_internal,$022278,75,MS_Burnt,$0227D8,3,-20,-24,40,48,22,22,
+Sonic.asm,Map_Sonic_internal,$022278,76,MS_Drown,$0227E8,5,-20,-24,40,48,21,21,
+Sonic.asm,Map_Sonic_internal,$022278,77,MS_Death,$022802,5,-20,-24,40,48,21,21,
+Sonic.asm,Map_Sonic_internal,$022278,78,MS_Shrink1,$02281C,2,-16,-20,32,40,19,19,
+Sonic.asm,Map_Sonic_internal,$022278,79,MS_Shrink2,$022827,3,-16,-20,32,40,18,18,
+Sonic.asm,Map_Sonic_internal,$022278,80,MS_Shrink3,$022837,1,-12,-16,24,32,12,12,
+Sonic.asm,Map_Sonic_internal,$022278,81,MS_Shrink4,$02283D,1,-8,-12,16,24,6,6,
+Sonic.asm,Map_Sonic_internal,$022278,82,MS_Shrink5,$022843,1,-4,-8,8,16,2,2,
+Sonic.asm,Map_Sonic_internal,$022278,83,MS_Float5,$022849,3,-28,-12,48,24,15,15,
+Sonic.asm,Map_Sonic_internal,$022278,84,MS_Float6,$022859,3,-12,-12,40,24,13,13,
+Sonic.asm,Map_Sonic_internal,$022278,85,MS_Injury,$022869,3,-20,-16,40,32,18,18,
+Sonic.asm,Map_Sonic_internal,$022278,86,MS_GetAir,$022879,3,-20,-21,40,40,20,20,
+Sonic.asm,Map_Sonic_internal,$022278,87,MS_WaterSlide,$022889,2,-20,-16,40,32,19,19,
+Special Stage Entry (Unused).asm,Map_Vanish_internal,$015240,0,.flash1,$015250,3,0,-8,16,24,4,3,$00
+Special Stage Entry (Unused).asm,Map_Vanish_internal,$015240,1,.flash2,$015260,3,-16,-16,32,40,20,12,$03 $04 $05 $06 $07 $08 $09 $0A
+Special Stage Entry (Unused).asm,Map_Vanish_internal,$015240,2,.flash3,$015270,5,-20,-28,40,56,33,19,$0F $10 $11 $12 $13 $14 $15 $16 $17 $18 $19 $1A $1B $1C
+Special Stage Entry (Unused).asm,Map_Vanish_internal,$015240,3,.sparkle1,$01528A,9,-16,-16,72,40,27,22,$25 $36
+Special Stage Entry (Unused).asm,Map_Vanish_internal,$015240,4,.sparkle2,$0152B8,18,-16,-16,88,40,19,7,$25 $26 $29 $2D $38
+Special Stage Entry (Unused).asm,Map_Vanish_internal,$015240,5,.sparkle3,$015313,17,0,-16,88,40,17,5,$25 $26
+Special Stage Entry (Unused).asm,Map_Vanish_internal,$015240,6,.sparkle4,$015369,9,40,-4,56,24,9,3,$25 $26 $27
+Special Stage Entry (Unused).asm,Map_Vanish_internal,$015240,7,.blank,$015393,0,0,0,0,0,0,0,
+Spiked Ball and Chain (LZ).asm,Map_SBall2_internal,$011436,0,.chain,$01143C,1,-8,-8,16,16,4,4,
+Spiked Ball and Chain (LZ).asm,Map_SBall2_internal,$011436,1,.spikeball,$011442,1,-16,-16,32,32,16,16,
+Spiked Ball and Chain (LZ).asm,Map_SBall2_internal,$011436,2,.base,$011448,1,-8,-8,16,16,4,4,
+Spiked Ball and Chain (SYZ).asm,Map_SBall_internal,$01142E,0,.f0,$011430,1,-8,-8,16,16,4,4,
+Spiked Pole Helix.asm,Map_Hel_internal,$008616,0,byte_7E08,$008626,1,-4,-16,8,16,2,2,
+Spiked Pole Helix.asm,Map_Hel_internal,$008616,1,byte_7E0E,$00862C,1,-8,-11,16,16,4,4,
+Spiked Pole Helix.asm,Map_Hel_internal,$008616,2,byte_7E14,$008632,1,-8,-8,16,16,4,4,
+Spiked Pole Helix.asm,Map_Hel_internal,$008616,3,byte_7E1A,$008638,1,-8,-5,16,16,4,4,
+Spiked Pole Helix.asm,Map_Hel_internal,$008616,4,byte_7E20,$00863E,1,-4,0,8,16,2,2,
+Spiked Pole Helix.asm,Map_Hel_internal,$008616,5,byte_7E26,$008644,1,-3,4,8,8,1,1,
+Spiked Pole Helix.asm,Map_Hel_internal,$008616,6,byte_7E2C+2,$00864C,0,0,0,0,0,0,0,
+Spiked Pole Helix.asm,Map_Hel_internal,$008616,7,byte_7E2C,$00864A,1,-3,-12,8,8,1,1,
+Spikes.asm,Map_Spike_internal,$00D914,0,byte_CFF4,$00D920,3,-20,-16,40,32,12,4,$04 $05 $06 $07
+Spikes.asm,Map_Spike_internal,$00D914,1,byte_D004,$00D930,3,-16,-20,32,40,12,4,$00 $01 $02 $03
+Spikes.asm,Map_Spike_internal,$00D914,2,byte_D014,$00D940,1,-4,-16,8,32,4,4,
+Spikes.asm,Map_Spike_internal,$00D914,3,byte_D01A,$00D946,3,-28,-16,56,32,12,4,$04 $05 $06 $07
+Spikes.asm,Map_Spike_internal,$00D914,4,byte_D02A,$00D956,6,-64,-16,128,32,24,4,$04 $05 $06 $07
+Spikes.asm,Map_Spike_internal,$00D914,5,byte_D049,$00D975,1,-16,-4,32,8,4,4,
+Splats.asm,usapat_internal,$06B50E,0,.U01,$06B512,2,-12,-20,24,40,15,15,
+Splats.asm,usapat_internal,$06B50E,1,.U02,$06B51D,2,-12,-20,24,40,14,14,
+Springs.asm,Map_Spring_internal,$00E646,0,M_Spg_Up,$00E652,2,-16,-8,32,16,8,8,
+Springs.asm,Map_Spring_internal,$00E646,1,M_Spg_UpFlat,$00E65D,1,-16,0,32,8,4,4,
+Springs.asm,Map_Spring_internal,$00E646,2,M_Spg_UpExt,$00E663,3,-16,-24,32,32,12,12,
+Springs.asm,Map_Spring_internal,$00E646,3,M_Spg_Left,$00E673,1,-8,-16,16,32,8,8,
+Springs.asm,Map_Spring_internal,$00E646,4,M_Spg_LeftFlat,$00E679,1,-8,-16,8,32,4,4,
+Springs.asm,Map_Spring_internal,$00E646,5,M_Spg_LeftExt,$00E67F,4,-8,-16,32,32,12,12,
+SS Chaos Emeralds.asm,Map_SS_Chaos1,$01C8C4,0,byte_1B96C,$01C8D0,1,-8,-8,16,16,4,4,
+SS Chaos Emeralds.asm,Map_SS_Chaos1,$01C8C4,1,byte_1B97E,$01C8E2,1,-8,-8,16,16,4,4,
+SS Chaos Emeralds.asm,Map_SS_Chaos2,$01C8C8,0,byte_1B972,$01C8D6,1,-8,-8,16,16,4,4,
+SS Chaos Emeralds.asm,Map_SS_Chaos2,$01C8C8,1,byte_1B97E,$01C8E2,1,-8,-8,16,16,4,4,
+SS Chaos Emeralds.asm,Map_SS_Chaos3,$01C8CC,0,byte_1B978,$01C8DC,1,-8,-8,16,16,4,4,
+SS Chaos Emeralds.asm,Map_SS_Chaos3,$01C8CC,1,byte_1B97E,$01C8E2,1,-8,-8,16,16,4,4,
+SS DOWN Block.asm,Map_SS_Down_internal,$01C8B4,0,byte_1B954,$01C8B8,1,-12,-12,24,24,9,9,
+SS DOWN Block.asm,Map_SS_Down_internal,$01C8B4,1,byte_1B95A,$01C8BE,1,-12,-12,24,24,9,9,
+SS Glass Block.asm,Map_SS_Glass_internal,$01C884,0,byte_1B928,$01C88C,1,-12,-12,24,24,9,9,
+SS Glass Block.asm,Map_SS_Glass_internal,$01C884,1,byte_1B92E,$01C892,1,-12,-12,24,24,9,9,
+SS Glass Block.asm,Map_SS_Glass_internal,$01C884,2,byte_1B934,$01C898,1,-12,-12,24,24,9,9,
+SS Glass Block.asm,Map_SS_Glass_internal,$01C884,3,byte_1B93A,$01C89E,1,-12,-12,24,24,9,9,
+SS R Block.asm,Map_SS_R_internal,$01C870,0,byte_1B912,$01C876,1,-12,-12,24,24,9,9,
+SS R Block.asm,Map_SS_R_internal,$01C870,1,byte_1B918,$01C87C,1,-12,-12,24,24,9,9,
+SS R Block.asm,Map_SS_R_internal,$01C870,2,byte_1B91E,$01C882,0,0,0,0,0,0,0,
+SS Result Chaos Emeralds.asm,Map_SSRC_internal,$00D720,0,byte_CE02,$00D72E,1,-8,-8,16,16,4,4,
+SS Result Chaos Emeralds.asm,Map_SSRC_internal,$00D720,1,byte_CE08,$00D734,1,-8,-8,16,16,4,4,
+SS Result Chaos Emeralds.asm,Map_SSRC_internal,$00D720,2,byte_CE0E,$00D73A,1,-8,-8,16,16,4,4,
+SS Result Chaos Emeralds.asm,Map_SSRC_internal,$00D720,3,byte_CE14,$00D740,1,-8,-8,16,16,4,4,
+SS Result Chaos Emeralds.asm,Map_SSRC_internal,$00D720,4,byte_CE1A,$00D746,1,-8,-8,16,16,4,4,
+SS Result Chaos Emeralds.asm,Map_SSRC_internal,$00D720,5,byte_CE20,$00D74C,1,-8,-8,16,16,4,4,
+SS Result Chaos Emeralds.asm,Map_SSRC_internal,$00D720,6,byte_CE26,$00D752,0,0,0,0,0,0,0,
+SS UP Block.asm,Map_SS_Up_internal,$01C8A4,0,byte_1B944,$01C8A8,1,-12,-12,24,24,9,9,
+SS UP Block.asm,Map_SS_Up_internal,$01C8A4,1,byte_1B94A,$01C8AE,1,-12,-12,24,24,9,9,
+SS Walls.asm,Map_SSWalls_internal,$02CF92,0,byte_2C584,$02CFB2,1,-12,-12,24,24,9,9,
+SS Walls.asm,Map_SSWalls_internal,$02CF92,1,byte_2C58A,$02CFB8,1,-16,-16,32,32,16,16,
+SS Walls.asm,Map_SSWalls_internal,$02CF92,2,byte_2C590,$02CFBE,1,-16,-16,32,32,16,16,
+SS Walls.asm,Map_SSWalls_internal,$02CF92,3,byte_2C596,$02CFC4,1,-16,-16,32,32,16,16,
+SS Walls.asm,Map_SSWalls_internal,$02CF92,4,byte_2C59C,$02CFCA,1,-16,-16,32,32,16,16,
+SS Walls.asm,Map_SSWalls_internal,$02CF92,5,byte_2C5A2,$02CFD0,1,-16,-16,32,32,16,16,
+SS Walls.asm,Map_SSWalls_internal,$02CF92,6,byte_2C5A8,$02CFD6,1,-16,-16,32,32,16,16,
+SS Walls.asm,Map_SSWalls_internal,$02CF92,7,byte_2C5AE,$02CFDC,1,-16,-16,32,32,16,16,
+SS Walls.asm,Map_SSWalls_internal,$02CF92,8,byte_2C5B4,$02CFE2,1,-16,-16,32,32,16,16,
+SS Walls.asm,Map_SSWalls_internal,$02CF92,9,byte_2C5BA,$02CFE8,1,-16,-16,32,32,16,16,
+SS Walls.asm,Map_SSWalls_internal,$02CF92,10,byte_2C5C0,$02CFEE,1,-16,-16,32,32,16,16,
+SS Walls.asm,Map_SSWalls_internal,$02CF92,11,byte_2C5C6,$02CFF4,1,-16,-16,32,32,16,16,
+SS Walls.asm,Map_SSWalls_internal,$02CF92,12,byte_2C5CC,$02CFFA,1,-16,-16,32,32,16,16,
+SS Walls.asm,Map_SSWalls_internal,$02CF92,13,byte_2C5D2,$02D000,1,-16,-16,32,32,16,16,
+SS Walls.asm,Map_SSWalls_internal,$02CF92,14,byte_2C5D8,$02D006,1,-16,-16,32,32,16,16,
+SS Walls.asm,Map_SSWalls_internal,$02CF92,15,byte_2C5DE,$02D00C,1,-16,-16,32,32,16,16,
+Staircase.asm,Map_Stair_internal,$011B14,0,.block,$011B16,1,-16,-16,32,32,16,16,
+Swinging Platforms (GHZ).asm,Map_Swing_GHZ_internal,$008466,0,.block,$00846C,2,-24,-8,48,16,12,6,$04 $05 $06 $07 $08 $09
+Swinging Platforms (GHZ).asm,Map_Swing_GHZ_internal,$008466,1,.chain,$008477,1,-8,-8,16,16,4,4,
+Swinging Platforms (GHZ).asm,Map_Swing_GHZ_internal,$008466,2,.anchor,$00847D,1,-8,-8,16,16,4,4,
+Swinging Platforms (SLZ).asm,Map_Swing_SLZ_internal,$008484,0,.block,$00848A,8,-48,-16,96,48,48,24,$04 $05 $06 $07 $08 $09 $0A $0B $0C $0D $0E $0F $10 $11 $12 $13 $14 $15 $16 $17 $18 $19 $1A $1B
+Swinging Platforms (SLZ).asm,Map_Swing_SLZ_internal,$008484,1,.chain,$0084B3,1,-8,-8,16,16,4,4,
+Swinging Platforms (SLZ).asm,Map_Swing_SLZ_internal,$008484,2,.anchor,$0084B9,1,-8,-8,16,16,4,4,
+SYZ Boss Blocks.asm,Map_BossBlock_internal,$01A650,0,.wholeblock,$01A65A,2,-16,-16,32,32,16,16,
+SYZ Boss Blocks.asm,Map_BossBlock_internal,$01A650,1,.topleft,$01A666,1,-8,-8,16,16,4,4,
+SYZ Boss Blocks.asm,Map_BossBlock_internal,$01A650,2,.topright,$01A66C,1,-8,-8,16,16,4,4,
+SYZ Boss Blocks.asm,Map_BossBlock_internal,$01A650,3,.bottomleft,$01A672,1,-8,-8,16,16,4,4,
+SYZ Boss Blocks.asm,Map_BossBlock_internal,$01A650,4,.bottomright,$01A678,1,-8,-8,16,16,4,4,
+Title Screen Sonic.asm,Map_TSon_internal,$00B194,0,byte_A898,$00B1A4,10,0,8,72,88,79,79,
+Title Screen Sonic.asm,Map_TSon_internal,$00B194,1,byte_A8CB,$00B1D7,15,0,16,80,88,103,103,
+Title Screen Sonic.asm,Map_TSon_internal,$00B194,2,byte_A917,$00B223,17,0,16,80,80,123,123,
+Title Screen Sonic.asm,Map_TSon_internal,$00B194,3,byte_A96D,$00B279,13,8,8,80,88,83,83,
+Title Screen Sonic.asm,Map_TSon_internal,$00B194,4,byte_A9AF,$00B2BB,11,16,8,72,88,84,84,
+Title Screen Sonic.asm,Map_TSon_internal,$00B194,5,byte_A9E7,$00B2F3,19,0,0,88,96,116,116,
+Title Screen Sonic.asm,Map_TSon_internal,$00B194,6,byte_AA47,$00B353,21,0,0,88,96,136,136,
+Title Screen Sonic.asm,Map_TSon_internal,$00B194,7,byte_AAB1,$00B3BD,22,0,0,88,96,135,135,
+Trapdoor.asm,Map_Trap_internal,$0166B4,0,.closed,$0166BA,4,-64,-12,128,24,48,12,$00 $01 $02 $03 $04 $05 $06 $07 $08 $09 $0A $0B
+Trapdoor.asm,Map_Trap_internal,$0166B4,1,.half,$0166CF,8,-74,-14,148,72,100,25,$0C $0D $0E $0F $10 $11 $12 $13 $14 $15 $16 $17 $18 $19 $1A $1B $1C $1D $1E $1F $20 $21 $22 $23 $24
+Trapdoor.asm,Map_Trap_internal,$0166B4,2,.open,$0166F8,4,-76,0,152,64,48,12,$25 $26 $27 $28 $29 $2A $2B $2C $2D $2E $2F $30
+Try Again & End Eggman.asm,Map_EEgg_internal,$005D80,0,M_EEgg_Try1,$005D90,8,-32,-23,64,55,34,26,$23 $24 $25 $26 $27 $28 $29 $2A
+Try Again & End Eggman.asm,Map_EEgg_internal,$005D80,1,M_EEgg_Try2,$005DB9,8,-32,-24,64,56,35,27,$1D $1E $1F $20 $21 $22 $29 $2A
+Try Again & End Eggman.asm,Map_EEgg_internal,$005D80,2,M_EEgg_Try3,$005DE2,8,-32,-23,64,55,34,26,$23 $24 $25 $26 $27 $28 $29 $2A
+Try Again & End Eggman.asm,Map_EEgg_internal,$005D80,3,M_EEgg_Try4,$005E0B,8,-32,-24,64,56,35,27,$1D $1E $1F $20 $21 $22 $29 $2A
+Try Again & End Eggman.asm,Map_EEgg_internal,$005D80,4,M_EEgg_End1,$005E34,12,-32,-19,64,55,54,35,$2B $2C $2D $2E $2F $30 $31 $32 $33 $34 $35 $36 $37 $38 $39 $5B $5C $5D $5E
+Try Again & End Eggman.asm,Map_EEgg_internal,$005D80,5,M_EEgg_End2,$005E71,10,-32,-46,64,82,54,33,$3A $3B $3C $3D $3E $3F $40 $41 $42 $43 $44 $45 $46 $47 $48 $49 $4A $5F $60 $61 $62
+Try Again & End Eggman.asm,Map_EEgg_internal,$005D80,6,M_EEgg_End3,$005EA4,10,-32,-60,64,96,52,32,$4B $4C $4D $4E $4F $50 $51 $52 $53 $54 $55 $56 $57 $58 $59 $5A $63 $64 $65 $66
+Try Again & End Eggman.asm,Map_EEgg_internal,$005D80,7,M_EEgg_End4,$005ED7,12,-32,-12,64,48,46,27,$2B $2C $2D $2E $2F $30 $31 $32 $33 $34 $35 $36 $37 $38 $39 $5B $5C $5D $5E
+Unused Switch.asm,Map_Swi_internal,$0090D2,0,byte_891E,$0090D4,4,-16,-24,32,48,24,12,$54 $55 $56 $57 $58 $59 $5A $5B $5C $5D $5E $5F
+Wall of Lava.asm,Map_LWall_internal,$00FEC8,0,byte_F538,$00FED2,9,-64,-32,156,64,144,48,$72A $72B $72C $72D $72E $72F $730 $731 $732 $733 $734 $735 $736 $737 $738 $739
+Wall of Lava.asm,Map_LWall_internal,$00FEC8,1,byte_F566,$00FF00,9,-64,-32,156,64,144,48,$72A $72B $72C $72D $72E $72F $730 $731 $732 $733 $734 $735 $736 $737 $738 $739
+Wall of Lava.asm,Map_LWall_internal,$00FEC8,2,byte_F594,$00FF2E,9,-64,-32,156,64,144,48,$72A $72B $72C $72D $72E $72F $730 $731 $732 $733 $734 $735 $736 $737 $738 $739
+Wall of Lava.asm,Map_LWall_internal,$00FEC8,3,byte_F5C2,$00FF5C,9,-64,-32,156,64,144,48,$72A $72B $72C $72D $72E $72F $730 $731 $732 $733 $734 $735 $736 $737 $738 $739
+Wall of Lava.asm,Map_LWall_internal,$00FEC8,4,byte_F5F0,$00FF8A,8,-64,-32,128,64,128,16,$72A $72B $72C $72D $72E $72F $730 $731 $732 $733 $734 $735 $736 $737 $738 $739
+Water Splash.asm,Map_Splash_internal,$0153A0,0,.splash1,$0153A6,2,-16,-14,32,16,6,6,
+Water Splash.asm,Map_Splash_internal,$0153A0,1,.splash2,$0153B1,2,-16,-30,32,32,13,13,
+Water Splash.asm,Map_Splash_internal,$0153A0,2,.splash3,$0153BC,1,-16,-30,32,32,16,16,
+Water Surface.asm,Map_Surf_internal,$011C44,0,.normal1,$011C50,3,-96,-3,160,16,24,8,$00 $01 $02 $03 $04 $05 $06 $07
+Water Surface.asm,Map_Surf_internal,$011C44,1,.normal2,$011C60,3,-96,-3,160,16,24,8,$08 $09 $0A $0B $0C $0D $0E $0F
+Water Surface.asm,Map_Surf_internal,$011C44,2,.normal3,$011C70,3,-96,-3,160,16,24,8,$00 $01 $02 $03 $04 $05 $06 $07
+Water Surface.asm,Map_Surf_internal,$011C44,3,.paused1,$011C80,6,-96,-3,192,16,48,8,$00 $01 $02 $03 $04 $05 $06 $07
+Water Surface.asm,Map_Surf_internal,$011C44,4,.paused2,$011C9F,6,-96,-3,192,16,48,8,$08 $09 $0A $0B $0C $0D $0E $0F
+Water Surface.asm,Map_Surf_internal,$011C44,5,.paused3,$011CBE,6,-96,-3,192,16,48,8,$00 $01 $02 $03 $04 $05 $06 $07
+Waterfalls.asm,Map_WFall_internal,$01362C,0,.vertnarrow,$013644,1,-8,-16,16,32,8,8,
+Waterfalls.asm,Map_WFall_internal,$01362C,1,.cornerwide,$01364A,2,-12,-8,24,16,5,5,
+Waterfalls.asm,Map_WFall_internal,$01362C,2,.cornermedium,$013655,2,-8,-8,16,16,3,3,
+Waterfalls.asm,Map_WFall_internal,$01362C,3,.cornernarrow,$013660,1,0,-8,8,16,2,2,
+Waterfalls.asm,Map_WFall_internal,$01362C,4,.cornermedium2,$013666,2,-8,-8,16,16,3,3,
+Waterfalls.asm,Map_WFall_internal,$01362C,5,.cornernarrow2,$013671,1,0,-8,8,16,2,2,
+Waterfalls.asm,Map_WFall_internal,$01362C,6,.cornernarrow3,$013677,1,0,-8,8,16,2,2,
+Waterfalls.asm,Map_WFall_internal,$01362C,7,.vertwide,$01367D,1,-8,-16,16,32,8,8,
+Waterfalls.asm,Map_WFall_internal,$01362C,8,.diagonal,$013683,2,-24,-8,46,16,8,8,
+Waterfalls.asm,Map_WFall_internal,$01362C,9,.splash1,$01368E,2,-24,-16,48,32,24,24,
+Waterfalls.asm,Map_WFall_internal,$01362C,10,.splash2,$013699,2,-24,-16,48,32,24,24,
+Waterfalls.asm,Map_WFall_internal,$01362C,11,.splash3,$0136A4,2,-24,-16,48,32,24,24,
+Yadrin.asm,Map_Yad_internal,$0103BC,0,.walk0,$0103C8,5,-20,-20,40,40,26,26,
+Yadrin.asm,Map_Yad_internal,$0103BC,1,.walk1,$0103E2,5,-20,-20,40,40,26,26,
+Yadrin.asm,Map_Yad_internal,$0103BC,2,.walk2,$0103FC,5,-20,-20,40,40,25,25,
+Yadrin.asm,Map_Yad_internal,$0103BC,3,.walk3,$010416,5,-20,-20,40,40,26,26,
+Yadrin.asm,Map_Yad_internal,$0103BC,4,.walk4,$010430,5,-20,-20,40,40,26,26,
+Yadrin.asm,Map_Yad_internal,$0103BC,5,.walk5,$01044A,5,-20,-20,40,40,25,25,

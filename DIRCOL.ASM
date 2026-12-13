@@ -12,6 +12,7 @@
 
 
 dircol:	; disasm: Sonic_WalkSpeed
+dircolm = dircol
 		move.l	xposi(a0),d3
 		move.l	yposi(a0),d2
 		move.w	xspeed(a0),d1

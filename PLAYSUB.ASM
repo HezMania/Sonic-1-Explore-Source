@@ -189,6 +189,10 @@ awasintbl:	; disasm: Drown_WobbleData
 ; ===========================================================================
 
 Drown_Countdown:; Routine $A
+	if CB_Aqualung
+		tst.b	(plpower_a).w
+		bne.w	.nocountdown	; air stays full until the next hit
+	endif
 		tst.w	objoff_2C(a0)
 		bne.w	.loc_13F86
 		cmpi.b	#6,(v_player+r_no0).w
@@ -269,6 +273,9 @@ Drown_Countdown:; Routine $A
 		bne.s	.nochange
 	else
 		bne.s	.loc_13F94
+	endif
+	if CB_DebugRevive
+		move.w	(v_player+yposi).w,(v_player+yposi_m).w
 	endif
 		move.b	#6,(v_player+r_no0).w
 		rts

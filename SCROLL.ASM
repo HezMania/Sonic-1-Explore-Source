@@ -837,6 +837,11 @@ locret_65B0:
 scrh_move:	; disasm: MoveScreenHoriz
 		move.w	(v_player+xposi).w,d0
 		sub.w	(scra_h_posit).w,d0 ; Sonic's distance from left edge of screen
+	if CB_CenterCamera
+		subi.w	#160,d0		; SCROLL:954,962-964
+		blt.s	left_check
+		bgt.s	right_check
+	else
 	if FixBugs
 		; Fix horizontal wrap bug
 		; https://info.sonicretro.org/SCHG_How-to:Fix_the_camera_follow_bug
@@ -849,6 +854,7 @@ scrh_move:	; disasm: MoveScreenHoriz
 		bcs.s	left_check	; if yes, branch
 		subi.w	#16,d0		; is distance more than 160px?
 		bcc.s	right_check	; if yes, branch
+	endif
 	endif
 		clr.w	(scra_hz).w
 		rts
@@ -2333,6 +2339,9 @@ zone2set:	; disasm: Deform_LZ
 		swap	d0
 		move.w	(scrb_h_posit).w,d0
 		neg.w	d0
+	if CB_FullRipple
+		; SCROLL:518-538. Repeat each phase after 128 lines, even above water.
+	else
 		move.w	(waterposi).w,d4
 		move.w	(scra_v_posit).w,d5
 	; write normal scroll before meeting water position
@@ -2346,7 +2355,12 @@ zone2set:	; disasm: Deform_LZ
 		dbf	d1,.normalLoop
 		rts
 	; apply water deformation when underwater
+	endif
 	.underwaterLoop:
+	if CB_FullRipple
+		andi.w	#$7F,d2
+		andi.w	#$7F,d3
+	endif
 		move.b	(a3,d3.w),d4
 		ext.w	d4
 		add.w	d6,d4
@@ -2835,6 +2849,11 @@ scroll_h:	; disasm: ScrollHoriz
 scrh_move:	; disasm: MoveScreenHoriz
 		move.w	(v_player+xposi).w,d0
 		sub.w	(scra_h_posit).w,d0 ; Sonic's distance from left edge of screen
+	if CB_CenterCamera
+		subi.w	#160,d0		; SCROLL:954,962-964
+		blt.s	left_check
+		bgt.s	right_check
+	else
 	if FixBugs
 		; Fix horizontal wrap bug
 		; https://info.sonicretro.org/SCHG_How-to:Fix_the_camera_follow_bug
@@ -2847,6 +2866,7 @@ scrh_move:	; disasm: MoveScreenHoriz
 		bcs.s	left_check	; if yes, branch
 		subi.w	#16,d0		; is distance more than 160px?
 		bcc.s	right_check	; if yes, branch
+	endif
 	endif
 .scrl_h_end:				; original name (disasm: MoveScreenHoriz+$14)
 		clr.w	(scra_hz).w

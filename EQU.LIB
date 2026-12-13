@@ -52,6 +52,28 @@ vram_bg:	equ $E000	; background namespace
 vram_sprites:	equ $F800	; sprite table
 vram_hscroll:	equ $FC00	; horizontal scroll table
 
+; Hardware and video names from the original EQU.LIB, lines 9-72.
+vdp_data	= vdp_data_port
+vdp_cmd		= vdp_control_port
+v_read		= vdp_counter
+vdpstatus	= console_version
+port_a		= port_1_data
+port_b		= port_2_data
+port_c		= $A10007
+cont_a		= port_1_control
+cont_b		= port_2_control
+cont_c		= expansion_control
+z80busreq	= z80_bus_request
+z80reset	= z80_reset
+mdprotect	= security_addr
+z80sram		= z80_ram
+cgptbase	= $0000
+windbase	= $A000
+sprbbase	= vram_sprites
+hscrbase	= vram_hscroll
+scrabase	= vram_fg
+scrbbase	= vram_bg
+
 tile_size:	equ 8*8/2	; size of a single 8x8 tile
 chunk_size:	equ $200	; size of a single 256x256 chunk
 plane_size_64x32: equ 64*32*2	; size of plane in 512x256 mode
@@ -472,6 +494,7 @@ ArtTile_SLZ_Fireball_Launcher:	equ $4D8
 ArtTile_SLZ_Collapsing_Floor:	equ $4E0
 ArtTile_SLZ_Spikeball:		equ $4F0
 ArtTile_Splats:			equ $448	; Code Book: the original's "*$448" PLC hole
+ArtTile_MZ_Splats:		equ $4E1	; after Basaran, before Caterkiller
 
 ; Scrap Brain Zone
 ArtTile_SBZ_Caterkiller:	equ $2B0
@@ -504,6 +527,13 @@ ArtTile_Level:			equ $000
 ArtTile_Ball_Hog:		equ $302
 ArtTile_Bomb:			equ $400
 ArtTile_Crabmeat:		equ $400
+	if CB_HogBurst
+; Original $41C overlaps the SBZ bomb and Orbinaut. Gaps in the SBZ pattern lists.
+ArtTile_BurstAB:	equ $331	; 18 after Ball Hog
+ArtTile_BurstC:		equ $6C0	; 9 after monitor, before HUD
+ArtTile_BurstDL:	equ $2A9	; 6 after level art
+ArtTile_BurstDR:	equ $3FD	; 3 after second collapsing floor
+	endif
 ArtTile_Missile_Disolve:	equ $41C ; Unused
 ArtTile_Buzz_Bomber:		equ $444
 ArtTile_Chopper:		equ $47B
@@ -546,7 +576,11 @@ ArtTile_Giant_Ring:		equ $400
 ArtTile_Giant_Ring_Flash:	equ $462
 ArtTile_Prison_Capsule:		equ $49D
 ArtTile_Hidden_Points:		equ $4B6
+	if CB_ProtoRingWarp
+ArtTile_Warp:			equ $462	; share the mutually exclusive ring flash
+	else
 ArtTile_Warp:			equ $541
+	endif
 ArtTile_Mini_Sonic:		equ $551
 ArtTile_Bonuses:		equ $570
 ArtTile_Signpost:		equ $680
@@ -890,6 +924,12 @@ scrflagc:	ds.w	1		; screen redraw flags for background 2 [disasm: v_bg2_scroll_f
 scrflagz:	ds.w	1		; screen redraw flags for background 3 [disasm: v_bg3_scroll_flags]
 limmoveflag:		ds.b	1		; flag for vertical background scrolling [disasm: f_bgscrollvert]
 			ds.b	3		; unused
+	if CB_SwitchDoor
+cbDoorSwitch = limmoveflag+2	; dedicated even word, reset with level RAM
+	endif
+	if CB_EarlyMotion|CB_StartShield
+cbStartKeys = limmoveflag+1	; first of three unused bytes cleared with level variables
+	endif
 plmaxspdwk:		ds.w	1		; Sonic's maximum speed [disasm: v_sonspeedmax]
 pladdspdwk:		ds.w	1		; Sonic's acceleration [disasm: v_sonspeedacc]
 plretspdwk:		ds.w	1		; Sonic's deceleration [disasm: v_sonspeeddec]
@@ -1036,7 +1076,7 @@ plscore:		ds.l	1		; score [disasm: v_score]
 plpower_b:		ds.b	1		; shield status (00 = no; 01 = yes) [disasm: v_shield]
 plpower_m:		ds.b	1		; invinciblity status (00 = no; 01 = yes) [disasm: v_invinc]
 plpower_s:		ds.b	1		; speed shoes status (00 = no; 01 = yes) [disasm: v_shoes]
-plpower_a:		ds.b	1		; an unused fourth player status (Goggles?) [disasm: v_unused1]
+plpower_a:		ds.b	1		; aqualung flag (unused in retail) [disasm: v_unused1]
 
 plflag:		ds.b	2		; number of the last lamppost you hit [disasm: v_lastlamp]
 plxposi_s:		ds.w	1		; x-axis for Sonic to respawn at lamppost [disasm: v_lamp_xpos]
@@ -1199,27 +1239,107 @@ rotcgdt         = $FFFF4000	; EQU.LIB:330  $2000  [disasm: v_256x256+$4000]
 mapwk           = $FFFF0000	; EQU.LIB:334    [disasm: v_256x256]
 scractwk        = $FFFF4000	; EQU.LIB:335    [disasm: v_256x256+$4000]
 scrcntwk        = $FFFF4400	; EQU.LIB:336    [disasm: v_256x256+$4400]
-swbuffer        = $FFFFA000	; EQU.LIB:374   (commented out in EQU.LIB)  [disasm: v_256x256+$A000]
+; swbuffer        = $FFFFA000	; EQU.LIB:374   (commented out in EQU.LIB)  [disasm: v_256x256+$A000]
 mapwkb          = $FFFFA440	; EQU.LIB:380  64*8 gamen  [disasm: v_lvllayout+$40]
 mapwkz          = $FFFFA800	; EQU.LIB:381  128*8 gamen (commented out in EQU.LIB)  [disasm: v_bgscroll_buffer]
 windowwk        = $FFFFAA00	; EQU.LIB:392  $200  [disasm: v_ngfx_buffer]
 spbgscrwk       = $FFFFAA00	; EQU.LIB:393    [disasm: v_ngfx_buffer]
 spbgscrwk2      = $FFFFAB00	; EQU.LIB:394    [disasm: v_ngfx_buffer+$100]
 rotbuf          = $FFFFC400	; EQU.LIB:405   (commented out in EQU.LIB)  [disasm: v_16x16+$1400]
-scdtblwk        = $FFFF8000	; EQU.LIB:410  $1000 (commented out in EQU.LIB)  [disasm: v_256x256+$8000]
+; scdtblwk        = $FFFF8000	; EQU.LIB:410  $1000 (commented out in EQU.LIB)  [disasm: v_256x256+$8000]
 ; scdtblwk2     = $FFFF9000	; EQU.LIB:411  (name already used by a ROM label)
 actwk           = $FFFFD000	; EQU.LIB:432    [disasm: v_objspace]
 actwk00         = $FFFFD000	; EQU.LIB:433    [disasm: v_objspace]
 actwk01         = $FFFFD040	; EQU.LIB:434    [disasm: v_objspace+$40]
+actwk02         = actwk+actwide*$02
+actwk03         = actwk+actwide*$03
+actwk04         = actwk+actwide*$04
+actwk05         = actwk+actwide*$05
+actwk06         = actwk+actwide*$06
+actwk07         = actwk+actwide*$07
+actwk08         = actwk+actwide*$08
+actwk09         = actwk+actwide*$09
+actwk0a         = actwk+actwide*$0A
+actwk0b         = actwk+actwide*$0B
+actwk0c         = actwk+actwide*$0C
+actwk0d         = actwk+actwide*$0D
+actwk0e         = actwk+actwide*$0E
+actwk0f         = actwk+actwide*$0F
+actwk10         = actwk+actwide*$10
+actwk11         = actwk+actwide*$11
+actwk12         = actwk+actwide*$12
+actwk13         = actwk+actwide*$13
+actwk14         = actwk+actwide*$14
+actwk15         = actwk+actwide*$15
+actwk16         = actwk+actwide*$16
+actwk17         = actwk+actwide*$17
+actwk18         = actwk+actwide*$18
+actwk19         = actwk+actwide*$19
+actwk1a         = actwk+actwide*$1A
+actwk1b         = actwk+actwide*$1B
+actwk1c         = actwk+actwide*$1C
+actwk1d         = actwk+actwide*$1D
+actwk1e         = actwk+actwide*$1E
+actwk1f         = actwk+actwide*$1F
+actwk20         = actwk+actwide*$20
+actwk21         = actwk+actwide*$21
+actwk22         = actwk+actwide*$22
+actwk23         = actwk+actwide*$23
+actwk24         = actwk+actwide*$24
+actwk25         = actwk+actwide*$25
+actwk26         = actwk+actwide*$26
+actwk27         = actwk+actwide*$27
+actwk28         = actwk+actwide*$28
+actwk29         = actwk+actwide*$29
+actwk2a         = actwk+actwide*$2A
+actwk2b         = actwk+actwide*$2B
+actwk2c         = actwk+actwide*$2C
+actwk2d         = actwk+actwide*$2D
+actwk2e         = actwk+actwide*$2E
+actwk2f         = actwk+actwide*$2F
+actwk30         = actwk+actwide*$30
+actwk31         = actwk+actwide*$31
+actwk32         = actwk+actwide*$32
+actwk33         = actwk+actwide*$33
+actwk34         = actwk+actwide*$34
+actwk35         = actwk+actwide*$35
+actwk36         = actwk+actwide*$36
+actwk37         = actwk+actwide*$37
+actwk38         = actwk+actwide*$38
+actwk39         = actwk+actwide*$39
+actwk3a         = actwk+actwide*$3A
+actwk3b         = actwk+actwide*$3B
+actwk3c         = actwk+actwide*$3C
+actwk3d         = actwk+actwide*$3D
+actwk3e         = actwk+actwide*$3E
 actwk3f         = $FFFFDFC0	; EQU.LIB:496    [disasm: v_objspace+$FC0]
 actwk40         = $FFFFE000	; EQU.LIB:497    [disasm: v_objspace+$1000]
 actwk41         = $FFFFE040	; EQU.LIB:498    [disasm: v_objspace+$1040]
+
+; Relative offsets and tuning constants recorded in Appendix B
+sysdirec	= 0
+sysdirspd	= 2
+pladdspd	= $C
+plawacounter	= $32
+plretspd	= $80
+plstaspd	= $80
+pljump_w	= $380
+plmaxspd	= $600
+pljump		= $680
+jumpdotmax	= -8
 soundwk         = $FFFFF000	; EQU.LIB:506  sound work ram  [disasm: v_snddriver_ram, v_snddriver_ram.v_sndprio]
 pause_flg       = $FFFFF003	; EQU.LIB:507    [disasm: v_snddriver_ram.f_pausemusic]
 t_flg           = $FFFFF007	; EQU.LIB:508  timing flag  [disasm: v_snddriver_ram.v_communication_byte]
 kyflag          = $FFFFF00A	; EQU.LIB:509    [disasm: v_snddriver_ram.v_soundqueue0]
 swdata2         = $FFFFF606	; EQU.LIB:517  joy_stick 2 switch data (+1 edge)  [disasm: unused]
 sbufadr         = $FFFFF608	; EQU.LIB:518  now sprite buffer address save  [disasm: unused]
+	if CB_PhotoStages
+cbPhotoRequest = sbufadr+1	; survives next stage load, reset at title
+	endif
+	if CB_TestStages
+cbSSRequest = sbufadr	; one-shot level-select request, consumed before the layout loads
+cbSSActive = v_player+objoff_3F	; only while player is object $09
+	endif
 vscrbufadr      = $FFFFF60C	; EQU.LIB:519  v scroll buffer address (commented out in EQU.LIB)  [disasm: v_vdp_buffer1]
 stacksave       = $FFFFF60E	; EQU.LIB:521  use screen clear routine (action)  [disasm: unused]
 cellno          = $FFFFF612	; EQU.LIB:522  cell no (commented out in EQU.LIB)  [disasm: unused]

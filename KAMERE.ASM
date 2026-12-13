@@ -106,7 +106,11 @@ Newt_Action:	; Routine 2
 
 .notgreen:
 		move.b	#$D,colino(a0)
+	if CB_Newtron
+		move.w	#$180,xspeed(a0)
+	else
 		move.w	#$200,xspeed(a0) ; move newtron horizontally
+	endif
 		btst	#0,cddat(a0)
 		bne.s	.keepfalling
 		neg.w	xspeed(a0)

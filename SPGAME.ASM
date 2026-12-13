@@ -37,6 +37,10 @@ spgame:	; disasm: GM_Special
 		clr.w	(gameflag).w
 		moveq	#palid_Special,d0
 		bsr.w	colorset	; load special stage palette
+	if CB_TestStages
+		move.b	(cbSSRequest).w,(cbSSActive).w
+		clr.b	(cbSSRequest).w
+	endif
 		jsr	(sprmapset).l		; load SS layout data
 		move.l	#0,(scra_h_posit).w
 		move.l	#0,(scra_v_posit).w
@@ -72,11 +76,30 @@ SS_NoDebug:
 ; ---------------------------------------------------------------------------
 
 spgameloop:	; disasm: SS_MainLoop
+	if CB_TestStages
+		tst.b	(cbSSActive).w
+		bne.s	.sample		; Start is a rotation control in these tests
+	endif
 		bsr.w	pause
+.sample:
 		move.b	#$A,(int_flg).w
 		bsr.w	sync
 		bsr.w	swbufset
 		move.w	(swdata1).w,(swdata).w
+	if CB_TestStages
+		tst.b	(cbSSActive).w
+		beq.s	.normal
+		bsr.w	CBSS_Controls
+		tst.b	d0
+		bne.w	spgameend2	; Down+Start exits without a results screen
+.normal:
+	endif
+	if CB_StageRetry
+		tst.b	(v_player+objoff_3E).w
+		beq.s	.run
+		bsr.w	CBSS_Retry
+.run:
+	endif
 		jsr	(action).l
 		jsr	(patset).l
 		jsr	(sprscr).l
@@ -150,8 +173,13 @@ loc_47D4:
 		move.w	#bgm_GotThrough,d0
 		jsr	(soundset).l	 ; play end-of-level music
 
-.loop:				; original name (disasm: loc_47D4+$7C)
-		clearRAM playerwk
+		; Expanded clearRAM so the documented loop label is on the store.
+		lea	(playerwk).w,a1
+		moveq	#0,d0
+		move.w	#(playerwk_end-playerwk)/4-1,d1
+.loop:
+		move.l	d0,(a1)+
+		dbf	d1,.loop
 
 		move.b	#spclear_act,(v_ssrescard).w ; load results screen object
 
@@ -181,6 +209,91 @@ spgameend3:	; disasm: SS_ToLevel
 		cmpi.b	#gamemd,(gmmode).w
 		beq.s	spgameend2
 		rts
+	endif
+
+; ---------------------------------------------------------------------------
+	if CB_StageRetry
+; SPACT:334-341. The stage counter already points to the next layout.
+; Rewind it once and let sprmapset rebuild the field between object passes.
+CBSS_Retry:
+		subq.b	#1,(spstageno).w
+		bpl.s	.reload
+		move.b	#5,(spstageno).w
+.reload:
+		clr.w	(plring).w
+		clr.b	(plring_f2).w
+		moveq	#0,d0
+		bra.w	CBSS_Reset
+	endif
+
+	if CB_TestStages
+; SPACT:130-144. Keep these controls confined to the two test layouts.
+CBSS_Controls:
+		move.b	(swdata1).w,d0
+		btst	#bitStart,d0
+		beq.s	.turn
+		btst	#bitDn,d0
+		bne.s	.quit
+		clr.w	(rotspd).w
+		bra.s	.bounds
+.turn:
+		btst	#bitA,d0
+		beq.s	.right
+		cmpi.w	#-$100,(rotspd).w
+		ble.s	.right
+		subq.w	#2,(rotspd).w
+.right:
+		btst	#bitB,d0
+		beq.s	.bounds
+		cmpi.w	#$100,(rotspd).w
+		bge.s	.bounds
+		addq.w	#2,(rotspd).w
+.bounds:
+		andi.w	#(btnC<<8)+btnC,(swdata).w	; C alone jumps
+		btst	#bitUp,(v_jpadpress1).w
+		bne.s	.again
+		; An open edge should restart the test, never index outside the field.
+		move.w	#32*24-32,d1
+		move.w	#64*24,d2
+		btst	#bitB,(cbSSActive).w
+		beq.s	.check
+		addi.w	#14*24,d1
+		move.w	#36*24,d2
+.check:
+		move.w	(v_player+xposi).w,d0
+		sub.w	d1,d0
+		cmp.w	d2,d0
+		bhs.s	.again
+		move.w	(v_player+yposi).w,d0
+		addi.w	#48,d0
+		sub.w	d1,d0
+		cmp.w	d2,d0
+		blo.s	.done
+.again:
+		move.b	(cbSSActive).w,d0
+		bsr.s	CBSS_Reset
+.done:
+		moveq	#0,d0
+		rts
+.quit:
+		moveq	#1,d0
+		rts
+	endif
+
+	if CB_TestStages|CB_StageRetry
+CBSS_Reset:
+		lea	(v_player).w,a1
+		moveq	#actwide/4-1,d1
+.clear:
+		clr.l	(a1)+
+		dbf	d1,.clear
+	if CB_TestStages
+		move.b	d0,(cbSSActive).w
+	endif
+		move.b	#play01_act,(v_player).w
+		clr.w	(rotdir).w
+		move.w	#$40,(rotspd).w
+		jmp	(sprmapset).l
 	endif
 
 ; ---------------------------------------------------------------------------

@@ -786,5 +786,7 @@ Map_FZLegs:	include	"_maps/FZ Eggmobile Legs.asm"
 ; Object 84 - cylinder Eggman hides in (FZ)
 ; ---------------------------------------------------------------------------
 
+; B7ETC.ASM line 45 opens with EXIT (erase_status).
+; Keep the six-byte stub here to preserve the Appendix A boundary.
 EggmanCylinder_Delete:
 		jmp	(frameout).l

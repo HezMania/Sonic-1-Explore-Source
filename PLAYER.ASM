@@ -53,6 +53,22 @@
 ; Object 01 - Sonic
 ; ---------------------------------------------------------------------------
 
+	if CB_EarlyMotion
+; PLAYER:14-20. Keep shoes and water as separate modes. Re-apply the
+; chosen land values after shoes wear off and when leaving the water.
+CBMotion_Land:
+		move.w	#pladdspd,(pladdspdwk).w
+		btst	#bitB,(cbStartKeys).w
+		beq.s	.normal
+		move.w	#$800,(plmaxspdwk).w
+		move.w	#$40,(plretspdwk).w
+		rts
+.normal:
+		move.w	#plmaxspd,(plmaxspdwk).w
+		move.w	#plretspd,(plretspdwk).w
+		rts
+	endif
+
 ; Obj01:
 play00:	; disasm: SonicPlayer
 		tst.w	(editmode).w	; is debug mode being used?
@@ -90,9 +106,13 @@ play00init:	; Routine 0 [disasm: Sonic_Main]
 		move.b	#2,sprpri(a0)
 		move.b	#$18,sprhsize(a0)
 		move.b	#4,actflg(a0)
-		move.w	#$600,(plmaxspdwk).w ; Sonic's top speed
-		move.w	#$C,(pladdspdwk).w ; Sonic's acceleration
-		move.w	#$80,(plretspdwk).w ; Sonic's deceleration
+	if CB_EarlyMotion
+		bsr.w	CBMotion_Land
+	else
+		move.w	#plmaxspd,(plmaxspdwk).w ; Sonic's top speed
+		move.w	#pladdspd,(pladdspdwk).w ; Sonic's acceleration
+		move.w	#plretspd,(plretspdwk).w ; Sonic's deceleration
+	endif
 
 ; Obj01_Control:
 play00move:	; Routine 2 [disasm: Sonic_Control]
@@ -111,6 +131,15 @@ play00move:	; Routine 2 [disasm: Sonic_Control]
 		move.w	(swdata1).w,(swdata).w ; enable joypad control
 
 .ignorecontrols:
+	if CB_VictoryJump
+		cmpi.b	#stclear_act,(actwk17).w
+		bne.s	.noCard
+		; Replace forced Right with only the real ABC held/edge bits.
+		move.w	(swdata1).w,d0
+		andi.w	#(btnABC<<8)+btnABC,d0
+		move.w	d0,(swdata).w
+.noCard:
+	endif
 		btst	#0,(playerflag).w ; are controls locked?
 		bne.s	.ignoremodes	; if yes, branch
 		moveq	#0,d0
@@ -181,6 +210,13 @@ playpowercnt:	; disasm: Sonic_Display
 		beq.s	.chkshoes	; if not, branch
 		tst.w	mutekitimer(a0)	; check time remaining for invinciblity
 		beq.s	.chkshoes	; if no time remains, branch
+	if CB_InvincibilityTest
+		tst.w	(debugflag).w
+		beq.s	.countStars
+		btst	#bitA,(swdata2).w
+		bne.s	.chkshoes	; PLAYER:141, skip the invincibility countdown
+.countStars:
+	endif
 		subq.w	#1,mutekitimer(a0)	; subtract 1 from time
 		bne.s	.chkshoes
 		tst.b	(bossstart).w
@@ -209,9 +245,13 @@ playpowercnt:	; disasm: Sonic_Display
 		beq.s	.exit
 		subq.w	#1,speeduptimer(a0)	; subtract 1 from time
 		bne.s	.exit
-		move.w	#$600,(plmaxspdwk).w ; restore Sonic's speed
-		move.w	#$C,(pladdspdwk).w ; restore Sonic's acceleration
-		move.w	#$80,(plretspdwk).w ; restore Sonic's deceleration
+	if CB_EarlyMotion
+		bsr.w	CBMotion_Land
+	else
+		move.w	#plmaxspd,(plmaxspdwk).w ; restore Sonic's speed
+		move.w	#pladdspd,(pladdspdwk).w ; restore Sonic's acceleration
+		move.w	#plretspd,(plretspdwk).w ; restore Sonic's deceleration
+	endif
 		move.b	#0,(plpower_s).w	; cancel speed shoes
 		move.w	#bgm_Slowdown,d0
 		jmp	(bgmset).l	; run music at normal speed
@@ -278,9 +318,13 @@ plwaterchk:	; disasm: Sonic_Water
 		bclr	#6,cddat(a0)
 		beq.s	.exit
 		bsr.w	plairset
-		move.w	#$600,(plmaxspdwk).w ; restore Sonic's speed
-		move.w	#$C,(pladdspdwk).w ; restore Sonic's acceleration
-		move.w	#$80,(plretspdwk).w ; restore Sonic's deceleration
+	if CB_EarlyMotion
+		bsr.w	CBMotion_Land
+	else
+		move.w	#plmaxspd,(plmaxspdwk).w ; restore Sonic's speed
+		move.w	#pladdspd,(pladdspdwk).w ; restore Sonic's acceleration
+		move.w	#plretspd,(plretspdwk).w ; restore Sonic's deceleration
+	endif
 		asl.w	yspeed(a0)
 		beq.w	.exit
 		move.b	#mizuhane_act,(v_splash).w ; load splash object
@@ -344,6 +388,24 @@ play00jump:	; disasm: Sonic_MdJump
 ;     "Ball-form player walking"
 ;     (annotates: ball00walk → Sonic_MdRoll)
 ball00walk:	; disasm: Sonic_MdRoll
+	if CB_RollCancel
+		btst	#bitDn,(v_jpadpress2).w
+		beq.s	.keepRolling
+		moveq	#0,d0
+		move.b	direc(a0),d0
+		addi.b	#$80,d0
+		bsr.w	dircol2
+		cmpi.w	#10,d1		; five pixels of growth and a five-pixel lift
+		blt.s	.keepRolling
+		st	objoff_39(a0)	; wait for Down to be released before rolling again
+		bclr	#cd_ball,cddat(a0)
+		move.b	#19,sprvs(a0)
+		move.b	#9,sprhs(a0)
+		move.b	#id_Walk,mstno(a0)
+		subq.w	#5,yposi(a0)
+		rts
+.keepRolling:
+	endif
 		bsr.w	jumpchk
 		bsr.w	keispd2
 		bsr.w	balllmove
@@ -903,6 +965,10 @@ hedcolchk:	; disasm: Sonic_SquashUnused
 ; (the unsigned compare), i.e. just before the top of the jump.
 ; ---------------------------------------------------------------------------
 rollatackchk:
+	if CB_VictoryJump
+		cmpi.b	#id_Leap2,mstno(a0)
+		beq.s	.end
+	endif
 		cmpi.w	#$FC00,yspeed(a0)
 		bcs.s	.end		; unsigned: skip if yspeed < $FC00
 		btst	#cd_ball,cddat(a0)
@@ -941,6 +1007,10 @@ limitchk:	; disasm: Sonic_LevelBound
 		bhi.s	.sides		; if yes, branch
 		move.w	(scralim_right).w,d0
 		addi.w	#$128,d0
+	if CB_VictoryJump
+		cmpi.b	#stclear_act,(actwk17).w
+		beq.s	.screenlocked
+	endif
 		tst.b	(bossstart).w
 		bne.s	.screenlocked
 		addi.w	#$40,d0
@@ -971,9 +1041,18 @@ limitchk:	; disasm: Sonic_LevelBound
 ; Boundary_Bottom
 .bottom:
 		cmpi.w	#(id_SBZ<<8)+1,(stageno).w ; is level SBZ2 ?
+	if CodeBook
+		bne.s	.kill
+		cmpi.w	#$2000,(v_player+xposi).w
+		bhs.s	.toSBZ3
+.kill:
+		jmp	(playdieset).l
+.toSBZ3:
+	else
 		bne.w	playdieset	; if not, kill Sonic
 		cmpi.w	#$2000,(v_player+xposi).w
 		blo.w	playdieset
+	endif
 		clr.b	(plflag).w	; clear lamppost counter
 		move.w	#1,(gameflag).w ; restart the level
 		move.w	#(id_LZ<<8)+3,(stageno).w ; set level to SBZ3 (LZ4)
@@ -1000,6 +1079,14 @@ limitchk:	; disasm: Sonic_LevelBound
 ;     "Ball check"
 ;     (annotates: ballchk → Sonic_Roll)
 ballchk:	; disasm: Sonic_Roll
+	if CB_RollCancel
+		tst.b	objoff_39(a0)
+		beq.s	.ready
+		btst	#bitDn,(swdata).w
+		bne.s	.noroll
+		clr.b	objoff_39(a0)
+.ready:
+	endif
 		tst.b	(mizuflag).w
 		bne.s	.noroll
 		move.w	mspeed(a0),d0
@@ -1064,10 +1151,17 @@ jumpchk:	; disasm: Sonic_Jump
 		bsr.w	dircol2
 		cmpi.w	#6,d1
 		blt.w	.return
-		move.w	#$680,d2	; set initial jump force.
+	if CB_EarlyMotion
+		btst	#bitB,(cbStartKeys).w
+		beq.s	.normalJump
+		move.w	#$700,d2	; same force on land and underwater
+		bra.s	.notunderwater
+.normalJump:
+	endif
+		move.w	#pljump,d2	; set initial jump force.
 		btst	#6,cddat(a0)	; is Sonic underwater?
 		beq.s	.notunderwater	; if not, continue.
-		move.w	#$380,d2	; set underwater jump force.
+		move.w	#pljump_w,d2	; set underwater jump force.
 
 .notunderwater:
 		moveq	#0,d0
@@ -1091,7 +1185,7 @@ jumpchk:	; disasm: Sonic_Jump
 		move.b	#9,sprhs(a0)
 	if CB_VictoryJump
 		; Code Book: PLAYER.ASM:864-877 tested actwk17 (the act-clear card)
-		cmpi.b	#stclear_act,(actwk+actwide*$17+actno).w ; is the act-clear card up?
+		cmpi.b	#stclear_act,(actwk17).w ; is the act-clear card up?
 		bne.s	.novictory
 		btst	#2,cddat(a0)	; already a ball?
 		bne.s	.novictory
@@ -1139,6 +1233,10 @@ jumpchk2:	; disasm: Sonic_JumpHeight
 		tst.b	jumpflag(a0)	; has Sonic jumped?
 		beq.s	.capyvel		; if not, just cap Y speed normally.
 		move.w	#-$400,d1		; set max jump height.
+	if CB_EarlyMotion
+		btst	#bitB,(cbStartKeys).w
+		bne.s	.notunderwater	; earlier fixed -$400 release cap
+	endif
 		btst	#6,cddat(a0)	; is Sonic underwater?
 		beq.s	.notunderwater	; if not, continue.
 		move.w	#-$200,d1		; set underwater jump height.
@@ -1174,14 +1272,30 @@ jumpchk2:	; disasm: Sonic_JumpHeight
 ;     "Set slope speed"
 ;     (annotates: keispd (傾斜 keisha) → Sonic_SlopeResist)
 keispd:	; disasm: Sonic_SlopeResist
+	if CB_SlopeTest
+		tst.w	(debugflag).w
+		beq.s	.gravity
+		btst	#bitA,(swdata1).w
+		bne.s	locret_13508
+.gravity:
+	endif
 		move.b	direc(a0),d0
 		addi.b	#$60,d0
 		cmpi.b	#$C0,d0
 		bhs.s	locret_13508
 		move.b	direc(a0),d0
 		jsr	(sinset).l
+	if CB_EarlyMotion
+		btst	#bitB,(cbStartKeys).w
+		beq.s	.regular
+		muls.w	#$2A,d0
+		asr.l	#8,d0
+		bra.s	.apply
+.regular:
+	endif
 		muls.w	#$20,d0
 		asr.l	#8,d0
+.apply:
 		tst.w	mspeed(a0)
 		beq.s	locret_13508
 		bmi.s	loc_13504
@@ -1208,14 +1322,30 @@ locret_13508:
 
 
 keispd2:	; disasm: Sonic_RollRepel
+	if CB_SlopeTest
+		tst.w	(debugflag).w
+		beq.s	.gravity
+		btst	#bitA,(swdata1).w
+		bne.s	locret_13544
+.gravity:
+	endif
 		move.b	direc(a0),d0
 		addi.b	#$60,d0
 		cmpi.b	#-$40,d0
 		bhs.s	locret_13544
 		move.b	direc(a0),d0
 		jsr	(sinset).l
+	if CB_EarlyMotion
+		btst	#bitB,(cbStartKeys).w
+		beq.s	.regular
+		muls.w	#$20,d0
+		asr.l	#7,d0
+		bra.s	.apply
+.regular:
+	endif
 		muls.w	#$50,d0
 		asr.l	#8,d0
+.apply:
 		tst.w	mspeed(a0)
 		bmi.s	loc_1353A
 		tst.w	d0
@@ -1342,14 +1472,22 @@ jumpcolchk:	; disasm: Sonic_Floor
 		tst.w	d1
 		bpl.s	loc_135F0
 		sub.w	d1,xposi(a0)
+	if CB_BallBounce
+		bsr.w	jumpcolchk2_x
+	else
 		move.w	#0,xspeed(a0)
+	endif
 
 loc_135F0:
 		bsr.w	dircol_r2
 		tst.w	d1
 		bpl.s	loc_13602
 		add.w	d1,xposi(a0)
+	if CB_BallBounce
+		bsr.w	jumpcolchk2_x
+	else
 		move.w	#0,xspeed(a0)
+	endif
 
 loc_13602:
 		bsr.w	dircol_d
@@ -1366,6 +1504,11 @@ loc_13602:
 
 loc_1361E:
 		add.w	d1,yposi(a0)
+	if CB_NormalBounce
+		jsr	(CBTestBounce).l
+		beq.s	*+4
+		rts
+	endif
 		move.b	d3,direc(a0)
 		bsr.w	jumpcolsub
 		move.b	#id_Walk,mstno(a0)
@@ -1408,7 +1551,11 @@ jumpcol_l:	; disasm: loc_13680
 		tst.w	d1
 		bpl.s	loc_1369A
 		sub.w	d1,xposi(a0)
+	if CB_BallBounce
+		bsr.w	jumpcolchk2_x
+	else
 		move.w	#0,xspeed(a0)
+	endif
 		move.w	yspeed(a0),mspeed(a0)
 		rts
 ; ===========================================================================
@@ -1420,7 +1567,11 @@ loc_1369A:
 		sub.w	d1,yposi(a0)
 		tst.w	yspeed(a0)
 		bpl.s	locret_136B2
+	if CB_BallBounce
+		bsr.w	jumpcolchk2_y
+	else
 		move.w	#0,yspeed(a0)
+	endif
 
 locret_136B2:
 		rts
@@ -1433,6 +1584,11 @@ loc_136B4:
 		tst.w	d1
 		bpl.s	locret_136E0
 		add.w	d1,yposi(a0)
+	if CB_NormalBounce
+		jsr	(CBTestBounce).l
+		beq.s	*+4
+		rts
+	endif
 		move.b	d3,direc(a0)
 		bsr.w	jumpcolsub
 		move.b	#id_Walk,mstno(a0)
@@ -1448,14 +1604,22 @@ jumpcol_u:	; disasm: loc_136E2
 		tst.w	d1
 		bpl.s	loc_136F4
 		sub.w	d1,xposi(a0)
+	if CB_BallBounce
+		bsr.w	jumpcolchk2_x
+	else
 		move.w	#0,xspeed(a0)
+	endif
 
 loc_136F4:
 		bsr.w	dircol_r2
 		tst.w	d1
 		bpl.s	loc_13706
 		add.w	d1,xposi(a0)
+	if CB_BallBounce
+		bsr.w	jumpcolchk2_x
+	else
 		move.w	#0,xspeed(a0)
+	endif
 
 loc_13706:
 		bsr.w	dircol_u
@@ -1466,11 +1630,20 @@ loc_13706:
 		addi.b	#$20,d0
 		andi.b	#$40,d0
 		bne.s	loc_13726
+	if CB_BallBounce
+		bsr.w	jumpcolchk2_y
+	else
 		move.w	#0,yspeed(a0)
+	endif
 		rts
 ; ===========================================================================
 
 loc_13726:
+	if CB_NormalBounce
+		jsr	(CBTestBounce).l
+		beq.s	*+4
+		rts
+	endif
 		move.b	d3,direc(a0)
 		bsr.w	jumpcolsub
 		move.w	yspeed(a0),mspeed(a0)
@@ -1487,7 +1660,11 @@ jumpcol_r:	; disasm: loc_1373E
 		tst.w	d1
 		bpl.s	loc_13758
 		add.w	d1,xposi(a0)
+	if CB_BallBounce
+		bsr.w	jumpcolchk2_x
+	else
 		move.w	#0,xspeed(a0)
+	endif
 		move.w	yspeed(a0),mspeed(a0)
 		rts
 ; ===========================================================================
@@ -1499,7 +1676,11 @@ loc_13758:
 		sub.w	d1,yposi(a0)
 		tst.w	yspeed(a0)
 		bpl.s	locret_13770
+	if CB_BallBounce
+		bsr.w	jumpcolchk2_y
+	else
 		move.w	#0,yspeed(a0)
+	endif
 
 locret_13770:
 		rts
@@ -1512,6 +1693,11 @@ loc_13772:
 		tst.w	d1
 		bpl.s	locret_1379E
 		add.w	d1,yposi(a0)
+	if CB_NormalBounce
+		jsr	(CBTestBounce).l
+		beq.s	*+4
+		rts
+	endif
 		move.b	d3,direc(a0)
 		bsr.w	jumpcolsub
 		move.b	#id_Walk,mstno(a0)
@@ -1550,18 +1736,53 @@ jumpcolsub:	; disasm: Sonic_ResetOnFloor
 
 .notball:
 	if CB_ApexCurl|CB_VictoryJump
+		if CB_ApexCurl
 		cmpi.b	#id_Leap2,mstno(a0) ; Code Book: landing from an upright/victory jump
 		beq.s	.uprightland
 		cmpi.b	#id_StandJump,mstno(a0)
 		bne.s	.notupright
+		else
+		cmpi.b	#id_Leap2,mstno(a0)
+		bne.s	.notupright
+		endif
 .uprightland:
 		move.b	#id_Walk,mstno(a0)
 .notupright:
 	endif
 		move.b	#0,jumpflag(a0)	; clear jump flag.
+	if CB_RollingBall
+		cmpi.b	#ball_act,actno(a0)
+		beq.s	.done
+	endif
 		move.w	#0,(emyscorecnt).w	; clear enemy score chain.
+.done:
 		rts
 ; End of function Sonic_ResetOnFloor
+
+	if CB_BallBounce
+; Axis-aligned part of jumpcolchk2. Reflect half the incoming normal
+; component. The tangent, slope attachment and ordinary landings survive.
+jumpcolchk2_x:
+		lea	xspeed(a0),a1
+		bra.s	jumpcolchk2
+jumpcolchk2_y:
+		lea	yspeed(a0),a1
+jumpcolchk2:
+	if CB_NormalBounce
+		btst	#cd_ball,cddat(a0)
+		beq.s	.stop
+		jmp	(CBReflect).l
+	else
+		btst	#cd_ball,cddat(a0)
+		beq.s	.stop
+		asr.w	(a1)
+		neg.w	(a1)
+		rts
+	endif
+.stop:
+		clr.w	(a1)
+		rts
+	endif
 
 ; ---------------------------------------------------------------------------
 ; Sonic when he gets hurt
@@ -1699,47 +1920,56 @@ locret_13900:
 ; (death pattern), shrinking away. Then the game waits for a button:
 ;	A	-> title screen (advamd)
 ;	B or C	-> revive at the death height, 2 s of invulnerability
-; The second hop's speed isn't in the notes; -$400 is a guess.
-; ---------------------------------------------------------------------------
+; Second hop and sound are given explicitly in the post-end listing.
 play00die_old:
-		tst.w	dietimer(a0)	; frozen, waiting for a button?
-		bne.s	.wait
+		cmpi.b	#id_Shrink,mstno(a0)
+		beq.s	.shrinking
 		jsr	(ObjectFall).l
 		tst.w	yspeed(a0)
-		bmi.s	.show		; still rising
+		bmi.w	.show
 		move.w	yposi_m(a0),d0
 		cmp.w	yposi(a0),d0
-		bhi.s	.show		; not back down to the death height yet
-		cmpi.b	#id_Shrink,mstno(a0)
-		beq.s	.freeze
-		move.b	#id_Shrink,mstno(a0) ; the second hop
-		move.w	#-$400,yspeed(a0)
+		bhi.w	.show
+		move.b	#id_Shrink,mstno(a0)
+		move.w	#-$800,yspeed(a0)
+		move.w	#30,dietimer(a0)
+		move.w	#sfx_HitSpikes,d0
+		jsr	(soundset).l
+		bra.w	.show
+.shrinking:
+		tst.w	dietimer(a0)
+		beq.s	.wait
+		jsr	(ObjectFall).l
+		subq.w	#1,dietimer(a0)
 		bra.s	.show
-; ===========================================================================
-
-.freeze:
-		move.w	#1,dietimer(a0)
-		move.w	#0,yspeed(a0)
-
 .wait:
-		move.b	(v_jpadpress2).w,d0
-		andi.b	#$70,d0		; abc button check
+		; The copy in swdata is only refreshed by play00move.
+		move.b	(v_jpadpress1).w,d0
+		andi.b	#btnABC,d0
 		beq.s	.show
-		andi.b	#$40,d0		; a button check
+		btst	#bitA,d0
 		bne.s	.totitle
+		move.w	yposi_m(a0),d0
+		sub.w	(scra_v_posit).w,d0
+		cmpi.w	#224,d0
+		blo.s	.visible
+		moveq	#32,d0		; return above the screen bottom after a pit
+.visible:
+		add.w	(scra_v_posit).w,d0
+		move.w	d0,yposi(a0)
+		clr.w	yposi_m(a0)	; also clears fcolflag and the roll latch
+		clr.w	yspeed(a0)
+		clr.b	(playerflag).w
+		clr.b	(plautoflag).w
+		clr.b	(scroll_start).w
+		move.b	#1,(pltime_f).w
 		move.b	#id_Walk,mstno(a0)
-		subq.b	#4,r_no0(a0)	; back to play00move
-		move.w	yposi_m(a0),yposi(a0) ; back to where he died
-		move.w	#2*60,nocolitimer(a0) ; 2 s of invulnerability
+		move.b	#2,r_no0(a0)
+		move.w	#120,nocolitimer(a0)
 		bclr	#7,sproffset(a0)
-		clr.w	dietimer(a0)
-		move.w	#0,yspeed(a0)
 		bra.s	.show
-; ===========================================================================
-
 .totitle:
 		move.b	#advamd,(gmmode).w
-
 .show:
 		bsr.w	playposiwkset
 		bsr.w	patchgmain
@@ -1874,6 +2104,15 @@ loopchk:	; disasm: Sonic_Loops
 
 
 patchgmain:	; disasm: Sonic_Animate
+playpatchg = patchgmain
+	if CB_OldAnimations
+		btst	#bitB,(cbStartKeys).w
+		beq.s	CBRegularAnim
+		cmpa.w	#v_player&$FFFF,a0
+		bne.s	CBRegularAnim
+		jmp	(CBOldAnim).l
+CBRegularAnim:
+	endif
 		lea	(playchg).l,a1
 		moveq	#0,d0
 		move.b	mstno(a0),d0

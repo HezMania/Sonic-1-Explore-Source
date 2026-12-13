@@ -42,6 +42,10 @@ Obj09_Main:	; Routine 0
 		bset	#1,cddat(a0)
 
 Obj09_ChkDebug:	; Routine 2
+	if CB_TestStages
+		tst.b	(cbSSActive).w
+		bne.s	Obj09_NoDebug
+	endif
 		tst.w	(debugflag).w	; is debug mode cheat enabled?
 		beq.s	Obj09_NoDebug	; if not, branch
 		btst	#bitB,(v_jpadpress1).w ; is button B pressed?
@@ -173,7 +177,11 @@ loc_1BB14:
 loc_1BB1A:
 		subi.w	#$40,d0
 		bcc.s	loc_1BB22
+	if CB_StageJump
+		move.w	#-plstaspd,d0
+	else
 		nop	
+	endif
 
 loc_1BB22:
 		move.w	d0,mspeed(a0)
@@ -201,7 +209,11 @@ loc_1BB42:
 loc_1BB48:
 		addi.w	#$40,d0
 		bcc.s	loc_1BB50
+	if CB_StageJump
+		move.w	#plstaspd,d0
+	else
 		nop	
+	endif
 
 loc_1BB50:
 		move.w	d0,mspeed(a0)
@@ -242,8 +254,12 @@ Obj09_NoJump:
 
 
 nullsub_2:
+	if CB_StageJump
+		; Fall through into the surviving variable jump routine.
+	else
 		rts
 ; End of function nullsub_2
+	endif
 
 ; ===========================================================================
 ; ---------------------------------------------------------------------------
@@ -637,6 +653,15 @@ Obj09_BumpSnd:
 Obj09_GOAL:
 		cmpi.b	#$27,d0		; is the item a "GOAL"?
 		bne.s	Obj09_UPblock
+	if CB_StageRetry
+		tst.w	(demoflag).w
+		bne.s	.exit
+		btst	#bitUp,(swdata).w
+		beq.s	.exit
+		move.b	#1,objoff_3E(a0)	; defer until action returns
+		rts
+.exit:
+	endif
 		addq.b	#2,r_no0(a0) ; run routine "Obj09_ExitStage"
 		move.w	#sfx_SSGoal,d0
 		jsr	(soundset).l	; play "GOAL" sound
@@ -740,7 +765,188 @@ Obj09_NoGlass:
 ; Object 10 - blank
 ; ---------------------------------------------------------------------------
 
-play02:	; disasm: Obj10
+	if CB_Pose
+; PHOTO's pose controls on top of the current level. Keep a separate $40-byte
+; sprite on the 68k RAM stack, not in a live object slot. Only redraw the pose.
+CBPhoto:
+		lea	-actwide(sp),sp
+		movea.l	sp,a0
+		moveq	#actwide/4-1,d0
+.clear:
+		clr.l	(a0)+
+		dbf	d0,.clear
+		movea.l	sp,a0
+		move.b	#play02_act,actno(a0)
+		move.b	#4,actflg(a0)
+		move.l	#playpat,patbase(a0)
+		move.w	#make_art_tile(ArtTile_Sonic,0,0),sproffset(a0)
+		move.b	#$18,sprhsize(a0)
+		move.b	#id_Wait,objoff_30(a0)
+		move.b	#$FF,obPrevAni(a0)
+		move.w	(scra_h_posit).w,d0
+		addi.w	#160,d0
+		move.w	d0,xposi(a0)
+		move.w	(scra_v_posit).w,d0
+		addi.w	#112,d0
+		move.w	d0,yposi(a0)
+		clr.b	(v_jpadpress1).w
+.frame:
+		movea.l	sp,a0
+	if CB_PhotoStages
+		tst.b	(photoflag).w
+		beq.s	.solo
+		jsr	(CBPhotoObjects).l
+		movea.l	sp,a0
+.solo:
+	endif
+		bsr.w	play02
+		jsr	(patset).l
+		move.b	#$C,(int_flg).w	; input, water palette and graphics, no HUD clock
+		jsr	(sync).l
+	if CB_PhotoStages
+		tst.b	(photoflag).w
+		beq.s	.viewer
+		btst	#bitStart,(v_jpadpress1).w
+		bne.s	.title
+		btst	#bitA,(v_jpadpress1).w
+		beq.s	.frame
+		jsr	(CBPhotoNext).l
+		bra.s	.leave
+.title:
+		move.b	#advamd,(gmmode).w
+		clr.b	(plflag).w
+.leave:
+		lea	actwide(sp),sp
+		clr.b	(v_jpadpress1).w
 		rts
+.viewer:
+	endif
+		btst	#bitStart,(v_jpadpress1).w
+		beq.s	.frame
+		lea	actwide(sp),sp
+		clr.b	(v_jpadpress1).w	; consume Start before pause
+		lea	(v_player).w,a0
+		move.b	#$FF,(playpatno).w
+		jmp	(playwrt).l
+	endif
+
+play02:	; disasm: Obj10
+	if CB_Pose
+; SPACT:751-830. One pixel per tick, B cycles both flips. Store the
+; selected pose apart from mstno because some scripts chain into others.
+		move.b	(swdata1).w,d0
+		move.w	xposi(a0),d1
+		sub.w	(scra_h_posit).w,d1
+		btst	#bitL,d0
+		beq.s	.right
+		cmpi.w	#16,d1
+		bls.s	.right
+		subq.w	#1,xposi(a0)
+.right:
+		btst	#bitR,d0
+		beq.s	.up
+		cmpi.w	#304,d1
+		bhs.s	.up
+		addq.w	#1,xposi(a0)
+.up:
+		move.w	yposi(a0),d1
+		sub.w	(scra_v_posit).w,d1
+		btst	#bitUp,d0
+		beq.s	.down
+		cmpi.w	#24,d1
+		bls.s	.down
+		subq.w	#1,yposi(a0)
+.down:
+		btst	#bitDn,d0
+		beq.s	.keys
+		cmpi.w	#200,d1
+		bhs.s	.keys
+		addq.w	#1,yposi(a0)
+.keys:
+		move.b	(v_jpadpress1).w,d0
+	if CB_PhotoStep
+; Tap B+C together for a single pose, or to reverse in the raw frame list.
+; A+B freezes/resumes playback. Ordinary B alone still flips the sprite.
+		btst	#bitB,(swdata1).w
+		beq.s	.normalKeys
+		btst	#bitA,d0
+		beq.s	.stepCheck
+		bchg	#0,objoff_34(a0)
+		bra.w	.draw
+.stepCheck:
+		btst	#bitC,d0
+		beq.s	.normalKeys
+		tst.b	objoff_32(a0)
+		beq.s	.stepAnim
+		subq.b	#1,patno(a0)
+		bne.w	.draw
+		move.b	#82,patno(a0)
+		bra.w	.draw
+.stepAnim:
+		move.b	#1,objoff_34(a0)
+		clr.b	pattim(a0)
+		bra.s	.animate
+.normalKeys:
+		tst.b	objoff_34(a0)
+		beq.s	.unfrozen
+		andi.b	#btnABC,d0
+		beq.w	.draw
+.unfrozen:
+	endif
+		btst	#bitB,d0
+		beq.s	.mode
+		addq.b	#1,objoff_30+1(a0)
+		andi.b	#3,objoff_30+1(a0)
+.mode:
+		btst	#bitA,d0
+		beq.s	.select
+		bchg	#0,objoff_32(a0)
+		move.b	#1,patno(a0)
+		move.b	#$FF,obPrevAni(a0)
+		clr.b	objoff_33(a0)
+.select:
+		tst.b	objoff_32(a0)
+		bne.s	.frames
+		btst	#bitC,d0
+		beq.s	.animate
+		addq.b	#1,objoff_30(a0)
+		cmpi.b	#24,objoff_30(a0)
+		bls.s	.animate
+		clr.b	objoff_30(a0)
+.animate:
+		move.b	objoff_30(a0),mstno(a0)
+		move.w	#$300,mspeed(a0)
+		cmpi.b	#id_Run,mstno(a0)
+		beq.s	.fast
+		cmpi.b	#id_Roll2,mstno(a0)
+		bne.s	.update
+.fast:
+		move.w	#$700,mspeed(a0)
+.update:
+		jsr	(patchgmain).l
+		bra.s	.draw
+.frames:
+		; PLAYER:2123-2128, frames 01..82. Tap to step, hold to cycle.
+		btst	#bitC,(swdata1).w
+		beq.s	.draw
+		btst	#bitC,d0
+		bne.s	.step
+		subq.b	#1,objoff_33(a0)
+		bpl.s	.draw
+.step:
+		move.b	#7,objoff_33(a0)
+		addq.b	#1,patno(a0)
+		cmpi.b	#82,patno(a0)
+		bls.s	.draw
+		move.b	#1,patno(a0)
+.draw:
+		andi.b	#$FC,actflg(a0)
+		move.b	objoff_30+1(a0),d0
+		or.b	d0,actflg(a0)
+		jsr	(playwrt).l
+		jmp	(actionsub).l
+	else
+		rts
+	endif
 
 ; ---- end _incObj/10.asm

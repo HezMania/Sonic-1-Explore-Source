@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ROT • Bitmap rotation test</title>
+<style>
+*{box-sizing:border-box}body{background:#111821;color:#edf2ff;font:16px system-ui;margin:0}
+main{width:min(940px,94%);margin:5vh auto}h1{font-size:clamp(25px,5vw,40px);letter-spacing:-.035em;margin:6px 0 24px}
+small,output,pre{color:#7edccf;font:14px Consolas,monospace}section{display:grid;grid-template-columns:minmax(0,512px) minmax(250px,1fr);gap:24px;align-items:start}
+canvas{width:100%;image-rendering:pixelated;outline:1px solid #43536a}
+aside{background:#1a2430;padding:20px;border-radius:10px}
+label{display:block;margin-bottom:15px}output{float:right}input{width:100%;accent-color:#6de2ce}
+button{border-radius:5px;border:1px solid #536579;background:#26364b;color:#fff;font:inherit;padding:8px 12px;cursor:pointer;margin:2px}
+button:first-of-type{background:#7edccf;color:#0a2334;border-color:#7edccf}p{color:#b6c4d6;line-height:1.5;max-width:76ch}
+@media(max-width:720px){section{grid-template-columns:1fr}main{max-width:512px}}
+</style>
+<main>
+<small>ROM DISCOVERY  /  CHAPTER 32</small>
+<h1>ROT bitmap test</h1>
+<section><canvas id="display" width="256" height="224" aria-label="Rotating diagonal and horizontal bands of X placeholders"></canvas>
+<aside>
+<label>Angle <output id="dir"></output><input id="angle" type="range" min="0" max="65535" value="0" step="16"></label>
+<label>Speed <output id="spin"></output><input id="speed" type="range" min="-1024" max="1024" step="16" value="256"></label>
+<label>Zoom input <output id="zoom"></output><input id="scale" type="range" min="80" max="384" value="256"></label>
+<button id="run">Pause</button><button id="step">Step</button><button id="reset">Reset</button>
+<p>Move the pointer across the image to see each packed byte and its VRAM address.</p>
+<pre id="info">256 × 224    4 bpp</pre>
+<button id="dump">Save VRAM block</button>
+</aside></section>
+<p>This separate arithmetic model uses the X from placeholderX.png. The diagonal and two bars follow the surviving map description. The bar length, sampling origin and colors are test choices. Each saved frame is 28,672 bytes in column-major tile order.</p>
+</main>
+<script id="model">
+'use strict';
+const W=256,H=224, ram=new Uint8Array(0x7000), cells=new Uint8Array(0x1000);
+const mask=[129,66,36,24,24,36,66,129]; // exact rows of the supplied 8 by 8 X
+for(let y=0;y<16;y++) for(let x=0;x<16;x++)
+  cells[256*y+x]=x===y||y===15||(y===8&&x>=3&&x<=12)?1:0;
+function address(x,y){return (x>>3)*0x380+y*4+((x&7)>>1)}
+function render(dir,zoom){
+  const angle=(dir>>>4)*Math.PI/2048;
+  const q=(zoom*zoom)>>8;
+  const cs=Math.round(Math.cos(angle)*16384)*q>>6;
+  const sn=Math.round(Math.sin(angle)*16384)*q>>6;
+  for(let row=0;row<H;row++){
+    let x=(128<<16)-128*cs-(row-112)*sn;
+    let y=(128<<16)-128*sn+(row-112)*cs;
+    for(let col=0;col<32;col++){
+      let packed=0;
+      for(let k=0;k<8;k++,x+=cs,y+=sn){
+        let u=(x>>16)&255,v=(y>>16)&255;
+        let block=cells[(v>>4)*256+(u>>4)];
+        let index=block?((mask[v&7]&(128>>(u&7)))?2:1):0;
+        packed=(packed<<4)|index;
+      }
+      const a=col*0x380+row*4;
+      ram[a]=packed>>>24;ram[a+1]=packed>>>16;ram[a+2]=packed>>>8;ram[a+3]=packed;
+    }
+  }
+}
+</script>
+<script>
+const el=id=>document.getElementById(id);
+const c=el('display'), ctx=c.getContext('2d'),frame=ctx.createImageData(W,H);
+const pal=[[14,21,32],[27,61,83],[242,190,76]];
+const hex=n=>'$'+(n&65535).toString(16).toUpperCase().padStart(4,'0');
+let dir=0,playing=true,previous=0;
+function draw(){
+  render(dir,+el('scale').value);
+  el('angle').value=dir;el('dir').value=hex(dir);
+  el('spin').value=hex(+el('speed').value);el('zoom').value=el('scale').value;
+  for(let y=0;y<H;y++) for(let x=0;x<W;x++){
+    const b=ram[address(x,y)], rgb=pal[x&1?b&15:b>>4],i=(y*W+x)*4;
+    frame.data[i]=rgb[0];frame.data[i+1]=rgb[1];frame.data[i+2]=rgb[2];frame.data[i+3]=255;
+  }
+  ctx.putImageData(frame,0,0)
+}
+function toggle(value){playing=value;el('run').textContent=value?'Pause':'Run'}
+function tick(){dir=(dir+Number(el('speed').value))&65535;draw()}
+function loop(t){if(playing&&t-previous>=1000/60-1){previous=t;tick()}requestAnimationFrame(loop)}
+el('run').onclick=()=>toggle(!playing);
+el('step').onclick=()=>{toggle(false);tick()};
+el('reset').onclick=()=>{toggle(false);dir=0;el('scale').value=256;el('speed').value=256;draw()};
+el('angle').oninput=e=>{toggle(false);dir=+e.target.value;draw()};
+el('scale').oninput=el('speed').oninput=draw;
+c.onpointermove=e=>{
+ const r=c.getBoundingClientRect(),x=Math.floor((e.clientX-r.left)*W/r.width),y=Math.floor((e.clientY-r.top)*H/r.height);
+ if(x>=0&&y>=0&&x<W&&y<H){const a=address(x,y);el('info').textContent='('+x+', '+y+')  '+hex(a)+'  $'+hex(ram[a]).slice(-2)}
+};
+el('dump').onclick=()=>{
+ const a=document.createElement('a'),url=URL.createObjectURL(new Blob([ram],{type:'application/octet-stream'}));
+ a.href=url;a.download='rot-'+hex(dir).slice(1)+'.bin';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
+};
+draw();requestAnimationFrame(loop)
+</script></html>

@@ -453,6 +453,41 @@ locret_1B640:
 SS_AniGlassData:dc.b $4B, $4C, $4D, $4E, $4B, $4C, $4D,	$4E, 0,	0
 
 ; ---------------------------------------------------------------------------
+	if CB_TestStages
+; The test maps bypass emerald selection and never advance the six-stage index.
+; Values 1..22 are all safe wall IDs in the final renderer. No invented goals.
+CBSS_Load:
+		lea	(v_ssbuffer2).l,a1
+		btst	#bitB,(cbSSActive).w
+		beq.s	.field
+		move.w	#(32+14+18)*24-32,(v_player+xposi).w
+		move.w	#(32+14+20)*24-80,(v_player+yposi).w
+		move.w	#4096/4-1,d1
+.blank:
+		clr.l	(a1)+
+		dbf	d1,.blank
+		lea	(v_ssbuffer2+14*64+14).l,a1
+		lea	(CBSS_Early).l,a0
+		moveq	#36-1,d1
+.row:
+		moveq	#36/4-1,d2
+.copy:
+		move.l	(a0)+,(a1)+
+		dbf	d2,.copy
+		lea	64-36(a1),a1
+		dbf	d1,.row
+		bra.w	SS_PadLayout
+.field:
+		move.w	#(32+33)*24-32,(v_player+xposi).w
+		move.w	#(32+32)*24-80,(v_player+yposi).w
+		lea	(CBSS_Field).l,a0
+		move.w	#4096/4-1,d1
+.fill:
+		move.l	(a0)+,(a1)+
+		dbf	d1,.fill
+		bra.w	SS_PadLayout
+	endif
+
 ; Special stage layout pointers
 ; ---------------------------------------------------------------------------
 SS_LayoutIndex:
@@ -491,6 +526,10 @@ SS_StartLoc:
 
 
 sprmapset:	; disasm: SS_Load
+	if CB_TestStages
+		tst.b	(cbSSActive).w
+		bne.w	CBSS_Load
+	endif
 		moveq	#0,d0
 		move.b	(spstageno).w,d0 ; load number of last special stage entered
 		addq.b	#1,(spstageno).w
@@ -524,11 +563,17 @@ SS_LoadData:
 		move.w	(a1)+,(v_player+yposi).w
 
 		; Load layout data
+	if CB_TestStages
+		lea	SS_LayoutIndex(pc),a0
+		movea.l	(a0,d0.w),a0
+	else
 		movea.l	SS_LayoutIndex(pc,d0.w),a0
+	endif
 		lea	(v_ssbuffer2).l,a1
 		move.w	#make_art_tile(ArtTile_SS_Background_Clouds,0,FALSE),d0
 		jsr	(mapdevr).l
 
+SS_PadLayout:
 		; Clear everything from v_ssbuffer1 to v_ssbuffer2
 		lea	(v_ssbuffer1).l,a1
 		move.w	#(v_ssbuffer2-v_ssbuffer1)/4-1,d0

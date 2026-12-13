@@ -82,6 +82,16 @@ VanP_Appear:	; Routine 4
 		jsr	(patchg).l
 		btst	#1,patno(a0)	; has platform vanished?
 		bne.s	.notsolid	; if yes, branch
+	if CB_BlockPlatforms
+		; YUKAE:155-160, ($20+22)/2 horizontal radius. Use the
+		; existing obSolid release path as soon as the block blinks out.
+		moveq	#27,d1
+		moveq	#16,d2
+		moveq	#17,d3
+		move.w	xposi(a0),d4
+		jsr	(atariridesub).l
+		bra.w	frameoutchk
+	else
 		cmpi.b	#2,r_no0(a0)
 		bne.s	.loc_160D6
 		moveq	#0,d1
@@ -99,6 +109,7 @@ VanP_Appear:	; Routine 4
 		bra.w	frameoutchk
 ; ===========================================================================
 
+	endif
 .notsolid:
 		btst	#3,cddat(a0)
 		beq.s	.display

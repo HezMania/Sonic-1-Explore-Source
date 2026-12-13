@@ -11,6 +11,7 @@ sonic.p
 # Built ROMs.
 s1built.bin
 s1built.prev.bin
+s1built.restore23.bin
 
 # Automatically-generated (D)PCM data.
 sound/dac/dpcm/generated/*.inc
@@ -19,3 +20,6 @@ sound/dac/dpcm/generated/hashes.lua
 sound/dac/pcm/generated/*.inc
 sound/dac/pcm/generated/*.pcm
 sound/dac/pcm/generated/hashes.lua
+
+# Optional layouts rebuilt from the SonLVL files by build.lua.
+objpos/CB_*.bin

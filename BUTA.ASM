@@ -8,6 +8,32 @@
 
 ; ===========================================================================
 
+	if CB_HogBurst
+; BUTA:126,156 and DEVTBL:505-507. Decode the existing art once before
+; the normal level loader reuses workram. This does not grow the PLC queue.
+CBBurst_Load:
+		lea	(bakuhacg).l,a0
+		lea	(workram).l,a4
+		jsr	(bitdevr).l
+		lea	(workram).l,a0
+		lea	(vdp_data_port).l,a1
+		locVRAM	ArtTile_BurstAB*tile_size
+		move.w	#18*tile_size/4-1,d0
+		bsr.s	.copy
+		locVRAM	ArtTile_BurstC*tile_size
+		moveq	#9*tile_size/4-1,d0
+		bsr.s	.copy
+		locVRAM	ArtTile_BurstDL*tile_size
+		moveq	#6*tile_size/4-1,d0
+		bsr.s	.copy
+		locVRAM	ArtTile_BurstDR*tile_size
+		moveq	#3*tile_size/4-1,d0
+.copy:
+		move.l	(a0)+,(a1)
+		dbf	d0,.copy
+		rts
+	endif
+
 ; ---- begin _incObj/1E Ball Hog.asm
 ; ---------------------------------------------------------------------------
 ; Object 1E - Ball Hog enemy (SBZ)
@@ -23,6 +49,9 @@ Hog_Index:	dc.w Hog_Main-Hog_Index
 		dc.w Hog_Action-Hog_Index
 
 hog_launchflag = objoff_32		; 0 to launch a cannonball
+	if CB_WalkingHog
+buta_time = objoff_30
+	endif
 ; ===========================================================================
 
 Hog_Main:	; Routine 0
@@ -33,6 +62,9 @@ Hog_Main:	; Routine 0
 		move.b	#4,actflg(a0)
 		move.b	#4,sprpri(a0)
 		move.b	#5,colino(a0)
+	if CB_HogCycle
+		move.w	#16*4*4-1,buta_time(a0)
+	endif
 		move.b	#$C,sprhsize(a0)
 		bsr.w	ObjectFall
 		jsr	(emycol_d).l	; find floor
@@ -47,8 +79,33 @@ Hog_Main:	; Routine 0
 ; ===========================================================================
 
 Hog_Action:	; Routine 2
+	if CB_HogCycle
+		tst.b	objoff_33(a0)
+		bne.s	.walk
+		subq.w	#1,buta_time(a0)
+		bpl.s	.attack
+		move.b	#1,objoff_33(a0)
+		move.w	#16*4*4-1,buta_time(a0)
+		bchg	#0,cddat(a0)
+.walk:
+		jmp	(buta_walk).l
+.attack:
+	else
+	if CB_WalkingHog
+		tst.b	buta_time(a0)
+		beq.s	.attack
+		jmp	(buta_walk).l
+.attack:
+	endif
+	endif
 		lea	(Ani_Hog).l,a1
 		bsr.w	patchg
+	if CB_HogCycle
+		cmpi.b	#2,patno(a0)
+		bne.s	.remember
+		tst.b	hog_launchflag(a0)
+		beq.s	.makeball
+	else
 		cmpi.b	#1,patno(a0)	; is final frame (01) displayed?
 		bne.s	.setlaunchflag	; if not, branch
 		tst.b	hog_launchflag(a0)	; is it set to launch cannonball?
@@ -58,6 +115,7 @@ Hog_Action:	; Routine 2
 
 .setlaunchflag:
 		clr.b	hog_launchflag(a0)	; set to launch cannonball
+	endif
 
 .remember:
 		bra.w	frameoutchk
@@ -65,6 +123,9 @@ Hog_Action:	; Routine 2
 
 .makeball:
 		move.b	#1,hog_launchflag(a0)
+	if CB_WalkingHog&(CB_HogCycle=0)
+		move.b	#64,buta_time(a0)	; pace 16 pixels between throws
+	endif
 		bsr.w	actwkchk
 		bne.s	.fail
 		_move.b	#bbomb_act,actno(a1) ; load cannonball object ($20)
@@ -113,10 +174,14 @@ Cbal_Main:	; Routine 0
 		move.b	#3,sprpri(a0)
 		move.b	#$87,colino(a0)
 		move.b	#8,sprhsize(a0)
+	if CB_OldFuse
+		move.w	#60*8,cbal_time(a0)
+	else
 		moveq	#0,d0
 		move.b	userflag(a0),d0 ; move subtype to d0
 		mulu.w	#60,d0		; multiply by 60 frames (1 second)
 		move.w	d0,cbal_time(a0) ; set explosion time
+	endif
 		move.b	#4,patno(a0)
 
 Cbal_Bounce:	; Routine 2
@@ -148,6 +213,16 @@ Cbal_ChkExplode:
 		bpl.s	Cbal_Animate	; if time is > 0, branch
 
 Cbal_Explode:
+	if CB_HogBurst
+		cmpi.b	#id_SBZ,(stageno).w
+		bne.s	.generic
+		cmpi.b	#2,(v_act).w
+		bhs.s	.generic
+		_move.b	#bakuha_act,actno(a0)
+		clr.b	r_no0(a0)
+		bra.w	bakuha
+.generic:
+	endif
 		_move.b	#bakuha_act,actno(a0)
 		_move.b	#yarare2_act,actno(a0)	; change object to an explosion ($3F)
 		move.b	#0,r_no0(a0) ; reset routine counter
@@ -194,7 +269,11 @@ MDis_Index:	dc.w MDis_Main-MDis_Index
 MDis_Main:	; Routine 0
 		addq.b	#2,r_no0(a0)
 		move.l	#Map_MisDissolve,patbase(a0)
+	if CB_HogBurst
+		clr.w	sproffset(a0)	; absolute tile IDs in the mapping
+	else
 		move.w	#make_art_tile(ArtTile_Missile_Disolve,0,0),sproffset(a0)
+	endif
 		move.b	#4,actflg(a0)
 		move.b	#1,sprpri(a0)
 		move.b	#0,colino(a0)

@@ -124,7 +124,11 @@ loc_8AC4:
 		tst.w	d3
 		bpl.s	locret_8AD8
 		sub.w	d3,yposi(a1)
+	if CB_SolidBounce
+		neg.w	yspeed(a1)
+	else
 		move.w	#0,yspeed(a1)
+	endif
 
 locret_8AD8:
 		rts

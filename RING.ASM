@@ -195,10 +195,14 @@ RLoss_Count:	; Routine 0
 		movea.l	a0,a1
 		moveq	#0,d5
 		move.w	(plring).w,d5	; check number of rings you have
+	if CB_LostRings
+		moveq	#48,d0
+	else
 		moveq	#32,d0
-		cmp.w	d0,d5		; do you have 32 or more?
-		blo.s	.belowmax	; if not, branch
-		move.w	d0,d5		; if yes, set d5 to 32
+	endif
+		cmp.w	d0,d5
+		blo.s	.belowmax
+		move.w	d0,d5
 
 .belowmax:
 		subq.w	#1,d5
@@ -223,7 +227,11 @@ RLoss_Count:	; Routine 0
 		move.b	#3,sprpri(a1)
 		move.b	#$47,colino(a1)
 		move.b	#8,sprhsize(a1)
-	if FixBugs=0
+	if CB_LostRings
+		move.w	#$800,ringtimer2(a1)
+		clr.w	ringtimer(a1)
+	endif
+	if (FixBugs=0)&(CB_LostRings=0)
 		; This resets the timer for all spilled rings,
 		; even if they were already close to getting deleted
 		; https://info.sonicretro.org/SCHG_How-to:Fix_Ring_Timers
@@ -250,14 +258,14 @@ RLoss_Count:	; Routine 0
 		move.w	d3,yspeed(a1)
 		neg.w	d2
 		neg.w	d4
-		dbf	d5,.loop	; repeat for number of rings (max 31)
+		dbf	d5,.loop
 
 .resetcounter:
 		move.w	#0,(plring).w	; reset number of rings to zero
 		move.b	#$80,(plring_f).w ; update ring counter
 		move.b	#0,(plring_f2).w
 
-	if FixBugs
+	if FixBugs&(CB_LostRings=0)
 		; Fix Ring Timers
 		; https://info.sonicretro.org/SCHG_How-to:Fix_Ring_Timers
 		moveq	#-1,d0			; Move 255 to d0
@@ -267,8 +275,23 @@ RLoss_Count:	; Routine 0
 		move.w	#sfx_RingLoss,d0
 		jsr	(soundset).l	; play ring loss sound
 
+	if CB_LostRings
+ringtimer = objoff_36
+ringtimer2 = objoff_38
+	endif
 RLoss_Bounce:	; Routine 2
+	if CB_LostRings
+		move.w	ringtimer2(a0),d0
+		add.w	d0,ringtimer(a0)
+		move.b	ringtimer(a0),d0
+		lsr.b	#4,d0
+		andi.b	#3,d0
+		move.b	d0,patno(a0)
+		subq.w	#8,ringtimer2(a0)
+		beq.w	frameout
+	else
 		move.b	(sys_patno4).w,patno(a0)
+	endif
 		bsr.w	speedset2
 		addi.w	#$18,yspeed(a0)
 		bmi.s	.chkdel
@@ -286,6 +309,7 @@ RLoss_Bounce:	; Routine 2
 		neg.w	yspeed(a0)
 
 .chkdel:
+	if CB_LostRings=0
 	if FixBugs
 		; Fix Ring Timers
 		; https://info.sonicretro.org/SCHG_How-to:Fix_Ring_Timers
@@ -294,6 +318,7 @@ RLoss_Bounce:	; Routine 2
 	else
 		tst.b	(sys_pattim4).w
 		beq.s	RLoss_Delete
+	endif
 	endif
 
 	if FixBugs
@@ -370,15 +395,20 @@ GRing_Animate:	; Routine 2
 
 GRing_Collect:	; Routine 4
 	if CB_ProtoRingWarp
-		; Code Book: the prototype's giant ring ($7F3C in the prototype ROM)
-		move.b	#1,sprpri(a0)		; the commented RING.ASM:326
-		bsr.w	actwkchk		; (the prototype used fixed slot 7)
-		bne.s	.noobj
-		_move.b	#backto_act,actno(a1)	; backto: Sonic vanishes, back in 2 s
-.noobj:
+		if CB_ProtoRingWarp=2
+			cmpi.w	#(id_SBZ<<8)+1,(stageno).w
+			beq.s	.warp
+			btst	#bitUp,(swdata1).w
+			beq.s	.normal
+		endif
+.warp:
+		tst.b	(actwk07).w
+		bne.s	.normal
+		move.b	#backto_act,(actwk07).w
 		moveq	#plcid_Warp,d0
 		jsr	(divdevset).l		; PLC $13: backtocg
 		bra.w	frameout
+.normal:
 	endif
 		subq.b	#2,r_no0(a0)
 		move.b	#0,colino(a0)

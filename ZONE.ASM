@@ -11,6 +11,17 @@
 ; ---------------------------------------------------------------------------
 
 zone:	; disasm: TitleCard
+	if CB_CardMusic
+		tst.b	objoff_34(a0)
+		beq.s	.noSong
+		subq.b	#1,objoff_35(a0)
+		bpl.s	.noSong
+		moveq	#0,d0
+		move.b	objoff_34(a0),d0
+		clr.b	objoff_34(a0)	; first component only, once
+		jsr	(bgmset).l
+.noSong:
+	endif
 		moveq	#0,d0
 		move.b	r_no0(a0),d0
 		move.w	Card_Index(pc,d0.w),d1

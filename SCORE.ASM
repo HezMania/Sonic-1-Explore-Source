@@ -320,6 +320,44 @@ Hud_TilesZero:	dc.b $FF, $FF, 0, 0
 
 HudDb_XY:
 		locVRAM	(ArtTile_HUD+$18)*tile_size		; set VRAM address
+	if CB_DebugHUD
+		move.b	(swdata2).w,d0
+		btst	#bitB,d0
+		beq.s	.bg
+		move.w	(v_player+mspeed).w,d1
+		swap	d1
+		move.w	(v_player+xspeed).w,d1
+		bsr.w	HudDb_XY2
+		move.b	(v_player+direc).w,d1
+		lsl.w	#8,d1
+		move.b	(v_player+cddat).w,d1
+		swap	d1
+		move.w	(v_player+yspeed).w,d1
+		bra.w	HudDb_XY2
+.bg:
+		btst	#bitC,d0
+		beq.s	.limits
+		move.w	(scrb_h_posit).w,d1
+		swap	d1
+		move.w	(v_player+xposi).w,d1
+		bsr.w	HudDb_XY2
+		move.w	(scrb_v_posit).w,d1
+		swap	d1
+		move.w	(v_player+yposi).w,d1
+		bra.w	HudDb_XY2
+.limits:
+		btst	#bitUp,d0
+		beq.s	.normal
+		move.w	(scralim_up).w,d1
+		swap	d1
+		move.w	(scralim_left).w,d1
+		bsr.w	HudDb_XY2
+		move.w	(scralim_down).w,d1
+		swap	d1
+		move.w	(scralim_right).w,d1
+		bra.w	HudDb_XY2
+.normal:
+	endif
 		move.w	(scra_h_posit).w,d1 ; load camera x-position
 		swap	d1
 		move.w	(v_player+xposi).w,d1 ; load Sonic's x-position

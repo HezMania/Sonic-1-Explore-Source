@@ -53,13 +53,25 @@ Fan_Delay:	; Routine 2
 
 .chksonic:
 		addi.w	#$50,d0
+	if CB_FanRange
+		cmpi.w	#$A0,d0
+	else
 		cmpi.w	#$F0,d0		; is Sonic more than $A0 pixels from the fan?
+	endif
 		bhs.s	.animate	; if yes, branch
 		move.w	yposi(a1),d1
+	if CB_FanRange
+		addi.w	#$10,d1
+	else
 		addi.w	#$60,d1
+	endif
 		sub.w	yposi(a0),d1
 		bcs.s	.animate	; branch if Sonic is too low
+	if CB_FanRange
+		cmpi.w	#$20,d1
+	else
 		cmpi.w	#$70,d1
+	endif
 		bhs.s	.animate	; branch if Sonic is too high
 		subi.w	#$50,d0		; is Sonic more than $50 pixels from the fan?
 		bcc.s	.faraway	; if yes, branch

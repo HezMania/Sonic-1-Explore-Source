@@ -449,5 +449,7 @@ Map_FFloor:	include	"_maps/SBZ Eggman's Crumbling Floor.asm"
 ; Object 85 - Eggman (FZ)
 ; ---------------------------------------------------------------------------
 
+; BOSS7.ASM line 44 opens with EXIT (erase_status).
+; Keep the six-byte stub here to preserve the Appendix A boundary.
 BossFinal_Delete:
 		jmp	(frameout).l

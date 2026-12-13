@@ -621,6 +621,9 @@ loc_194DA:
 
 loc_194E0:
 		clr.w	yspeed(a0)
+	if CB_Afterburner
+		bsr.w	boss_ignition
+	endif
 		move.w	#bgm_SYZ,d0
 		jsr	(bgmset).l		; play SYZ music
 
@@ -980,5 +983,7 @@ BossBlock_FragPos:
 ; ---- end _incObj/76 SYZ Boss Blocks.asm
 Map_BossBlock:	include	"_maps/SYZ Boss Blocks.asm"
 
+; BOSS6.ASM line 26 opens with EXIT (erase_status).
+; Keep the six-byte stub here to preserve the Appendix A boundary.
 loc_1982C:
 		jmp	(frameout).l

@@ -57,6 +57,8 @@ Spik_Solid:	; Routine 2
 
 ; Spikes types $1x and $5x face sideways
 
+; [TOGE.ASM:60] 横のとげ
+;     “Sideways spikes”
 Spik_SideWays:
 		move.w	#$1B,d1
 		move.w	d2,d3
@@ -72,6 +74,8 @@ Spik_SideWays:
 
 ; Spikes types $0x, $2x, $3x and $4x face up or down
 
+; [TOGE.ASM:72] 縦のとげ
+;     “Upright spikes”
 Spik_Upright:
 		moveq	#0,d1
 		move.b	sprhsize(a0),d1
@@ -85,6 +89,8 @@ Spik_Upright:
 		tst.w	d4
 		bpl.s	Spik_Display
 
+; [TOGE.ASM:85] プレイヤーダメージ
+;     “Player damage” (tst.b plpower_m *player power muteki)
 Spik_Hurt:
 		tst.b	(plpower_m).w	; is Sonic invincible?
 		bne.s	Spik_Display	; if yes, branch

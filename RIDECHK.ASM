@@ -267,7 +267,11 @@ Solid_Below:
 		tst.w	d3		; is Sonic above the object?
 		bpl.s	Solid_TopBtmAir	; if yes, branch
 		sub.w	d3,yposi(a1)	; correct Sonic's position
+	if CB_SolidBounce
+		neg.w	yspeed(a1)
+	else
 		move.w	#0,yspeed(a1)	; stop Sonic moving
+	endif
 
 Solid_TopBtmAir:
 		moveq	#-1,d4

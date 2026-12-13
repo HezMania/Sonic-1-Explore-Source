@@ -21,6 +21,7 @@
 scddirtbl:	binclude	"collide/Angle Map.bin"	; disasm: AngleMap
 		even
 scdtbl:	binclude	"collide/Collision Array (Normal).bin"	; disasm: CollArray1
+scdtblwk = scdtbl
 		even
 scdtblwk2:	binclude	"collide/Collision Array (Rotated).bin"	; disasm: CollArray2
 		even

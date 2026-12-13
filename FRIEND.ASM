@@ -592,4 +592,8 @@ Poi_Slower:	; Routine 2
 pengpat:	include	"_maps/Animals 1.asm"	; disasm: Map_Animal1
 azarpat:	include	"_maps/Animals 2.asm"	; disasm: Map_Animal2
 fbutapat:	include	"_maps/Animals 3.asm"	; disasm: Map_Animal3
+usagipat = pengpat
+flicpat = azarpat
+niwapat = azarpat
+risupat = fbutapat
 Map_Poi:	include	"_maps/Points.asm"

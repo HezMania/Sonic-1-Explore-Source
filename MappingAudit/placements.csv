@@ -1,0 +1,1373 @@
+﻿Frame,Status,Table or reference,Reference frame address,Frame index,Piece (1-based),X px,Y px,Tile,Uses in frame,H,V,Also placed here,ID basis
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,1,-32,-12,$CA,2,0,0,0,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,1,-32,-4,$CB,2,0,0,0,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,1,-32,4,$CC,2,0,0,1,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,1,-32,12,$CD,2,0,0,1,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,1,-24,-12,$CE,2,0,0,0,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,1,-24,-4,$CF,2,0,0,0,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,1,-24,4,$D0,2,0,0,1,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,1,-24,12,$D1,2,0,0,1,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,1,-16,-12,$D2,2,0,0,0,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,1,-16,-4,$D3,2,0,0,0,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,1,-16,4,$D4,2,0,0,1,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,1,-16,12,$D5,2,0,0,1,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,1,-8,-12,$D6,2,0,0,0,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,1,-8,-4,$D7,2,0,0,0,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,1,-8,4,$D8,2,0,0,1,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,1,-8,12,$D9,2,0,0,1,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,2,-32,4,$DA,8,0,0,1,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,2,-32,12,$DB,8,0,0,1,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,2,-32,20,$DC,8,0,0,0,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,2,-32,28,$DD,8,0,0,0,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,2,-24,4,$DE,8,0,0,1,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,2,-24,12,$DF,8,0,0,1,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,2,-24,20,$E0,8,0,0,0,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,2,-24,28,$E1,8,0,0,0,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,2,-16,4,$E2,8,0,0,1,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,2,-16,12,$E3,8,0,0,1,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,2,-16,20,$E4,8,0,0,0,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,2,-16,28,$E5,8,0,0,0,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,2,-8,4,$E6,8,0,0,1,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,2,-8,12,$E7,8,0,0,1,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,2,-8,20,$E8,8,0,0,0,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,2,-8,28,$E9,8,0,0,0,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,3,-32,36,$DA,8,0,0,0,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,3,-32,44,$DB,8,0,0,0,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,3,-32,52,$DC,8,0,0,0,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,3,-32,60,$DD,8,0,0,0,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,3,-24,36,$DE,8,0,0,0,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,3,-24,44,$DF,8,0,0,0,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,3,-24,52,$E0,8,0,0,0,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,3,-24,60,$E1,8,0,0,0,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,3,-16,36,$E2,8,0,0,0,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,3,-16,44,$E3,8,0,0,0,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,3,-16,52,$E4,8,0,0,0,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,3,-16,60,$E5,8,0,0,0,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,3,-8,36,$E6,8,0,0,0,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,3,-8,44,$E7,8,0,0,0,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,3,-8,52,$E8,8,0,0,0,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,3,-8,60,$E9,8,0,0,0,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,4,-32,68,$DA,8,0,0,0,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,4,-32,76,$DB,8,0,0,0,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,4,-32,84,$DC,8,0,0,0,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,4,-32,92,$DD,8,0,0,0,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,4,-24,68,$DE,8,0,0,0,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,4,-24,76,$DF,8,0,0,0,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,4,-24,84,$E0,8,0,0,0,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,4,-24,92,$E1,8,0,0,0,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,4,-16,68,$E2,8,0,0,0,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,4,-16,76,$E3,8,0,0,0,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,4,-16,84,$E4,8,0,0,0,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,4,-16,92,$E5,8,0,0,0,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,4,-8,68,$E6,8,0,0,0,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,4,-8,76,$E7,8,0,0,0,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,4,-8,84,$E8,8,0,0,0,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,4,-8,92,$E9,8,0,0,0,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,5,-32,100,$DA,8,0,0,0,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,5,-32,108,$DB,8,0,0,0,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,5,-32,116,$DC,8,0,0,0,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,5,-32,124,$DD,8,0,0,0,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,5,-24,100,$DE,8,0,0,0,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,5,-24,108,$DF,8,0,0,0,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,5,-24,116,$E0,8,0,0,0,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,5,-24,124,$E1,8,0,0,0,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,5,-16,100,$E2,8,0,0,0,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,5,-16,108,$E3,8,0,0,0,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,5,-16,116,$E4,8,0,0,0,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,5,-16,124,$E5,8,0,0,0,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,5,-8,100,$E6,8,0,0,0,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,5,-8,108,$E7,8,0,0,0,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,5,-8,116,$E8,8,0,0,0,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,5,-8,124,$E9,8,0,0,0,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,6,24,-12,$CA,2,1,0,0,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,6,24,-4,$CB,2,1,0,0,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,6,24,4,$CC,2,1,0,1,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,6,24,12,$CD,2,1,0,1,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,6,16,-12,$CE,2,1,0,0,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,6,16,-4,$CF,2,1,0,0,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,6,16,4,$D0,2,1,0,1,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,6,16,12,$D1,2,1,0,1,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,6,8,-12,$D2,2,1,0,0,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,6,8,-4,$D3,2,1,0,0,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,6,8,4,$D4,2,1,0,1,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,6,8,12,$D5,2,1,0,1,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,6,0,-12,$D6,2,1,0,0,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,6,0,-4,$D7,2,1,0,0,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,6,0,4,$D8,2,1,0,1,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,6,0,12,$D9,2,1,0,1,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,7,24,4,$DA,8,1,0,1,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,7,24,12,$DB,8,1,0,1,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,7,24,20,$DC,8,1,0,0,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,7,24,28,$DD,8,1,0,0,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,7,16,4,$DE,8,1,0,1,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,7,16,12,$DF,8,1,0,1,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,7,16,20,$E0,8,1,0,0,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,7,16,28,$E1,8,1,0,0,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,7,8,4,$E2,8,1,0,1,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,7,8,12,$E3,8,1,0,1,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,7,8,20,$E4,8,1,0,0,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,7,8,28,$E5,8,1,0,0,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,7,0,4,$E6,8,1,0,1,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,7,0,12,$E7,8,1,0,1,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,7,0,20,$E8,8,1,0,0,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,7,0,28,$E9,8,1,0,0,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,8,24,36,$DA,8,1,0,0,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,8,24,44,$DB,8,1,0,0,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,8,24,52,$DC,8,1,0,0,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,8,24,60,$DD,8,1,0,0,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,8,16,36,$DE,8,1,0,0,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,8,16,44,$DF,8,1,0,0,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,8,16,52,$E0,8,1,0,0,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,8,16,60,$E1,8,1,0,0,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,8,8,36,$E2,8,1,0,0,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,8,8,44,$E3,8,1,0,0,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,8,8,52,$E4,8,1,0,0,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,8,8,60,$E5,8,1,0,0,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,8,0,36,$E6,8,1,0,0,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,8,0,44,$E7,8,1,0,0,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,8,0,52,$E8,8,1,0,0,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,8,0,60,$E9,8,1,0,0,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,9,24,68,$DA,8,1,0,0,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,9,24,76,$DB,8,1,0,0,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,9,24,84,$DC,8,1,0,0,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,9,24,92,$DD,8,1,0,0,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,9,16,68,$DE,8,1,0,0,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,9,16,76,$DF,8,1,0,0,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,9,16,84,$E0,8,1,0,0,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,9,16,92,$E1,8,1,0,0,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,9,8,68,$E2,8,1,0,0,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,9,8,76,$E3,8,1,0,0,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,9,8,84,$E4,8,1,0,0,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,9,8,92,$E5,8,1,0,0,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,9,0,68,$E6,8,1,0,0,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,9,0,76,$E7,8,1,0,0,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,9,0,84,$E8,8,1,0,0,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,9,0,92,$E9,8,1,0,0,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,10,24,100,$DA,8,1,0,0,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,10,24,108,$DB,8,1,0,0,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,10,24,116,$DC,8,1,0,0,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,10,24,124,$DD,8,1,0,0,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,10,16,100,$DE,8,1,0,0,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,10,16,108,$DF,8,1,0,0,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,10,16,116,$E0,8,1,0,0,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,10,16,124,$E1,8,1,0,0,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,10,8,100,$E2,8,1,0,0,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,10,8,108,$E3,8,1,0,0,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,10,8,116,$E4,8,1,0,0,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,10,8,124,$E5,8,1,0,0,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,10,0,100,$E6,8,1,0,0,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,10,0,108,$E7,8,1,0,0,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,10,0,116,$E8,8,1,0,0,map
+YUKA_A · Tall column,ROM · unused,Map_Plat_Unused_internal,$008927,1,10,0,124,$E9,8,1,0,0,map
+UKISHIMA · Small platform,ROM · unused,Map_Plat_Unused_internal,$00891C,0,1,-24,-12,$3C,1,0,0,0,map
+UKISHIMA · Small platform,ROM · unused,Map_Plat_Unused_internal,$00891C,0,1,-24,-4,$3D,1,0,0,0,map
+UKISHIMA · Small platform,ROM · unused,Map_Plat_Unused_internal,$00891C,0,1,-24,4,$3E,1,0,0,0,map
+UKISHIMA · Small platform,ROM · unused,Map_Plat_Unused_internal,$00891C,0,1,-24,12,$3F,1,0,0,0,map
+UKISHIMA · Small platform,ROM · unused,Map_Plat_Unused_internal,$00891C,0,1,-16,-12,$40,1,0,0,0,map
+UKISHIMA · Small platform,ROM · unused,Map_Plat_Unused_internal,$00891C,0,1,-16,-4,$41,1,0,0,0,map
+UKISHIMA · Small platform,ROM · unused,Map_Plat_Unused_internal,$00891C,0,1,-16,4,$42,1,0,0,0,map
+UKISHIMA · Small platform,ROM · unused,Map_Plat_Unused_internal,$00891C,0,1,-16,12,$43,1,0,0,0,map
+UKISHIMA · Small platform,ROM · unused,Map_Plat_Unused_internal,$00891C,0,1,-8,-12,$44,1,0,0,0,map
+UKISHIMA · Small platform,ROM · unused,Map_Plat_Unused_internal,$00891C,0,1,-8,-4,$45,1,0,0,0,map
+UKISHIMA · Small platform,ROM · unused,Map_Plat_Unused_internal,$00891C,0,1,-8,4,$46,1,0,0,0,map
+UKISHIMA · Small platform,ROM · unused,Map_Plat_Unused_internal,$00891C,0,1,-8,12,$47,1,0,0,0,map
+UKISHIMA · Small platform,ROM · unused,Map_Plat_Unused_internal,$00891C,0,2,0,-12,$48,1,0,0,0,map
+UKISHIMA · Small platform,ROM · unused,Map_Plat_Unused_internal,$00891C,0,2,0,-4,$49,1,0,0,0,map
+UKISHIMA · Small platform,ROM · unused,Map_Plat_Unused_internal,$00891C,0,2,0,4,$4A,1,0,0,0,map
+UKISHIMA · Small platform,ROM · unused,Map_Plat_Unused_internal,$00891C,0,2,0,12,$4B,1,0,0,0,map
+UKISHIMA · Small platform,ROM · unused,Map_Plat_Unused_internal,$00891C,0,2,8,-12,$4C,1,0,0,0,map
+UKISHIMA · Small platform,ROM · unused,Map_Plat_Unused_internal,$00891C,0,2,8,-4,$4D,1,0,0,0,map
+UKISHIMA · Small platform,ROM · unused,Map_Plat_Unused_internal,$00891C,0,2,8,4,$4E,1,0,0,0,map
+UKISHIMA · Small platform,ROM · unused,Map_Plat_Unused_internal,$00891C,0,2,8,12,$4F,1,0,0,0,map
+UKISHIMA · Small platform,ROM · unused,Map_Plat_Unused_internal,$00891C,0,2,16,-12,$50,1,0,0,0,map
+UKISHIMA · Small platform,ROM · unused,Map_Plat_Unused_internal,$00891C,0,2,16,-4,$51,1,0,0,0,map
+UKISHIMA · Small platform,ROM · unused,Map_Plat_Unused_internal,$00891C,0,2,16,4,$52,1,0,0,0,map
+UKISHIMA · Small platform,ROM · unused,Map_Plat_Unused_internal,$00891C,0,2,16,12,$53,1,0,0,0,map
+SWICH · Object $1D,ROM · unused,Map_Swi_internal,$0090D4,0,1,-16,-24,$54,2,0,0,0,map
+SWICH · Object $1D,ROM · unused,Map_Swi_internal,$0090D4,0,1,-16,-16,$55,2,0,0,0,map
+SWICH · Object $1D,ROM · unused,Map_Swi_internal,$0090D4,0,1,-16,-8,$56,2,0,0,0,map
+SWICH · Object $1D,ROM · unused,Map_Swi_internal,$0090D4,0,1,-16,0,$57,2,0,0,0,map
+SWICH · Object $1D,ROM · unused,Map_Swi_internal,$0090D4,0,1,-8,-24,$58,2,0,0,0,map
+SWICH · Object $1D,ROM · unused,Map_Swi_internal,$0090D4,0,1,-8,-16,$59,2,0,0,0,map
+SWICH · Object $1D,ROM · unused,Map_Swi_internal,$0090D4,0,1,-8,-8,$5A,2,0,0,0,map
+SWICH · Object $1D,ROM · unused,Map_Swi_internal,$0090D4,0,1,-8,0,$5B,2,0,0,0,map
+SWICH · Object $1D,ROM · unused,Map_Swi_internal,$0090D4,0,2,-16,8,$5C,2,0,0,0,map
+SWICH · Object $1D,ROM · unused,Map_Swi_internal,$0090D4,0,2,-16,16,$5D,2,0,0,0,map
+SWICH · Object $1D,ROM · unused,Map_Swi_internal,$0090D4,0,2,-8,8,$5E,2,0,0,0,map
+SWICH · Object $1D,ROM · unused,Map_Swi_internal,$0090D4,0,2,-8,16,$5F,2,0,0,0,map
+SWICH · Object $1D,ROM · unused,Map_Swi_internal,$0090D4,0,3,0,-24,$54,2,0,0,0,map
+SWICH · Object $1D,ROM · unused,Map_Swi_internal,$0090D4,0,3,0,-16,$55,2,0,0,0,map
+SWICH · Object $1D,ROM · unused,Map_Swi_internal,$0090D4,0,3,0,-8,$56,2,0,0,0,map
+SWICH · Object $1D,ROM · unused,Map_Swi_internal,$0090D4,0,3,0,0,$57,2,0,0,0,map
+SWICH · Object $1D,ROM · unused,Map_Swi_internal,$0090D4,0,3,8,-24,$58,2,0,0,0,map
+SWICH · Object $1D,ROM · unused,Map_Swi_internal,$0090D4,0,3,8,-16,$59,2,0,0,0,map
+SWICH · Object $1D,ROM · unused,Map_Swi_internal,$0090D4,0,3,8,-8,$5A,2,0,0,0,map
+SWICH · Object $1D,ROM · unused,Map_Swi_internal,$0090D4,0,3,8,0,$5B,2,0,0,0,map
+SWICH · Object $1D,ROM · unused,Map_Swi_internal,$0090D4,0,4,0,8,$5C,2,0,0,0,map
+SWICH · Object $1D,ROM · unused,Map_Swi_internal,$0090D4,0,4,0,16,$5D,2,0,0,0,map
+SWICH · Object $1D,ROM · unused,Map_Swi_internal,$0090D4,0,4,8,8,$5E,2,0,0,0,map
+SWICH · Object $1D,ROM · unused,Map_Swi_internal,$0090D4,0,4,8,16,$5F,2,0,0,0,map
+F1 · firesp6,Inferred · missing art,,,6,1,0,0,$2C,1,,,0,"sequential model, local origin"
+F1 · firesp6,Inferred · missing art,,,6,1,0,8,$2D,1,,,0,"sequential model, local origin"
+F1 · firesp6,Inferred · missing art,,,6,1,0,16,$2E,1,,,0,"sequential model, local origin"
+F1 · firesp6,Inferred · missing art,,,6,1,0,24,$2F,1,,,0,"sequential model, local origin"
+F1 · firesp6,Inferred · missing art,,,6,1,8,0,$30,1,,,0,"sequential model, local origin"
+F1 · firesp6,Inferred · missing art,,,6,1,8,8,$31,1,,,0,"sequential model, local origin"
+F1 · firesp6,Inferred · missing art,,,6,1,8,16,$32,1,,,0,"sequential model, local origin"
+F1 · firesp6,Inferred · missing art,,,6,1,8,24,$33,1,,,0,"sequential model, local origin"
+F2 · firesp7,Inferred · missing art,,,7,1,0,0,$34,1,,,0,"sequential model, local origin"
+F2 · firesp7,Inferred · missing art,,,7,1,0,8,$35,1,,,0,"sequential model, local origin"
+F2 · firesp7,Inferred · missing art,,,7,1,0,16,$36,1,,,0,"sequential model, local origin"
+F2 · firesp7,Inferred · missing art,,,7,1,0,24,$37,1,,,0,"sequential model, local origin"
+F2 · firesp7,Inferred · missing art,,,7,1,8,0,$38,1,,,0,"sequential model, local origin"
+F2 · firesp7,Inferred · missing art,,,7,1,8,8,$39,1,,,0,"sequential model, local origin"
+F2 · firesp7,Inferred · missing art,,,7,1,8,16,$3A,1,,,0,"sequential model, local origin"
+F2 · firesp7,Inferred · missing art,,,7,1,8,24,$3B,1,,,0,"sequential model, local origin"
+F3 · firesp8,Inferred · missing art,,,8,1,0,0,$3C,1,,,0,"sequential model, local origin"
+F3 · firesp8,Inferred · missing art,,,8,1,0,8,$3D,1,,,0,"sequential model, local origin"
+F3 · firesp8,Inferred · missing art,,,8,1,0,16,$3E,1,,,0,"sequential model, local origin"
+F3 · firesp8,Inferred · missing art,,,8,1,0,24,$3F,1,,,0,"sequential model, local origin"
+F3 · firesp8,Inferred · missing art,,,8,1,8,0,$40,1,,,0,"sequential model, local origin"
+F3 · firesp8,Inferred · missing art,,,8,1,8,8,$41,1,,,0,"sequential model, local origin"
+F3 · firesp8,Inferred · missing art,,,8,1,8,16,$42,1,,,0,"sequential model, local origin"
+F3 · firesp8,Inferred · missing art,,,8,1,8,24,$43,1,,,0,"sequential model, local origin"
+F4 · firesp9,Inferred · missing art,,,9,1,0,0,$44,1,,,0,"sequential model, local origin"
+F4 · firesp9,Inferred · missing art,,,9,1,0,8,$45,1,,,0,"sequential model, local origin"
+F4 · firesp9,Inferred · missing art,,,9,1,0,16,$46,1,,,0,"sequential model, local origin"
+F4 · firesp9,Inferred · missing art,,,9,1,0,24,$47,1,,,0,"sequential model, local origin"
+F4 · firesp9,Inferred · missing art,,,9,1,8,0,$48,1,,,0,"sequential model, local origin"
+F4 · firesp9,Inferred · missing art,,,9,1,8,8,$49,1,,,0,"sequential model, local origin"
+F4 · firesp9,Inferred · missing art,,,9,1,8,16,$4A,1,,,0,"sequential model, local origin"
+F4 · firesp9,Inferred · missing art,,,9,1,8,24,$4B,1,,,0,"sequential model, local origin"
+Flash · Button frame 2,ROM · zone dependent,Map_But_internal,$00C7CE,2,1,-16,-11,$50F,2,0,0,0,effective VRAM (SYZ)
+Flash · Button frame 2,ROM · zone dependent,Map_But_internal,$00C7CE,2,1,-16,-3,$510,2,0,0,0,effective VRAM (SYZ)
+Flash · Button frame 2,ROM · zone dependent,Map_But_internal,$00C7CE,2,1,-8,-11,$511,2,0,0,0,effective VRAM (SYZ)
+Flash · Button frame 2,ROM · zone dependent,Map_But_internal,$00C7CE,2,1,-8,-3,$512,2,0,0,0,effective VRAM (SYZ)
+Flash · Button frame 2,ROM · zone dependent,Map_But_internal,$00C7CE,2,2,8,-11,$50F,2,1,0,0,effective VRAM (SYZ)
+Flash · Button frame 2,ROM · zone dependent,Map_But_internal,$00C7CE,2,2,8,-3,$510,2,1,0,0,effective VRAM (SYZ)
+Flash · Button frame 2,ROM · zone dependent,Map_But_internal,$00C7CE,2,2,0,-11,$511,2,1,0,0,effective VRAM (SYZ)
+Flash · Button frame 2,ROM · zone dependent,Map_But_internal,$00C7CE,2,2,0,-3,$512,2,1,0,0,effective VRAM (SYZ)
+BREAKE · Left,Inferred · +9,Map_Ledge_internal,$008D5E,0,1,16,-56,$60,1,0,0,0,reference +9
+BREAKE · Left,Inferred · +9,Map_Ledge_internal,$008D5E,0,1,16,-48,$61,1,0,0,0,reference +9
+BREAKE · Left,Inferred · +9,Map_Ledge_internal,$008D5E,0,1,16,-40,$62,1,0,0,0,reference +9
+BREAKE · Left,Inferred · +9,Map_Ledge_internal,$008D5E,0,1,24,-56,$63,1,0,0,0,reference +9
+BREAKE · Left,Inferred · +9,Map_Ledge_internal,$008D5E,0,1,24,-48,$64,1,0,0,0,reference +9
+BREAKE · Left,Inferred · +9,Map_Ledge_internal,$008D5E,0,1,24,-40,$65,1,0,0,0,reference +9
+BREAKE · Left,Inferred · +9,Map_Ledge_internal,$008D5E,0,1,32,-56,$66,1,0,0,0,reference +9
+BREAKE · Left,Inferred · +9,Map_Ledge_internal,$008D5E,0,1,32,-48,$67,1,0,0,0,reference +9
+BREAKE · Left,Inferred · +9,Map_Ledge_internal,$008D5E,0,1,32,-40,$68,1,0,0,0,reference +9
+BREAKE · Left,Inferred · +9,Map_Ledge_internal,$008D5E,0,1,40,-56,$69,1,0,0,0,reference +9
+BREAKE · Left,Inferred · +9,Map_Ledge_internal,$008D5E,0,1,40,-48,$6A,1,0,0,0,reference +9
+BREAKE · Left,Inferred · +9,Map_Ledge_internal,$008D5E,0,1,40,-40,$6B,1,0,0,0,reference +9
+BREAKE · Left,Inferred · +9,Map_Ledge_internal,$008D5E,0,2,-16,-48,$6C,1,0,0,0,reference +9
+BREAKE · Left,Inferred · +9,Map_Ledge_internal,$008D5E,0,2,-16,-40,$6D,1,0,0,0,reference +9
+BREAKE · Left,Inferred · +9,Map_Ledge_internal,$008D5E,0,2,-8,-48,$6E,1,0,0,0,reference +9
+BREAKE · Left,Inferred · +9,Map_Ledge_internal,$008D5E,0,2,-8,-40,$6F,1,0,0,0,reference +9
+BREAKE · Left,Inferred · +9,Map_Ledge_internal,$008D5E,0,2,0,-48,$70,1,0,0,0,reference +9
+BREAKE · Left,Inferred · +9,Map_Ledge_internal,$008D5E,0,2,0,-40,$71,1,0,0,0,reference +9
+BREAKE · Left,Inferred · +9,Map_Ledge_internal,$008D5E,0,2,8,-48,$72,1,0,0,0,reference +9
+BREAKE · Left,Inferred · +9,Map_Ledge_internal,$008D5E,0,2,8,-40,$73,1,0,0,0,reference +9
+BREAKE · Left,Inferred · +9,Map_Ledge_internal,$008D5E,0,3,16,-32,$74,1,0,0,0,reference +9
+BREAKE · Left,Inferred · +9,Map_Ledge_internal,$008D5E,0,3,16,-24,$75,1,0,0,0,reference +9
+BREAKE · Left,Inferred · +9,Map_Ledge_internal,$008D5E,0,3,24,-32,$76,1,0,0,0,reference +9
+BREAKE · Left,Inferred · +9,Map_Ledge_internal,$008D5E,0,3,24,-24,$77,1,0,0,0,reference +9
+BREAKE · Left,Inferred · +9,Map_Ledge_internal,$008D5E,0,3,32,-32,$78,1,0,0,0,reference +9
+BREAKE · Left,Inferred · +9,Map_Ledge_internal,$008D5E,0,3,32,-24,$79,1,0,0,0,reference +9
+BREAKE · Left,Inferred · +9,Map_Ledge_internal,$008D5E,0,3,40,-32,$7A,1,0,0,0,reference +9
+BREAKE · Left,Inferred · +9,Map_Ledge_internal,$008D5E,0,3,40,-24,$7B,1,0,0,0,reference +9
+BREAKE · Left,Inferred · +9,Map_Ledge_internal,$008D5E,0,4,-16,-32,$7C,1,0,0,0,reference +9
+BREAKE · Left,Inferred · +9,Map_Ledge_internal,$008D5E,0,4,-16,-24,$7D,1,0,0,0,reference +9
+BREAKE · Left,Inferred · +9,Map_Ledge_internal,$008D5E,0,4,-8,-32,$7E,1,0,0,0,reference +9
+BREAKE · Left,Inferred · +9,Map_Ledge_internal,$008D5E,0,4,-8,-24,$7F,1,0,0,0,reference +9
+BREAKE · Left,Inferred · +9,Map_Ledge_internal,$008D5E,0,4,0,-32,$80,1,0,0,0,reference +9
+BREAKE · Left,Inferred · +9,Map_Ledge_internal,$008D5E,0,4,0,-24,$81,1,0,0,0,reference +9
+BREAKE · Left,Inferred · +9,Map_Ledge_internal,$008D5E,0,4,8,-32,$82,1,0,0,0,reference +9
+BREAKE · Left,Inferred · +9,Map_Ledge_internal,$008D5E,0,4,8,-24,$83,1,0,0,0,reference +9
+BREAKE · Left,Inferred · +9,Map_Ledge_internal,$008D5E,0,5,-32,-40,$84,1,0,0,0,reference +9
+BREAKE · Left,Inferred · +9,Map_Ledge_internal,$008D5E,0,5,-32,-32,$85,1,0,0,0,reference +9
+BREAKE · Left,Inferred · +9,Map_Ledge_internal,$008D5E,0,5,-32,-24,$86,1,0,0,0,reference +9
+BREAKE · Left,Inferred · +9,Map_Ledge_internal,$008D5E,0,5,-24,-40,$87,1,0,0,0,reference +9
+BREAKE · Left,Inferred · +9,Map_Ledge_internal,$008D5E,0,5,-24,-32,$88,1,0,0,0,reference +9
+BREAKE · Left,Inferred · +9,Map_Ledge_internal,$008D5E,0,5,-24,-24,$89,1,0,0,0,reference +9
+BREAKE · Left,Inferred · +9,Map_Ledge_internal,$008D5E,0,6,-48,-40,$8A,1,0,0,0,reference +9
+BREAKE · Left,Inferred · +9,Map_Ledge_internal,$008D5E,0,6,-48,-32,$8B,1,0,0,0,reference +9
+BREAKE · Left,Inferred · +9,Map_Ledge_internal,$008D5E,0,6,-48,-24,$8C,1,0,0,0,reference +9
+BREAKE · Left,Inferred · +9,Map_Ledge_internal,$008D5E,0,6,-40,-40,$8D,1,0,0,0,reference +9
+BREAKE · Left,Inferred · +9,Map_Ledge_internal,$008D5E,0,6,-40,-32,$8E,1,0,0,0,reference +9
+BREAKE · Left,Inferred · +9,Map_Ledge_internal,$008D5E,0,6,-40,-24,$8F,1,0,0,0,reference +9
+BREAKE · Left,Inferred · +9,Map_Ledge_internal,$008D5E,0,7,16,-16,$90,1,0,0,0,reference +9
+BREAKE · Left,Inferred · +9,Map_Ledge_internal,$008D5E,0,7,16,-8,$91,1,0,0,0,reference +9
+BREAKE · Left,Inferred · +9,Map_Ledge_internal,$008D5E,0,7,24,-16,$92,1,0,0,0,reference +9
+BREAKE · Left,Inferred · +9,Map_Ledge_internal,$008D5E,0,7,24,-8,$93,1,0,0,0,reference +9
+BREAKE · Left,Inferred · +9,Map_Ledge_internal,$008D5E,0,7,32,-16,$94,1,0,0,0,reference +9
+BREAKE · Left,Inferred · +9,Map_Ledge_internal,$008D5E,0,7,32,-8,$95,1,0,0,0,reference +9
+BREAKE · Left,Inferred · +9,Map_Ledge_internal,$008D5E,0,7,40,-16,$96,1,0,0,0,reference +9
+BREAKE · Left,Inferred · +9,Map_Ledge_internal,$008D5E,0,7,40,-8,$97,1,0,0,0,reference +9
+BREAKE · Left,Inferred · +9,Map_Ledge_internal,$008D5E,0,8,-16,-16,$98,1,0,0,0,reference +9
+BREAKE · Left,Inferred · +9,Map_Ledge_internal,$008D5E,0,8,-16,-8,$99,1,0,0,0,reference +9
+BREAKE · Left,Inferred · +9,Map_Ledge_internal,$008D5E,0,8,-8,-16,$9A,1,0,0,0,reference +9
+BREAKE · Left,Inferred · +9,Map_Ledge_internal,$008D5E,0,8,-8,-8,$9B,1,0,0,0,reference +9
+BREAKE · Left,Inferred · +9,Map_Ledge_internal,$008D5E,0,8,0,-16,$9C,1,0,0,0,reference +9
+BREAKE · Left,Inferred · +9,Map_Ledge_internal,$008D5E,0,8,0,-8,$9D,1,0,0,0,reference +9
+BREAKE · Left,Inferred · +9,Map_Ledge_internal,$008D5E,0,8,8,-16,$9E,1,0,0,0,reference +9
+BREAKE · Left,Inferred · +9,Map_Ledge_internal,$008D5E,0,8,8,-8,$9F,1,0,0,0,reference +9
+BREAKE · Left,Inferred · +9,Map_Ledge_internal,$008D5E,0,9,-32,-16,$A0,1,0,0,0,reference +9
+BREAKE · Left,Inferred · +9,Map_Ledge_internal,$008D5E,0,9,-32,-8,$A1,1,0,0,0,reference +9
+BREAKE · Left,Inferred · +9,Map_Ledge_internal,$008D5E,0,9,-24,-16,$A2,1,0,0,0,reference +9
+BREAKE · Left,Inferred · +9,Map_Ledge_internal,$008D5E,0,9,-24,-8,$A3,1,0,0,0,reference +9
+BREAKE · Left,Inferred · +9,Map_Ledge_internal,$008D5E,0,10,-48,-16,$A4,1,0,0,0,reference +9
+BREAKE · Left,Inferred · +9,Map_Ledge_internal,$008D5E,0,10,-48,-8,$A5,1,0,0,0,reference +9
+BREAKE · Left,Inferred · +9,Map_Ledge_internal,$008D5E,0,10,-40,-16,$A6,1,0,0,0,reference +9
+BREAKE · Left,Inferred · +9,Map_Ledge_internal,$008D5E,0,10,-40,-8,$A7,1,0,0,0,reference +9
+BREAKE · Left,Inferred · +9,Map_Ledge_internal,$008D5E,0,11,16,0,$A8,1,0,0,0,reference +9
+BREAKE · Left,Inferred · +9,Map_Ledge_internal,$008D5E,0,11,16,8,$A9,1,0,0,0,reference +9
+BREAKE · Left,Inferred · +9,Map_Ledge_internal,$008D5E,0,11,24,0,$AA,1,0,0,0,reference +9
+BREAKE · Left,Inferred · +9,Map_Ledge_internal,$008D5E,0,11,24,8,$AB,1,0,0,0,reference +9
+BREAKE · Left,Inferred · +9,Map_Ledge_internal,$008D5E,0,11,32,0,$AC,1,0,0,0,reference +9
+BREAKE · Left,Inferred · +9,Map_Ledge_internal,$008D5E,0,11,32,8,$AD,1,0,0,0,reference +9
+BREAKE · Left,Inferred · +9,Map_Ledge_internal,$008D5E,0,11,40,0,$AE,1,0,0,0,reference +9
+BREAKE · Left,Inferred · +9,Map_Ledge_internal,$008D5E,0,11,40,8,$AF,1,0,0,0,reference +9
+BREAKE · Left,Inferred · +9,Map_Ledge_internal,$008D5E,0,12,0,0,$B0,1,0,0,0,reference +9
+BREAKE · Left,Inferred · +9,Map_Ledge_internal,$008D5E,0,12,0,8,$B1,1,0,0,0,reference +9
+BREAKE · Left,Inferred · +9,Map_Ledge_internal,$008D5E,0,12,8,0,$B2,1,0,0,0,reference +9
+BREAKE · Left,Inferred · +9,Map_Ledge_internal,$008D5E,0,12,8,8,$B3,1,0,0,0,reference +9
+BREAKE · Left,Inferred · +9,Map_Ledge_internal,$008D5E,0,13,-32,0,$B4,2,0,0,0,reference +9
+BREAKE · Left,Inferred · +9,Map_Ledge_internal,$008D5E,0,13,-32,8,$B5,2,0,0,0,reference +9
+BREAKE · Left,Inferred · +9,Map_Ledge_internal,$008D5E,0,13,-24,0,$B6,2,0,0,0,reference +9
+BREAKE · Left,Inferred · +9,Map_Ledge_internal,$008D5E,0,13,-24,8,$B7,2,0,0,0,reference +9
+BREAKE · Left,Inferred · +9,Map_Ledge_internal,$008D5E,0,13,-16,0,$B8,2,0,0,0,reference +9
+BREAKE · Left,Inferred · +9,Map_Ledge_internal,$008D5E,0,13,-16,8,$B9,2,0,0,0,reference +9
+BREAKE · Left,Inferred · +9,Map_Ledge_internal,$008D5E,0,13,-8,0,$BA,2,0,0,0,reference +9
+BREAKE · Left,Inferred · +9,Map_Ledge_internal,$008D5E,0,13,-8,8,$BB,2,0,0,0,reference +9
+BREAKE · Left,Inferred · +9,Map_Ledge_internal,$008D5E,0,14,-48,0,$BC,1,0,0,0,reference +9
+BREAKE · Left,Inferred · +9,Map_Ledge_internal,$008D5E,0,14,-48,8,$BD,1,0,0,0,reference +9
+BREAKE · Left,Inferred · +9,Map_Ledge_internal,$008D5E,0,14,-40,0,$BE,1,0,0,0,reference +9
+BREAKE · Left,Inferred · +9,Map_Ledge_internal,$008D5E,0,14,-40,8,$BF,1,0,0,0,reference +9
+BREAKE · Left,Inferred · +9,Map_Ledge_internal,$008D5E,0,15,16,16,$B4,2,0,0,0,reference +9
+BREAKE · Left,Inferred · +9,Map_Ledge_internal,$008D5E,0,15,16,24,$B5,2,0,0,0,reference +9
+BREAKE · Left,Inferred · +9,Map_Ledge_internal,$008D5E,0,15,24,16,$B6,2,0,0,0,reference +9
+BREAKE · Left,Inferred · +9,Map_Ledge_internal,$008D5E,0,15,24,24,$B7,2,0,0,0,reference +9
+BREAKE · Left,Inferred · +9,Map_Ledge_internal,$008D5E,0,15,32,16,$B8,2,0,0,0,reference +9
+BREAKE · Left,Inferred · +9,Map_Ledge_internal,$008D5E,0,15,32,24,$B9,2,0,0,0,reference +9
+BREAKE · Left,Inferred · +9,Map_Ledge_internal,$008D5E,0,15,40,16,$BA,2,0,0,0,reference +9
+BREAKE · Left,Inferred · +9,Map_Ledge_internal,$008D5E,0,15,40,24,$BB,2,0,0,0,reference +9
+BREAKE · Left,Inferred · +9,Map_Ledge_internal,$008D5E,0,16,0,16,$C0,1,0,0,0,reference +9
+BREAKE · Left,Inferred · +9,Map_Ledge_internal,$008D5E,0,16,0,24,$C1,1,0,0,0,reference +9
+BREAKE · Left,Inferred · +9,Map_Ledge_internal,$008D5E,0,16,8,16,$C2,1,0,0,0,reference +9
+BREAKE · Left,Inferred · +9,Map_Ledge_internal,$008D5E,0,16,8,24,$C3,1,0,0,0,reference +9
+BREAKE · Right,Inferred · +9,Map_Ledge_internal,$008DAF,1,1,16,-56,$60,1,0,0,0,reference +9
+BREAKE · Right,Inferred · +9,Map_Ledge_internal,$008DAF,1,1,16,-48,$61,1,0,0,0,reference +9
+BREAKE · Right,Inferred · +9,Map_Ledge_internal,$008DAF,1,1,16,-40,$62,1,0,0,0,reference +9
+BREAKE · Right,Inferred · +9,Map_Ledge_internal,$008DAF,1,1,24,-56,$63,1,0,0,0,reference +9
+BREAKE · Right,Inferred · +9,Map_Ledge_internal,$008DAF,1,1,24,-48,$64,1,0,0,0,reference +9
+BREAKE · Right,Inferred · +9,Map_Ledge_internal,$008DAF,1,1,24,-40,$65,1,0,0,0,reference +9
+BREAKE · Right,Inferred · +9,Map_Ledge_internal,$008DAF,1,1,32,-56,$66,1,0,0,0,reference +9
+BREAKE · Right,Inferred · +9,Map_Ledge_internal,$008DAF,1,1,32,-48,$67,1,0,0,0,reference +9
+BREAKE · Right,Inferred · +9,Map_Ledge_internal,$008DAF,1,1,32,-40,$68,1,0,0,0,reference +9
+BREAKE · Right,Inferred · +9,Map_Ledge_internal,$008DAF,1,1,40,-56,$69,1,0,0,0,reference +9
+BREAKE · Right,Inferred · +9,Map_Ledge_internal,$008DAF,1,1,40,-48,$6A,1,0,0,0,reference +9
+BREAKE · Right,Inferred · +9,Map_Ledge_internal,$008DAF,1,1,40,-40,$6B,1,0,0,0,reference +9
+BREAKE · Right,Inferred · +9,Map_Ledge_internal,$008DAF,1,2,-16,-48,$6C,1,0,0,0,reference +9
+BREAKE · Right,Inferred · +9,Map_Ledge_internal,$008DAF,1,2,-16,-40,$6D,1,0,0,0,reference +9
+BREAKE · Right,Inferred · +9,Map_Ledge_internal,$008DAF,1,2,-8,-48,$6E,1,0,0,0,reference +9
+BREAKE · Right,Inferred · +9,Map_Ledge_internal,$008DAF,1,2,-8,-40,$6F,1,0,0,0,reference +9
+BREAKE · Right,Inferred · +9,Map_Ledge_internal,$008DAF,1,2,0,-48,$70,1,0,0,0,reference +9
+BREAKE · Right,Inferred · +9,Map_Ledge_internal,$008DAF,1,2,0,-40,$71,1,0,0,0,reference +9
+BREAKE · Right,Inferred · +9,Map_Ledge_internal,$008DAF,1,2,8,-48,$72,1,0,0,0,reference +9
+BREAKE · Right,Inferred · +9,Map_Ledge_internal,$008DAF,1,2,8,-40,$73,1,0,0,0,reference +9
+BREAKE · Right,Inferred · +9,Map_Ledge_internal,$008DAF,1,3,16,-32,$74,1,0,0,0,reference +9
+BREAKE · Right,Inferred · +9,Map_Ledge_internal,$008DAF,1,3,16,-24,$75,1,0,0,0,reference +9
+BREAKE · Right,Inferred · +9,Map_Ledge_internal,$008DAF,1,3,24,-32,$76,1,0,0,0,reference +9
+BREAKE · Right,Inferred · +9,Map_Ledge_internal,$008DAF,1,3,24,-24,$77,1,0,0,0,reference +9
+BREAKE · Right,Inferred · +9,Map_Ledge_internal,$008DAF,1,3,32,-32,$78,1,0,0,0,reference +9
+BREAKE · Right,Inferred · +9,Map_Ledge_internal,$008DAF,1,3,32,-24,$79,1,0,0,0,reference +9
+BREAKE · Right,Inferred · +9,Map_Ledge_internal,$008DAF,1,3,40,-32,$7A,1,0,0,0,reference +9
+BREAKE · Right,Inferred · +9,Map_Ledge_internal,$008DAF,1,3,40,-24,$7B,1,0,0,0,reference +9
+BREAKE · Right,Inferred · +9,Map_Ledge_internal,$008DAF,1,4,-16,-32,$7C,1,0,0,0,reference +9
+BREAKE · Right,Inferred · +9,Map_Ledge_internal,$008DAF,1,4,-16,-24,$7D,1,0,0,0,reference +9
+BREAKE · Right,Inferred · +9,Map_Ledge_internal,$008DAF,1,4,-8,-32,$7E,1,0,0,0,reference +9
+BREAKE · Right,Inferred · +9,Map_Ledge_internal,$008DAF,1,4,-8,-24,$7F,1,0,0,0,reference +9
+BREAKE · Right,Inferred · +9,Map_Ledge_internal,$008DAF,1,4,0,-32,$80,1,0,0,0,reference +9
+BREAKE · Right,Inferred · +9,Map_Ledge_internal,$008DAF,1,4,0,-24,$81,1,0,0,0,reference +9
+BREAKE · Right,Inferred · +9,Map_Ledge_internal,$008DAF,1,4,8,-32,$82,1,0,0,0,reference +9
+BREAKE · Right,Inferred · +9,Map_Ledge_internal,$008DAF,1,4,8,-24,$83,1,0,0,0,reference +9
+BREAKE · Right,Inferred · +9,Map_Ledge_internal,$008DAF,1,5,-32,-40,$84,1,0,0,0,reference +9
+BREAKE · Right,Inferred · +9,Map_Ledge_internal,$008DAF,1,5,-32,-32,$85,1,0,0,0,reference +9
+BREAKE · Right,Inferred · +9,Map_Ledge_internal,$008DAF,1,5,-32,-24,$86,1,0,0,0,reference +9
+BREAKE · Right,Inferred · +9,Map_Ledge_internal,$008DAF,1,5,-24,-40,$87,1,0,0,0,reference +9
+BREAKE · Right,Inferred · +9,Map_Ledge_internal,$008DAF,1,5,-24,-32,$88,1,0,0,0,reference +9
+BREAKE · Right,Inferred · +9,Map_Ledge_internal,$008DAF,1,5,-24,-24,$89,1,0,0,0,reference +9
+BREAKE · Right,Inferred · +9,Map_Ledge_internal,$008DAF,1,6,-48,-40,$C4,1,0,0,0,reference +9
+BREAKE · Right,Inferred · +9,Map_Ledge_internal,$008DAF,1,6,-48,-32,$C5,1,0,0,0,reference +9
+BREAKE · Right,Inferred · +9,Map_Ledge_internal,$008DAF,1,6,-48,-24,$C6,1,0,0,0,reference +9
+BREAKE · Right,Inferred · +9,Map_Ledge_internal,$008DAF,1,6,-40,-40,$C7,1,0,0,0,reference +9
+BREAKE · Right,Inferred · +9,Map_Ledge_internal,$008DAF,1,6,-40,-32,$C8,1,0,0,0,reference +9
+BREAKE · Right,Inferred · +9,Map_Ledge_internal,$008DAF,1,6,-40,-24,$C9,1,0,0,0,reference +9
+BREAKE · Right,Inferred · +9,Map_Ledge_internal,$008DAF,1,7,16,-16,$90,1,0,0,0,reference +9
+BREAKE · Right,Inferred · +9,Map_Ledge_internal,$008DAF,1,7,16,-8,$91,1,0,0,0,reference +9
+BREAKE · Right,Inferred · +9,Map_Ledge_internal,$008DAF,1,7,24,-16,$92,1,0,0,0,reference +9
+BREAKE · Right,Inferred · +9,Map_Ledge_internal,$008DAF,1,7,24,-8,$93,1,0,0,0,reference +9
+BREAKE · Right,Inferred · +9,Map_Ledge_internal,$008DAF,1,7,32,-16,$94,1,0,0,0,reference +9
+BREAKE · Right,Inferred · +9,Map_Ledge_internal,$008DAF,1,7,32,-8,$95,1,0,0,0,reference +9
+BREAKE · Right,Inferred · +9,Map_Ledge_internal,$008DAF,1,7,40,-16,$96,1,0,0,0,reference +9
+BREAKE · Right,Inferred · +9,Map_Ledge_internal,$008DAF,1,7,40,-8,$97,1,0,0,0,reference +9
+BREAKE · Right,Inferred · +9,Map_Ledge_internal,$008DAF,1,8,-16,-16,$98,1,0,0,0,reference +9
+BREAKE · Right,Inferred · +9,Map_Ledge_internal,$008DAF,1,8,-16,-8,$99,1,0,0,0,reference +9
+BREAKE · Right,Inferred · +9,Map_Ledge_internal,$008DAF,1,8,-8,-16,$9A,1,0,0,0,reference +9
+BREAKE · Right,Inferred · +9,Map_Ledge_internal,$008DAF,1,8,-8,-8,$9B,1,0,0,0,reference +9
+BREAKE · Right,Inferred · +9,Map_Ledge_internal,$008DAF,1,8,0,-16,$9C,1,0,0,0,reference +9
+BREAKE · Right,Inferred · +9,Map_Ledge_internal,$008DAF,1,8,0,-8,$9D,1,0,0,0,reference +9
+BREAKE · Right,Inferred · +9,Map_Ledge_internal,$008DAF,1,8,8,-16,$9E,1,0,0,0,reference +9
+BREAKE · Right,Inferred · +9,Map_Ledge_internal,$008DAF,1,8,8,-8,$9F,1,0,0,0,reference +9
+BREAKE · Right,Inferred · +9,Map_Ledge_internal,$008DAF,1,9,-32,-16,$A0,1,0,0,0,reference +9
+BREAKE · Right,Inferred · +9,Map_Ledge_internal,$008DAF,1,9,-32,-8,$A1,1,0,0,0,reference +9
+BREAKE · Right,Inferred · +9,Map_Ledge_internal,$008DAF,1,9,-24,-16,$A2,1,0,0,0,reference +9
+BREAKE · Right,Inferred · +9,Map_Ledge_internal,$008DAF,1,9,-24,-8,$A3,1,0,0,0,reference +9
+BREAKE · Right,Inferred · +9,Map_Ledge_internal,$008DAF,1,10,-48,-16,$CA,1,0,0,0,reference +9
+BREAKE · Right,Inferred · +9,Map_Ledge_internal,$008DAF,1,10,-48,-8,$CB,1,0,0,0,reference +9
+BREAKE · Right,Inferred · +9,Map_Ledge_internal,$008DAF,1,10,-40,-16,$CC,1,0,0,0,reference +9
+BREAKE · Right,Inferred · +9,Map_Ledge_internal,$008DAF,1,10,-40,-8,$CD,1,0,0,0,reference +9
+BREAKE · Right,Inferred · +9,Map_Ledge_internal,$008DAF,1,11,16,0,$A8,1,0,0,0,reference +9
+BREAKE · Right,Inferred · +9,Map_Ledge_internal,$008DAF,1,11,16,8,$A9,1,0,0,0,reference +9
+BREAKE · Right,Inferred · +9,Map_Ledge_internal,$008DAF,1,11,24,0,$AA,1,0,0,0,reference +9
+BREAKE · Right,Inferred · +9,Map_Ledge_internal,$008DAF,1,11,24,8,$AB,1,0,0,0,reference +9
+BREAKE · Right,Inferred · +9,Map_Ledge_internal,$008DAF,1,11,32,0,$AC,1,0,0,0,reference +9
+BREAKE · Right,Inferred · +9,Map_Ledge_internal,$008DAF,1,11,32,8,$AD,1,0,0,0,reference +9
+BREAKE · Right,Inferred · +9,Map_Ledge_internal,$008DAF,1,11,40,0,$AE,1,0,0,0,reference +9
+BREAKE · Right,Inferred · +9,Map_Ledge_internal,$008DAF,1,11,40,8,$AF,1,0,0,0,reference +9
+BREAKE · Right,Inferred · +9,Map_Ledge_internal,$008DAF,1,12,0,0,$B0,1,0,0,0,reference +9
+BREAKE · Right,Inferred · +9,Map_Ledge_internal,$008DAF,1,12,0,8,$B1,1,0,0,0,reference +9
+BREAKE · Right,Inferred · +9,Map_Ledge_internal,$008DAF,1,12,8,0,$B2,1,0,0,0,reference +9
+BREAKE · Right,Inferred · +9,Map_Ledge_internal,$008DAF,1,12,8,8,$B3,1,0,0,0,reference +9
+BREAKE · Right,Inferred · +9,Map_Ledge_internal,$008DAF,1,13,-32,0,$B4,2,0,0,0,reference +9
+BREAKE · Right,Inferred · +9,Map_Ledge_internal,$008DAF,1,13,-32,8,$B5,2,0,0,0,reference +9
+BREAKE · Right,Inferred · +9,Map_Ledge_internal,$008DAF,1,13,-24,0,$B6,2,0,0,0,reference +9
+BREAKE · Right,Inferred · +9,Map_Ledge_internal,$008DAF,1,13,-24,8,$B7,2,0,0,0,reference +9
+BREAKE · Right,Inferred · +9,Map_Ledge_internal,$008DAF,1,13,-16,0,$B8,2,0,0,0,reference +9
+BREAKE · Right,Inferred · +9,Map_Ledge_internal,$008DAF,1,13,-16,8,$B9,2,0,0,0,reference +9
+BREAKE · Right,Inferred · +9,Map_Ledge_internal,$008DAF,1,13,-8,0,$BA,2,0,0,0,reference +9
+BREAKE · Right,Inferred · +9,Map_Ledge_internal,$008DAF,1,13,-8,8,$BB,2,0,0,0,reference +9
+BREAKE · Right,Inferred · +9,Map_Ledge_internal,$008DAF,1,14,-48,0,$C0,2,0,0,0,reference +9
+BREAKE · Right,Inferred · +9,Map_Ledge_internal,$008DAF,1,14,-48,8,$C1,2,0,0,0,reference +9
+BREAKE · Right,Inferred · +9,Map_Ledge_internal,$008DAF,1,14,-40,0,$C2,2,0,0,0,reference +9
+BREAKE · Right,Inferred · +9,Map_Ledge_internal,$008DAF,1,14,-40,8,$C3,2,0,0,0,reference +9
+BREAKE · Right,Inferred · +9,Map_Ledge_internal,$008DAF,1,15,16,16,$B4,2,0,0,0,reference +9
+BREAKE · Right,Inferred · +9,Map_Ledge_internal,$008DAF,1,15,16,24,$B5,2,0,0,0,reference +9
+BREAKE · Right,Inferred · +9,Map_Ledge_internal,$008DAF,1,15,24,16,$B6,2,0,0,0,reference +9
+BREAKE · Right,Inferred · +9,Map_Ledge_internal,$008DAF,1,15,24,24,$B7,2,0,0,0,reference +9
+BREAKE · Right,Inferred · +9,Map_Ledge_internal,$008DAF,1,15,32,16,$B8,2,0,0,0,reference +9
+BREAKE · Right,Inferred · +9,Map_Ledge_internal,$008DAF,1,15,32,24,$B9,2,0,0,0,reference +9
+BREAKE · Right,Inferred · +9,Map_Ledge_internal,$008DAF,1,15,40,16,$BA,2,0,0,0,reference +9
+BREAKE · Right,Inferred · +9,Map_Ledge_internal,$008DAF,1,15,40,24,$BB,2,0,0,0,reference +9
+BREAKE · Right,Inferred · +9,Map_Ledge_internal,$008DAF,1,16,0,16,$C0,2,0,0,0,reference +9
+BREAKE · Right,Inferred · +9,Map_Ledge_internal,$008DAF,1,16,0,24,$C1,2,0,0,0,reference +9
+BREAKE · Right,Inferred · +9,Map_Ledge_internal,$008DAF,1,16,8,16,$C2,2,0,0,0,reference +9
+BREAKE · Right,Inferred · +9,Map_Ledge_internal,$008DAF,1,16,8,24,$C3,2,0,0,0,reference +9
+BREAKE · Left fragments,Inferred · +9,Map_Ledge_internal,$008E00,2,1,32,-56,$66,1,0,0,0,reference +9
+BREAKE · Left fragments,Inferred · +9,Map_Ledge_internal,$008E00,2,1,32,-48,$67,1,0,0,0,reference +9
+BREAKE · Left fragments,Inferred · +9,Map_Ledge_internal,$008E00,2,1,32,-40,$68,1,0,0,0,reference +9
+BREAKE · Left fragments,Inferred · +9,Map_Ledge_internal,$008E00,2,1,40,-56,$69,1,0,0,0,reference +9
+BREAKE · Left fragments,Inferred · +9,Map_Ledge_internal,$008E00,2,1,40,-48,$6A,1,0,0,0,reference +9
+BREAKE · Left fragments,Inferred · +9,Map_Ledge_internal,$008E00,2,1,40,-40,$6B,1,0,0,0,reference +9
+BREAKE · Left fragments,Inferred · +9,Map_Ledge_internal,$008E00,2,2,16,-56,$60,1,0,0,0,reference +9
+BREAKE · Left fragments,Inferred · +9,Map_Ledge_internal,$008E00,2,2,16,-48,$61,1,0,0,0,reference +9
+BREAKE · Left fragments,Inferred · +9,Map_Ledge_internal,$008E00,2,2,16,-40,$62,1,0,0,0,reference +9
+BREAKE · Left fragments,Inferred · +9,Map_Ledge_internal,$008E00,2,2,24,-56,$63,1,0,0,0,reference +9
+BREAKE · Left fragments,Inferred · +9,Map_Ledge_internal,$008E00,2,2,24,-48,$64,1,0,0,0,reference +9
+BREAKE · Left fragments,Inferred · +9,Map_Ledge_internal,$008E00,2,2,24,-40,$65,1,0,0,0,reference +9
+BREAKE · Left fragments,Inferred · +9,Map_Ledge_internal,$008E00,2,3,0,-48,$70,1,0,0,0,reference +9
+BREAKE · Left fragments,Inferred · +9,Map_Ledge_internal,$008E00,2,3,0,-40,$71,1,0,0,0,reference +9
+BREAKE · Left fragments,Inferred · +9,Map_Ledge_internal,$008E00,2,3,8,-48,$72,1,0,0,0,reference +9
+BREAKE · Left fragments,Inferred · +9,Map_Ledge_internal,$008E00,2,3,8,-40,$73,1,0,0,0,reference +9
+BREAKE · Left fragments,Inferred · +9,Map_Ledge_internal,$008E00,2,4,-16,-48,$6C,1,0,0,0,reference +9
+BREAKE · Left fragments,Inferred · +9,Map_Ledge_internal,$008E00,2,4,-16,-40,$6D,1,0,0,0,reference +9
+BREAKE · Left fragments,Inferred · +9,Map_Ledge_internal,$008E00,2,4,-8,-48,$6E,1,0,0,0,reference +9
+BREAKE · Left fragments,Inferred · +9,Map_Ledge_internal,$008E00,2,4,-8,-40,$6F,1,0,0,0,reference +9
+BREAKE · Left fragments,Inferred · +9,Map_Ledge_internal,$008E00,2,5,32,-32,$78,1,0,0,0,reference +9
+BREAKE · Left fragments,Inferred · +9,Map_Ledge_internal,$008E00,2,5,32,-24,$79,1,0,0,0,reference +9
+BREAKE · Left fragments,Inferred · +9,Map_Ledge_internal,$008E00,2,5,40,-32,$7A,1,0,0,0,reference +9
+BREAKE · Left fragments,Inferred · +9,Map_Ledge_internal,$008E00,2,5,40,-24,$7B,1,0,0,0,reference +9
+BREAKE · Left fragments,Inferred · +9,Map_Ledge_internal,$008E00,2,6,16,-32,$74,1,0,0,0,reference +9
+BREAKE · Left fragments,Inferred · +9,Map_Ledge_internal,$008E00,2,6,16,-24,$75,1,0,0,0,reference +9
+BREAKE · Left fragments,Inferred · +9,Map_Ledge_internal,$008E00,2,6,24,-32,$76,1,0,0,0,reference +9
+BREAKE · Left fragments,Inferred · +9,Map_Ledge_internal,$008E00,2,6,24,-24,$77,1,0,0,0,reference +9
+BREAKE · Left fragments,Inferred · +9,Map_Ledge_internal,$008E00,2,7,0,-32,$80,1,0,0,0,reference +9
+BREAKE · Left fragments,Inferred · +9,Map_Ledge_internal,$008E00,2,7,0,-24,$81,1,0,0,0,reference +9
+BREAKE · Left fragments,Inferred · +9,Map_Ledge_internal,$008E00,2,7,8,-32,$82,1,0,0,0,reference +9
+BREAKE · Left fragments,Inferred · +9,Map_Ledge_internal,$008E00,2,7,8,-24,$83,1,0,0,0,reference +9
+BREAKE · Left fragments,Inferred · +9,Map_Ledge_internal,$008E00,2,8,-16,-32,$7C,1,0,0,0,reference +9
+BREAKE · Left fragments,Inferred · +9,Map_Ledge_internal,$008E00,2,8,-16,-24,$7D,1,0,0,0,reference +9
+BREAKE · Left fragments,Inferred · +9,Map_Ledge_internal,$008E00,2,8,-8,-32,$7E,1,0,0,0,reference +9
+BREAKE · Left fragments,Inferred · +9,Map_Ledge_internal,$008E00,2,8,-8,-24,$7F,1,0,0,0,reference +9
+BREAKE · Left fragments,Inferred · +9,Map_Ledge_internal,$008E00,2,9,-32,-40,$84,1,0,0,0,reference +9
+BREAKE · Left fragments,Inferred · +9,Map_Ledge_internal,$008E00,2,9,-32,-32,$85,1,0,0,0,reference +9
+BREAKE · Left fragments,Inferred · +9,Map_Ledge_internal,$008E00,2,9,-32,-24,$86,1,0,0,0,reference +9
+BREAKE · Left fragments,Inferred · +9,Map_Ledge_internal,$008E00,2,9,-24,-40,$87,1,0,0,0,reference +9
+BREAKE · Left fragments,Inferred · +9,Map_Ledge_internal,$008E00,2,9,-24,-32,$88,1,0,0,0,reference +9
+BREAKE · Left fragments,Inferred · +9,Map_Ledge_internal,$008E00,2,9,-24,-24,$89,1,0,0,0,reference +9
+BREAKE · Left fragments,Inferred · +9,Map_Ledge_internal,$008E00,2,10,-48,-40,$8A,1,0,0,0,reference +9
+BREAKE · Left fragments,Inferred · +9,Map_Ledge_internal,$008E00,2,10,-48,-32,$8B,1,0,0,0,reference +9
+BREAKE · Left fragments,Inferred · +9,Map_Ledge_internal,$008E00,2,10,-48,-24,$8C,1,0,0,0,reference +9
+BREAKE · Left fragments,Inferred · +9,Map_Ledge_internal,$008E00,2,10,-40,-40,$8D,1,0,0,0,reference +9
+BREAKE · Left fragments,Inferred · +9,Map_Ledge_internal,$008E00,2,10,-40,-32,$8E,1,0,0,0,reference +9
+BREAKE · Left fragments,Inferred · +9,Map_Ledge_internal,$008E00,2,10,-40,-24,$8F,1,0,0,0,reference +9
+BREAKE · Left fragments,Inferred · +9,Map_Ledge_internal,$008E00,2,11,32,-16,$94,3,0,0,0,reference +9
+BREAKE · Left fragments,Inferred · +9,Map_Ledge_internal,$008E00,2,11,32,-8,$95,3,0,0,0,reference +9
+BREAKE · Left fragments,Inferred · +9,Map_Ledge_internal,$008E00,2,11,40,-16,$96,3,0,0,0,reference +9
+BREAKE · Left fragments,Inferred · +9,Map_Ledge_internal,$008E00,2,11,40,-8,$97,3,0,0,0,reference +9
+BREAKE · Left fragments,Inferred · +9,Map_Ledge_internal,$008E00,2,12,16,-16,$90,1,0,0,0,reference +9
+BREAKE · Left fragments,Inferred · +9,Map_Ledge_internal,$008E00,2,12,16,-8,$91,1,0,0,0,reference +9
+BREAKE · Left fragments,Inferred · +9,Map_Ledge_internal,$008E00,2,12,24,-16,$92,1,0,0,0,reference +9
+BREAKE · Left fragments,Inferred · +9,Map_Ledge_internal,$008E00,2,12,24,-8,$93,1,0,0,0,reference +9
+BREAKE · Left fragments,Inferred · +9,Map_Ledge_internal,$008E00,2,13,0,-16,$9C,1,0,0,0,reference +9
+BREAKE · Left fragments,Inferred · +9,Map_Ledge_internal,$008E00,2,13,0,-8,$9D,1,0,0,0,reference +9
+BREAKE · Left fragments,Inferred · +9,Map_Ledge_internal,$008E00,2,13,8,-16,$9E,1,0,0,0,reference +9
+BREAKE · Left fragments,Inferred · +9,Map_Ledge_internal,$008E00,2,13,8,-8,$9F,1,0,0,0,reference +9
+BREAKE · Left fragments,Inferred · +9,Map_Ledge_internal,$008E00,2,14,-16,-16,$98,1,0,0,0,reference +9
+BREAKE · Left fragments,Inferred · +9,Map_Ledge_internal,$008E00,2,14,-16,-8,$99,1,0,0,0,reference +9
+BREAKE · Left fragments,Inferred · +9,Map_Ledge_internal,$008E00,2,14,-8,-16,$9A,1,0,0,0,reference +9
+BREAKE · Left fragments,Inferred · +9,Map_Ledge_internal,$008E00,2,14,-8,-8,$9B,1,0,0,0,reference +9
+BREAKE · Left fragments,Inferred · +9,Map_Ledge_internal,$008E00,2,15,-32,-16,$A0,1,0,0,0,reference +9
+BREAKE · Left fragments,Inferred · +9,Map_Ledge_internal,$008E00,2,15,-32,-8,$A1,1,0,0,0,reference +9
+BREAKE · Left fragments,Inferred · +9,Map_Ledge_internal,$008E00,2,15,-24,-16,$A2,1,0,0,0,reference +9
+BREAKE · Left fragments,Inferred · +9,Map_Ledge_internal,$008E00,2,15,-24,-8,$A3,1,0,0,0,reference +9
+BREAKE · Left fragments,Inferred · +9,Map_Ledge_internal,$008E00,2,16,-48,-16,$A4,1,0,0,0,reference +9
+BREAKE · Left fragments,Inferred · +9,Map_Ledge_internal,$008E00,2,16,-48,-8,$A5,1,0,0,0,reference +9
+BREAKE · Left fragments,Inferred · +9,Map_Ledge_internal,$008E00,2,16,-40,-16,$A6,1,0,0,0,reference +9
+BREAKE · Left fragments,Inferred · +9,Map_Ledge_internal,$008E00,2,16,-40,-8,$A7,1,0,0,0,reference +9
+BREAKE · Left fragments,Inferred · +9,Map_Ledge_internal,$008E00,2,17,32,0,$94,3,0,0,0,reference +9
+BREAKE · Left fragments,Inferred · +9,Map_Ledge_internal,$008E00,2,17,32,8,$95,3,0,0,0,reference +9
+BREAKE · Left fragments,Inferred · +9,Map_Ledge_internal,$008E00,2,17,40,0,$96,3,0,0,0,reference +9
+BREAKE · Left fragments,Inferred · +9,Map_Ledge_internal,$008E00,2,17,40,8,$97,3,0,0,0,reference +9
+BREAKE · Left fragments,Inferred · +9,Map_Ledge_internal,$008E00,2,18,16,0,$94,3,0,0,0,reference +9
+BREAKE · Left fragments,Inferred · +9,Map_Ledge_internal,$008E00,2,18,16,8,$95,3,0,0,0,reference +9
+BREAKE · Left fragments,Inferred · +9,Map_Ledge_internal,$008E00,2,18,24,0,$96,3,0,0,0,reference +9
+BREAKE · Left fragments,Inferred · +9,Map_Ledge_internal,$008E00,2,18,24,8,$97,3,0,0,0,reference +9
+BREAKE · Left fragments,Inferred · +9,Map_Ledge_internal,$008E00,2,19,0,0,$B0,1,0,0,0,reference +9
+BREAKE · Left fragments,Inferred · +9,Map_Ledge_internal,$008E00,2,19,0,8,$B1,1,0,0,0,reference +9
+BREAKE · Left fragments,Inferred · +9,Map_Ledge_internal,$008E00,2,19,8,0,$B2,1,0,0,0,reference +9
+BREAKE · Left fragments,Inferred · +9,Map_Ledge_internal,$008E00,2,19,8,8,$B3,1,0,0,0,reference +9
+BREAKE · Left fragments,Inferred · +9,Map_Ledge_internal,$008E00,2,20,-16,0,$B4,4,0,0,0,reference +9
+BREAKE · Left fragments,Inferred · +9,Map_Ledge_internal,$008E00,2,20,-16,8,$B5,4,0,0,0,reference +9
+BREAKE · Left fragments,Inferred · +9,Map_Ledge_internal,$008E00,2,20,-8,0,$B6,4,0,0,0,reference +9
+BREAKE · Left fragments,Inferred · +9,Map_Ledge_internal,$008E00,2,20,-8,8,$B7,4,0,0,0,reference +9
+BREAKE · Left fragments,Inferred · +9,Map_Ledge_internal,$008E00,2,21,-32,0,$B4,4,0,0,0,reference +9
+BREAKE · Left fragments,Inferred · +9,Map_Ledge_internal,$008E00,2,21,-32,8,$B5,4,0,0,0,reference +9
+BREAKE · Left fragments,Inferred · +9,Map_Ledge_internal,$008E00,2,21,-24,0,$B6,4,0,0,0,reference +9
+BREAKE · Left fragments,Inferred · +9,Map_Ledge_internal,$008E00,2,21,-24,8,$B7,4,0,0,0,reference +9
+BREAKE · Left fragments,Inferred · +9,Map_Ledge_internal,$008E00,2,22,-48,0,$BC,1,0,0,0,reference +9
+BREAKE · Left fragments,Inferred · +9,Map_Ledge_internal,$008E00,2,22,-48,8,$BD,1,0,0,0,reference +9
+BREAKE · Left fragments,Inferred · +9,Map_Ledge_internal,$008E00,2,22,-40,0,$BE,1,0,0,0,reference +9
+BREAKE · Left fragments,Inferred · +9,Map_Ledge_internal,$008E00,2,22,-40,8,$BF,1,0,0,0,reference +9
+BREAKE · Left fragments,Inferred · +9,Map_Ledge_internal,$008E00,2,23,32,16,$B4,4,0,0,0,reference +9
+BREAKE · Left fragments,Inferred · +9,Map_Ledge_internal,$008E00,2,23,32,24,$B5,4,0,0,0,reference +9
+BREAKE · Left fragments,Inferred · +9,Map_Ledge_internal,$008E00,2,23,40,16,$B6,4,0,0,0,reference +9
+BREAKE · Left fragments,Inferred · +9,Map_Ledge_internal,$008E00,2,23,40,24,$B7,4,0,0,0,reference +9
+BREAKE · Left fragments,Inferred · +9,Map_Ledge_internal,$008E00,2,24,16,16,$B4,4,0,0,0,reference +9
+BREAKE · Left fragments,Inferred · +9,Map_Ledge_internal,$008E00,2,24,16,24,$B5,4,0,0,0,reference +9
+BREAKE · Left fragments,Inferred · +9,Map_Ledge_internal,$008E00,2,24,24,16,$B6,4,0,0,0,reference +9
+BREAKE · Left fragments,Inferred · +9,Map_Ledge_internal,$008E00,2,24,24,24,$B7,4,0,0,0,reference +9
+BREAKE · Left fragments,Inferred · +9,Map_Ledge_internal,$008E00,2,25,0,16,$C0,1,0,0,0,reference +9
+BREAKE · Left fragments,Inferred · +9,Map_Ledge_internal,$008E00,2,25,0,24,$C1,1,0,0,0,reference +9
+BREAKE · Left fragments,Inferred · +9,Map_Ledge_internal,$008E00,2,25,8,16,$C2,1,0,0,0,reference +9
+BREAKE · Left fragments,Inferred · +9,Map_Ledge_internal,$008E00,2,25,8,24,$C3,1,0,0,0,reference +9
+BREAKE · Right fragments,Inferred · +9,Map_Ledge_internal,$008E7E,3,1,32,-56,$66,1,0,0,0,reference +9
+BREAKE · Right fragments,Inferred · +9,Map_Ledge_internal,$008E7E,3,1,32,-48,$67,1,0,0,0,reference +9
+BREAKE · Right fragments,Inferred · +9,Map_Ledge_internal,$008E7E,3,1,32,-40,$68,1,0,0,0,reference +9
+BREAKE · Right fragments,Inferred · +9,Map_Ledge_internal,$008E7E,3,1,40,-56,$69,1,0,0,0,reference +9
+BREAKE · Right fragments,Inferred · +9,Map_Ledge_internal,$008E7E,3,1,40,-48,$6A,1,0,0,0,reference +9
+BREAKE · Right fragments,Inferred · +9,Map_Ledge_internal,$008E7E,3,1,40,-40,$6B,1,0,0,0,reference +9
+BREAKE · Right fragments,Inferred · +9,Map_Ledge_internal,$008E7E,3,2,16,-56,$60,1,0,0,0,reference +9
+BREAKE · Right fragments,Inferred · +9,Map_Ledge_internal,$008E7E,3,2,16,-48,$61,1,0,0,0,reference +9
+BREAKE · Right fragments,Inferred · +9,Map_Ledge_internal,$008E7E,3,2,16,-40,$62,1,0,0,0,reference +9
+BREAKE · Right fragments,Inferred · +9,Map_Ledge_internal,$008E7E,3,2,24,-56,$63,1,0,0,0,reference +9
+BREAKE · Right fragments,Inferred · +9,Map_Ledge_internal,$008E7E,3,2,24,-48,$64,1,0,0,0,reference +9
+BREAKE · Right fragments,Inferred · +9,Map_Ledge_internal,$008E7E,3,2,24,-40,$65,1,0,0,0,reference +9
+BREAKE · Right fragments,Inferred · +9,Map_Ledge_internal,$008E7E,3,3,0,-48,$70,1,0,0,0,reference +9
+BREAKE · Right fragments,Inferred · +9,Map_Ledge_internal,$008E7E,3,3,0,-40,$71,1,0,0,0,reference +9
+BREAKE · Right fragments,Inferred · +9,Map_Ledge_internal,$008E7E,3,3,8,-48,$72,1,0,0,0,reference +9
+BREAKE · Right fragments,Inferred · +9,Map_Ledge_internal,$008E7E,3,3,8,-40,$73,1,0,0,0,reference +9
+BREAKE · Right fragments,Inferred · +9,Map_Ledge_internal,$008E7E,3,4,-16,-48,$6C,1,0,0,0,reference +9
+BREAKE · Right fragments,Inferred · +9,Map_Ledge_internal,$008E7E,3,4,-16,-40,$6D,1,0,0,0,reference +9
+BREAKE · Right fragments,Inferred · +9,Map_Ledge_internal,$008E7E,3,4,-8,-48,$6E,1,0,0,0,reference +9
+BREAKE · Right fragments,Inferred · +9,Map_Ledge_internal,$008E7E,3,4,-8,-40,$6F,1,0,0,0,reference +9
+BREAKE · Right fragments,Inferred · +9,Map_Ledge_internal,$008E7E,3,5,32,-32,$78,1,0,0,0,reference +9
+BREAKE · Right fragments,Inferred · +9,Map_Ledge_internal,$008E7E,3,5,32,-24,$79,1,0,0,0,reference +9
+BREAKE · Right fragments,Inferred · +9,Map_Ledge_internal,$008E7E,3,5,40,-32,$7A,1,0,0,0,reference +9
+BREAKE · Right fragments,Inferred · +9,Map_Ledge_internal,$008E7E,3,5,40,-24,$7B,1,0,0,0,reference +9
+BREAKE · Right fragments,Inferred · +9,Map_Ledge_internal,$008E7E,3,6,16,-32,$74,1,0,0,0,reference +9
+BREAKE · Right fragments,Inferred · +9,Map_Ledge_internal,$008E7E,3,6,16,-24,$75,1,0,0,0,reference +9
+BREAKE · Right fragments,Inferred · +9,Map_Ledge_internal,$008E7E,3,6,24,-32,$76,1,0,0,0,reference +9
+BREAKE · Right fragments,Inferred · +9,Map_Ledge_internal,$008E7E,3,6,24,-24,$77,1,0,0,0,reference +9
+BREAKE · Right fragments,Inferred · +9,Map_Ledge_internal,$008E7E,3,7,0,-32,$80,1,0,0,0,reference +9
+BREAKE · Right fragments,Inferred · +9,Map_Ledge_internal,$008E7E,3,7,0,-24,$81,1,0,0,0,reference +9
+BREAKE · Right fragments,Inferred · +9,Map_Ledge_internal,$008E7E,3,7,8,-32,$82,1,0,0,0,reference +9
+BREAKE · Right fragments,Inferred · +9,Map_Ledge_internal,$008E7E,3,7,8,-24,$83,1,0,0,0,reference +9
+BREAKE · Right fragments,Inferred · +9,Map_Ledge_internal,$008E7E,3,8,-16,-32,$7C,1,0,0,0,reference +9
+BREAKE · Right fragments,Inferred · +9,Map_Ledge_internal,$008E7E,3,8,-16,-24,$7D,1,0,0,0,reference +9
+BREAKE · Right fragments,Inferred · +9,Map_Ledge_internal,$008E7E,3,8,-8,-32,$7E,1,0,0,0,reference +9
+BREAKE · Right fragments,Inferred · +9,Map_Ledge_internal,$008E7E,3,8,-8,-24,$7F,1,0,0,0,reference +9
+BREAKE · Right fragments,Inferred · +9,Map_Ledge_internal,$008E7E,3,9,-32,-40,$84,1,0,0,0,reference +9
+BREAKE · Right fragments,Inferred · +9,Map_Ledge_internal,$008E7E,3,9,-32,-32,$85,1,0,0,0,reference +9
+BREAKE · Right fragments,Inferred · +9,Map_Ledge_internal,$008E7E,3,9,-32,-24,$86,1,0,0,0,reference +9
+BREAKE · Right fragments,Inferred · +9,Map_Ledge_internal,$008E7E,3,9,-24,-40,$87,1,0,0,0,reference +9
+BREAKE · Right fragments,Inferred · +9,Map_Ledge_internal,$008E7E,3,9,-24,-32,$88,1,0,0,0,reference +9
+BREAKE · Right fragments,Inferred · +9,Map_Ledge_internal,$008E7E,3,9,-24,-24,$89,1,0,0,0,reference +9
+BREAKE · Right fragments,Inferred · +9,Map_Ledge_internal,$008E7E,3,10,-48,-40,$C4,1,0,0,0,reference +9
+BREAKE · Right fragments,Inferred · +9,Map_Ledge_internal,$008E7E,3,10,-48,-32,$C5,1,0,0,0,reference +9
+BREAKE · Right fragments,Inferred · +9,Map_Ledge_internal,$008E7E,3,10,-48,-24,$C6,1,0,0,0,reference +9
+BREAKE · Right fragments,Inferred · +9,Map_Ledge_internal,$008E7E,3,10,-40,-40,$C7,1,0,0,0,reference +9
+BREAKE · Right fragments,Inferred · +9,Map_Ledge_internal,$008E7E,3,10,-40,-32,$C8,1,0,0,0,reference +9
+BREAKE · Right fragments,Inferred · +9,Map_Ledge_internal,$008E7E,3,10,-40,-24,$C9,1,0,0,0,reference +9
+BREAKE · Right fragments,Inferred · +9,Map_Ledge_internal,$008E7E,3,11,32,-16,$94,3,0,0,0,reference +9
+BREAKE · Right fragments,Inferred · +9,Map_Ledge_internal,$008E7E,3,11,32,-8,$95,3,0,0,0,reference +9
+BREAKE · Right fragments,Inferred · +9,Map_Ledge_internal,$008E7E,3,11,40,-16,$96,3,0,0,0,reference +9
+BREAKE · Right fragments,Inferred · +9,Map_Ledge_internal,$008E7E,3,11,40,-8,$97,3,0,0,0,reference +9
+BREAKE · Right fragments,Inferred · +9,Map_Ledge_internal,$008E7E,3,12,16,-16,$90,1,0,0,0,reference +9
+BREAKE · Right fragments,Inferred · +9,Map_Ledge_internal,$008E7E,3,12,16,-8,$91,1,0,0,0,reference +9
+BREAKE · Right fragments,Inferred · +9,Map_Ledge_internal,$008E7E,3,12,24,-16,$92,1,0,0,0,reference +9
+BREAKE · Right fragments,Inferred · +9,Map_Ledge_internal,$008E7E,3,12,24,-8,$93,1,0,0,0,reference +9
+BREAKE · Right fragments,Inferred · +9,Map_Ledge_internal,$008E7E,3,13,0,-16,$9C,1,0,0,0,reference +9
+BREAKE · Right fragments,Inferred · +9,Map_Ledge_internal,$008E7E,3,13,0,-8,$9D,1,0,0,0,reference +9
+BREAKE · Right fragments,Inferred · +9,Map_Ledge_internal,$008E7E,3,13,8,-16,$9E,1,0,0,0,reference +9
+BREAKE · Right fragments,Inferred · +9,Map_Ledge_internal,$008E7E,3,13,8,-8,$9F,1,0,0,0,reference +9
+BREAKE · Right fragments,Inferred · +9,Map_Ledge_internal,$008E7E,3,14,-16,-16,$98,1,0,0,0,reference +9
+BREAKE · Right fragments,Inferred · +9,Map_Ledge_internal,$008E7E,3,14,-16,-8,$99,1,0,0,0,reference +9
+BREAKE · Right fragments,Inferred · +9,Map_Ledge_internal,$008E7E,3,14,-8,-16,$9A,1,0,0,0,reference +9
+BREAKE · Right fragments,Inferred · +9,Map_Ledge_internal,$008E7E,3,14,-8,-8,$9B,1,0,0,0,reference +9
+BREAKE · Right fragments,Inferred · +9,Map_Ledge_internal,$008E7E,3,15,-32,-16,$A0,1,0,0,0,reference +9
+BREAKE · Right fragments,Inferred · +9,Map_Ledge_internal,$008E7E,3,15,-32,-8,$A1,1,0,0,0,reference +9
+BREAKE · Right fragments,Inferred · +9,Map_Ledge_internal,$008E7E,3,15,-24,-16,$A2,1,0,0,0,reference +9
+BREAKE · Right fragments,Inferred · +9,Map_Ledge_internal,$008E7E,3,15,-24,-8,$A3,1,0,0,0,reference +9
+BREAKE · Right fragments,Inferred · +9,Map_Ledge_internal,$008E7E,3,16,-48,-16,$CA,1,0,0,0,reference +9
+BREAKE · Right fragments,Inferred · +9,Map_Ledge_internal,$008E7E,3,16,-48,-8,$CB,1,0,0,0,reference +9
+BREAKE · Right fragments,Inferred · +9,Map_Ledge_internal,$008E7E,3,16,-40,-16,$CC,1,0,0,0,reference +9
+BREAKE · Right fragments,Inferred · +9,Map_Ledge_internal,$008E7E,3,16,-40,-8,$CD,1,0,0,0,reference +9
+BREAKE · Right fragments,Inferred · +9,Map_Ledge_internal,$008E7E,3,17,32,0,$94,3,0,0,0,reference +9
+BREAKE · Right fragments,Inferred · +9,Map_Ledge_internal,$008E7E,3,17,32,8,$95,3,0,0,0,reference +9
+BREAKE · Right fragments,Inferred · +9,Map_Ledge_internal,$008E7E,3,17,40,0,$96,3,0,0,0,reference +9
+BREAKE · Right fragments,Inferred · +9,Map_Ledge_internal,$008E7E,3,17,40,8,$97,3,0,0,0,reference +9
+BREAKE · Right fragments,Inferred · +9,Map_Ledge_internal,$008E7E,3,18,16,0,$94,3,0,0,0,reference +9
+BREAKE · Right fragments,Inferred · +9,Map_Ledge_internal,$008E7E,3,18,16,8,$95,3,0,0,0,reference +9
+BREAKE · Right fragments,Inferred · +9,Map_Ledge_internal,$008E7E,3,18,24,0,$96,3,0,0,0,reference +9
+BREAKE · Right fragments,Inferred · +9,Map_Ledge_internal,$008E7E,3,18,24,8,$97,3,0,0,0,reference +9
+BREAKE · Right fragments,Inferred · +9,Map_Ledge_internal,$008E7E,3,19,0,0,$B0,1,0,0,0,reference +9
+BREAKE · Right fragments,Inferred · +9,Map_Ledge_internal,$008E7E,3,19,0,8,$B1,1,0,0,0,reference +9
+BREAKE · Right fragments,Inferred · +9,Map_Ledge_internal,$008E7E,3,19,8,0,$B2,1,0,0,0,reference +9
+BREAKE · Right fragments,Inferred · +9,Map_Ledge_internal,$008E7E,3,19,8,8,$B3,1,0,0,0,reference +9
+BREAKE · Right fragments,Inferred · +9,Map_Ledge_internal,$008E7E,3,20,-16,0,$B4,4,0,0,0,reference +9
+BREAKE · Right fragments,Inferred · +9,Map_Ledge_internal,$008E7E,3,20,-16,8,$B5,4,0,0,0,reference +9
+BREAKE · Right fragments,Inferred · +9,Map_Ledge_internal,$008E7E,3,20,-8,0,$B6,4,0,0,0,reference +9
+BREAKE · Right fragments,Inferred · +9,Map_Ledge_internal,$008E7E,3,20,-8,8,$B7,4,0,0,0,reference +9
+BREAKE · Right fragments,Inferred · +9,Map_Ledge_internal,$008E7E,3,21,-32,0,$B4,4,0,0,0,reference +9
+BREAKE · Right fragments,Inferred · +9,Map_Ledge_internal,$008E7E,3,21,-32,8,$B5,4,0,0,0,reference +9
+BREAKE · Right fragments,Inferred · +9,Map_Ledge_internal,$008E7E,3,21,-24,0,$B6,4,0,0,0,reference +9
+BREAKE · Right fragments,Inferred · +9,Map_Ledge_internal,$008E7E,3,21,-24,8,$B7,4,0,0,0,reference +9
+BREAKE · Right fragments,Inferred · +9,Map_Ledge_internal,$008E7E,3,22,-48,0,$C0,2,0,0,0,reference +9
+BREAKE · Right fragments,Inferred · +9,Map_Ledge_internal,$008E7E,3,22,-48,8,$C1,2,0,0,0,reference +9
+BREAKE · Right fragments,Inferred · +9,Map_Ledge_internal,$008E7E,3,22,-40,0,$C2,2,0,0,0,reference +9
+BREAKE · Right fragments,Inferred · +9,Map_Ledge_internal,$008E7E,3,22,-40,8,$C3,2,0,0,0,reference +9
+BREAKE · Right fragments,Inferred · +9,Map_Ledge_internal,$008E7E,3,23,32,16,$B4,4,0,0,0,reference +9
+BREAKE · Right fragments,Inferred · +9,Map_Ledge_internal,$008E7E,3,23,32,24,$B5,4,0,0,0,reference +9
+BREAKE · Right fragments,Inferred · +9,Map_Ledge_internal,$008E7E,3,23,40,16,$B6,4,0,0,0,reference +9
+BREAKE · Right fragments,Inferred · +9,Map_Ledge_internal,$008E7E,3,23,40,24,$B7,4,0,0,0,reference +9
+BREAKE · Right fragments,Inferred · +9,Map_Ledge_internal,$008E7E,3,24,16,16,$B4,4,0,0,0,reference +9
+BREAKE · Right fragments,Inferred · +9,Map_Ledge_internal,$008E7E,3,24,16,24,$B5,4,0,0,0,reference +9
+BREAKE · Right fragments,Inferred · +9,Map_Ledge_internal,$008E7E,3,24,24,16,$B6,4,0,0,0,reference +9
+BREAKE · Right fragments,Inferred · +9,Map_Ledge_internal,$008E7E,3,24,24,24,$B7,4,0,0,0,reference +9
+BREAKE · Right fragments,Inferred · +9,Map_Ledge_internal,$008E7E,3,25,0,16,$C0,2,0,0,0,reference +9
+BREAKE · Right fragments,Inferred · +9,Map_Ledge_internal,$008E7E,3,25,0,24,$C1,2,0,0,0,reference +9
+BREAKE · Right fragments,Inferred · +9,Map_Ledge_internal,$008E7E,3,25,8,16,$C2,2,0,0,0,reference +9
+BREAKE · Right fragments,Inferred · +9,Map_Ledge_internal,$008E7E,3,25,8,24,$C3,2,0,0,0,reference +9
+GHZ · Small platform,Reference,Map_Plat_GHZ_internal,$00895E,0,1,-32,-12,$3B,1,0,0,0,map
+GHZ · Small platform,Reference,Map_Plat_GHZ_internal,$00895E,0,1,-32,-4,$3C,1,0,0,0,map
+GHZ · Small platform,Reference,Map_Plat_GHZ_internal,$00895E,0,1,-32,4,$3D,1,0,0,0,map
+GHZ · Small platform,Reference,Map_Plat_GHZ_internal,$00895E,0,1,-32,12,$3E,1,0,0,0,map
+GHZ · Small platform,Reference,Map_Plat_GHZ_internal,$00895E,0,1,-24,-12,$3F,3,0,0,0,map
+GHZ · Small platform,Reference,Map_Plat_GHZ_internal,$00895E,0,1,-24,-4,$40,3,0,0,0,map
+GHZ · Small platform,Reference,Map_Plat_GHZ_internal,$00895E,0,1,-24,4,$41,3,0,0,0,map
+GHZ · Small platform,Reference,Map_Plat_GHZ_internal,$00895E,0,1,-24,12,$42,3,0,0,0,map
+GHZ · Small platform,Reference,Map_Plat_GHZ_internal,$00895E,0,1,-16,-12,$43,3,0,0,0,map
+GHZ · Small platform,Reference,Map_Plat_GHZ_internal,$00895E,0,1,-16,-4,$44,3,0,0,0,map
+GHZ · Small platform,Reference,Map_Plat_GHZ_internal,$00895E,0,1,-16,4,$45,3,0,0,0,map
+GHZ · Small platform,Reference,Map_Plat_GHZ_internal,$00895E,0,1,-16,12,$46,3,0,0,0,map
+GHZ · Small platform,Reference,Map_Plat_GHZ_internal,$00895E,0,2,-8,-12,$3F,3,0,0,0,map
+GHZ · Small platform,Reference,Map_Plat_GHZ_internal,$00895E,0,2,-8,-4,$40,3,0,0,0,map
+GHZ · Small platform,Reference,Map_Plat_GHZ_internal,$00895E,0,2,-8,4,$41,3,0,0,0,map
+GHZ · Small platform,Reference,Map_Plat_GHZ_internal,$00895E,0,2,-8,12,$42,3,0,0,0,map
+GHZ · Small platform,Reference,Map_Plat_GHZ_internal,$00895E,0,2,0,-12,$43,3,0,0,0,map
+GHZ · Small platform,Reference,Map_Plat_GHZ_internal,$00895E,0,2,0,-4,$44,3,0,0,0,map
+GHZ · Small platform,Reference,Map_Plat_GHZ_internal,$00895E,0,2,0,4,$45,3,0,0,0,map
+GHZ · Small platform,Reference,Map_Plat_GHZ_internal,$00895E,0,2,0,12,$46,3,0,0,0,map
+GHZ · Small platform,Reference,Map_Plat_GHZ_internal,$00895E,0,3,8,-12,$3F,3,0,0,0,map
+GHZ · Small platform,Reference,Map_Plat_GHZ_internal,$00895E,0,3,8,-4,$40,3,0,0,0,map
+GHZ · Small platform,Reference,Map_Plat_GHZ_internal,$00895E,0,3,8,4,$41,3,0,0,0,map
+GHZ · Small platform,Reference,Map_Plat_GHZ_internal,$00895E,0,3,8,12,$42,3,0,0,0,map
+GHZ · Small platform,Reference,Map_Plat_GHZ_internal,$00895E,0,3,16,-12,$43,3,0,0,0,map
+GHZ · Small platform,Reference,Map_Plat_GHZ_internal,$00895E,0,3,16,-4,$44,3,0,0,0,map
+GHZ · Small platform,Reference,Map_Plat_GHZ_internal,$00895E,0,3,16,4,$45,3,0,0,0,map
+GHZ · Small platform,Reference,Map_Plat_GHZ_internal,$00895E,0,3,16,12,$46,3,0,0,0,map
+GHZ · Small platform,Reference,Map_Plat_GHZ_internal,$00895E,0,4,24,-12,$47,1,0,0,0,map
+GHZ · Small platform,Reference,Map_Plat_GHZ_internal,$00895E,0,4,24,-4,$48,1,0,0,0,map
+GHZ · Small platform,Reference,Map_Plat_GHZ_internal,$00895E,0,4,24,4,$49,1,0,0,0,map
+GHZ · Small platform,Reference,Map_Plat_GHZ_internal,$00895E,0,4,24,12,$4A,1,0,0,0,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,1,-32,-12,$C5,2,0,0,0,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,1,-32,-4,$C6,2,0,0,0,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,1,-32,4,$C7,2,0,0,1,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,1,-32,12,$C8,2,0,0,1,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,1,-24,-12,$C9,2,0,0,0,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,1,-24,-4,$CA,2,0,0,0,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,1,-24,4,$CB,2,0,0,1,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,1,-24,12,$CC,2,0,0,1,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,1,-16,-12,$CD,2,0,0,0,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,1,-16,-4,$CE,2,0,0,0,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,1,-16,4,$CF,2,0,0,1,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,1,-16,12,$D0,2,0,0,1,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,1,-8,-12,$D1,2,0,0,0,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,1,-8,-4,$D2,2,0,0,0,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,1,-8,4,$D3,2,0,0,1,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,1,-8,12,$D4,2,0,0,1,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,2,-32,4,$D5,8,0,0,1,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,2,-32,12,$D6,8,0,0,1,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,2,-32,20,$D7,8,0,0,0,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,2,-32,28,$D8,8,0,0,0,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,2,-24,4,$D9,8,0,0,1,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,2,-24,12,$DA,8,0,0,1,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,2,-24,20,$DB,8,0,0,0,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,2,-24,28,$DC,8,0,0,0,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,2,-16,4,$DD,8,0,0,1,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,2,-16,12,$DE,8,0,0,1,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,2,-16,20,$DF,8,0,0,0,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,2,-16,28,$E0,8,0,0,0,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,2,-8,4,$E1,8,0,0,1,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,2,-8,12,$E2,8,0,0,1,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,2,-8,20,$E3,8,0,0,0,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,2,-8,28,$E4,8,0,0,0,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,3,-32,36,$D5,8,0,0,0,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,3,-32,44,$D6,8,0,0,0,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,3,-32,52,$D7,8,0,0,0,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,3,-32,60,$D8,8,0,0,0,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,3,-24,36,$D9,8,0,0,0,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,3,-24,44,$DA,8,0,0,0,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,3,-24,52,$DB,8,0,0,0,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,3,-24,60,$DC,8,0,0,0,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,3,-16,36,$DD,8,0,0,0,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,3,-16,44,$DE,8,0,0,0,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,3,-16,52,$DF,8,0,0,0,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,3,-16,60,$E0,8,0,0,0,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,3,-8,36,$E1,8,0,0,0,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,3,-8,44,$E2,8,0,0,0,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,3,-8,52,$E3,8,0,0,0,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,3,-8,60,$E4,8,0,0,0,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,4,-32,68,$D5,8,0,0,0,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,4,-32,76,$D6,8,0,0,0,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,4,-32,84,$D7,8,0,0,0,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,4,-32,92,$D8,8,0,0,0,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,4,-24,68,$D9,8,0,0,0,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,4,-24,76,$DA,8,0,0,0,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,4,-24,84,$DB,8,0,0,0,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,4,-24,92,$DC,8,0,0,0,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,4,-16,68,$DD,8,0,0,0,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,4,-16,76,$DE,8,0,0,0,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,4,-16,84,$DF,8,0,0,0,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,4,-16,92,$E0,8,0,0,0,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,4,-8,68,$E1,8,0,0,0,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,4,-8,76,$E2,8,0,0,0,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,4,-8,84,$E3,8,0,0,0,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,4,-8,92,$E4,8,0,0,0,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,5,-32,100,$D5,8,0,0,0,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,5,-32,108,$D6,8,0,0,0,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,5,-32,116,$D7,8,0,0,0,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,5,-32,124,$D8,8,0,0,0,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,5,-24,100,$D9,8,0,0,0,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,5,-24,108,$DA,8,0,0,0,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,5,-24,116,$DB,8,0,0,0,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,5,-24,124,$DC,8,0,0,0,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,5,-16,100,$DD,8,0,0,0,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,5,-16,108,$DE,8,0,0,0,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,5,-16,116,$DF,8,0,0,0,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,5,-16,124,$E0,8,0,0,0,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,5,-8,100,$E1,8,0,0,0,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,5,-8,108,$E2,8,0,0,0,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,5,-8,116,$E3,8,0,0,0,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,5,-8,124,$E4,8,0,0,0,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,6,24,-12,$C5,2,1,0,0,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,6,24,-4,$C6,2,1,0,0,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,6,24,4,$C7,2,1,0,1,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,6,24,12,$C8,2,1,0,1,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,6,16,-12,$C9,2,1,0,0,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,6,16,-4,$CA,2,1,0,0,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,6,16,4,$CB,2,1,0,1,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,6,16,12,$CC,2,1,0,1,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,6,8,-12,$CD,2,1,0,0,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,6,8,-4,$CE,2,1,0,0,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,6,8,4,$CF,2,1,0,1,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,6,8,12,$D0,2,1,0,1,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,6,0,-12,$D1,2,1,0,0,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,6,0,-4,$D2,2,1,0,0,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,6,0,4,$D3,2,1,0,1,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,6,0,12,$D4,2,1,0,1,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,7,24,4,$D5,8,1,0,1,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,7,24,12,$D6,8,1,0,1,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,7,24,20,$D7,8,1,0,0,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,7,24,28,$D8,8,1,0,0,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,7,16,4,$D9,8,1,0,1,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,7,16,12,$DA,8,1,0,1,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,7,16,20,$DB,8,1,0,0,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,7,16,28,$DC,8,1,0,0,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,7,8,4,$DD,8,1,0,1,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,7,8,12,$DE,8,1,0,1,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,7,8,20,$DF,8,1,0,0,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,7,8,28,$E0,8,1,0,0,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,7,0,4,$E1,8,1,0,1,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,7,0,12,$E2,8,1,0,1,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,7,0,20,$E3,8,1,0,0,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,7,0,28,$E4,8,1,0,0,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,8,24,36,$D5,8,1,0,0,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,8,24,44,$D6,8,1,0,0,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,8,24,52,$D7,8,1,0,0,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,8,24,60,$D8,8,1,0,0,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,8,16,36,$D9,8,1,0,0,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,8,16,44,$DA,8,1,0,0,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,8,16,52,$DB,8,1,0,0,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,8,16,60,$DC,8,1,0,0,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,8,8,36,$DD,8,1,0,0,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,8,8,44,$DE,8,1,0,0,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,8,8,52,$DF,8,1,0,0,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,8,8,60,$E0,8,1,0,0,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,8,0,36,$E1,8,1,0,0,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,8,0,44,$E2,8,1,0,0,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,8,0,52,$E3,8,1,0,0,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,8,0,60,$E4,8,1,0,0,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,9,24,68,$D5,8,1,0,0,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,9,24,76,$D6,8,1,0,0,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,9,24,84,$D7,8,1,0,0,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,9,24,92,$D8,8,1,0,0,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,9,16,68,$D9,8,1,0,0,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,9,16,76,$DA,8,1,0,0,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,9,16,84,$DB,8,1,0,0,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,9,16,92,$DC,8,1,0,0,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,9,8,68,$DD,8,1,0,0,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,9,8,76,$DE,8,1,0,0,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,9,8,84,$DF,8,1,0,0,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,9,8,92,$E0,8,1,0,0,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,9,0,68,$E1,8,1,0,0,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,9,0,76,$E2,8,1,0,0,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,9,0,84,$E3,8,1,0,0,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,9,0,92,$E4,8,1,0,0,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,10,24,100,$D5,8,1,0,0,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,10,24,108,$D6,8,1,0,0,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,10,24,116,$D7,8,1,0,0,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,10,24,124,$D8,8,1,0,0,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,10,16,100,$D9,8,1,0,0,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,10,16,108,$DA,8,1,0,0,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,10,16,116,$DB,8,1,0,0,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,10,16,124,$DC,8,1,0,0,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,10,8,100,$DD,8,1,0,0,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,10,8,108,$DE,8,1,0,0,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,10,8,116,$DF,8,1,0,0,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,10,8,124,$E0,8,1,0,0,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,10,0,100,$E1,8,1,0,0,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,10,0,108,$E2,8,1,0,0,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,10,0,116,$E3,8,1,0,0,map
+GHZ · Tall column,Reference,Map_Plat_GHZ_internal,$008973,1,10,0,124,$E4,8,1,0,0,map
+Fire · vertical1,Reference,Map_Fire_internal,$00BC86,0,1,-8,-24,$00,1,0,0,0,map
+Fire · vertical1,Reference,Map_Fire_internal,$00BC86,0,1,-8,-16,$01,1,0,0,0,map
+Fire · vertical1,Reference,Map_Fire_internal,$00BC86,0,1,-8,-8,$02,1,0,0,0,map
+Fire · vertical1,Reference,Map_Fire_internal,$00BC86,0,1,-8,0,$03,1,0,0,0,map
+Fire · vertical1,Reference,Map_Fire_internal,$00BC86,0,1,0,-24,$04,1,0,0,0,map
+Fire · vertical1,Reference,Map_Fire_internal,$00BC86,0,1,0,-16,$05,1,0,0,0,map
+Fire · vertical1,Reference,Map_Fire_internal,$00BC86,0,1,0,-8,$06,1,0,0,0,map
+Fire · vertical1,Reference,Map_Fire_internal,$00BC86,0,1,0,0,$07,1,0,0,0,map
+Fire · vertical2,Reference,Map_Fire_internal,$00BC8C,1,1,-8,-24,$08,1,0,0,0,map
+Fire · vertical2,Reference,Map_Fire_internal,$00BC8C,1,1,-8,-16,$09,1,0,0,0,map
+Fire · vertical2,Reference,Map_Fire_internal,$00BC8C,1,1,-8,-8,$0A,1,0,0,0,map
+Fire · vertical2,Reference,Map_Fire_internal,$00BC8C,1,1,-8,0,$0B,1,0,0,0,map
+Fire · vertical2,Reference,Map_Fire_internal,$00BC8C,1,1,0,-24,$0C,1,0,0,0,map
+Fire · vertical2,Reference,Map_Fire_internal,$00BC8C,1,1,0,-16,$0D,1,0,0,0,map
+Fire · vertical2,Reference,Map_Fire_internal,$00BC8C,1,1,0,-8,$0E,1,0,0,0,map
+Fire · vertical2,Reference,Map_Fire_internal,$00BC8C,1,1,0,0,$0F,1,0,0,0,map
+Fire · vertcollide,Reference,Map_Fire_internal,$00BC92,2,1,-8,-16,$10,1,0,0,0,map
+Fire · vertcollide,Reference,Map_Fire_internal,$00BC92,2,1,-8,-8,$11,1,0,0,0,map
+Fire · vertcollide,Reference,Map_Fire_internal,$00BC92,2,1,-8,0,$12,1,0,0,0,map
+Fire · vertcollide,Reference,Map_Fire_internal,$00BC92,2,1,0,-16,$13,1,0,0,0,map
+Fire · vertcollide,Reference,Map_Fire_internal,$00BC92,2,1,0,-8,$14,1,0,0,0,map
+Fire · vertcollide,Reference,Map_Fire_internal,$00BC92,2,1,0,0,$15,1,0,0,0,map
+Fire · horizontal1,Reference,Map_Fire_internal,$00BC98,3,1,-24,-8,$16,1,0,0,0,map
+Fire · horizontal1,Reference,Map_Fire_internal,$00BC98,3,1,-24,0,$17,1,0,0,0,map
+Fire · horizontal1,Reference,Map_Fire_internal,$00BC98,3,1,-16,-8,$18,1,0,0,0,map
+Fire · horizontal1,Reference,Map_Fire_internal,$00BC98,3,1,-16,0,$19,1,0,0,0,map
+Fire · horizontal1,Reference,Map_Fire_internal,$00BC98,3,1,-8,-8,$1A,1,0,0,0,map
+Fire · horizontal1,Reference,Map_Fire_internal,$00BC98,3,1,-8,0,$1B,1,0,0,0,map
+Fire · horizontal1,Reference,Map_Fire_internal,$00BC98,3,1,0,-8,$1C,1,0,0,0,map
+Fire · horizontal1,Reference,Map_Fire_internal,$00BC98,3,1,0,0,$1D,1,0,0,0,map
+Fire · horizontal2,Reference,Map_Fire_internal,$00BC9E,4,1,-24,-8,$1E,1,0,0,0,map
+Fire · horizontal2,Reference,Map_Fire_internal,$00BC9E,4,1,-24,0,$1F,1,0,0,0,map
+Fire · horizontal2,Reference,Map_Fire_internal,$00BC9E,4,1,-16,-8,$20,1,0,0,0,map
+Fire · horizontal2,Reference,Map_Fire_internal,$00BC9E,4,1,-16,0,$21,1,0,0,0,map
+Fire · horizontal2,Reference,Map_Fire_internal,$00BC9E,4,1,-8,-8,$22,1,0,0,0,map
+Fire · horizontal2,Reference,Map_Fire_internal,$00BC9E,4,1,-8,0,$23,1,0,0,0,map
+Fire · horizontal2,Reference,Map_Fire_internal,$00BC9E,4,1,0,-8,$24,1,0,0,0,map
+Fire · horizontal2,Reference,Map_Fire_internal,$00BC9E,4,1,0,0,$25,1,0,0,0,map
+Fire · horicollide,Reference,Map_Fire_internal,$00BCA4,5,1,-16,-8,$26,1,0,0,0,map
+Fire · horicollide,Reference,Map_Fire_internal,$00BCA4,5,1,-16,0,$27,1,0,0,0,map
+Fire · horicollide,Reference,Map_Fire_internal,$00BCA4,5,1,-8,-8,$28,1,0,0,0,map
+Fire · horicollide,Reference,Map_Fire_internal,$00BCA4,5,1,-8,0,$29,1,0,0,0,map
+Fire · horicollide,Reference,Map_Fire_internal,$00BCA4,5,1,0,-8,$2A,1,0,0,0,map
+Fire · horicollide,Reference,Map_Fire_internal,$00BCA4,5,1,0,0,$2B,1,0,0,0,map
+Ledge · left,Reference,Map_Ledge_internal,$008D5E,0,1,16,-56,$57,1,0,0,0,map
+Ledge · left,Reference,Map_Ledge_internal,$008D5E,0,1,16,-48,$58,1,0,0,0,map
+Ledge · left,Reference,Map_Ledge_internal,$008D5E,0,1,16,-40,$59,1,0,0,0,map
+Ledge · left,Reference,Map_Ledge_internal,$008D5E,0,1,24,-56,$5A,1,0,0,0,map
+Ledge · left,Reference,Map_Ledge_internal,$008D5E,0,1,24,-48,$5B,1,0,0,0,map
+Ledge · left,Reference,Map_Ledge_internal,$008D5E,0,1,24,-40,$5C,1,0,0,0,map
+Ledge · left,Reference,Map_Ledge_internal,$008D5E,0,1,32,-56,$5D,1,0,0,0,map
+Ledge · left,Reference,Map_Ledge_internal,$008D5E,0,1,32,-48,$5E,1,0,0,0,map
+Ledge · left,Reference,Map_Ledge_internal,$008D5E,0,1,32,-40,$5F,1,0,0,0,map
+Ledge · left,Reference,Map_Ledge_internal,$008D5E,0,1,40,-56,$60,1,0,0,0,map
+Ledge · left,Reference,Map_Ledge_internal,$008D5E,0,1,40,-48,$61,1,0,0,0,map
+Ledge · left,Reference,Map_Ledge_internal,$008D5E,0,1,40,-40,$62,1,0,0,0,map
+Ledge · left,Reference,Map_Ledge_internal,$008D5E,0,2,-16,-48,$63,1,0,0,0,map
+Ledge · left,Reference,Map_Ledge_internal,$008D5E,0,2,-16,-40,$64,1,0,0,0,map
+Ledge · left,Reference,Map_Ledge_internal,$008D5E,0,2,-8,-48,$65,1,0,0,0,map
+Ledge · left,Reference,Map_Ledge_internal,$008D5E,0,2,-8,-40,$66,1,0,0,0,map
+Ledge · left,Reference,Map_Ledge_internal,$008D5E,0,2,0,-48,$67,1,0,0,0,map
+Ledge · left,Reference,Map_Ledge_internal,$008D5E,0,2,0,-40,$68,1,0,0,0,map
+Ledge · left,Reference,Map_Ledge_internal,$008D5E,0,2,8,-48,$69,1,0,0,0,map
+Ledge · left,Reference,Map_Ledge_internal,$008D5E,0,2,8,-40,$6A,1,0,0,0,map
+Ledge · left,Reference,Map_Ledge_internal,$008D5E,0,3,16,-32,$6B,1,0,0,0,map
+Ledge · left,Reference,Map_Ledge_internal,$008D5E,0,3,16,-24,$6C,1,0,0,0,map
+Ledge · left,Reference,Map_Ledge_internal,$008D5E,0,3,24,-32,$6D,1,0,0,0,map
+Ledge · left,Reference,Map_Ledge_internal,$008D5E,0,3,24,-24,$6E,1,0,0,0,map
+Ledge · left,Reference,Map_Ledge_internal,$008D5E,0,3,32,-32,$6F,1,0,0,0,map
+Ledge · left,Reference,Map_Ledge_internal,$008D5E,0,3,32,-24,$70,1,0,0,0,map
+Ledge · left,Reference,Map_Ledge_internal,$008D5E,0,3,40,-32,$71,1,0,0,0,map
+Ledge · left,Reference,Map_Ledge_internal,$008D5E,0,3,40,-24,$72,1,0,0,0,map
+Ledge · left,Reference,Map_Ledge_internal,$008D5E,0,4,-16,-32,$73,1,0,0,0,map
+Ledge · left,Reference,Map_Ledge_internal,$008D5E,0,4,-16,-24,$74,1,0,0,0,map
+Ledge · left,Reference,Map_Ledge_internal,$008D5E,0,4,-8,-32,$75,1,0,0,0,map
+Ledge · left,Reference,Map_Ledge_internal,$008D5E,0,4,-8,-24,$76,1,0,0,0,map
+Ledge · left,Reference,Map_Ledge_internal,$008D5E,0,4,0,-32,$77,1,0,0,0,map
+Ledge · left,Reference,Map_Ledge_internal,$008D5E,0,4,0,-24,$78,1,0,0,0,map
+Ledge · left,Reference,Map_Ledge_internal,$008D5E,0,4,8,-32,$79,1,0,0,0,map
+Ledge · left,Reference,Map_Ledge_internal,$008D5E,0,4,8,-24,$7A,1,0,0,0,map
+Ledge · left,Reference,Map_Ledge_internal,$008D5E,0,5,-32,-40,$7B,1,0,0,0,map
+Ledge · left,Reference,Map_Ledge_internal,$008D5E,0,5,-32,-32,$7C,1,0,0,0,map
+Ledge · left,Reference,Map_Ledge_internal,$008D5E,0,5,-32,-24,$7D,1,0,0,0,map
+Ledge · left,Reference,Map_Ledge_internal,$008D5E,0,5,-24,-40,$7E,1,0,0,0,map
+Ledge · left,Reference,Map_Ledge_internal,$008D5E,0,5,-24,-32,$7F,1,0,0,0,map
+Ledge · left,Reference,Map_Ledge_internal,$008D5E,0,5,-24,-24,$80,1,0,0,0,map
+Ledge · left,Reference,Map_Ledge_internal,$008D5E,0,6,-48,-40,$81,1,0,0,0,map
+Ledge · left,Reference,Map_Ledge_internal,$008D5E,0,6,-48,-32,$82,1,0,0,0,map
+Ledge · left,Reference,Map_Ledge_internal,$008D5E,0,6,-48,-24,$83,1,0,0,0,map
+Ledge · left,Reference,Map_Ledge_internal,$008D5E,0,6,-40,-40,$84,1,0,0,0,map
+Ledge · left,Reference,Map_Ledge_internal,$008D5E,0,6,-40,-32,$85,1,0,0,0,map
+Ledge · left,Reference,Map_Ledge_internal,$008D5E,0,6,-40,-24,$86,1,0,0,0,map
+Ledge · left,Reference,Map_Ledge_internal,$008D5E,0,7,16,-16,$87,1,0,0,0,map
+Ledge · left,Reference,Map_Ledge_internal,$008D5E,0,7,16,-8,$88,1,0,0,0,map
+Ledge · left,Reference,Map_Ledge_internal,$008D5E,0,7,24,-16,$89,1,0,0,0,map
+Ledge · left,Reference,Map_Ledge_internal,$008D5E,0,7,24,-8,$8A,1,0,0,0,map
+Ledge · left,Reference,Map_Ledge_internal,$008D5E,0,7,32,-16,$8B,1,0,0,0,map
+Ledge · left,Reference,Map_Ledge_internal,$008D5E,0,7,32,-8,$8C,1,0,0,0,map
+Ledge · left,Reference,Map_Ledge_internal,$008D5E,0,7,40,-16,$8D,1,0,0,0,map
+Ledge · left,Reference,Map_Ledge_internal,$008D5E,0,7,40,-8,$8E,1,0,0,0,map
+Ledge · left,Reference,Map_Ledge_internal,$008D5E,0,8,-16,-16,$8F,1,0,0,0,map
+Ledge · left,Reference,Map_Ledge_internal,$008D5E,0,8,-16,-8,$90,1,0,0,0,map
+Ledge · left,Reference,Map_Ledge_internal,$008D5E,0,8,-8,-16,$91,1,0,0,0,map
+Ledge · left,Reference,Map_Ledge_internal,$008D5E,0,8,-8,-8,$92,1,0,0,0,map
+Ledge · left,Reference,Map_Ledge_internal,$008D5E,0,8,0,-16,$93,1,0,0,0,map
+Ledge · left,Reference,Map_Ledge_internal,$008D5E,0,8,0,-8,$94,1,0,0,0,map
+Ledge · left,Reference,Map_Ledge_internal,$008D5E,0,8,8,-16,$95,1,0,0,0,map
+Ledge · left,Reference,Map_Ledge_internal,$008D5E,0,8,8,-8,$96,1,0,0,0,map
+Ledge · left,Reference,Map_Ledge_internal,$008D5E,0,9,-32,-16,$97,1,0,0,0,map
+Ledge · left,Reference,Map_Ledge_internal,$008D5E,0,9,-32,-8,$98,1,0,0,0,map
+Ledge · left,Reference,Map_Ledge_internal,$008D5E,0,9,-24,-16,$99,1,0,0,0,map
+Ledge · left,Reference,Map_Ledge_internal,$008D5E,0,9,-24,-8,$9A,1,0,0,0,map
+Ledge · left,Reference,Map_Ledge_internal,$008D5E,0,10,-48,-16,$9B,1,0,0,0,map
+Ledge · left,Reference,Map_Ledge_internal,$008D5E,0,10,-48,-8,$9C,1,0,0,0,map
+Ledge · left,Reference,Map_Ledge_internal,$008D5E,0,10,-40,-16,$9D,1,0,0,0,map
+Ledge · left,Reference,Map_Ledge_internal,$008D5E,0,10,-40,-8,$9E,1,0,0,0,map
+Ledge · left,Reference,Map_Ledge_internal,$008D5E,0,11,16,0,$9F,1,0,0,0,map
+Ledge · left,Reference,Map_Ledge_internal,$008D5E,0,11,16,8,$A0,1,0,0,0,map
+Ledge · left,Reference,Map_Ledge_internal,$008D5E,0,11,24,0,$A1,1,0,0,0,map
+Ledge · left,Reference,Map_Ledge_internal,$008D5E,0,11,24,8,$A2,1,0,0,0,map
+Ledge · left,Reference,Map_Ledge_internal,$008D5E,0,11,32,0,$A3,1,0,0,0,map
+Ledge · left,Reference,Map_Ledge_internal,$008D5E,0,11,32,8,$A4,1,0,0,0,map
+Ledge · left,Reference,Map_Ledge_internal,$008D5E,0,11,40,0,$A5,1,0,0,0,map
+Ledge · left,Reference,Map_Ledge_internal,$008D5E,0,11,40,8,$A6,1,0,0,0,map
+Ledge · left,Reference,Map_Ledge_internal,$008D5E,0,12,0,0,$A7,1,0,0,0,map
+Ledge · left,Reference,Map_Ledge_internal,$008D5E,0,12,0,8,$A8,1,0,0,0,map
+Ledge · left,Reference,Map_Ledge_internal,$008D5E,0,12,8,0,$A9,1,0,0,0,map
+Ledge · left,Reference,Map_Ledge_internal,$008D5E,0,12,8,8,$AA,1,0,0,0,map
+Ledge · left,Reference,Map_Ledge_internal,$008D5E,0,13,-32,0,$AB,2,0,0,0,map
+Ledge · left,Reference,Map_Ledge_internal,$008D5E,0,13,-32,8,$AC,2,0,0,0,map
+Ledge · left,Reference,Map_Ledge_internal,$008D5E,0,13,-24,0,$AD,2,0,0,0,map
+Ledge · left,Reference,Map_Ledge_internal,$008D5E,0,13,-24,8,$AE,2,0,0,0,map
+Ledge · left,Reference,Map_Ledge_internal,$008D5E,0,13,-16,0,$AF,2,0,0,0,map
+Ledge · left,Reference,Map_Ledge_internal,$008D5E,0,13,-16,8,$B0,2,0,0,0,map
+Ledge · left,Reference,Map_Ledge_internal,$008D5E,0,13,-8,0,$B1,2,0,0,0,map
+Ledge · left,Reference,Map_Ledge_internal,$008D5E,0,13,-8,8,$B2,2,0,0,0,map
+Ledge · left,Reference,Map_Ledge_internal,$008D5E,0,14,-48,0,$B3,1,0,0,0,map
+Ledge · left,Reference,Map_Ledge_internal,$008D5E,0,14,-48,8,$B4,1,0,0,0,map
+Ledge · left,Reference,Map_Ledge_internal,$008D5E,0,14,-40,0,$B5,1,0,0,0,map
+Ledge · left,Reference,Map_Ledge_internal,$008D5E,0,14,-40,8,$B6,1,0,0,0,map
+Ledge · left,Reference,Map_Ledge_internal,$008D5E,0,15,16,16,$AB,2,0,0,0,map
+Ledge · left,Reference,Map_Ledge_internal,$008D5E,0,15,16,24,$AC,2,0,0,0,map
+Ledge · left,Reference,Map_Ledge_internal,$008D5E,0,15,24,16,$AD,2,0,0,0,map
+Ledge · left,Reference,Map_Ledge_internal,$008D5E,0,15,24,24,$AE,2,0,0,0,map
+Ledge · left,Reference,Map_Ledge_internal,$008D5E,0,15,32,16,$AF,2,0,0,0,map
+Ledge · left,Reference,Map_Ledge_internal,$008D5E,0,15,32,24,$B0,2,0,0,0,map
+Ledge · left,Reference,Map_Ledge_internal,$008D5E,0,15,40,16,$B1,2,0,0,0,map
+Ledge · left,Reference,Map_Ledge_internal,$008D5E,0,15,40,24,$B2,2,0,0,0,map
+Ledge · left,Reference,Map_Ledge_internal,$008D5E,0,16,0,16,$B7,1,0,0,0,map
+Ledge · left,Reference,Map_Ledge_internal,$008D5E,0,16,0,24,$B8,1,0,0,0,map
+Ledge · left,Reference,Map_Ledge_internal,$008D5E,0,16,8,16,$B9,1,0,0,0,map
+Ledge · left,Reference,Map_Ledge_internal,$008D5E,0,16,8,24,$BA,1,0,0,0,map
+Ledge · right,Reference,Map_Ledge_internal,$008DAF,1,1,16,-56,$57,1,0,0,0,map
+Ledge · right,Reference,Map_Ledge_internal,$008DAF,1,1,16,-48,$58,1,0,0,0,map
+Ledge · right,Reference,Map_Ledge_internal,$008DAF,1,1,16,-40,$59,1,0,0,0,map
+Ledge · right,Reference,Map_Ledge_internal,$008DAF,1,1,24,-56,$5A,1,0,0,0,map
+Ledge · right,Reference,Map_Ledge_internal,$008DAF,1,1,24,-48,$5B,1,0,0,0,map
+Ledge · right,Reference,Map_Ledge_internal,$008DAF,1,1,24,-40,$5C,1,0,0,0,map
+Ledge · right,Reference,Map_Ledge_internal,$008DAF,1,1,32,-56,$5D,1,0,0,0,map
+Ledge · right,Reference,Map_Ledge_internal,$008DAF,1,1,32,-48,$5E,1,0,0,0,map
+Ledge · right,Reference,Map_Ledge_internal,$008DAF,1,1,32,-40,$5F,1,0,0,0,map
+Ledge · right,Reference,Map_Ledge_internal,$008DAF,1,1,40,-56,$60,1,0,0,0,map
+Ledge · right,Reference,Map_Ledge_internal,$008DAF,1,1,40,-48,$61,1,0,0,0,map
+Ledge · right,Reference,Map_Ledge_internal,$008DAF,1,1,40,-40,$62,1,0,0,0,map
+Ledge · right,Reference,Map_Ledge_internal,$008DAF,1,2,-16,-48,$63,1,0,0,0,map
+Ledge · right,Reference,Map_Ledge_internal,$008DAF,1,2,-16,-40,$64,1,0,0,0,map
+Ledge · right,Reference,Map_Ledge_internal,$008DAF,1,2,-8,-48,$65,1,0,0,0,map
+Ledge · right,Reference,Map_Ledge_internal,$008DAF,1,2,-8,-40,$66,1,0,0,0,map
+Ledge · right,Reference,Map_Ledge_internal,$008DAF,1,2,0,-48,$67,1,0,0,0,map
+Ledge · right,Reference,Map_Ledge_internal,$008DAF,1,2,0,-40,$68,1,0,0,0,map
+Ledge · right,Reference,Map_Ledge_internal,$008DAF,1,2,8,-48,$69,1,0,0,0,map
+Ledge · right,Reference,Map_Ledge_internal,$008DAF,1,2,8,-40,$6A,1,0,0,0,map
+Ledge · right,Reference,Map_Ledge_internal,$008DAF,1,3,16,-32,$6B,1,0,0,0,map
+Ledge · right,Reference,Map_Ledge_internal,$008DAF,1,3,16,-24,$6C,1,0,0,0,map
+Ledge · right,Reference,Map_Ledge_internal,$008DAF,1,3,24,-32,$6D,1,0,0,0,map
+Ledge · right,Reference,Map_Ledge_internal,$008DAF,1,3,24,-24,$6E,1,0,0,0,map
+Ledge · right,Reference,Map_Ledge_internal,$008DAF,1,3,32,-32,$6F,1,0,0,0,map
+Ledge · right,Reference,Map_Ledge_internal,$008DAF,1,3,32,-24,$70,1,0,0,0,map
+Ledge · right,Reference,Map_Ledge_internal,$008DAF,1,3,40,-32,$71,1,0,0,0,map
+Ledge · right,Reference,Map_Ledge_internal,$008DAF,1,3,40,-24,$72,1,0,0,0,map
+Ledge · right,Reference,Map_Ledge_internal,$008DAF,1,4,-16,-32,$73,1,0,0,0,map
+Ledge · right,Reference,Map_Ledge_internal,$008DAF,1,4,-16,-24,$74,1,0,0,0,map
+Ledge · right,Reference,Map_Ledge_internal,$008DAF,1,4,-8,-32,$75,1,0,0,0,map
+Ledge · right,Reference,Map_Ledge_internal,$008DAF,1,4,-8,-24,$76,1,0,0,0,map
+Ledge · right,Reference,Map_Ledge_internal,$008DAF,1,4,0,-32,$77,1,0,0,0,map
+Ledge · right,Reference,Map_Ledge_internal,$008DAF,1,4,0,-24,$78,1,0,0,0,map
+Ledge · right,Reference,Map_Ledge_internal,$008DAF,1,4,8,-32,$79,1,0,0,0,map
+Ledge · right,Reference,Map_Ledge_internal,$008DAF,1,4,8,-24,$7A,1,0,0,0,map
+Ledge · right,Reference,Map_Ledge_internal,$008DAF,1,5,-32,-40,$7B,1,0,0,0,map
+Ledge · right,Reference,Map_Ledge_internal,$008DAF,1,5,-32,-32,$7C,1,0,0,0,map
+Ledge · right,Reference,Map_Ledge_internal,$008DAF,1,5,-32,-24,$7D,1,0,0,0,map
+Ledge · right,Reference,Map_Ledge_internal,$008DAF,1,5,-24,-40,$7E,1,0,0,0,map
+Ledge · right,Reference,Map_Ledge_internal,$008DAF,1,5,-24,-32,$7F,1,0,0,0,map
+Ledge · right,Reference,Map_Ledge_internal,$008DAF,1,5,-24,-24,$80,1,0,0,0,map
+Ledge · right,Reference,Map_Ledge_internal,$008DAF,1,6,-48,-40,$BB,1,0,0,0,map
+Ledge · right,Reference,Map_Ledge_internal,$008DAF,1,6,-48,-32,$BC,1,0,0,0,map
+Ledge · right,Reference,Map_Ledge_internal,$008DAF,1,6,-48,-24,$BD,1,0,0,0,map
+Ledge · right,Reference,Map_Ledge_internal,$008DAF,1,6,-40,-40,$BE,1,0,0,0,map
+Ledge · right,Reference,Map_Ledge_internal,$008DAF,1,6,-40,-32,$BF,1,0,0,0,map
+Ledge · right,Reference,Map_Ledge_internal,$008DAF,1,6,-40,-24,$C0,1,0,0,0,map
+Ledge · right,Reference,Map_Ledge_internal,$008DAF,1,7,16,-16,$87,1,0,0,0,map
+Ledge · right,Reference,Map_Ledge_internal,$008DAF,1,7,16,-8,$88,1,0,0,0,map
+Ledge · right,Reference,Map_Ledge_internal,$008DAF,1,7,24,-16,$89,1,0,0,0,map
+Ledge · right,Reference,Map_Ledge_internal,$008DAF,1,7,24,-8,$8A,1,0,0,0,map
+Ledge · right,Reference,Map_Ledge_internal,$008DAF,1,7,32,-16,$8B,1,0,0,0,map
+Ledge · right,Reference,Map_Ledge_internal,$008DAF,1,7,32,-8,$8C,1,0,0,0,map
+Ledge · right,Reference,Map_Ledge_internal,$008DAF,1,7,40,-16,$8D,1,0,0,0,map
+Ledge · right,Reference,Map_Ledge_internal,$008DAF,1,7,40,-8,$8E,1,0,0,0,map
+Ledge · right,Reference,Map_Ledge_internal,$008DAF,1,8,-16,-16,$8F,1,0,0,0,map
+Ledge · right,Reference,Map_Ledge_internal,$008DAF,1,8,-16,-8,$90,1,0,0,0,map
+Ledge · right,Reference,Map_Ledge_internal,$008DAF,1,8,-8,-16,$91,1,0,0,0,map
+Ledge · right,Reference,Map_Ledge_internal,$008DAF,1,8,-8,-8,$92,1,0,0,0,map
+Ledge · right,Reference,Map_Ledge_internal,$008DAF,1,8,0,-16,$93,1,0,0,0,map
+Ledge · right,Reference,Map_Ledge_internal,$008DAF,1,8,0,-8,$94,1,0,0,0,map
+Ledge · right,Reference,Map_Ledge_internal,$008DAF,1,8,8,-16,$95,1,0,0,0,map
+Ledge · right,Reference,Map_Ledge_internal,$008DAF,1,8,8,-8,$96,1,0,0,0,map
+Ledge · right,Reference,Map_Ledge_internal,$008DAF,1,9,-32,-16,$97,1,0,0,0,map
+Ledge · right,Reference,Map_Ledge_internal,$008DAF,1,9,-32,-8,$98,1,0,0,0,map
+Ledge · right,Reference,Map_Ledge_internal,$008DAF,1,9,-24,-16,$99,1,0,0,0,map
+Ledge · right,Reference,Map_Ledge_internal,$008DAF,1,9,-24,-8,$9A,1,0,0,0,map
+Ledge · right,Reference,Map_Ledge_internal,$008DAF,1,10,-48,-16,$C1,1,0,0,0,map
+Ledge · right,Reference,Map_Ledge_internal,$008DAF,1,10,-48,-8,$C2,1,0,0,0,map
+Ledge · right,Reference,Map_Ledge_internal,$008DAF,1,10,-40,-16,$C3,1,0,0,0,map
+Ledge · right,Reference,Map_Ledge_internal,$008DAF,1,10,-40,-8,$C4,1,0,0,0,map
+Ledge · right,Reference,Map_Ledge_internal,$008DAF,1,11,16,0,$9F,1,0,0,0,map
+Ledge · right,Reference,Map_Ledge_internal,$008DAF,1,11,16,8,$A0,1,0,0,0,map
+Ledge · right,Reference,Map_Ledge_internal,$008DAF,1,11,24,0,$A1,1,0,0,0,map
+Ledge · right,Reference,Map_Ledge_internal,$008DAF,1,11,24,8,$A2,1,0,0,0,map
+Ledge · right,Reference,Map_Ledge_internal,$008DAF,1,11,32,0,$A3,1,0,0,0,map
+Ledge · right,Reference,Map_Ledge_internal,$008DAF,1,11,32,8,$A4,1,0,0,0,map
+Ledge · right,Reference,Map_Ledge_internal,$008DAF,1,11,40,0,$A5,1,0,0,0,map
+Ledge · right,Reference,Map_Ledge_internal,$008DAF,1,11,40,8,$A6,1,0,0,0,map
+Ledge · right,Reference,Map_Ledge_internal,$008DAF,1,12,0,0,$A7,1,0,0,0,map
+Ledge · right,Reference,Map_Ledge_internal,$008DAF,1,12,0,8,$A8,1,0,0,0,map
+Ledge · right,Reference,Map_Ledge_internal,$008DAF,1,12,8,0,$A9,1,0,0,0,map
+Ledge · right,Reference,Map_Ledge_internal,$008DAF,1,12,8,8,$AA,1,0,0,0,map
+Ledge · right,Reference,Map_Ledge_internal,$008DAF,1,13,-32,0,$AB,2,0,0,0,map
+Ledge · right,Reference,Map_Ledge_internal,$008DAF,1,13,-32,8,$AC,2,0,0,0,map
+Ledge · right,Reference,Map_Ledge_internal,$008DAF,1,13,-24,0,$AD,2,0,0,0,map
+Ledge · right,Reference,Map_Ledge_internal,$008DAF,1,13,-24,8,$AE,2,0,0,0,map
+Ledge · right,Reference,Map_Ledge_internal,$008DAF,1,13,-16,0,$AF,2,0,0,0,map
+Ledge · right,Reference,Map_Ledge_internal,$008DAF,1,13,-16,8,$B0,2,0,0,0,map
+Ledge · right,Reference,Map_Ledge_internal,$008DAF,1,13,-8,0,$B1,2,0,0,0,map
+Ledge · right,Reference,Map_Ledge_internal,$008DAF,1,13,-8,8,$B2,2,0,0,0,map
+Ledge · right,Reference,Map_Ledge_internal,$008DAF,1,14,-48,0,$B7,2,0,0,0,map
+Ledge · right,Reference,Map_Ledge_internal,$008DAF,1,14,-48,8,$B8,2,0,0,0,map
+Ledge · right,Reference,Map_Ledge_internal,$008DAF,1,14,-40,0,$B9,2,0,0,0,map
+Ledge · right,Reference,Map_Ledge_internal,$008DAF,1,14,-40,8,$BA,2,0,0,0,map
+Ledge · right,Reference,Map_Ledge_internal,$008DAF,1,15,16,16,$AB,2,0,0,0,map
+Ledge · right,Reference,Map_Ledge_internal,$008DAF,1,15,16,24,$AC,2,0,0,0,map
+Ledge · right,Reference,Map_Ledge_internal,$008DAF,1,15,24,16,$AD,2,0,0,0,map
+Ledge · right,Reference,Map_Ledge_internal,$008DAF,1,15,24,24,$AE,2,0,0,0,map
+Ledge · right,Reference,Map_Ledge_internal,$008DAF,1,15,32,16,$AF,2,0,0,0,map
+Ledge · right,Reference,Map_Ledge_internal,$008DAF,1,15,32,24,$B0,2,0,0,0,map
+Ledge · right,Reference,Map_Ledge_internal,$008DAF,1,15,40,16,$B1,2,0,0,0,map
+Ledge · right,Reference,Map_Ledge_internal,$008DAF,1,15,40,24,$B2,2,0,0,0,map
+Ledge · right,Reference,Map_Ledge_internal,$008DAF,1,16,0,16,$B7,2,0,0,0,map
+Ledge · right,Reference,Map_Ledge_internal,$008DAF,1,16,0,24,$B8,2,0,0,0,map
+Ledge · right,Reference,Map_Ledge_internal,$008DAF,1,16,8,16,$B9,2,0,0,0,map
+Ledge · right,Reference,Map_Ledge_internal,$008DAF,1,16,8,24,$BA,2,0,0,0,map
+Ledge · leftsmash,Reference,Map_Ledge_internal,$008E00,2,1,32,-56,$5D,1,0,0,0,map
+Ledge · leftsmash,Reference,Map_Ledge_internal,$008E00,2,1,32,-48,$5E,1,0,0,0,map
+Ledge · leftsmash,Reference,Map_Ledge_internal,$008E00,2,1,32,-40,$5F,1,0,0,0,map
+Ledge · leftsmash,Reference,Map_Ledge_internal,$008E00,2,1,40,-56,$60,1,0,0,0,map
+Ledge · leftsmash,Reference,Map_Ledge_internal,$008E00,2,1,40,-48,$61,1,0,0,0,map
+Ledge · leftsmash,Reference,Map_Ledge_internal,$008E00,2,1,40,-40,$62,1,0,0,0,map
+Ledge · leftsmash,Reference,Map_Ledge_internal,$008E00,2,2,16,-56,$57,1,0,0,0,map
+Ledge · leftsmash,Reference,Map_Ledge_internal,$008E00,2,2,16,-48,$58,1,0,0,0,map
+Ledge · leftsmash,Reference,Map_Ledge_internal,$008E00,2,2,16,-40,$59,1,0,0,0,map
+Ledge · leftsmash,Reference,Map_Ledge_internal,$008E00,2,2,24,-56,$5A,1,0,0,0,map
+Ledge · leftsmash,Reference,Map_Ledge_internal,$008E00,2,2,24,-48,$5B,1,0,0,0,map
+Ledge · leftsmash,Reference,Map_Ledge_internal,$008E00,2,2,24,-40,$5C,1,0,0,0,map
+Ledge · leftsmash,Reference,Map_Ledge_internal,$008E00,2,3,0,-48,$67,1,0,0,0,map
+Ledge · leftsmash,Reference,Map_Ledge_internal,$008E00,2,3,0,-40,$68,1,0,0,0,map
+Ledge · leftsmash,Reference,Map_Ledge_internal,$008E00,2,3,8,-48,$69,1,0,0,0,map
+Ledge · leftsmash,Reference,Map_Ledge_internal,$008E00,2,3,8,-40,$6A,1,0,0,0,map
+Ledge · leftsmash,Reference,Map_Ledge_internal,$008E00,2,4,-16,-48,$63,1,0,0,0,map
+Ledge · leftsmash,Reference,Map_Ledge_internal,$008E00,2,4,-16,-40,$64,1,0,0,0,map
+Ledge · leftsmash,Reference,Map_Ledge_internal,$008E00,2,4,-8,-48,$65,1,0,0,0,map
+Ledge · leftsmash,Reference,Map_Ledge_internal,$008E00,2,4,-8,-40,$66,1,0,0,0,map
+Ledge · leftsmash,Reference,Map_Ledge_internal,$008E00,2,5,32,-32,$6F,1,0,0,0,map
+Ledge · leftsmash,Reference,Map_Ledge_internal,$008E00,2,5,32,-24,$70,1,0,0,0,map
+Ledge · leftsmash,Reference,Map_Ledge_internal,$008E00,2,5,40,-32,$71,1,0,0,0,map
+Ledge · leftsmash,Reference,Map_Ledge_internal,$008E00,2,5,40,-24,$72,1,0,0,0,map
+Ledge · leftsmash,Reference,Map_Ledge_internal,$008E00,2,6,16,-32,$6B,1,0,0,0,map
+Ledge · leftsmash,Reference,Map_Ledge_internal,$008E00,2,6,16,-24,$6C,1,0,0,0,map
+Ledge · leftsmash,Reference,Map_Ledge_internal,$008E00,2,6,24,-32,$6D,1,0,0,0,map
+Ledge · leftsmash,Reference,Map_Ledge_internal,$008E00,2,6,24,-24,$6E,1,0,0,0,map
+Ledge · leftsmash,Reference,Map_Ledge_internal,$008E00,2,7,0,-32,$77,1,0,0,0,map
+Ledge · leftsmash,Reference,Map_Ledge_internal,$008E00,2,7,0,-24,$78,1,0,0,0,map
+Ledge · leftsmash,Reference,Map_Ledge_internal,$008E00,2,7,8,-32,$79,1,0,0,0,map
+Ledge · leftsmash,Reference,Map_Ledge_internal,$008E00,2,7,8,-24,$7A,1,0,0,0,map
+Ledge · leftsmash,Reference,Map_Ledge_internal,$008E00,2,8,-16,-32,$73,1,0,0,0,map
+Ledge · leftsmash,Reference,Map_Ledge_internal,$008E00,2,8,-16,-24,$74,1,0,0,0,map
+Ledge · leftsmash,Reference,Map_Ledge_internal,$008E00,2,8,-8,-32,$75,1,0,0,0,map
+Ledge · leftsmash,Reference,Map_Ledge_internal,$008E00,2,8,-8,-24,$76,1,0,0,0,map
+Ledge · leftsmash,Reference,Map_Ledge_internal,$008E00,2,9,-32,-40,$7B,1,0,0,0,map
+Ledge · leftsmash,Reference,Map_Ledge_internal,$008E00,2,9,-32,-32,$7C,1,0,0,0,map
+Ledge · leftsmash,Reference,Map_Ledge_internal,$008E00,2,9,-32,-24,$7D,1,0,0,0,map
+Ledge · leftsmash,Reference,Map_Ledge_internal,$008E00,2,9,-24,-40,$7E,1,0,0,0,map
+Ledge · leftsmash,Reference,Map_Ledge_internal,$008E00,2,9,-24,-32,$7F,1,0,0,0,map
+Ledge · leftsmash,Reference,Map_Ledge_internal,$008E00,2,9,-24,-24,$80,1,0,0,0,map
+Ledge · leftsmash,Reference,Map_Ledge_internal,$008E00,2,10,-48,-40,$81,1,0,0,0,map
+Ledge · leftsmash,Reference,Map_Ledge_internal,$008E00,2,10,-48,-32,$82,1,0,0,0,map
+Ledge · leftsmash,Reference,Map_Ledge_internal,$008E00,2,10,-48,-24,$83,1,0,0,0,map
+Ledge · leftsmash,Reference,Map_Ledge_internal,$008E00,2,10,-40,-40,$84,1,0,0,0,map
+Ledge · leftsmash,Reference,Map_Ledge_internal,$008E00,2,10,-40,-32,$85,1,0,0,0,map
+Ledge · leftsmash,Reference,Map_Ledge_internal,$008E00,2,10,-40,-24,$86,1,0,0,0,map
+Ledge · leftsmash,Reference,Map_Ledge_internal,$008E00,2,11,32,-16,$8B,3,0,0,0,map
+Ledge · leftsmash,Reference,Map_Ledge_internal,$008E00,2,11,32,-8,$8C,3,0,0,0,map
+Ledge · leftsmash,Reference,Map_Ledge_internal,$008E00,2,11,40,-16,$8D,3,0,0,0,map
+Ledge · leftsmash,Reference,Map_Ledge_internal,$008E00,2,11,40,-8,$8E,3,0,0,0,map
+Ledge · leftsmash,Reference,Map_Ledge_internal,$008E00,2,12,16,-16,$87,1,0,0,0,map
+Ledge · leftsmash,Reference,Map_Ledge_internal,$008E00,2,12,16,-8,$88,1,0,0,0,map
+Ledge · leftsmash,Reference,Map_Ledge_internal,$008E00,2,12,24,-16,$89,1,0,0,0,map
+Ledge · leftsmash,Reference,Map_Ledge_internal,$008E00,2,12,24,-8,$8A,1,0,0,0,map
+Ledge · leftsmash,Reference,Map_Ledge_internal,$008E00,2,13,0,-16,$93,1,0,0,0,map
+Ledge · leftsmash,Reference,Map_Ledge_internal,$008E00,2,13,0,-8,$94,1,0,0,0,map
+Ledge · leftsmash,Reference,Map_Ledge_internal,$008E00,2,13,8,-16,$95,1,0,0,0,map
+Ledge · leftsmash,Reference,Map_Ledge_internal,$008E00,2,13,8,-8,$96,1,0,0,0,map
+Ledge · leftsmash,Reference,Map_Ledge_internal,$008E00,2,14,-16,-16,$8F,1,0,0,0,map
+Ledge · leftsmash,Reference,Map_Ledge_internal,$008E00,2,14,-16,-8,$90,1,0,0,0,map
+Ledge · leftsmash,Reference,Map_Ledge_internal,$008E00,2,14,-8,-16,$91,1,0,0,0,map
+Ledge · leftsmash,Reference,Map_Ledge_internal,$008E00,2,14,-8,-8,$92,1,0,0,0,map
+Ledge · leftsmash,Reference,Map_Ledge_internal,$008E00,2,15,-32,-16,$97,1,0,0,0,map
+Ledge · leftsmash,Reference,Map_Ledge_internal,$008E00,2,15,-32,-8,$98,1,0,0,0,map
+Ledge · leftsmash,Reference,Map_Ledge_internal,$008E00,2,15,-24,-16,$99,1,0,0,0,map
+Ledge · leftsmash,Reference,Map_Ledge_internal,$008E00,2,15,-24,-8,$9A,1,0,0,0,map
+Ledge · leftsmash,Reference,Map_Ledge_internal,$008E00,2,16,-48,-16,$9B,1,0,0,0,map
+Ledge · leftsmash,Reference,Map_Ledge_internal,$008E00,2,16,-48,-8,$9C,1,0,0,0,map
+Ledge · leftsmash,Reference,Map_Ledge_internal,$008E00,2,16,-40,-16,$9D,1,0,0,0,map
+Ledge · leftsmash,Reference,Map_Ledge_internal,$008E00,2,16,-40,-8,$9E,1,0,0,0,map
+Ledge · leftsmash,Reference,Map_Ledge_internal,$008E00,2,17,32,0,$8B,3,0,0,0,map
+Ledge · leftsmash,Reference,Map_Ledge_internal,$008E00,2,17,32,8,$8C,3,0,0,0,map
+Ledge · leftsmash,Reference,Map_Ledge_internal,$008E00,2,17,40,0,$8D,3,0,0,0,map
+Ledge · leftsmash,Reference,Map_Ledge_internal,$008E00,2,17,40,8,$8E,3,0,0,0,map
+Ledge · leftsmash,Reference,Map_Ledge_internal,$008E00,2,18,16,0,$8B,3,0,0,0,map
+Ledge · leftsmash,Reference,Map_Ledge_internal,$008E00,2,18,16,8,$8C,3,0,0,0,map
+Ledge · leftsmash,Reference,Map_Ledge_internal,$008E00,2,18,24,0,$8D,3,0,0,0,map
+Ledge · leftsmash,Reference,Map_Ledge_internal,$008E00,2,18,24,8,$8E,3,0,0,0,map
+Ledge · leftsmash,Reference,Map_Ledge_internal,$008E00,2,19,0,0,$A7,1,0,0,0,map
+Ledge · leftsmash,Reference,Map_Ledge_internal,$008E00,2,19,0,8,$A8,1,0,0,0,map
+Ledge · leftsmash,Reference,Map_Ledge_internal,$008E00,2,19,8,0,$A9,1,0,0,0,map
+Ledge · leftsmash,Reference,Map_Ledge_internal,$008E00,2,19,8,8,$AA,1,0,0,0,map
+Ledge · leftsmash,Reference,Map_Ledge_internal,$008E00,2,20,-16,0,$AB,4,0,0,0,map
+Ledge · leftsmash,Reference,Map_Ledge_internal,$008E00,2,20,-16,8,$AC,4,0,0,0,map
+Ledge · leftsmash,Reference,Map_Ledge_internal,$008E00,2,20,-8,0,$AD,4,0,0,0,map
+Ledge · leftsmash,Reference,Map_Ledge_internal,$008E00,2,20,-8,8,$AE,4,0,0,0,map
+Ledge · leftsmash,Reference,Map_Ledge_internal,$008E00,2,21,-32,0,$AB,4,0,0,0,map
+Ledge · leftsmash,Reference,Map_Ledge_internal,$008E00,2,21,-32,8,$AC,4,0,0,0,map
+Ledge · leftsmash,Reference,Map_Ledge_internal,$008E00,2,21,-24,0,$AD,4,0,0,0,map
+Ledge · leftsmash,Reference,Map_Ledge_internal,$008E00,2,21,-24,8,$AE,4,0,0,0,map
+Ledge · leftsmash,Reference,Map_Ledge_internal,$008E00,2,22,-48,0,$B3,1,0,0,0,map
+Ledge · leftsmash,Reference,Map_Ledge_internal,$008E00,2,22,-48,8,$B4,1,0,0,0,map
+Ledge · leftsmash,Reference,Map_Ledge_internal,$008E00,2,22,-40,0,$B5,1,0,0,0,map
+Ledge · leftsmash,Reference,Map_Ledge_internal,$008E00,2,22,-40,8,$B6,1,0,0,0,map
+Ledge · leftsmash,Reference,Map_Ledge_internal,$008E00,2,23,32,16,$AB,4,0,0,0,map
+Ledge · leftsmash,Reference,Map_Ledge_internal,$008E00,2,23,32,24,$AC,4,0,0,0,map
+Ledge · leftsmash,Reference,Map_Ledge_internal,$008E00,2,23,40,16,$AD,4,0,0,0,map
+Ledge · leftsmash,Reference,Map_Ledge_internal,$008E00,2,23,40,24,$AE,4,0,0,0,map
+Ledge · leftsmash,Reference,Map_Ledge_internal,$008E00,2,24,16,16,$AB,4,0,0,0,map
+Ledge · leftsmash,Reference,Map_Ledge_internal,$008E00,2,24,16,24,$AC,4,0,0,0,map
+Ledge · leftsmash,Reference,Map_Ledge_internal,$008E00,2,24,24,16,$AD,4,0,0,0,map
+Ledge · leftsmash,Reference,Map_Ledge_internal,$008E00,2,24,24,24,$AE,4,0,0,0,map
+Ledge · leftsmash,Reference,Map_Ledge_internal,$008E00,2,25,0,16,$B7,1,0,0,0,map
+Ledge · leftsmash,Reference,Map_Ledge_internal,$008E00,2,25,0,24,$B8,1,0,0,0,map
+Ledge · leftsmash,Reference,Map_Ledge_internal,$008E00,2,25,8,16,$B9,1,0,0,0,map
+Ledge · leftsmash,Reference,Map_Ledge_internal,$008E00,2,25,8,24,$BA,1,0,0,0,map
+Ledge · rightsmash,Reference,Map_Ledge_internal,$008E7E,3,1,32,-56,$5D,1,0,0,0,map
+Ledge · rightsmash,Reference,Map_Ledge_internal,$008E7E,3,1,32,-48,$5E,1,0,0,0,map
+Ledge · rightsmash,Reference,Map_Ledge_internal,$008E7E,3,1,32,-40,$5F,1,0,0,0,map
+Ledge · rightsmash,Reference,Map_Ledge_internal,$008E7E,3,1,40,-56,$60,1,0,0,0,map
+Ledge · rightsmash,Reference,Map_Ledge_internal,$008E7E,3,1,40,-48,$61,1,0,0,0,map
+Ledge · rightsmash,Reference,Map_Ledge_internal,$008E7E,3,1,40,-40,$62,1,0,0,0,map
+Ledge · rightsmash,Reference,Map_Ledge_internal,$008E7E,3,2,16,-56,$57,1,0,0,0,map
+Ledge · rightsmash,Reference,Map_Ledge_internal,$008E7E,3,2,16,-48,$58,1,0,0,0,map
+Ledge · rightsmash,Reference,Map_Ledge_internal,$008E7E,3,2,16,-40,$59,1,0,0,0,map
+Ledge · rightsmash,Reference,Map_Ledge_internal,$008E7E,3,2,24,-56,$5A,1,0,0,0,map
+Ledge · rightsmash,Reference,Map_Ledge_internal,$008E7E,3,2,24,-48,$5B,1,0,0,0,map
+Ledge · rightsmash,Reference,Map_Ledge_internal,$008E7E,3,2,24,-40,$5C,1,0,0,0,map
+Ledge · rightsmash,Reference,Map_Ledge_internal,$008E7E,3,3,0,-48,$67,1,0,0,0,map
+Ledge · rightsmash,Reference,Map_Ledge_internal,$008E7E,3,3,0,-40,$68,1,0,0,0,map
+Ledge · rightsmash,Reference,Map_Ledge_internal,$008E7E,3,3,8,-48,$69,1,0,0,0,map
+Ledge · rightsmash,Reference,Map_Ledge_internal,$008E7E,3,3,8,-40,$6A,1,0,0,0,map
+Ledge · rightsmash,Reference,Map_Ledge_internal,$008E7E,3,4,-16,-48,$63,1,0,0,0,map
+Ledge · rightsmash,Reference,Map_Ledge_internal,$008E7E,3,4,-16,-40,$64,1,0,0,0,map
+Ledge · rightsmash,Reference,Map_Ledge_internal,$008E7E,3,4,-8,-48,$65,1,0,0,0,map
+Ledge · rightsmash,Reference,Map_Ledge_internal,$008E7E,3,4,-8,-40,$66,1,0,0,0,map
+Ledge · rightsmash,Reference,Map_Ledge_internal,$008E7E,3,5,32,-32,$6F,1,0,0,0,map
+Ledge · rightsmash,Reference,Map_Ledge_internal,$008E7E,3,5,32,-24,$70,1,0,0,0,map
+Ledge · rightsmash,Reference,Map_Ledge_internal,$008E7E,3,5,40,-32,$71,1,0,0,0,map
+Ledge · rightsmash,Reference,Map_Ledge_internal,$008E7E,3,5,40,-24,$72,1,0,0,0,map
+Ledge · rightsmash,Reference,Map_Ledge_internal,$008E7E,3,6,16,-32,$6B,1,0,0,0,map
+Ledge · rightsmash,Reference,Map_Ledge_internal,$008E7E,3,6,16,-24,$6C,1,0,0,0,map
+Ledge · rightsmash,Reference,Map_Ledge_internal,$008E7E,3,6,24,-32,$6D,1,0,0,0,map
+Ledge · rightsmash,Reference,Map_Ledge_internal,$008E7E,3,6,24,-24,$6E,1,0,0,0,map
+Ledge · rightsmash,Reference,Map_Ledge_internal,$008E7E,3,7,0,-32,$77,1,0,0,0,map
+Ledge · rightsmash,Reference,Map_Ledge_internal,$008E7E,3,7,0,-24,$78,1,0,0,0,map
+Ledge · rightsmash,Reference,Map_Ledge_internal,$008E7E,3,7,8,-32,$79,1,0,0,0,map
+Ledge · rightsmash,Reference,Map_Ledge_internal,$008E7E,3,7,8,-24,$7A,1,0,0,0,map
+Ledge · rightsmash,Reference,Map_Ledge_internal,$008E7E,3,8,-16,-32,$73,1,0,0,0,map
+Ledge · rightsmash,Reference,Map_Ledge_internal,$008E7E,3,8,-16,-24,$74,1,0,0,0,map
+Ledge · rightsmash,Reference,Map_Ledge_internal,$008E7E,3,8,-8,-32,$75,1,0,0,0,map
+Ledge · rightsmash,Reference,Map_Ledge_internal,$008E7E,3,8,-8,-24,$76,1,0,0,0,map
+Ledge · rightsmash,Reference,Map_Ledge_internal,$008E7E,3,9,-32,-40,$7B,1,0,0,0,map
+Ledge · rightsmash,Reference,Map_Ledge_internal,$008E7E,3,9,-32,-32,$7C,1,0,0,0,map
+Ledge · rightsmash,Reference,Map_Ledge_internal,$008E7E,3,9,-32,-24,$7D,1,0,0,0,map
+Ledge · rightsmash,Reference,Map_Ledge_internal,$008E7E,3,9,-24,-40,$7E,1,0,0,0,map
+Ledge · rightsmash,Reference,Map_Ledge_internal,$008E7E,3,9,-24,-32,$7F,1,0,0,0,map
+Ledge · rightsmash,Reference,Map_Ledge_internal,$008E7E,3,9,-24,-24,$80,1,0,0,0,map
+Ledge · rightsmash,Reference,Map_Ledge_internal,$008E7E,3,10,-48,-40,$BB,1,0,0,0,map
+Ledge · rightsmash,Reference,Map_Ledge_internal,$008E7E,3,10,-48,-32,$BC,1,0,0,0,map
+Ledge · rightsmash,Reference,Map_Ledge_internal,$008E7E,3,10,-48,-24,$BD,1,0,0,0,map
+Ledge · rightsmash,Reference,Map_Ledge_internal,$008E7E,3,10,-40,-40,$BE,1,0,0,0,map
+Ledge · rightsmash,Reference,Map_Ledge_internal,$008E7E,3,10,-40,-32,$BF,1,0,0,0,map
+Ledge · rightsmash,Reference,Map_Ledge_internal,$008E7E,3,10,-40,-24,$C0,1,0,0,0,map
+Ledge · rightsmash,Reference,Map_Ledge_internal,$008E7E,3,11,32,-16,$8B,3,0,0,0,map
+Ledge · rightsmash,Reference,Map_Ledge_internal,$008E7E,3,11,32,-8,$8C,3,0,0,0,map
+Ledge · rightsmash,Reference,Map_Ledge_internal,$008E7E,3,11,40,-16,$8D,3,0,0,0,map
+Ledge · rightsmash,Reference,Map_Ledge_internal,$008E7E,3,11,40,-8,$8E,3,0,0,0,map
+Ledge · rightsmash,Reference,Map_Ledge_internal,$008E7E,3,12,16,-16,$87,1,0,0,0,map
+Ledge · rightsmash,Reference,Map_Ledge_internal,$008E7E,3,12,16,-8,$88,1,0,0,0,map
+Ledge · rightsmash,Reference,Map_Ledge_internal,$008E7E,3,12,24,-16,$89,1,0,0,0,map
+Ledge · rightsmash,Reference,Map_Ledge_internal,$008E7E,3,12,24,-8,$8A,1,0,0,0,map
+Ledge · rightsmash,Reference,Map_Ledge_internal,$008E7E,3,13,0,-16,$93,1,0,0,0,map
+Ledge · rightsmash,Reference,Map_Ledge_internal,$008E7E,3,13,0,-8,$94,1,0,0,0,map
+Ledge · rightsmash,Reference,Map_Ledge_internal,$008E7E,3,13,8,-16,$95,1,0,0,0,map
+Ledge · rightsmash,Reference,Map_Ledge_internal,$008E7E,3,13,8,-8,$96,1,0,0,0,map
+Ledge · rightsmash,Reference,Map_Ledge_internal,$008E7E,3,14,-16,-16,$8F,1,0,0,0,map
+Ledge · rightsmash,Reference,Map_Ledge_internal,$008E7E,3,14,-16,-8,$90,1,0,0,0,map
+Ledge · rightsmash,Reference,Map_Ledge_internal,$008E7E,3,14,-8,-16,$91,1,0,0,0,map
+Ledge · rightsmash,Reference,Map_Ledge_internal,$008E7E,3,14,-8,-8,$92,1,0,0,0,map
+Ledge · rightsmash,Reference,Map_Ledge_internal,$008E7E,3,15,-32,-16,$97,1,0,0,0,map
+Ledge · rightsmash,Reference,Map_Ledge_internal,$008E7E,3,15,-32,-8,$98,1,0,0,0,map
+Ledge · rightsmash,Reference,Map_Ledge_internal,$008E7E,3,15,-24,-16,$99,1,0,0,0,map
+Ledge · rightsmash,Reference,Map_Ledge_internal,$008E7E,3,15,-24,-8,$9A,1,0,0,0,map
+Ledge · rightsmash,Reference,Map_Ledge_internal,$008E7E,3,16,-48,-16,$C1,1,0,0,0,map
+Ledge · rightsmash,Reference,Map_Ledge_internal,$008E7E,3,16,-48,-8,$C2,1,0,0,0,map
+Ledge · rightsmash,Reference,Map_Ledge_internal,$008E7E,3,16,-40,-16,$C3,1,0,0,0,map
+Ledge · rightsmash,Reference,Map_Ledge_internal,$008E7E,3,16,-40,-8,$C4,1,0,0,0,map
+Ledge · rightsmash,Reference,Map_Ledge_internal,$008E7E,3,17,32,0,$8B,3,0,0,0,map
+Ledge · rightsmash,Reference,Map_Ledge_internal,$008E7E,3,17,32,8,$8C,3,0,0,0,map
+Ledge · rightsmash,Reference,Map_Ledge_internal,$008E7E,3,17,40,0,$8D,3,0,0,0,map
+Ledge · rightsmash,Reference,Map_Ledge_internal,$008E7E,3,17,40,8,$8E,3,0,0,0,map
+Ledge · rightsmash,Reference,Map_Ledge_internal,$008E7E,3,18,16,0,$8B,3,0,0,0,map
+Ledge · rightsmash,Reference,Map_Ledge_internal,$008E7E,3,18,16,8,$8C,3,0,0,0,map
+Ledge · rightsmash,Reference,Map_Ledge_internal,$008E7E,3,18,24,0,$8D,3,0,0,0,map
+Ledge · rightsmash,Reference,Map_Ledge_internal,$008E7E,3,18,24,8,$8E,3,0,0,0,map
+Ledge · rightsmash,Reference,Map_Ledge_internal,$008E7E,3,19,0,0,$A7,1,0,0,0,map
+Ledge · rightsmash,Reference,Map_Ledge_internal,$008E7E,3,19,0,8,$A8,1,0,0,0,map
+Ledge · rightsmash,Reference,Map_Ledge_internal,$008E7E,3,19,8,0,$A9,1,0,0,0,map
+Ledge · rightsmash,Reference,Map_Ledge_internal,$008E7E,3,19,8,8,$AA,1,0,0,0,map
+Ledge · rightsmash,Reference,Map_Ledge_internal,$008E7E,3,20,-16,0,$AB,4,0,0,0,map
+Ledge · rightsmash,Reference,Map_Ledge_internal,$008E7E,3,20,-16,8,$AC,4,0,0,0,map
+Ledge · rightsmash,Reference,Map_Ledge_internal,$008E7E,3,20,-8,0,$AD,4,0,0,0,map
+Ledge · rightsmash,Reference,Map_Ledge_internal,$008E7E,3,20,-8,8,$AE,4,0,0,0,map
+Ledge · rightsmash,Reference,Map_Ledge_internal,$008E7E,3,21,-32,0,$AB,4,0,0,0,map
+Ledge · rightsmash,Reference,Map_Ledge_internal,$008E7E,3,21,-32,8,$AC,4,0,0,0,map
+Ledge · rightsmash,Reference,Map_Ledge_internal,$008E7E,3,21,-24,0,$AD,4,0,0,0,map
+Ledge · rightsmash,Reference,Map_Ledge_internal,$008E7E,3,21,-24,8,$AE,4,0,0,0,map
+Ledge · rightsmash,Reference,Map_Ledge_internal,$008E7E,3,22,-48,0,$B7,2,0,0,0,map
+Ledge · rightsmash,Reference,Map_Ledge_internal,$008E7E,3,22,-48,8,$B8,2,0,0,0,map
+Ledge · rightsmash,Reference,Map_Ledge_internal,$008E7E,3,22,-40,0,$B9,2,0,0,0,map
+Ledge · rightsmash,Reference,Map_Ledge_internal,$008E7E,3,22,-40,8,$BA,2,0,0,0,map
+Ledge · rightsmash,Reference,Map_Ledge_internal,$008E7E,3,23,32,16,$AB,4,0,0,0,map
+Ledge · rightsmash,Reference,Map_Ledge_internal,$008E7E,3,23,32,24,$AC,4,0,0,0,map
+Ledge · rightsmash,Reference,Map_Ledge_internal,$008E7E,3,23,40,16,$AD,4,0,0,0,map
+Ledge · rightsmash,Reference,Map_Ledge_internal,$008E7E,3,23,40,24,$AE,4,0,0,0,map
+Ledge · rightsmash,Reference,Map_Ledge_internal,$008E7E,3,24,16,16,$AB,4,0,0,0,map
+Ledge · rightsmash,Reference,Map_Ledge_internal,$008E7E,3,24,16,24,$AC,4,0,0,0,map
+Ledge · rightsmash,Reference,Map_Ledge_internal,$008E7E,3,24,24,16,$AD,4,0,0,0,map
+Ledge · rightsmash,Reference,Map_Ledge_internal,$008E7E,3,24,24,24,$AE,4,0,0,0,map
+Ledge · rightsmash,Reference,Map_Ledge_internal,$008E7E,3,25,0,16,$B7,2,0,0,0,map
+Ledge · rightsmash,Reference,Map_Ledge_internal,$008E7E,3,25,0,24,$B8,2,0,0,0,map
+Ledge · rightsmash,Reference,Map_Ledge_internal,$008E7E,3,25,8,16,$B9,2,0,0,0,map
+Ledge · rightsmash,Reference,Map_Ledge_internal,$008E7E,3,25,8,24,$BA,2,0,0,0,map
+SWICH · GHZ test −9,Inferred · −9,Map_Swi_internal,$0090D4,0,1,-16,-24,$4B,2,0,0,0,reference -9
+SWICH · GHZ test −9,Inferred · −9,Map_Swi_internal,$0090D4,0,1,-16,-16,$4C,2,0,0,0,reference -9
+SWICH · GHZ test −9,Inferred · −9,Map_Swi_internal,$0090D4,0,1,-16,-8,$4D,2,0,0,0,reference -9
+SWICH · GHZ test −9,Inferred · −9,Map_Swi_internal,$0090D4,0,1,-16,0,$4E,2,0,0,0,reference -9
+SWICH · GHZ test −9,Inferred · −9,Map_Swi_internal,$0090D4,0,1,-8,-24,$4F,2,0,0,0,reference -9
+SWICH · GHZ test −9,Inferred · −9,Map_Swi_internal,$0090D4,0,1,-8,-16,$50,2,0,0,0,reference -9
+SWICH · GHZ test −9,Inferred · −9,Map_Swi_internal,$0090D4,0,1,-8,-8,$51,2,0,0,0,reference -9
+SWICH · GHZ test −9,Inferred · −9,Map_Swi_internal,$0090D4,0,1,-8,0,$52,2,0,0,0,reference -9
+SWICH · GHZ test −9,Inferred · −9,Map_Swi_internal,$0090D4,0,2,-16,8,$53,2,0,0,0,reference -9
+SWICH · GHZ test −9,Inferred · −9,Map_Swi_internal,$0090D4,0,2,-16,16,$54,2,0,0,0,reference -9
+SWICH · GHZ test −9,Inferred · −9,Map_Swi_internal,$0090D4,0,2,-8,8,$55,2,0,0,0,reference -9
+SWICH · GHZ test −9,Inferred · −9,Map_Swi_internal,$0090D4,0,2,-8,16,$56,2,0,0,0,reference -9
+SWICH · GHZ test −9,Inferred · −9,Map_Swi_internal,$0090D4,0,3,0,-24,$4B,2,0,0,0,reference -9
+SWICH · GHZ test −9,Inferred · −9,Map_Swi_internal,$0090D4,0,3,0,-16,$4C,2,0,0,0,reference -9
+SWICH · GHZ test −9,Inferred · −9,Map_Swi_internal,$0090D4,0,3,0,-8,$4D,2,0,0,0,reference -9
+SWICH · GHZ test −9,Inferred · −9,Map_Swi_internal,$0090D4,0,3,0,0,$4E,2,0,0,0,reference -9
+SWICH · GHZ test −9,Inferred · −9,Map_Swi_internal,$0090D4,0,3,8,-24,$4F,2,0,0,0,reference -9
+SWICH · GHZ test −9,Inferred · −9,Map_Swi_internal,$0090D4,0,3,8,-16,$50,2,0,0,0,reference -9
+SWICH · GHZ test −9,Inferred · −9,Map_Swi_internal,$0090D4,0,3,8,-8,$51,2,0,0,0,reference -9
+SWICH · GHZ test −9,Inferred · −9,Map_Swi_internal,$0090D4,0,3,8,0,$52,2,0,0,0,reference -9
+SWICH · GHZ test −9,Inferred · −9,Map_Swi_internal,$0090D4,0,4,0,8,$53,2,0,0,0,reference -9
+SWICH · GHZ test −9,Inferred · −9,Map_Swi_internal,$0090D4,0,4,0,16,$54,2,0,0,0,reference -9
+SWICH · GHZ test −9,Inferred · −9,Map_Swi_internal,$0090D4,0,4,8,8,$55,2,0,0,0,reference -9
+SWICH · GHZ test −9,Inferred · −9,Map_Swi_internal,$0090D4,0,4,8,16,$56,2,0,0,0,reference -9

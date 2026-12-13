@@ -136,6 +136,9 @@ Plat_Move:
 		dc.w .type08-.index, .type00-.index
 		dc.w .type0A-.index, .type0B-.index
 		dc.w .type0C-.index
+	if CB_Diagonal
+		dc.w .shima_ul-.index, .shima_ur-.index, .type00-.index
+	endif
 ; ===========================================================================
 
 .type00:
@@ -292,6 +295,24 @@ Plat_Move:
 		add.w	d1,d0
 		move.w	d0,objoff_2C(a0)	; change position on y-axis
 
+	if CB_Diagonal
+		bra.s	.chgmotion
+; Same oscillator and rider displacement as the surviving axial platforms.
+.shima_ul:
+.shima_ur:
+		move.b	direc(a0),d1
+		subi.b	#$40,d1
+		ext.w	d1
+		move.w	objoff_34(a0),d0
+		add.w	d1,d0
+		move.w	d0,objoff_2C(a0)
+		btst	#0,userflag(a0)
+		bne.s	.storeX
+		neg.w	d1
+.storeX:
+		add.w	objoff_32(a0),d1
+		move.w	d1,xposi(a0)
+	endif
 .chgmotion:
 		move.b	(sysdirflag+$1A).w,objoff_26(a0) ; update platform-movement variable
 		rts

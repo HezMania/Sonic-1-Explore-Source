@@ -309,11 +309,23 @@ loc_117FC:
 		move.w	#-$114,d2
 		cmpi.b	#1,d0
 		beq.s	loc_11822
+	if CB_Seesaw
+		move.w	#-$A10,d1
+	else
 		move.w	#-$AF0,d1
+	endif
+	if CB_Seesaw
+		move.w	#-$DE,d2
+	else
 		move.w	#-$CC,d2
+	endif
 		cmpi.w	#$A00,objoff_38(a1)
 		blt.s	loc_11822
+	if CB_Seesaw
+		move.w	#-$EE0,d1
+	else
 		move.w	#-$E00,d1
+	endif
 		move.w	#-$A0,d2
 
 loc_11822:

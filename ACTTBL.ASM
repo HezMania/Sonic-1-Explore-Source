@@ -7,6 +7,12 @@
 		; ObjPos_Index starts at $6B000 in all revisions, which amounts
 		; to $9C bytes of padding for rev00 and $DC for rev01/rev02.
 		; From a technical standpoint, this padding serves no purpose.
+	if CB_RollingBall
+ballpat:	include	"_maps/GHZ Ball.asm"	; disasm: Map_GBall
+	endif
+	if CB_Splats
+usapat:	include	"_maps/Splats.asm"
+	endif
 		if PaddingOptimization=0
 			align	$100
 		endif
@@ -64,9 +70,23 @@ ObjPosSBZPlatform_Index:
 		dc.w ObjPos_SBZ1pf1-asettbl, ObjPos_SBZ1pf2-asettbl
 		dc.b $FF, $FF, 0, 0, 0,	0
 
-ObjPos_GHZ1:	binclude	"objpos/ghz1.bin"
+ObjPos_GHZ1:
+	if Pass3&CB_ProtoSpawns
+		include "objpos/CB_ghz1_test.inc"
+	else
+	if CB_ProtoSpawns&CB_RollingBall
+		binclude	"objpos/CB_ghz1.bin"
+	else
+		binclude	"objpos/ghz1.bin"
+	endif
+	endif
 		even
-ObjPos_GHZ2:	binclude	"objpos/ghz2.bin"
+ObjPos_GHZ2:
+	if CB_CutPlacements
+		binclude	"objpos/CB_ghz2.bin"
+	else
+		binclude	"objpos/ghz2.bin"
+	endif
 		even
 ObjPos_GHZ3:
 	if Revision=0
@@ -79,10 +99,18 @@ ObjPos_GHZ3:
 
 ObjPos_LZ1:
 	if Revision=0
+	if CB_CutPlacements
+		binclude	"objpos/CB_lz1.bin"
+	else
 		binclude	"objpos/lz1.bin"
+	endif
 		even
 	else
+	if CB_CutPlacements
+		binclude	"objpos/CB_lz1 (JP1).bin"
+	else
 		binclude	"objpos/lz1 (JP1).bin"
+	endif
 		even
 	endif
 ObjPos_LZ2:	binclude	"objpos/lz2.bin"
@@ -92,7 +120,11 @@ ObjPos_LZ3:
 		binclude	"objpos/lz3.bin"
 		even
 	else
+	if CB_CutPlacements
+		binclude	"objpos/CB_lz3 (JP1).bin"
+	else
 		binclude	"objpos/lz3 (JP1).bin"
+	endif
 		even
 	endif
 ObjPos_SBZ3:	binclude	"objpos/sbz3.bin"
@@ -112,10 +144,18 @@ ObjPos_LZ3pf2:	binclude	"objpos/lz3pf2.bin"
 
 ObjPos_MZ1:
 	if Revision=0
+	if CB_ProtoSpawns&CB_Splats
+		binclude	"objpos/CB_mz1.bin"
+	else
 		binclude	"objpos/mz1.bin"
+	endif
 		even
 	else
+	if CB_ProtoSpawns&CB_Splats
+		binclude	"objpos/CB_mz1 (JP1).bin"
+	else
 		binclude	"objpos/mz1 (JP1).bin"
+	endif
 		even
 	endif
 ObjPos_MZ2:	binclude	"objpos/mz2.bin"
@@ -144,13 +184,26 @@ ObjPos_SYZ3:
 
 ObjPos_SBZ1:
 	if Revision=0
+	if CB_CutPlacements
+		binclude	"objpos/CB_sbz1.bin"
+	else
 		binclude	"objpos/sbz1.bin"
+	endif
 		even
 	else
+	if CB_CutPlacements
+		binclude	"objpos/CB_sbz1 (JP1).bin"
+	else
 		binclude	"objpos/sbz1 (JP1).bin"
+	endif
 		even
 	endif
-ObjPos_SBZ2:	binclude	"objpos/sbz2.bin"
+ObjPos_SBZ2:
+	if CB_CutPlacements&(CB_ProtoRingWarp<>0)
+		binclude	"objpos/CB_sbz2.bin"
+	else
+		binclude	"objpos/sbz2.bin"
+	endif
 		even
 ObjPos_FZ:	binclude	"objpos/fz.bin"
 		even

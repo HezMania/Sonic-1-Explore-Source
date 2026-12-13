@@ -139,6 +139,9 @@ PLC_GHZ2:	dc.w ((PLC_GHZ2end-PLC_GHZ2-2)/6)-1
 		plcm	tamacg,      ArtTile_GHZ_Giant_Ball         ; giant ball
 		plcm	brkabecg,  ArtTile_GHZ_SLZ_Smashable_Wall ; breakable wall
 		plcm	kagebcg,  ArtTile_GHZ_Edge_Wall          ; normal wall
+	if CB_EnemyTest|CB_FHole|CB_SwitchDoor|CB_ACTTests|CB_Scenery
+		plcm EnemyXcg,$3E8
+	endif
 PLC_GHZ2end:
 ; ---------------------------------------------------------------------------
 ; Pattern load cues - Labyrinth
@@ -188,6 +191,9 @@ PLC_MZ:		dc.w ((PLC_MZ2-PLC_MZ-2)/6)-1
 		plcm	yadocg,   ArtTile_Yadrin             ; yadrin enemy
 		plcm	batcg,  ArtTile_Basaran            ; basaran enemy
 		plcm	imocg,    ArtTile_MZ_SYZ_Caterkiller ; caterkiller enemy
+	if CB_Splats
+		plcm	usacg, ArtTile_MZ_Splats
+	endif
 
 PLC_MZ2:	dc.w ((PLC_MZ2end-PLC_MZ2-2)/6)-1
 		plcm	swichcg, ArtTile_Button+4           ; switch
@@ -195,6 +201,9 @@ PLC_MZ2:	dc.w ((PLC_MZ2end-PLC_MZ2-2)/6)-1
 		plcm	jumpcg,  ArtTile_Spring_Horizontal  ; horizontal spring
 		plcm	jump2cg,  ArtTile_Spring_Vertical    ; vertical spring
 		plcm	blockcg,  ArtTile_MZ_Block           ; green stone block
+	if CB_MarbleTests
+		plcm MarbleXcg,$371
+	endif
 PLC_MZ2end:
 ; ---------------------------------------------------------------------------
 ; Pattern load cues - Star Light
@@ -415,6 +424,8 @@ PLC_TryAgainend:
 ; ---------------------------------------------------------------------------
 ; Pattern load cues - Eggman on SBZ 2
 ; ---------------------------------------------------------------------------
+; [DEVTBL.ASM:483] 最後の一歩手前の中ボスだ！！
+;     “It’s the mid-boss one step before the very last!!”
 PLC_EggmanSBZ2:	dc.w ((PLC_EggmanSBZ2end-PLC_EggmanSBZ2-2)/6)-1
 		plcm	yukaecg,   ArtTile_Eggman_Trap_Floor ; block
 		plcm	boss7cg, ArtTile_Eggman            ; Eggman
@@ -423,6 +434,8 @@ PLC_EggmanSBZ2end:
 ; ---------------------------------------------------------------------------
 ; Pattern load cues - final boss
 ; ---------------------------------------------------------------------------
+; [DEVTBL.ASM:490] 最後の決戦だ！！
+;     “It’s the final showdown!!”
 PLC_FZBoss:	dc.w ((PLC_FZBossend-PLC_FZBoss-2)/6)-1
 		plcm	b7legcg,   ArtTile_FZ_Eggman_Fleeing    ; Eggman after boss
 		plcm	pistoncg,     ArtTile_FZ_Boss              ; FZ boss

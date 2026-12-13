@@ -34,18 +34,21 @@ usainit:
 		addq.b	#2,r_no0(a0)
 		move.l	#usapat,patbase(a0)
 		move.w	#make_art_tile(ArtTile_Splats,0,0),sproffset(a0)
+		cmpi.b	#id_MZ,(stageno).w
+		bne.s	.set
+		move.w	#make_art_tile(ArtTile_MZ_Splats,1,0),sproffset(a0)
+.set:
 		move.b	#4,actflg(a0)
 		move.b	#4,sprpri(a0)
 		move.b	#$C,sprhsize(a0)
 		move.b	#20,sprvs(a0)
 		move.b	#2,colino(a0)	; COLI size 2: ";2: toge yoko & usa"
+usawait:
 		tst.b	userflag(a0)
-		beq.s	usawait
+		beq.s	.near
 		move.w	#$300,d2
 		bra.s	usawait2
-; ===========================================================================
-
-usawait:
+.near:
 		move.w	#$E0,d2
 
 usawait2:
@@ -77,7 +80,7 @@ usamove:
 		andi.w	#$3FF,d0
 		cmpi.w	#$2D2,d0
 		bcs.s	.jump0		; below $2D2: bounce
-		addq.b	#2,r_no0(a0)	; else: usadie
+		move.b	#6,r_no0(a0)	; can fall through even while waiting
 		bra.s	.wall
 ; ===========================================================================
 
@@ -105,9 +108,6 @@ usadie:
 	endif
 
 ; ---- end _incObj/4F.asm
-	if CB_Splats
-usapat:	include	"_maps/Splats.asm"
-	endif
 
 ; ---- begin _incObj/50 Yadrin.asm
 ; ||||||||||||||| S U B R O U T I N E |||||||||||||||||||||||||||||||||||||||

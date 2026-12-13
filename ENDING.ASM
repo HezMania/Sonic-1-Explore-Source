@@ -263,6 +263,8 @@ ESon_Wait:
 		rts
 ; ===========================================================================
 
+; [ENDING.ASM:259] カオスエメラルドが開ききったらフラッシュアウトする
+;     “Once the Chaos Emeralds have fully spread out, flash out [to white]”
 Obj87_LookUp:	; Routine 6
 		cmpi.w	#$2000,((v_endemeralds+echa_radius)&$FFFFFF).l
 		bne.s	locret_5480
@@ -274,6 +276,8 @@ locret_5480:
 		rts
 ; ===========================================================================
 
+; [ENDING.ASM:268] フラッシュアウトが終わったら画面を書き換える
+;     “When the flash-out is over, rewrite the screen”
 Obj87_ClrObjRam:
 		; Routine 8
 		subq.w	#1,eson_time(a0)
@@ -310,6 +314,8 @@ Obj87_Animate:	; Rountine 4, $A, $E, $12
 		jmp	(patchg).l
 ; ===========================================================================
 
+; [ENDING.ASM:295] カオスエメラルドを６個持っていないとき
+;     “When [the player] doesn’t have all 6 Chaos Emeralds”
 Obj87_Leap:	; Routine $10
 		subq.w	#1,eson_time(a0)
 		bne.s	ESon_Wait4
@@ -455,7 +461,11 @@ ESth_Move:	; Routine 2
 		beq.s	ESth_Delay	; if yes, branch
 		addi.w	#$10,xposi(a0)	; move object to the right
 	if Revision=0
-		bra.w	actionsub
+		if CodeBook
+			jmp	(actionsub).l
+		else
+			bra.w	actionsub
+		endif
 	else
 		rts
 	endif
@@ -470,13 +480,23 @@ ESth_Delay:
 
 ESth_GotoCredits:
 		; Routine 4
+	if CB_EndWait
+		move.b	(v_jpadpress1).w,d0	; ENDING:439-441
+		andi.b	#btnABC,d0
+		beq.s	ESth_Wait
+	else
 		subq.w	#1,esth_time(a0) ; subtract 1 from duration
 		bpl.s	ESth_Wait
+	endif
 		move.b	#enddemomd,(gmmode).w ; exit to credits
 
 ESth_Wait:
 	if Revision=0
-		bra.w	actionsub
+		if CodeBook
+			jmp	(actionsub).l
+		else
+			bra.w	actionsub
+		endif
 	else
 		rts
 	endif

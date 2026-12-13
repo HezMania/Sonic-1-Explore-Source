@@ -146,6 +146,17 @@ loc_16800:
 		clr.b	r_no0(a0)
 		clr.b	(playerflag).w
 		move.w	#0,xspeed(a1)
+	if CB_TubeLaunch
+		btst	#bitUp,(swdata1).w
+		beq.s	.drop
+		move.w	#-$800,yspeed(a1)
+		tst.b	userflag(a0)
+		beq.s	.exit
+		move.w	#-$C00,yspeed(a1)
+.exit:
+		rts
+.drop:
+	endif
 		move.w	#$200,yspeed(a1)
 		rts
 

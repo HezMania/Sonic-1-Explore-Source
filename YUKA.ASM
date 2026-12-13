@@ -343,7 +343,11 @@ loc_B238:	; Routine 2
 		move.w	d0,yposi(a0)
 		cmpi.w	#$84,d1
 		bhs.s	loc_B2B0
+	if CB_GrassFire
+		addi.l	#$40000,xposi(a0)
+	else
 		addi.l	#$10000,xposi(a0)
+	endif
 		cmpi.w	#$80,d1
 		bhs.s	loc_B2B0
 		move.l	xposi(a0),d0

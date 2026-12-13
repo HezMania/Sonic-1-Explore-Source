@@ -44,6 +44,25 @@ Mon_Main:	; Routine 0
 
 .notbroken:
 		move.b	#$46,colino(a0)
+	if CB_Aqualung
+		; Keep an explicit goggles monitor, even under randomization.
+		; Also designate one existing box in each water act for testing.
+		cmpi.b	#8,userflag(a0)
+		beq.s	.mizu
+		cmpi.b	#id_LZ,(stageno).w
+		bne.s	.other
+		moveq	#0,d0
+		move.b	(v_act).w,d0
+		add.w	d0,d0
+		move.w	.boxes(pc,d0.w),d0
+		cmp.w	xposi(a0),d0
+		bne.s	.other
+.mizu:
+		move.b	#8,mstno(a0)
+		bra.s	Mon_Solid
+.boxes:		dc.w	$510,$50,$450,$510
+.other:
+	endif
 	if CB_RandomMonitors
 		; Code Book: the original rolled the contents (ITEM.ASM:53-60).
 		; Timer 0-5 gives types 1-6, 6 and 7 clamp to 6 (kane, 10 rings).
@@ -340,13 +359,16 @@ Pow_ChkS:
 		nop	
 
 Pow_ChkGoggles:
-; Uncomment these lines to set up the goggles monitor to work with it
-	;	cmpi.b	#8,d0		; does monitor contain goggles?
-	;	bne.s	Pow_ChkEnd
-	;	nop	
-	
+	if CB_Aqualung
+		cmpi.b	#8,d0
+		bne.s	Pow_ChkEnd
+		move.b	#1,(plpower_a).w
+		jsr	(plairset).l	; restore music even during the last 12 seconds
+		move.w	#sfx_Bubble,d0
+		jmp	(soundset).l
+	endif
 Pow_ChkEnd:
-		rts		; 'S' and goggles monitors do nothing
+		rts
 ; ===========================================================================
 
 Pow_Delete:	; Routine 4

@@ -45,8 +45,9 @@ ZoneCount = 6
 ; ---------------------------------------------------------------------------
 ; THE SONIC CODE BOOK RESTORATIONS
 ; Cut content put back from the original 1991 source notes
-; (https://hiddenpalace.org/The_Sonic_Code_Book) and the prototype ROM.
-; Every switch is 0 or 1. With CodeBook = 0 the ROM is the retail game again.
+; (https://hiddenpalace.org/The_Sonic_Code_Book) and the supplied reconstruction.
+; See RESTORATION.md for evidence, experimental choices and playtest notes.
+; The master switch at 0 restores the retail code and data.
 ; ---------------------------------------------------------------------------
 CodeBook = 1
 ;	| Master switch for everything below.
@@ -65,9 +66,7 @@ CB_RandomMonitors = 1&CodeBook
 CB_FiftyRingLife = 1&CodeBook
 ;	| An extra life at 50 rings as well as 100 and 200 (RING.ASM:148-151, ITEM.ASM:274-277).
 CB_Splats = 1&CodeBook
-;	| Splats (usa, object $4F), ported from the prototype ROM. Its art loads in
-;	| Star Light Zone at tile $448, the hole the original PLC leaves for it,
-;	| and it is in SLZ's debug list (USA.ASM:16-135, EDIT.ASM:347).
+;	| Splats ($4F) in Star Light and Marble, including debug placement.
 CB_DrownSprite = 1&CodeBook
 ;	| The drowning-countdown master object shows Sonic holding his breath
 ;	| (plawapat "S01", art mogakicg) while he is underwater (PLAYSUB.ASM:329-338).
@@ -82,16 +81,113 @@ CB_RollingBall = 1&CodeBook
 ;	| stand on and push, that rolls on Sonic's own slope code once pushed or
 ;	| once Sonic is to its right (BALL.ASM version C, :18-219). Ported from
 ;	| the prototype ROM, which runs that version. Place it from GHZ's debug list.
-CB_ProtoRingWarp = 0&CodeBook
-;	| OFF by default: it replaces the special stage entry. The prototype's
-;	| giant ring: touching it spawns backto (object $4A), which makes Sonic
-;	| vanish and come back 2 s later. Not a special stage entry (Chapter 8).
+CB_ProtoRingWarp = 2*CodeBook
+;	| 0 = retail, 1 = always vanish for 2 seconds, 2 = hold Up for vanish.
+;	| The restored SBZ2 ring always uses the temporary warp.
 CB_OldTimeBonus = 1&CodeBook
 ;	| The stingier time-bonus table kept beside the live one
 ;	| (GOLE.ASM:157-158, GAME.ASM post-end :1429-1465): 5000 only under 15 s.
 CB_OldSecretCode = 1&CodeBook
 ;	| The Japanese level-select code is the older Up, Up, Down, Down,
 ;	| Left, Right, Left, Right (ADVA.ASM:333).
+
+CB_RollCancel = 1&CodeBook
+;	| Tap Down again during a ground roll to stand up if there is headroom.
+CB_BallBounce = 1&CodeBook
+;	| Reflect half the impact speed when a curled jump hits a wall or ceiling.
+CB_LostRings = 1&CodeBook
+;	| Up to 48 rings with individual spin and expiry.
+CB_Afterburner = 1&CodeBook
+;	| Engine ignition puff during the five zone boss escapes.
+CB_Capsule = 1&CodeBook
+;	| Hold Down when landing on the capsule button for the eight-hit variant.
+CB_CutPlacements = 1&CodeBook
+;	| Earlier object layout records from the Code Book comparison.
+CB_ProtoSpawns = 1&CodeBook
+;	| New demonstration placements for the GHZ boulder and MZ Splats.
+CB_Aqualung = 1&CodeBook
+;	| Experimental effect for the surviving MIZU monitor and plpower_a.
+CB_TubeLaunch = 1&CodeBook
+;	| Hold Up as an SBZ teleporter releases Sonic to try the old launcher.
+CB_WalkingHog = 1&CodeBook
+;	| SBZ Ball Hogs patrol between volleys. Reuses the shipped poses.
+CB_OldFuse = 1&CodeBook
+;	| Earlier fixed eight-second Ball Hog cannonball fuse.
+
+; Second pass. See RESTORATION.md for sources and new control choices.
+CB_HogBurst = 1&CodeBook
+;	| Restore the $24 cannonball burst with its original 36 tiles in Scrap Brain.
+CB_FanRange = 1&CodeBook
+;	| Earlier, narrower Star Light fan push area.
+CB_WallSpeed = 1&CodeBook
+;	| Rolling speed threshold of $520 for breaking smashable walls.
+CB_TestStages = 1&CodeBook
+;	| B or C on SPECIAL STAGE in level select loads a cut map with A/B rotation.
+CB_StageJump = 1&CodeBook
+;	| Restore the special-stage variable-height jump and reversal start speed.
+CB_StageRetry = 1&CodeBook
+;	| Hold Up on a regular Special Stage GOAL to restart that stage.
+CB_SolidBounce = 1&CodeBook
+;	| Bounce downward after hitting the underside of a solid object.
+CB_FastJunction = 1&CodeBook
+;	| SBZ rotating junction advances every two frames.
+CB_BlockPlatforms = 1&CodeBook
+;	| SBZ vanishing platforms are full solid blocks when visible.
+CB_SlideSpeeds = 1&CodeBook
+;	| Use the earlier seven-entry Labyrinth slide table.
+CB_Seesaw = 1&CodeBook
+;	| Star Light seesaw ball uses the earlier two-step launch speeds.
+CB_Newtron = 1&CodeBook
+;	| Newtron glide speed of $180.
+CB_GrassFire = 1&CodeBook
+;	| Burning grass spreads four pixels per tick.
+CB_LavaWall = 1&CodeBook
+;	| Trigger the Marble lava wall at $E0 horizontal range.
+CB_LavaMarkers = 1&CodeBook
+;	| Draw four markers around Marble lava tags in debug mode.
+CB_WaterTest = 1&CodeBook
+;	| In debug mode, controller 2 moves the water with Left and Right.
+CB_FullRipple = 1&CodeBook
+;	| Apply the early 128-line ripple over the full REV01 Labyrinth screen.
+CB_CenterCamera = 1&CodeBook
+;	| Use the old horizontal center target, retaining boundary/speed limits.
+CB_CardMusic = 1&CodeBook
+;	| Let the title card trigger zone music after its one-tick delay.
+CB_EndWait = 1&CodeBook
+;	| Wait for A, B or C after the ending logo before credits.
+CB_LabyrinthBoss = 1&CodeBook
+;	| Reconnect the moving flame and read the ship damage flag for the face.
+CB_Pose = 1&CodeBook
+;	| In debug mode, Up+B enters the play02 pose and frame viewer.
+
+CB_EarlyMotion = 1&CodeBook
+;	| Hold B through a level title card to try the earlier movement values.
+CB_StartShield = 1&CodeBook
+;	| Hold A+C through a debug-enabled title card to spawn with a shield.
+CB_SlopeTest = 1&CodeBook
+;	| In debug mode, hold A to bypass slope acceleration.
+CB_InvincibilityTest = 1&CodeBook
+;	| In debug mode, hold controller 2 A to suspend an active star timer.
+CB_DebugHUD = 1&CodeBook
+
+; Restoration Pass 3. Clear Pass3 for the complete previous configuration.
+Pass3 = 1&CodeBook
+CB_SelectDebug = 1&Pass3
+CB_EnemyTest = 1&Pass3
+CB_SpikeBridge = 1&Pass3
+CB_Diagonal = 1&Pass3
+CB_SwitchDoor = 1&Pass3
+CB_FHole = 1&Pass3
+CB_ACTTests = 1&Pass3
+CB_Scenery = 1&Pass3
+CB_MarbleTests = 1&Pass3
+CB_NormalBounce = 1&Pass3&CB_BallBounce
+CB_HogCycle = 1&Pass3&CB_WalkingHog
+CB_EarlyTitle = 1&Pass3
+CB_PhotoStep = 1&Pass3&CB_Pose
+CB_PhotoStages = 1&Pass3&CB_Pose
+CB_OldAnimations = 1&Pass3&CB_EarlyMotion
+;	| Debug controller 2 B, C or Up shows speeds, BG scroll or boundaries.
 
 ; ===========================================================================
 ; AS-specific macros and assembler settings
@@ -141,7 +237,9 @@ SonicDplcVer = 1
 		include	"BURANKO.ASM"
 		include	"THASHI.ASM"
 		include	"SHIMA.ASM"
+	if CB_RollingBall=0
 		include	"BALL.ASM"
+	endif
 		include	"BREAK.ASM"
 		include	"BGSPR.ASM"
 		include	"SWITCH.ASM"

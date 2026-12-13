@@ -90,6 +90,14 @@ Level_ClrRam:
 		move.b	#1,(waterspeed).w	; enable water
 
 Level_LoadPal:
+	if CB_HogBurst
+		cmpi.b	#id_SBZ,(stageno).w
+		bne.s	.skipBurst
+		cmpi.b	#2,(v_act).w
+		bhs.s	.skipBurst
+		jsr	(CBBurst_Load).l
+.skipBurst:
+	endif
 		move.w	#30,(pl_air).w
 		enable_ints
 		moveq	#palid_Sonic,d0
@@ -125,7 +133,12 @@ Level_BgmNotLZ4:
 Level_PlayBgm:
 		lea	(soundtblg).l,a1 ; load music playlist
 		move.b	(a1,d0.w),d0
+	if CB_CardMusic
+		move.b	d0,(v_titlecard+objoff_34).w	; includes FZ/SBZ3 overrides
+		move.b	#1,(v_titlecard+objoff_35).w
+	else
 		bsr.w	bgmset	; play music
+	endif
 		move.b	#zone_act,(v_titlecard).w ; load title card object
 
 Level_TtlCardLoop:
@@ -165,6 +178,14 @@ Level_ChkDebug:
 		move.b	#1,(debugflag).w ; enable debug mode
 
 Level_ChkWater:
+	if CB_EarlyMotion|CB_StartShield
+		tst.w	(demoflag).w
+		bne.s	.skipKeys
+		move.b	(swdata1).w,d0
+		andi.b	#btnB+btnC,d0
+		move.b	d0,(cbStartKeys).w
+.skipKeys:
+	endif
 		move.w	#0,(swdata).w
 		move.w	#0,(swdata1).w
 		cmpi.b	#id_LZ,(stageno).w ; is level LZ?
@@ -194,6 +215,15 @@ Level_SkipClr:
 		move.w	d0,(editmode).w
 		move.w	d0,(gameflag).w
 		move.w	d0,(gametimer).w
+	if CB_StartShield
+		tst.w	(debugflag).w
+		beq.s	.noShield
+		btst	#bitC,(cbStartKeys).w
+		beq.s	.noShield
+		move.b	#1,(plpower_b).w
+		move.b	#baria_act,(v_shieldobj).w	; GAME:149
+.noShield:
+	endif
 		bsr.w	sysdirinit
 		move.b	#1,(plscore_f).w ; update score counter
 		move.b	#1,(plring_f).w ; update rings counter
@@ -274,6 +304,46 @@ gameloop:	; disasm: Level_MainLoop
 		bsr.w	sync
 		addq.w	#1,(gametimer).w ; add 1 to level timer
 		bsr.w	swbufset
+	if CB_Pose
+		tst.w	(debugflag).w
+		beq.s	.play
+		tst.w	(editmode).w
+		bne.s	.play
+		tst.w	(demoflag).w
+		bne.s	.play
+		cmpi.b	#2,(v_player+r_no0).w
+		bne.s	.play
+	if CB_PhotoStages
+		tst.b	(cbPhotoRequest).w
+		beq.s	.checkStudio
+		cmpi.w	#90,(gametimer).w	; let the title card clear
+		blo.s	.play
+		tst.l	(divdevwk).w
+		bne.s	.play
+		bra.s	.studio
+.checkStudio:
+		btst	#bitDn,(swdata1).w
+		beq.s	.poseOnly
+		btst	#bitB,(v_jpadpress1).w
+		beq.s	.play
+.studio:
+		clr.b	(cbPhotoRequest).w
+		move.b	#1,(photoflag).w
+		jsr	(CBPhoto).l
+		clr.b	(photoflag).w
+		tst.b	(cbPhotoRequest).w
+		bne.w	game
+		rts			; Start selected title
+.poseOnly:
+	endif
+		btst	#bitUp,(swdata1).w
+		beq.s	.play
+		btst	#bitB,(v_jpadpress1).w
+		beq.s	.play
+		jsr	(CBPhoto).l
+		bra.w	gameloop
+.play:
+	endif
 		bsr.w	watercnt
 		jsr	(action).l
 	if Revision<>0
@@ -411,6 +481,26 @@ waterpositbl:	dc.w $B8	; Labyrinth 1 [disasm: WaterHeight]
 ; ---------------------------------------------------------------------------
 
 watercntsub:	; disasm: LZDynamicWater
+	if CB_WaterTest
+		tst.w	(debugflag).w
+		beq.s	.script
+		move.b	(swdata2).w,d0	; GAME:401-412, controller two, held
+		andi.b	#btnL+btnR,d0
+		beq.s	.script
+		cmpi.b	#btnL,d0
+		bne.s	.lower
+		tst.w	(waterposi_m).w
+		beq.s	.held
+		subq.w	#1,(waterposi_m).w
+		bra.s	.held
+.lower:
+		cmpi.w	#$FFF,(waterposi_m).w
+		bhs.s	.held
+		addq.w	#1,(waterposi_m).w
+.held:
+		rts
+.script:
+	endif
 		moveq	#0,d0
 		move.b	(v_act).w,d0
 		add.w	d0,d0
@@ -807,7 +897,11 @@ locret_3FBE:
 ; ===========================================================================
 ; byte_3FC0:
 mizuflagtbl:	; disasm: Slide_Speeds
+	if CB_SlideSpeeds
+		dc.b 6, -7, 6, -6, -7, -8, 7
+	else
 		dc.b 10, -11, 10, -10, -11, -12, 11
+	endif
 		even
 
 mizutbl:	; disasm: Slide_Chunks
@@ -835,7 +929,7 @@ swbufset:	; disasm: MoveSonicInDemo
 
 DemoRecorder:
 		; This was likely intended for a deveveloper cartridge that used RAM instead of ROM.
-		lea	(EndOfRom).l,a1 ; Write past the end of the ROM.
+		lea	(swbuffer).l,a1 ; Write past the end of the ROM.
 		move.w	(swbufcnt).w,d0
 		adda.w	d0,a1
 		move.b	(swdata1).w,d0

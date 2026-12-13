@@ -300,6 +300,9 @@ playdamageset:	; disasm: HurtSonic
 		move.w	yposi(a0),yposi(a1)
 
 .hasshield:
+	if CB_Aqualung
+		clr.b	(plpower_a).w
+	endif
 		move.b	#0,(plpower_b).w	; remove shield
 		move.b	#4,r_no0(a0)
 		bsr.w	jumpcolsub
@@ -359,6 +362,9 @@ playdamageset:	; disasm: HurtSonic
 playdieset:	; disasm: KillSonic
 		tst.w	(editmode).w	; is debug mode active?
 		bne.s	.dontdie	; if yes, branch
+	if CB_Aqualung
+		clr.b	(plpower_a).w
+	endif
 		move.b	#0,(plpower_m).w	; remove invincibility
 		move.b	#6,r_no0(a0)
 		bsr.w	jumpcolsub
@@ -366,12 +372,12 @@ playdieset:	; disasm: KillSonic
 		move.w	#-$700,yspeed(a0)
 		move.w	#0,xspeed(a0)
 		move.w	#0,mspeed(a0)
-	if FixBugs=0
+	if (FixBugs=0)|CB_DebugRevive
 		; Leftover line from the prototype, where objoff_38 was used to respawn Sonic at his last y position.
 		; sticktoconvex gets overwritten with the high byte of Sonic's y position.
 		; It is made redundant as Sonic doesn't react to solids when he dies.
 		; It was removed in the CENSOR prototype of Sonic 2 onwards.
-		move.w	yposi(a0),objoff_38(a0)
+		move.w	yposi(a0),yposi_m(a0)
 	endif
 		move.b	#id_Death,mstno(a0)
 		bset	#7,sproffset(a0)

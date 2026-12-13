@@ -71,12 +71,36 @@ Obj_Index:
 ; Object pointers
 ; ---------------------------------------------------------------------------
 ptr_SonicPlayer:	dc.l play00	; $01
+	if CB_EnemyTest
+ptr_Obj02:		dc.l enemy00
+	else
 ptr_Obj02:		dc.l speedset
+	endif
+	if CB_EnemyTest
+ptr_Obj03:		dc.l enemy01
+	else
 ptr_Obj03:		dc.l speedset
+	endif
+	if CB_FHole
+ptr_Obj04:		dc.l CBHole
+	else
 ptr_Obj04:		dc.l speedset
+	endif
+	if CB_SwitchDoor
+ptr_Obj05:		dc.l CBGate
+	else
 ptr_Obj05:		dc.l speedset
+	endif
+	if CB_ACTTests|CB_Scenery
+ptr_Obj06:		dc.l CBTestSprite
+	else
 ptr_Obj06:		dc.l speedset
+	endif
+	if CB_MarbleTests
+ptr_Obj07:		dc.l CBMarble
+	else
 ptr_Obj07:		dc.l speedset
+	endif
 ptr_Splash:		dc.l mizuhane		; $08
 ptr_SonicSpecial:	dc.l play01
 ptr_DrownCount:		dc.l plawa

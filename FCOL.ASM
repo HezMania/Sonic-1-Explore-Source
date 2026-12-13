@@ -492,6 +492,8 @@ FindNearestTile:
 ; ||||||||||||||| S U B R O U T I N E |||||||||||||||||||||||||||||||||||||||
 
 
+; [FCOL.ASM:425] ブロックのｓｃｄチェックサブルーチン
+;     “Block scd-check subroutine”
 scdchk:	; disasm: FindFloor
 		bsr.s	FindNearestTile
 		move.w	(a1),d0		; get value for solidness, orientation and 16x16 tile number
@@ -648,6 +650,8 @@ FindFloor2:
 ; ||||||||||||||| S U B R O U T I N E |||||||||||||||||||||||||||||||||||||||
 
 
+; [FCOL.ASM:560] ブロックのｓｃｄチェックサブルーチン（９０度回転版）
+;     “Block scd-check subroutine (90°-rotated version)”
 scdchk_r:	; disasm: FindWall
 		bsr.w	FindNearestTile
 		move.w	(a1),d0
@@ -815,6 +819,8 @@ ConvRowColBlocks	equ scdtbl
 ; ||||||||||||||| S U B R O U T I N E |||||||||||||||||||||||||||||||||||||||
 
 
+; [FCOL.ASM:690] 　ｓｃｄを９０度回転させたデータの作成
+;     “Creation of the 90°-rotated scd data”
 scdcnv:	; disasm: ConvertCollisionArray
 		rts
 ; ---------------------------------------------------------------------------

@@ -267,6 +267,42 @@ dbug:	macro map,object,subtype,frame,vram
 		dbug	savepat,	save_act,	1,	0,	make_art_tile(ArtTile_Lamppost,0,0)
 		dbug	bigringpat,	bigring_act,	0,	0,	make_art_tile(ArtTile_Giant_Ring,1,0)
 		dbug	btenpat,	bten_act,	1,	1,	make_art_tile(ArtTile_Hidden_Points,0,1)
+	if CB_EnemyTest
+		dbug enemypat,act01_act,0,0,$03E8
+		dbug enemypat2,act02_act,0,0,$23E8
+		dbug enemypat2,act02_act,1,1,$23E8
+		dbug enemypat2,act02_act,2,2,$23E8
+	endif
+	if CB_Diagonal
+		dbug shimapat2,shima_act,$0D,0,$4000
+		dbug shimapat2,shima_act,$0E,0,$4000
+	endif
+	if CB_SpikeBridge
+		dbug thashipat,thashi_act,8,0,$438E
+	endif
+	if CB_SwitchDoor
+		dbug Map_Swi,switch_act,0,0,$3FF7
+		dbug CBGateMap,act04_act,0,0,$03E8
+		dbug CBGateMap,act04_act,1,1,$43E8
+	endif
+	if CB_FHole
+		dbug CBHoleMap,act03_act,0,0,$43E8
+		dbug CBHoleMap,act03_act,1,0,$43E8
+		dbug CBHoleMap,act03_act,2,1,$43E8
+	endif
+	if CB_ACTTests
+		dbug CBActMap,act05_act,0,0,$63E8
+		dbug CBActMap,act05_act,1,3,$63E8
+		dbug CBActMap,act05_act,2,2,$63E8
+		dbug CBActMap,act05_act,$10,4,$83E8
+	endif
+	if CB_Scenery
+		dbug CBSceneryMap,act05_act,$80,0,$23E8
+		dbug CBSceneryMap,act05_act,$81,1,$23E8
+		dbug CBSceneryMap,act05_act,$82,2,$23E8
+		dbug CBSceneryMap,act05_act,$83,3,$23E8
+		dbug CBSceneryMap,act05_act,$84,4,$23E8
+	endif
 .GHZend:
 
 .LZ:
@@ -318,6 +354,9 @@ dbug:	macro map,object,subtype,frame,vram
 		dbug	yoganpat,	myogan_act,	0,	0,	make_art_tile(ArtTile_MZ_Lava,3,0)
 		dbug	yogan2pat,	yogan2_act,	0,	0,	make_art_tile(ArtTile_MZ_Lava,3,0)
 		dbug	boxpat,	box_act,	0,	0,	make_art_tile(ArtTile_MZ_Block,2,0)
+	if CB_Splats
+		dbug	usapat,	usa_act,	0,	0,	make_art_tile(ArtTile_MZ_Splats,1,0)
+	endif
 		dbug	yadopat,	yado_act,	0,	0,	make_art_tile(ArtTile_Yadrin,1,0)
 		dbug	bryukapat,	bryuka_act,	0,	0,	make_art_tile(ArtTile_MZ_Block,2,0)
 	if FixBugs
@@ -328,9 +367,18 @@ dbug:	macro map,object,subtype,frame,vram
 		dbug	break2pat,	break2_act, 0,	0,	make_art_tile(ArtTile_MZ_Block,3,0) ; Incorrect palette line.
 	endif
 		dbug	yogancpat,	yoganc_act,	0,	0,	make_art_tile(ArtTile_Monitor,0,1)
+	if CB_LavaMarkers
+		dbug	yogancpat,	yoganc_act,	1,	1,	make_art_tile(ArtTile_Monitor,0,1)
+		dbug	yogancpat,	yoganc_act,	2,	2,	make_art_tile(ArtTile_Monitor,0,1)
+	endif
 		dbug	batpat,	bat_act,	0,	0,	make_art_tile(ArtTile_Basaran,0,0)
 		dbug	imopat,	imo_act,	0,	0,	make_art_tile(ArtTile_MZ_SYZ_Caterkiller,1,0)
 		dbug	savepat,	save_act,	1,	0,	make_art_tile(ArtTile_Lamppost,0,0)
+	if CB_MarbleTests
+		dbug CBMarbleMap,act06_act,0,0,$4371
+		dbug CBMarbleMap,act06_act,1,1,$4371
+		dbug CBMarbleMap,act06_act,2,2,$4371
+	endif
 .MZend:
 
 .SLZ:

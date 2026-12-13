@@ -106,6 +106,10 @@ Sign_SparkPos:	dc.b -$18,-$10		; x-position, y-position
 ; ===========================================================================
 
 Sign_SonicRun:	; Routine 6
+	if CB_ProtoRingWarp
+		cmpi.b	#backto_act,(actwk07).w
+		beq.w	locret_ECEE	; wait for the temporary warp
+	endif
 		tst.w	(editmode).w	; is debug mode on?
 		bne.w	locret_ECEE	; if yes, branch
 	if FixBugs

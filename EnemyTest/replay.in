@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ENEMY.ASM · Placeholder replay</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0f161f;color:#eef5fc;font:16px/1.55 "Segoe UI",sans-serif;color-scheme:dark}main{max-width:1020px;margin:auto;padding:25px 4vw}header,.line,nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1,h2,p{margin:0}h1{letter-spacing:-1px;font-size:clamp(25px,4vw,38px)}h2{font-size:19px}.cap,code,output{font:14px/1.55 Consolas,monospace;color:#85e1ca}.cap{letter-spacing:1.7px}
+p,small{color:#b9cbd8}section{margin-top:18px;background:#172534;padding:18px;border:1px solid #35475a;border-radius:12px}
+canvas{display:block;image-rendering:pixelated;max-width:100%}
+#plot{margin:14px auto;width:100%;background:#0a121c;border:1px solid #364557;border-radius:4px}
+button,select{padding:7px 12px;background:#20394e;border:1px solid #425970;border-radius:6px;color:#eaf6fe;font:inherit;cursor:pointer}
+button:hover,button:focus-visible,select:focus-visible{border-color:#85e1ca}button#toggle{background:#85e1ca;color:#152433;font-weight:bold;min-width:85px}
+#slider{width:100%;accent-color:#85e1ca;cursor:ew-resize;margin:8px 0 14px}
+nav{justify-content:flex-start;font-size:14px;gap:8px}nav button{padding:5px 9px}
+#frames{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:14px 0}
+figure{margin:0;display:grid;justify-items:center;grid-template-rows:104px auto;align-items:center;background:#0e1a26;padding:10px 6px;border-radius:6px;border:1px solid #39495a}
+figure.active{border-color:#85e1ca;background:#223940}figcaption{font:14px Consolas,monospace;color:#dfeef8}
+output{font-size:15px;display:block;min-height:26px}
+details{margin:18px 0}summary{color:#85e1ca;cursor:pointer}details p{margin:10px 0;font-size:15px}footer{color:#8ca1b0;font:12px/1.5 Consolas,monospace;overflow-wrap:anywhere}
+@media(max-width:650px){main{padding:14px}section{padding:12px}#plot{min-height:110px}#frames{grid-template-columns:repeat(2,1fr)}}
+</style>
+<main>
+<div class="cap">ROM DISCOVERY &nbsp; / &nbsp; 19 OCT 1990</div>
+<header><h1>ENEMY.ASM</h1><code>Reconstruction 01 · X placeholders only</code></header>
+<p>Two traces from the compiled hopper in Green Hill Act 1. Each color marks a placeholder frame. The original graphics and piece layouts are unknown.</p>
+<section>
+<div class="line"><h2>enemy00 &nbsp;·&nbsp; Hopping test object</h2>
+<select id="scenario" aria-label="Stationary player"><option value="0">Player X = 80</option><option value="1">Player X = 290</option></select></div>
+<canvas id="plot" width="800" height="328" aria-label="Hopper position relative to a fixed player X coordinate"></canvas>
+<div class="line"><output id="tick"></output><output id="info"></output></div>
+<input type="range" min="0" max="470" value="0" id="slider" aria-label="Update number">
+<nav>
+<button id="toggle">Play</button><button id="back" aria-label="One update earlier">−1</button><button id="next" aria-label="One update later">+1</button>
+<select aria-label="Playback rate" id="rate"><option value="60">1×</option><option value="30">½×</option><option value="15">¼×</option></select>
+<button data-t="0">Drop</button><button data-t="20">Land</button><button data-t="116">Launch</button><button data-t="144">Descend</button><button data-t="170">Land again</button>
+</nav>
+</section>
+<section>
+<h2>Eight placeholder frames</h2>
+<div id="frames"></div>
+<p><code>E01–E03</code> repeat in the order 01, 02, 02, 01, 03, 03. Each entry lasts eight updates. <code>E04</code> is the rising frame and <code>E05</code> is the falling frame.</p>
+<p><code>E1–E3</code> are separate static samples of enemy01. Their documented sizes are 48×48, 48×32 and 8×8 pixels.</p>
+</section>
+<details open><summary>What the test establishes</summary>
+<p>On landing, the object waits 96 updates and chooses a horizontal speed of −2 or +2 pixels per update toward the player. Initial vertical speed is −6. The existing speedset routine adds $38 in 8.8 fixed point each update. The object uses 14-pixel and 7-pixel vertical and horizontal floor sensor radii.</p>
+<p>These positions come from executing the assembled object code, animation, gravity and floor routines with Green Hill terrain data in an instruction test. The probe stops at the display and removal routines. It does not simulate the VDP, player contact, camera or console timing. The dashed vertical line marks the player’s X coordinate. The horizontal line is a height reference.</p>
+<p>The local CodeBook notes in chapter 32, sections 338–358 and 406–435, supply the behavior and dimensions. The source tile is placeholderX.png. Frame colors, tile packing, spawn points and non-damaging contact are test choices.</p>
+</details>
+<footer id="hash"></footer>
+</main>
+<script>
+const D=@@DATA@@;
+const el=id=>document.getElementById(id)
+const plot=el('plot'),g=plot.getContext('2d')
+const sheets=D.frames.map((frame,i)=>{
+ const [w,h,pcs]=frame,c=document.createElement('canvas')
+ c.width=w;c.height=h
+ const ctx=c.getContext('2d')
+ for(const [x,y,nx,ny,first] of pcs){
+  for(let u=0;u<nx;u++)for(let v=0;v<ny;v++){
+   const pixels=D.tiles[first+u*ny+v]
+   for(let j=0;j<64;j++){
+    ctx.fillStyle=D.palette[i<5?0:1][parseInt(pixels[j],16)]
+    ctx.fillRect(x+u*8+(j%8),y+v*8+(j>>3),1,1)
+   }
+  }
+ }
+ const fig=document.createElement('figure'),caption=document.createElement('figcaption')
+ c.style.width=w*2+'px'
+ caption.textContent=(i<5?'E0'+(i+1):'E'+(i-4))+' · '+w+'×'+h
+ fig.append(c,caption);el('frames').append(fig)
+ return c
+})
+let t=0,play=false,when=0,carry=0
+function draw(){
+ const set=+el('scenario').value,q=D.traces[set][t]
+ const [x,y,vx,vy,state,f,delay]=q
+ const px=[80,290][set]*2
+ g.clearRect(0,0,800,328);g.imageSmoothingEnabled=false
+ g.strokeStyle='#344e66';g.beginPath();g.moveTo(0,286);g.lineTo(800,286);g.stroke()
+ g.setLineDash([6,6]);g.strokeStyle='#85e1ca';g.beginPath();g.moveTo(px,29);g.lineTo(px,322);g.stroke();g.setLineDash([])
+ g.fillStyle='#85e1ca';g.font='15px Consolas,monospace';g.textAlign='center';g.fillText('Player X',px,20)
+ g.drawImage(sheets[f],(x-20)*2,(y-26-816)*2,80,80)
+ el('slider').value=t
+ el('tick').textContent='Tick '+t+' / 470   ·   E0'+(f+1)+'   ·   '+(state===0?'Waiting '+(delay+1):state===2?'Rising':'Falling')
+ el('info').textContent='X '+x+'   Y '+y+'   ·   vx '+vx/256+'   vy '+(vy/256).toFixed(2)
+ for(let i=0;i<sheets.length;i++)sheets[i].parentElement.classList.toggle('active',i===f)
+}
+function seek(v){play=false;el('toggle').textContent='Play';t=Math.max(0,Math.min(470,v));draw()}
+function step(now){
+ if(!play)return
+ carry+=Math.min(100,now-when)*el('rate').value/1000
+ when=now
+ const advance=Math.floor(carry)
+ if(advance){
+  carry-=advance;t+=advance
+  if(t>=470){seek(470);return}
+  draw()
+ }
+ requestAnimationFrame(step)
+}
+el('toggle').onclick=()=>{
+ if(play){seek(t);return}
+ if(t===470)seek(0)
+ play=true;el('toggle').textContent='Pause';when=performance.now();carry=0;requestAnimationFrame(step)
+}
+el('slider').oninput=e=>seek(+e.target.value)
+el('scenario').onchange=()=>seek(t)
+el('back').onclick=()=>seek(t-1);el('next').onclick=()=>seek(t+1)
+for(const button of document.querySelectorAll('[data-t]'))button.onclick=()=>seek(+button.dataset.t)
+el('hash').textContent='s1enemy.bin  /  SHA-256  '+D.hash
+draw()
+</script></html>

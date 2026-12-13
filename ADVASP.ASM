@@ -14,7 +14,12 @@ advasp0:	; disasm: TitleSonic
 		moveq	#0,d0
 		move.b	r_no0(a0),d0
 		move.w	TSon_Index(pc,d0.w),d1
+	if CB_EarlyTitle
+		jsr	TSon_Index(pc,d1.w)
+		bra.w	actionsub
+	else
 		jmp	TSon_Index(pc,d1.w)
+	endif
 ; ===========================================================================
 TSon_Index:	dc.w TSon_Main-TSon_Index
 		dc.w TSon_Delay-TSon_Index
@@ -24,6 +29,10 @@ TSon_Index:	dc.w TSon_Main-TSon_Index
 
 TSon_Main:	; Routine 0
 		addq.b	#2,r_no0(a0)
+	if CB_EarlyTitle
+		move.w	#$F8,xposi(a0)
+		move.w	#$A0+12*8,vposi(a0)
+	else
 	if FixBugs
 		; Fix title screen position
 		; https://info.sonicretro.org/SCHG_How-to:Fix_the_Title_Screen_position_in_Sonic_1
@@ -32,9 +41,14 @@ TSon_Main:	; Routine 0
 		move.w	#$F0,xposi(a0)
 	endif
 		move.w	#$DE,vposi(a0) ; position is fixed to screen
+	endif
 		move.l	#Map_TSon,patbase(a0)
 		move.w	#make_art_tile(ArtTile_Title_Sonic,1,0),sproffset(a0)
+	if CB_EarlyTitle
+		clr.b	sprpri(a0)
+	else
 		move.b	#1,sprpri(a0)
+	endif
 		move.b	#29,pattimm(a0) ; set time delay to 0.5 seconds
 		lea	(Ani_TSon).l,a1
 		bsr.w	patchg
@@ -43,7 +57,11 @@ TSon_Delay:	;Routine 2
 		subq.b	#1,pattimm(a0) ; subtract 1 from time delay
 		bpl.s	.wait		; if time remains, branch
 		addq.b	#2,r_no0(a0) ; go to next routine
+	if CB_EarlyTitle
+		rts
+	else
 		bra.w	actionsub
+	endif
 
 .wait:
 		rts
@@ -51,12 +69,20 @@ TSon_Delay:	;Routine 2
 
 TSon_Move:	; Routine 4
 		subq.w	#8,vposi(a0) ; move Sonic up
-		cmpi.w	#$96,vposi(a0) ; has Sonic reached final position?
+	if CB_EarlyTitle
+		cmpi.w	#$A0,vposi(a0)
+	else
+		cmpi.w	#$96,vposi(a0)
+	endif ; has Sonic reached final position?
 		bne.s	.display	; if not, branch
 		addq.b	#2,r_no0(a0)
 
 .display:
+	if CB_EarlyTitle
+		rts
+	else
 		bra.w	actionsub
+	endif
 
 		rts
 ; ===========================================================================
@@ -64,7 +90,11 @@ TSon_Move:	; Routine 4
 TSon_Animate:	; Routine 6
 		lea	(Ani_TSon).l,a1
 		bsr.w	patchg
+	if CB_EarlyTitle
+		rts
+	else
 		bra.w	actionsub
+	endif
 
 		rts
 

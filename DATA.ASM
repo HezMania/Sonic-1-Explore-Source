@@ -8,12 +8,18 @@
 		; - in rev00, it starts at $1DC00, which amounts to $EE bytes
 		; - in rev01/rev02, it starts at $1E700, which amounts to $48E bytes
 		; From a technical standpoint, this padding serves no purpose.
-		if PaddingOptimization=0
-			align	$200
-			if Revision<>0
-				dc.b	[$300]$FF
+	if PaddingOptimization=0
+		; Spend the existing gap first. Keep the art fixed while it fits.
+		if Revision=0
+			if * < $1DC00
+				org	$1DC00
+			endif
+		else
+			if * < $1E700
+				org	$1E700
 			endif
 		endif
+	endif
 
 	if Revision=0
 logocg:	binclude	"artnem/Sega Logo.nem"	; large Sega logo [disasm: Nem_SegaLogo]
@@ -65,7 +71,7 @@ bariacg:	binclude	"artnem/Shield.nem"	; disasm: Nem_Shield
 mutekicg:	binclude	"artnem/Invincibility Stars.nem"	; disasm: Nem_Stars
 		even
 
-	if (Revision=0)|CB_DrownSprite|CB_ProtoRingWarp
+	if Revision=0
 mogakicg:	binclude	"artnem/Unused - LZ Sonic.nem" ; Sonic holding his breath [disasm: Nem_LzSonic]
 		even
 diefirecg:	binclude	"artnem/Unused - Fireball.nem" ; unused fireball [disasm: Nem_UnkFire]

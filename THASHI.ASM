@@ -30,6 +30,13 @@ Hel_Main:	; Routine 0
 		addq.b	#2,r_no0(a0)
 		move.l	#Map_Hel,patbase(a0)
 		move.w	#make_art_tile(ArtTile_GHZ_Spike_Pole,2,0),sproffset(a0)
+	if CB_SpikeBridge
+		tst.b	(stageno).w
+		bne.s	.keepPole
+		move.l	#thashipat,patbase(a0)
+		move.w	#make_art_tile(ArtTile_GHZ_Bridge,2,0),sproffset(a0)
+.keepPole:
+	endif
 		move.b	#7,cddat(a0)
 		move.b	#4,actflg(a0)
 		move.b	#3,sprpri(a0)
@@ -40,7 +47,11 @@ Hel_Main:	; Routine 0
 		lea	userflag(a0),a2 ; move helix length to a2
 		moveq	#0,d1
 		move.b	(a2),d1		; move helix length to d1
+	if CB_SpikeBridge
+		move.b	#1,(a2)+	; count the parent before any allocation can fail
+	else
 		move.b	#0,(a2)+	; clear subtype
+	endif
 		move.w	d1,d0
 		lsr.w	#1,d0
 		lsl.w	#4,d0
@@ -51,7 +62,11 @@ Hel_Main:	; Routine 0
 
 Hel_Build:
 		bsr.w	actwkchk
+	if CB_SpikeBridge
+		bne.w	Hel_DelAll	; never leave a partially solid span or orphaned logs
+	else
 		bne.s	Hel_Action
+	endif
 		addq.b	#1,userflag(a0)
 		move.w	a1,d5
 		subi.w	#playerwk&$FFFF,d5
@@ -63,7 +78,11 @@ Hel_Build:
 		move.w	d2,yposi(a1)
 		move.w	d3,xposi(a1)
 		move.l	patbase(a0),patbase(a1)
+	if CB_SpikeBridge
+		move.w	sproffset(a0),sproffset(a1)
+	else
 		move.w	#make_art_tile(ArtTile_GHZ_Spike_Pole,2,0),sproffset(a1)
+	endif
 		move.b	#4,actflg(a1)
 		move.b	#3,sprpri(a1)
 		move.b	#8,sprhsize(a1)
@@ -78,12 +97,34 @@ Hel_Build:
 		addq.b	#1,d6
 		andi.b	#7,d6
 		addi.w	#$10,d3		; skip to next spike
+	if CB_SpikeBridge=0
 		addq.b	#1,userflag(a0)
+	endif
 
 Hel_NotCentre:
 		dbf	d1,Hel_Build ; repeat d1 times (helix length)
 
 Hel_Action:	; Routine 2, 4
+	if CB_SpikeBridge
+		tst.b	(stageno).w
+		bne.s	.draw
+		cmpi.b	#4,r_no0(a0)
+		beq.s	.ride
+		bsr.w	Bri_Solid
+		bra.s	.draw
+.ride:
+		moveq	#0,d1
+		move.b	userflag(a0),d1
+		lsl.w	#3,d1
+		move.w	d1,d2
+		addq.w	#8,d1
+		bsr.w	ridechk2
+		btst	#3,cddat(a0)
+		beq.s	.draw
+		move.w	xposi(a0),d2
+		bsr.w	rideplayset
+.draw:
+	endif
 		bsr.w	Hel_RotateSpikes
 		bsr.w	actionsub
 		bra.w	Hel_ChkDel

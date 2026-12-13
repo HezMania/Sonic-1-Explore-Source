@@ -41,9 +41,9 @@ ballinit:
 		jsr	(speedset).l
 		jsr	(emycol_d).l
 		tst.w	d1
-		bpl.s	.end
+		bpl.w	ballchkdel
 		add.w	d1,yposi(a0)
-		move.w	#0,yspeed(a0)
+		clr.w	yspeed(a0)
 		move.b	#8,r_no0(a0)	; ballwait
 		move.l	#ballpat,patbase(a0)
 		move.w	#make_art_tile(ArtTile_GHZ_Giant_Ball,2,0),sproffset(a0)
@@ -84,13 +84,21 @@ ballmove:
 		bne.w	balljump
 		bsr.w	ballpatchg
 		bsr.w	ballspeedsub
+		move.w	xposi(a0),-(sp)	; rider needs the pre-move X
 		jsr	(speedset2).l
 		move.w	#$23,d1
 		move.w	#$18,d2
 		move.w	#$18,d3
-		move.w	xposi(a0),d4
+		move.w	(sp)+,d4
 		jsr	(atariridesub).l
+		; Bit 3 on an object means it carries Sonic. On Sonic it means
+		; skip floor tracking because a platform is carrying him.
+		bclr	#cd_rideon,cddat(a0)
 		jsr	(fcol).l	; Sonic_AnglePos: follow the terrain
+		tst.b	obSolid(a0)
+		beq.s	.wall
+		bset	#cd_rideon,cddat(a0)
+.wall:
 		cmpi.w	#$20,xposi(a0)	; left wall of the level?
 		bhs.s	.notwall
 		move.w	#$20,xposi(a0)
@@ -108,18 +116,17 @@ ballmove:
 
 balljump:
 		bsr.w	ballpatchg
+		move.w	xposi(a0),-(sp)	; rider needs the pre-move X
 		jsr	(speedset2).l
 		move.w	#$23,d1
 		move.w	#$18,d2
 		move.w	#$18,d3
-		move.w	xposi(a0),d4
+		move.w	(sp)+,d4
 		jsr	(atariridesub).l
 		jsr	(jumpcolchk).l	; Sonic_Floor
 		btst	#cd_jump,cddat(a0)
 		beq.s	.landed
-		move.w	yspeed(a0),d0
-		addi.w	#$28,d0		; gravity
-		move.w	d0,yspeed(a0)
+		addi.w	#$28,yspeed(a0)	; gravity
 		bra.s	.show
 
 .landed:
@@ -135,7 +142,7 @@ balljump:
 ballpatchg:
 		tst.b	patno(a0)
 		beq.s	.roll
-		move.b	#0,patno(a0)	; show the shine every other frame
+		clr.b	patno(a0)	; show the shine every other frame
 		rts
 ; ===========================================================================
 
@@ -182,7 +189,11 @@ ballpatchg:
 ; ===========================================================================
 
 ballchkdel:
-		out_of_range.w	frameout
+		out_of_range.w	balldie
+		move.w	(scralim_down).w,d0
+		addi.w	#$140,d0
+		cmp.w	yposi(a0),d0
+		blt.s	balldie
 		rts
 ; ===========================================================================
 
@@ -209,4 +220,6 @@ ballspeedsub:
 	endif
 
 ; ---- end _incObj/19.asm
+	if CB_RollingBall=0
 ballpat:	include	"_maps/GHZ Ball.asm"	; disasm: Map_GBall
+	endif

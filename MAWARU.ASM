@@ -166,7 +166,11 @@ Jun_ChkSwitch:
 .animate:
 		subq.b	#1,pattim(a0) ; decrement frame timer
 		bpl.s	.nochange	; if time remains, branch
+	if CB_FastJunction
+		move.b	#1,pattim(a0)
+	else
 		move.b	#7,pattim(a0)
+	endif
 		move.b	jun_frame(a0),d1
 		move.b	patno(a0),d0
 		add.b	d1,d0

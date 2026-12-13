@@ -11,6 +11,9 @@
 ; ---------------------------------------------------------------------------
 
 adva:	; disasm: GM_Title
+	if CB_TestStages
+		clr.b	(cbSSRequest).w
+	endif
 		move.b	#bgm_Stop,d0
 		bsr.w	soundset ; stop music
 		bsr.w	divdevwkclr
@@ -115,6 +118,9 @@ Tit_LoadText:
 		bsr.w	colorset
 		move.b	#bgm_Title,d0
 		bsr.w	soundset	; play title screen music
+	if CB_PhotoStages
+		clr.b	(cbPhotoRequest).w
+	endif
 		move.b	#0,(debugflag).w ; disable debug mode
 		move.w	#376,(waittimer).w ; run title screen for 376 frames
 		
@@ -322,10 +328,29 @@ LevSel_Credits:
 
 LevSel_Level_SS:
 		add.w	d0,d0			; double selected line for word-based indexing
+	if CB_TestStages|CB_SelectDebug
+		lea	LevSel_Ptrs(pc),a1
+		move.w	(a1,d0.w),d0
+	else
 		move.w	LevSel_Ptrs(pc,d0.w),d0	; find relevant level pointer from table
+	endif
 		bmi.w	LevelSelect		; if it's an invalid entry, branch back to main loop
+	if CB_SelectDebug
+; Read the held button on the accepted selection. The title clears this
+; flag, and neither level initialization nor the white flash overwrites it.
+LevSel_Debug:
+		btst	#bitA,(swdata1).w
+		sne	(debugflag).w
+		andi.b	#1,(debugflag).w
+LevSel_DebugDone:
+	endif
 		cmpi.w	#id_SS<<8,d0		; check if selected level Special Stage (0700 is used as dummy value)
 		bne.s	LevSel_Level		; if not, branch
+	if CB_TestStages
+		move.b	(v_jpadpress1).w,d0
+		andi.b	#btnB+btnC,d0	; B = 36x36, C = 64x64, A/Start = regular
+		move.b	d0,(cbSSRequest).w
+	endif
 		move.b	#spgamemd,(gmmode).w ; set screen mode to $10 (Special Stage)
 		clr.w	(stageno).w		; clear level
 		move.b	#3,(pl_suu).w		; set lives to 3

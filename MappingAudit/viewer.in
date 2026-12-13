@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tile reuse · Sonic 1 Explore</title>
+<style>
+:root{color-scheme:dark;--ink:#edf3f7;--dim:#a8bac8;--mint:#70e4c2;--edge:#33424e;--panel:#172431}
+*{box-sizing:border-box}body{margin:0;background:#0c151e;color:var(--ink);font:15px/1.5 "Segoe UI",Arial,sans-serif}
+main{max-width:1280px;margin:auto;padding:26px 4vw 32px}
+header,.tools,.line{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+header,.line{justify-content:space-between}h1,h2,p{margin:0}h1{font-size:clamp(26px,3vw,36px);letter-spacing:-1px}h2{font-size:21px}
+small,.muted,footer{color:var(--dim)}.kicker,.badge{font:bold 12px/1.5 Consolas,monospace;letter-spacing:1.3px;color:var(--mint);text-transform:uppercase}
+.badge{letter-spacing:.5px;border:1px solid;color:#fed091;padding:3px 8px;border-radius:4px}
+select,button,.file{background:#213547;border:1px solid #405460;border-radius:6px;font:inherit;color:var(--ink);padding:7px 10px;max-width:100%;cursor:pointer}
+button:hover,.file:hover,button.active{background:#304d60;border-color:var(--mint)}button:disabled{opacity:.4;cursor:default}
+label{display:flex;align-items:center;gap:5px}input{accent-color:var(--mint)}.tools{font-size:14px}
+#mode{padding:16px 0}#pick{font-weight:600}#pick,#all{max-width:min(100%,425px)}
+section,aside{border-radius:10px;border:1px solid var(--edge);background:var(--panel);padding:18px;min-width:0}
+.grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(330px,1fr);gap:15px}
+#stage{min-height:310px;display:grid;align-items:center;justify-content:safe center;background-color:#0d1926;background-image:radial-gradient(#223245 1px,transparent 1px);background-size:12px 12px;overflow:auto;padding:16px;margin:12px 0;border-radius:6px}
+canvas{display:block;image-rendering:pixelated;cursor:crosshair}
+#stats,#origin,#info,#build{font:13px/1.6 Consolas,monospace;overflow-wrap:anywhere}#stats{color:var(--mint);margin-top:8px}
+#info{min-height:42px}#origin{color:var(--dim);margin:6px 0 12px}
+#note{margin:12px 0}#colors{display:flex;gap:6px;flex-wrap:wrap;max-height:256px;overflow:auto;padding:3px 1px}
+#colors button{font:13px Consolas,monospace;padding:6px;min-width:75px;text-align:left;background:#0a141e}
+#colors button:before{display:inline-block;content:"";width:10px;height:10px;margin-right:5px;background:var(--c);border-radius:2px}
+#colors button.active{outline:2px solid white}#colors button:hover{border-color:white}
+hr{border:none;border-top:1px solid var(--edge);margin:16px 0}
+summary{cursor:pointer;color:var(--mint)}details{margin:14px 0}table{width:100%;border-collapse:collapse;font:13px/1.6 Consolas,monospace;text-align:left}
+td,th{padding:4px;border-bottom:1px solid var(--edge)}th{color:var(--dim)}footer{font-size:13px;padding-top:10px}#scale{width:96px}#msg{font-size:13px;color:#fed091} [hidden]{display:none!important}
+@media(max-width:860px){.grid{grid-template-columns:1fr}main{padding:15px}section,aside{padding:12px}#stage{min-height:140px}#pick,#all{width:100%}}
+</style>
+<main>
+<header><div><div class="kicker">Sonic 1 Explore &nbsp; / &nbsp; REV01 restoration</div><h1>Sprite tile reuse</h1></div><div class="tools"><label class="file">Load 8×8 tile<input hidden type="file" id="file" accept="image/png"></label><button id="reset">Reset X</button><button id="save">Save PNG</button></div></header>
+<div class="muted" id="intro">One color per tile ID. Click any X or tile ID to highlight its copies.</div>
+<div id="msg" role="status"></div>
+<div id="mode" class="tools">
+<select id="pick" aria-label="Findings"></select>
+<select hidden id="all" aria-label="All tables"></select><select hidden id="frames" aria-label="Frame"></select>
+<button id="previous" aria-label="Previous frame">←</button><button id="next" aria-label="Next frame">→</button>
+<button id="browse">All 132 tables</button>
+</div>
+<div class="grid">
+<section>
+<div class="line"><h2 id="title"></h2><span class="badge" id="status"></span></div>
+<div id="stats"></div>
+<div id="stage"><canvas id="art" aria-label="Tile mapping"></canvas></div>
+<div id="info" aria-live="polite"></div>
+<div class="tools">
+<label>Zoom <input type="range" min="1" max="12" value="4" id="scale"><output id="zoom">4×</output></label>
+<label><input type="checkbox" id="id">Hex IDs</label>
+<label><input type="checkbox" id="border">Pieces</label>
+<label><input type="checkbox" id="repeat">Dim singles</label>
+</div>
+<hr>
+<div class="tools"><select id="layer" aria-label="Which pieces to show"></select><button id="real">Test current art</button></div>
+<small id="bank"></small>
+</section>
+<aside>
+<div class="kicker" id="family"></div><p id="note"></p>
+<div id="origin"></div>
+<div class="line"><strong>Tile ID × uses</strong><button id="clear">Show all</button></div>
+<div id="colors"></div>
+<small>Counts include overlapping pieces. IDs are local to the selected art bank. Matching colors across banks do not establish shared art.</small>
+<details open><summary>Piece coordinates and flips</summary><div style="overflow:auto"><table><thead><tr><th>#</th><th>X,Y</th><th>Tiles</th><th>First</th><th>Flip</th></tr></thead><tbody id="pieces"></tbody></table></div></details>
+</aside></div>
+<footer>
+<details><summary>Evidence and limits</summary>
+<p>The selected findings distinguish surviving ROM entries from inferred arrangements. For the full inventory, use All tables. Values there are raw mapping offsets, before object tile bases, whole-object flips and dynamic graphics loads. The inventory alone cannot determine whether the intended art survives.</p>
+<p>Local sources include SHIMA.ASM, SWITCH.ASM, SWITCH2.ASM, ACTION.ASM, BREAK.ASM, YUKA.ASM, DEVTBL.ASM and DATA.ASM. The CodeBook notes describe the older entries in chapter 30 under SHIMA, SWITCH, BREAK and YUKA. Chapter 15 describes the optional button flash.</p>
+<p>YUKA4 and YUKA5 have documented sizes and piece counts, but the supplied source omits their tile lists. Chapter 32 describes missing PHOTO assets without complete bomb or water mappings. No tile layouts are assumed for these. The old spike bridge and the explosion have corresponding art files.</p>
+<p id="build"></p></details></footer></main>
+<script>
+const data=@@DATA@@;
+const $=id=>document.getElementById(id), hex=(i,n=2)=>'$'+i.toString(16).toUpperCase().padStart(n,'0')
+const cvs=$('art'),ctx=cvs.getContext('2d'),pick=$('pick'),all=$('all'),frames=$('frames'),layer=$('layer')
+let item,mask,showArt=false,raw=false,cells=[],counts=new Map(),sel=null,ox,oy,width,height,scale
+const flip=f=>['—','H','V','HV'][f&3]
+const color=t=>'hsl('+((t*137.508)%360)+' 87% '+[65,74,57,68][Math.floor(t/7)%4]+'%)'
+const say=(id,str)=>$(id).textContent=str
+const option=(list,name,val)=>list.append(new Option(name,val))
+let group
+data.items.forEach((a,i)=>{
+ if(!group||group.label!==a.family){group=document.createElement('optgroup');group.label=a.family;pick.append(group)}
+ option(group,a.title,i)
+})
+for(const [k,t] of Object.entries(data.tables))option(all,t.file+'  /  '+k,k)
+say('build','s1built.bin · SHA-256 '+data.hash)
+// Keep the switch hypothesis near its source while preserving stable item IDs.
+const switchTest=pick.querySelector('option[value="'+data.items.findIndex(a=>a.family==='Switch hypothesis')+'"]').parentElement
+pick.insertBefore(switchTest,pick.children[1])
+function fillFrames(){
+ frames.replaceChildren()
+ data.tables[all.value].frames.forEach((f,i)=>option(frames,i+'  '+f.name,i))
+}
+function choose(){
+ if(raw){
+  const t=data.tables[all.value],f=t.frames[+frames.value]
+  item={...f,title:t.file+' · '+frames.value,status:'ROM · raw offsets',family:'All mappings',table:all.value,index:+frames.value,
+   note:'Raw offsets from this frame. Dynamic art can change between frames. Use the findings view for interpreted tile bases and comparisons.'}
+ }else item=data.items[+pick.value]
+ sel=null; showArt=false; cells=[]; counts.clear()
+ layer.replaceChildren();option(layer,'All pieces · front first',-1)
+ $('pieces').replaceChildren()
+ item.p.forEach(([x,y,w,h,t,f],j)=>{
+  const tr=$('pieces').insertRow()
+  const flags=item.table?flip(f):'?'
+  for(const v of [j+1,x+','+y,w+'×'+h,hex(t),flags])tr.insertCell().textContent=v
+  option(layer,'Piece '+(j+1)+' · '+hex(t)+' · '+flags,j)
+  for(let i=0;i<w;i++)for(let k=0;k<h;k++){
+   const id=(t+i*h+k)&2047
+   counts.set(id,1+(counts.get(id)||0))
+   cells.push({x:x+8*(f&1?w-1-i:i),y:y+8*(f&2?h-1-k:k),id,f,j})
+  }
+ })
+ ox=Math.min(...cells.map(c=>c.x));oy=Math.min(...cells.map(c=>c.y))
+ width=cells.length?Math.max(...cells.map(c=>c.x))+8-ox:0
+ height=cells.length?Math.max(...cells.map(c=>c.y))+8-oy:0
+ say('title',item.title);say('status',item.status);say('family',item.family);say('note',item.note)
+ say('origin',item.table?(item.offset?'Base for estimate · ':'')+item.table+' ['+item.index+']  ·  '+hex(item.addr,6):'CodeBook 30 · YUKA.ASM 447–471 · local origin')
+ say('stats',width+'×'+height+' px  /  '+item.p.length+' pieces  /  '+cells.length+' placements  /  '+counts.size+' distinct IDs')
+ $('real').hidden=!item.art
+ $('save').disabled=!cells.length
+ $('colors').replaceChildren()
+ for(const t of [...counts.keys()].sort((a,b)=>a-b)){
+  const b=document.createElement('button');b.style.setProperty('--c',color(t))
+  b.textContent=hex(t)+' ×'+counts.get(t);b.dataset.tile=t;b.onclick=()=>select(t);$('colors').append(b)
+ }
+ $('scale').value=Math.max(1,Math.min(10,Math.floor(560/(height||100)),Math.floor(($('stage').clientWidth-34)/(width||100))))
+ draw()
+}
+function select(id){
+ sel=sel===id?null:id
+ if(sel!==null&&+layer.value>=0&&!cells.some(c=>c.j===+layer.value&&c.id===sel))layer.value=-1
+ draw()
+}
+function describe(){
+ say('info',!cells.length?'Empty frame':sel===null?'Point at a tile to read its ID and position. Click to isolate it.':
+ hex(sel)+' · '+counts.get(sel)+' placements · pieces '+[...new Set(cells.filter(c=>c.id===sel).map(c=>c.j+1))].join(', '))
+}
+function draw(){
+ if(!mask||!item)return
+ scale=+$('scale').value
+ say('zoom',scale+'×')
+ if(scale===1&&$('id').checked)$('zoom').textContent+=' · IDs need 2×'
+ const size=8*scale,active=+layer.value
+ cvs.width=(width||24)*scale;cvs.height=(height||8)*scale
+ ctx.imageSmoothingEnabled=false
+ say('real',showArt?'Show X tiles':'Test current art')
+ say('bank',showArt?({green:'Current GHZ patterns at these IDs · palette line 2',button:'Complete switchcg · SYZ example',fire:'Current firecg · palette line 0'})[item.art]:
+ (item.art==='button'?'Effective VRAM IDs after the object base is added.':'X colors follow tile IDs. H and V indicate horizontal and vertical flips.'))
+ for(const b of $('colors').children)b.classList.toggle('active',+b.dataset.tile===sel)
+ const tiles=new Map()
+ function sprite(id){
+  if(tiles.has(id))return tiles.get(id)
+  const tmp=document.createElement('canvas');tmp.width=tmp.height=8
+  const g=tmp.getContext('2d'),bank=showArt?data.art[item.art]:null
+  for(let i=0;i<64;i++){
+   if(bank){
+    const v=parseInt(bank[1][id-bank[0]][i],16)
+    if(!v)continue
+    g.fillStyle=bank[2][v]
+   }else{
+    const [r,b,c,a]=mask[i]
+    if(!a)continue
+    g.globalAlpha=a/255;g.fillStyle=b>r&&b>c?color(id):'rgb('+[r,b,c].join(',')+')'
+   }
+   g.fillRect(i%8,i>>3,1,1)
+  }
+  tiles.set(id,tmp);return tmp
+ }
+ const layers=cells.filter(c=>active<0||active===c.j).reverse()
+ if(sel!==null)layers.sort((a,b)=>(a.id===sel)-(b.id===sel))
+ for(const {x,y,id,f} of layers){
+  const px=(x-ox)*scale,py=(y-oy)*scale
+  ctx.save()
+  ctx.globalAlpha=(sel!==null?sel!==id:$('repeat').checked&&counts.get(id)===1)?.13:1
+  ctx.translate(px+size/2,py+size/2);ctx.scale(f&1?-1:1,f&2?-1:1)
+  ctx.drawImage(sprite(id),-size/2,-size/2,size,size)
+  ctx.scale(f&1?-1:1,f&2?-1:1)
+  if($('id').checked&&scale>=2){
+   ctx.font='bold '+Math.min(19,Math.floor(size/(id>=256?2.3:1.8)))+'px Consolas,monospace'
+   ctx.textAlign='center';ctx.textBaseline='middle'
+   ctx.lineWidth=3;ctx.strokeStyle='black';ctx.fillStyle='white'
+   ctx.strokeText(hex(id).slice(1),0,1);ctx.fillText(hex(id).slice(1),0,1)
+  }
+  if(id===sel){ctx.strokeStyle='white';ctx.lineWidth=2;ctx.strokeRect(1-size/2,1-size/2,size-2,size-2)}
+  ctx.restore()
+ }
+ if($('border').checked)item.p.forEach(([x,y,w,h,t,f],j)=>{
+  if(active>=0&&active!==j)return
+  const a=(x-ox)*scale,b=(y-oy)*scale
+  ctx.strokeStyle=f&3?'#ffc078':'#eaf4ff';ctx.lineWidth=1
+  ctx.strokeRect(a+.5,b+.5,w*size-1,h*size-1)
+  if(scale>=3&&w*size>28){
+   ctx.fillStyle='#12222c';ctx.fillRect(a+1,b+1,27,13)
+   ctx.fillStyle=ctx.strokeStyle;ctx.font='11px Consolas,monospace';ctx.fillText((j+1)+(item.table&&f&3?flip(f):''),a+2,b+11)
+  }
+ })
+ describe()
+}
+function hits(e){
+ const r=cvs.getBoundingClientRect(),x=ox+(e.clientX-r.left)/scale,y=oy+(e.clientY-r.top)/scale
+ return cells.filter(c=>(+layer.value===-1||+layer.value===c.j)&&x>=c.x&&x<c.x+8&&y>=c.y&&y<c.y+8)
+}
+cvs.onpointermove=e=>{
+ const a=hits(e)
+ if(!a.length){describe();return}
+ say('info',a.map(c=>hex(c.id)+' ×'+counts.get(c.id)+' · ('+c.x+','+c.y+') · piece '+(c.j+1)+' '+(item.table?flip(c.f):'?')).join('  /  '))
+}
+cvs.onpointerleave=describe
+cvs.onclick=e=>{const list=hits(e);if(list.length)select(list[(list.findIndex(c=>c.id===sel)+1)%list.length].id);else select(null)}
+$('clear').onclick=()=>select(null)
+$('real').onclick=()=>{showArt=!showArt;draw()}
+$('browse').onclick=()=>{
+ raw=!raw;pick.hidden=raw;all.hidden=frames.hidden=!raw
+ say('browse',raw?'Back to findings':'All '+all.length+' tables')
+ if(raw&&item.table){all.value=item.table;fillFrames();frames.value=item.index}
+ choose()
+}
+function step(delta){
+ const menu=raw?frames:pick
+ menu.selectedIndex=(menu.selectedIndex+delta+menu.length)%menu.length;choose()
+}
+$('previous').onclick=()=>step(-1);$('next').onclick=()=>step(1)
+pick.onchange=frames.onchange=choose;all.onchange=()=>{fillFrames();choose()}
+layer.onchange=()=>{sel=null;draw()}
+for(const k of ['scale','id','border','repeat'])$(k).oninput=draw
+$('save').onclick=()=>{
+ const a=document.createElement('a')
+ a.download=item.title.replace(/[^a-z0-9]+/gi,'_')+'.png';a.href=cvs.toDataURL('image/png');a.click()
+}
+async function loadTile(source,name){
+ try{
+  const img=new Image();img.src=source;await img.decode()
+  if(img.width!==8||img.height!==8)throw Error()
+  const tmp=document.createElement('canvas');tmp.width=tmp.height=8
+  const g=tmp.getContext('2d');g.drawImage(img,0,0)
+  const pixels=g.getImageData(0,0,8,8).data
+  const next=Array.from({length:64},(_,i)=>pixels.slice(i*4,i*4+4))
+  if(!next.some(([r,g,b,a])=>a&&g>r&&g>b))throw Error()
+  mask=next;say('msg',name?'Using '+name+' · local only':'');showArt=false;draw()
+ }catch{say('msg','Choose an 8×8 PNG with green pixels.')}
+ finally{if(source.startsWith('blob:'))URL.revokeObjectURL(source)}
+}
+$('file').onchange=e=>{const f=e.target.files[0];if(f)loadTile(URL.createObjectURL(f),f.name)}
+$('reset').onclick=()=>{$('file').value='';loadTile('data:image/png;base64,'+data.tile,'')}
+fillFrames();choose();$('reset').click()
+</script></html>

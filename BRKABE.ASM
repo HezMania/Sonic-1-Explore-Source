@@ -54,7 +54,11 @@ Smash_Solid:	; Routine 2
 		neg.w	d0
 
 .chkspeed:
+	if CB_WallSpeed
+		cmpi.w	#$520,d0
+	else
 		cmpi.w	#$480,d0	; is Sonic's speed $480 or higher?
+	endif
 		blo.s	.donothing	; if not, branch
 		move.w	smash_speed(a0),xspeed(a1)
 		addq.w	#4,xposi(a1)

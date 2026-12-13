@@ -366,7 +366,11 @@ LWall_Action:	; Routine 4
 		neg.w	d0
 
 .rangechk:
+	if CB_LavaWall
+		cmpi.w	#$E0,d0
+	else
 		cmpi.w	#$C0,d0		; is Sonic within $C0 pixels (x-axis)?
+	endif
 		bhs.s	.movewall	; if not, branch
 		move.w	(v_player+yposi).w,d0
 		sub.w	yposi(a0),d0
@@ -465,6 +469,12 @@ LTag_Main:	; Routine 0
 		move.b	userflag(a0),d0
 		move.b	LTag_ColTypes(pc,d0.w),colino(a0)
 		move.l	#yogancpat,patbase(a0)
+	if CB_LavaMarkers
+		move.b	d0,patno(a0)
+		move.w	#make_art_tile(ArtTile_Monitor,0,1),sproffset(a0)
+		move.b	#1,sprpri(a0)
+		move.b	#$7F,sprhsize(a0)
+	endif
 		move.b	#$84,actflg(a0)
 
 LTag_ChkDel:	; Routine 2
@@ -477,6 +487,11 @@ LTag_ChkDel:	; Routine 2
 		bmi.w	frameout
 		cmpi.w	#$280,d0
 		bhi.w	frameout
+	if CB_LavaMarkers
+		bset	#7,actflg(a0)
+		tst.w	(editmode).w
+		bne.w	actionsub
+	endif
 		rts
 
 ; ---- end _incObj/54 Lava Tag.asm

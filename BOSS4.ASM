@@ -560,6 +560,9 @@ loc_18BAE:
 
 loc_18BB4:
 		clr.w	yspeed(a0)
+	if CB_Afterburner
+		bsr.w	boss_ignition
+	endif
 		move.w	#bgm_SLZ,d0
 		jsr	(bgmset).l		; play SLZ music
 

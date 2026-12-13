@@ -570,6 +570,9 @@ loc_18566:
 
 loc_1856C:
 		clr.w	yspeed(a0)
+	if CB_Afterburner
+		bsr.w	boss_ignition
+	endif
 		move.w	#bgm_MZ,d0
 		jsr	(bgmset).l		; play MZ music
 
@@ -942,5 +945,7 @@ BossFire_Delete3:	; Routine 6
 
 ; ---- end _incObj/74 MZ Boss Fire.asm
 
+; BOSS4.ASM line 68 opens with EXIT (erase_status).
+; Keep the six-byte stub here to preserve the Appendix A boundary.
 BossStarLight_Delete:
 		jmp	(frameout).l

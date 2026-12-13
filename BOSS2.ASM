@@ -408,6 +408,9 @@ loc_1812A:
 		bne.s	loc_1814E
 
 loc_18136:
+	if CB_Afterburner
+		bsr.w	boss_ignition
+	endif
 		clr.b	objoff_3C(a0)
 		move.w	#$400,xspeed(a0)
 		move.w	#-$40,yspeed(a0)
@@ -450,7 +453,11 @@ BossLabyrinth_FaceMain:	; Routine 4
 		moveq	#0,d0
 		move.b	r_no1(a1),d0
 		moveq	#1,d1
+	if CB_LabyrinthBoss
+		tst.b	objoff_3D(a1)	; damage flag belongs to the ship
+	else
 		tst.b	objoff_3D(a0)
+	endif
 		beq.s	loc_1818C
 		moveq	#$A,d1
 		bra.s	loc_181A0
@@ -491,12 +498,17 @@ BossLabyrinth_FlameMain:; Routine 6
 		cmp.b	(a0),d0
 		bne.s	BossLabyrinth_FlameDel
 		cmpi.b	#$E,r_no1(a1)
+	if CB_LabyrinthBoss
+		bne.s	.moving
+	else
 		bne.s	loc_181F0
+	endif
 		move.b	#$B,mstno(a0)
 		tst.b	actflg(a0)
 		bpl.s	BossLabyrinth_FlameDel
 		bra.s	loc_181F0
 ; ===========================================================================
+.moving:
 		tst.w	xspeed(a1)
 		beq.s	loc_181F0
 		move.b	#8,mstno(a0)

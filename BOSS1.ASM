@@ -441,6 +441,9 @@ loc_179DA:
 
 loc_179E0:
 		clr.w	yspeed(a0)
+	if CB_Afterburner
+		bsr.w	boss_ignition
+	endif
 		move.w	#bgm_GHZ,d0
 		jsr	(bgmset).l		; play GHZ music
 
@@ -747,7 +750,23 @@ GBall_Display4:
 ;     "Commentary (column heading)."
 ;     (annotates: boss1pat (disasm Map_Eggman))
 boss1pat:	include	"_maps/Eggman.asm"	; disasm: Map_Eggman
+boss1sp3 = Map_Eggman_internal.facelaugh1
+boss1sp4 = Map_Eggman_internal.facelaugh2
 ; [BOSS1.ASM:693-700] 鎖のジョイント ① / ② / 絆創膏。 / シーソー爆弾のノズル。 / 火の玉のノズル。 / 針。 / 脚のつけね。 / 脚。
 ;     "Chain joint ① / ② / sticking plaster (band-aid) / seesaw-bomb nozzle / fireball nozzle / needle / base of the leg / leg"
 ;     (annotates: boss2pat = disasm Map_BossItems (.chainanchor1/2, .cross, .widepipe, .pipe, .spike, .legmask, .legs). 702-742 repeat these names as frame labels.)
 boss2pat:	include	"_maps/Boss Items.asm"	; disasm: Map_BossItems
+
+	if CB_Afterburner
+; One ignition burst on the transition to the escape state.
+boss_ignition:
+		jsr	(actwkchk).l
+		bne.s	.full
+		move.b	#yarare2_act,actno(a1)
+		move.w	xposi(a0),xposi(a1)
+		subi.w	#34,xposi(a1)
+		move.w	yposi(a0),yposi(a1)
+		addq.w	#7,yposi(a1)
+.full:
+		rts
+	endif

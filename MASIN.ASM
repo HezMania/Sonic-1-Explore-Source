@@ -114,7 +114,11 @@ masin:	; disasm: Prison
 Pri_Index:	dc.w Pri_Main-Pri_Index
 		dc.w Pri_BodyMain-Pri_Index
 		dc.w Pri_Switched-Pri_Index
+	if CB_Capsule
+		dc.w masincenter-Pri_Index
+	else
 		dc.w Pri_Explosion-Pri_Index
+	endif
 		dc.w Pri_Explosion-Pri_Index
 		dc.w Pri_Explosion-Pri_Index
 		dc.w Pri_Animals-Pri_Index
@@ -183,8 +187,13 @@ Pri_Switched:	; Routine 4
 		jsr	(patchg).l
 		move.w	pri_origY(a0),yposi(a0)
 		tst.b	r_no1(a0)	; has prison already been opened?
-		beq.s	.open2		; if yes, branch
-
+		beq.s	Pri_Done
+	if CB_Capsule
+		btst	#bitDn,(swdata1).w
+		bne.s	Pri_Challenge
+	endif
+; Use this zone's normal camera bounds and animal release sequence.
+Pri_Open:
 		addq.w	#8,yposi(a0)
 		move.b	#$A,r_no0(a0)
 		move.w	#60,pattim(a0) ; set time between animal spawns
@@ -195,9 +204,52 @@ Pri_Switched:	; Routine 4
 		clr.b	r_no1(a0)
 		bclr	#3,(v_player+cddat).w
 		bset	#1,(v_player+cddat).w
-
-.open2:
+Pri_Done:
 		rts
+
+	if CB_Capsule
+; Use the existing switch as the central target. Holding Down on the
+; first landing opts in. Start the player in a ball above the target.
+Pri_Challenge:
+		move.b	#6,r_no0(a0)
+		move.b	#8,colicnt(a0)
+		clr.b	r_no1(a0)
+		bclr	#cd_rideon,cddat(a0)
+		lea	(v_player).w,a1
+		bclr	#cd_rideon,cddat(a1)
+		bset	#cd_ball,cddat(a1)
+		bset	#cd_jump,cddat(a1)
+		move.b	#id_Roll,mstno(a1)
+		move.b	#14,sprvs(a1)
+		move.b	#7,sprhs(a1)
+		clr.w	xspeed(a1)
+		bra.s	Pri_Rebound
+
+; React_Enemy clears colino and decrements colicnt on each hit.
+masincenter:
+		tst.b	objoff_32(a0)
+		beq.s	.check
+		subq.b	#1,objoff_32(a0)
+		bne.s	.wait
+		move.b	#6,colino(a0)
+.wait:
+		rts
+.check:
+		tst.b	colino(a0)
+		bne.s	.wait
+		move.w	#sfx_HitBoss,d0
+		jsr	(soundset).l
+		moveq	#0,d0
+		move.b	colicnt(a0),d0
+		beq.w	Pri_Open
+		subq.w	#8,d0
+		add.w	pri_origY(a0),d0
+		move.w	d0,yposi(a0)
+Pri_Rebound:
+		move.b	#22,objoff_32(a0)
+		move.w	#-$500,(v_player+yspeed).w
+		rts
+	endif
 ; ===========================================================================
 
 Pri_Explosion:	; Routine 6, 8, $A
