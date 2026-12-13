@@ -1,0 +1,1355 @@
+{{Sonic_Notes_AI_disclaimer}}
+
+''Appendix C''<br>''Equates and macros, line by line''
+
+<code>EQU.LIB</code> and <code>MACRO.LIB</code> line by line, against the disassembly’s <code>Constants.asm</code> and <code>Macros.asm</code>. Line numbers are original-tree lines. In the tables, the first column is the line, then the original name, then the disassembly’s name.
+
+The RAM variables themselves, all 395 of them, are in [[The Sonic Code Book/The RAM Map|the RAM map]]. This page has everything else in <code>EQU.LIB</code>, plus the notes on what the original RAM names add.
+
+<div class="mw-collapsible mw-collapsed">
+'''Told in Chapter 18: The Dictionary'''<br>'''EQU.LIB: the whole RAM map'''
+<div class="mw-collapsible-content">
+<code>EQU.LIB</code> is 910 lines: the RAM map, the object field (SST) layout, bit names, game modes and VBlank IDs. Its conventions make it easy to read once you know them.
+
+* '''Every variable is an offset from a named page.''' <code>ram00…ram70</code> cover <code>$FF0000…</code>, and <code>ramf0…ramff</code> are the 256-byte pages of <code>$FFF000-$FFFFFF</code>. So you write <code>ramf6+$4c</code>, not <code>$FFF64C</code>.
+* '''The comment starts with the size''': <code>;2:</code> for a word, <code>;$400:</code> for a buffer.
+* [[The Sonic Code Book/The RAM Map#row-ramfe|<code>ramfe</code>]] / [[The Sonic Code Book/The RAM Map#row-ramff|<code>ramff</code>]] are commented “'''just power_on clear'''”. They’re the disassembly’s <code>v_crossresetram</code>, the RAM that survives a soft reset.
+* ''gamen'' (画面, “screen”) is the word for a 256×256 chunk: “<code>82 gamen max</code>”.
+* <code>*_s</code> marks a lamppost-save copy, after [[The Sonic Code Book/Symbol Cross-Reference#row-save|<code>save</code>]], the lamppost object.
+* <code>scra/scrb/scrc/scrz</code> are FG, BG1, BG2 and BG3.
+* [[The Sonic Code Book/Symbol Cross-Reference#row-bitdev|<code>bitdev</code>]] (“bit development”) is the Nemesis decoder. Its [[The Sonic Code Book/The RAM Map#row-bitdev_a3|<code>bitdev_a3/d0/…</code>]] fields are the saved registers of an interrupted decode.
+* <code>divdev</code> (“division development”) is the PLC queue.
+* <code>kakure</code> (隠れ, “hidden”) is the cheat state: [[The Sonic Code Book/The RAM Map#row-kakureflag|<code>kakureflag</code>]], [[The Sonic Code Book/The RAM Map#row-kakurecnt|<code>kakurecnt</code>]].
+
+[[The Sonic Code Book/The Dictionary#EQU.LIB: the whole RAM map|Go to Chapter 18: The Dictionary →]]
+</div>
+</div>
+
+Chapter 18 is the guided tour. This page adds the line numbers, values and per-line detail.
+
+== Hardware and Z80 EQUs ==
+
+<code>EQU.LIB:9-32</code>. The disassembly’s names are from <code>Constants.asm</code>.
+
+{| class="wikitable"
+! Line
+! Original
+! Value
+! Disassembly
+! Note
+|-
+| <code>:9</code>
+| <code>vdp_data</code>
+| <code>$C00000</code>
+| <code>vdp_data_port</code>
+|
+|-
+| <code>:10</code>
+| <code>vdp_cmd</code>
+| <code>$C00004</code>
+| <code>vdp_control_port</code>
+|
+|-
+| <code>:11</code>
+| <code>v_read</code>
+| <code>$C00008</code>
+| <code>vdp_counter</code>
+| The HV counter. Unreferenced.
+|-
+| <code>:13</code>
+| <code>vdpstatus</code>
+| <code>$A10001</code>
+| <code>z80_version</code>
+| “vdp status (version no,etc…)”: the console version register.
+|-
+| <code>:14-16</code>
+| <code>port_a/b/c</code>
+| <code>$A10003/5/7</code>
+| <code>z80_port_1_data</code>+1 (…)
+| Byte addresses of the data ports. Only <code>port_a</code> is used.
+|-
+| <code>:17-19</code>
+| <code>cont_a/b/c</code>
+| <code>$A10009/B/D</code>
+| <code>z80_port_1_control</code>+1, <code>z80_port_2_control</code>+1, <code>z80_expansion_control</code>+1
+|
+|-
+| <code>:21-22</code>
+| <code>z80busreq</code>, <code>z80reset</code>
+| <code>$A11100</code>, <code>$A11200</code>
+| <code>z80_bus_request</code>, <code>z80_reset</code>
+|
+|-
+| <code>:24</code>
+| <code>mdprotect</code>
+| <code>$A14000</code>
+| <code>security_addr</code>
+| “mega drive protect” (TMSS). Unreferenced.
+|-
+| <code>:29</code>
+| <code>z80sram</code>
+| <code>$A00000</code>
+| <code>z80_ram</code>
+|
+|- id="row--soundram"
+| <code>:31</code>
+| <code>*soundram equ z80sram+$1c00</code><sup>[[The Sonic Code Book/The Dictionary#ref--soundram|18]]</sup>
+| <code>$A01C00</code>
+| —
+| Commented out: sound work RAM used to live in Z80 RAM.
+|-
+| <code>:32</code>
+| <code>*kyflag equ soundram+10</code>
+| <code>$A01C0A</code>
+| —
+| Commented out: the sound request byte was in Z80 RAM.
+|}
+
+The live <code>kyflag</code> is now <code>kyflag equ ramf0+$0a</code> (<code>EQU.LIB:509</code>), the disassembly’s <code>v_soundqueue0</code>.
+
+== Game modes and VBlank routine IDs ==
+
+=== Game modes ===
+
+<code>EQU.LIB:38-45</code>, the values of <code>gmmode</code>.
+
+{| class="wikitable"
+! Line
+! Value
+! Original
+! Disassembly
+|-
+| <code>:38</code>
+| <code>$00</code>
+| <code>logomd</code>
+| <code>id_Sega</code>
+|- id="row-id_Title"
+| <code>:39</code>
+| <code>$04</code>
+| <code>advamd</code> (“advertise”, inference)<sup>[[The Sonic Code Book/The Dictionary#ref-id_Title|18]]</sup>
+| <code>id_Title</code>
+|- id="row-demomd"
+| <code>:40</code>
+| <code>$08</code>
+| <code>demomd</code><sup>[[The Sonic Code Book/The Demo Recorder#ref-demomd|16]]</sup>
+| <code>id_Demo</code>
+|-
+| <code>:41</code>
+| <code>$0C</code>
+| <code>gamemd</code>
+| <code>id_Level</code>
+|-
+| <code>:42</code>
+| <code>$10</code>
+| <code>spgamemd</code>
+| <code>id_Special</code>
+|-
+| <code>:43</code>
+| <code>$14</code>
+| <code>continuemd</code>
+| <code>id_Continue</code>
+|-
+| <code>:44</code>
+| <code>$18</code>
+| <code>endingmd</code>
+| <code>id_Ending</code>
+|-
+| <code>:45</code>
+| <code>$1C</code>
+| <code>enddemomd</code> (“end demo”)
+| <code>id_Credits</code>
+|}
+
+=== VBlank routine IDs ===
+
+<code>EQU.LIB:50-61</code>, the <code>intflg</code> values. They’re written to <code>int_flg</code>, the disassembly’s <code>v_vbla_routine</code>. The last column is the routine’s comment in the disassembly’s <code>VBla_Index</code>.
+
+{| class="wikitable"
+! Line
+! Value
+! Original
+! Disassembly routine
+|- id="row-logoint_fl"
+| <code>:50</code>
+| 2
+| <code>logoint_fl</code><sup>[[The Sonic Code Book/The Dictionary#ref-logoint_fl|18]]</sup>
+| VBla_02, Sega screen
+|- id="row-advaint_fl"
+| <code>:51</code>
+| 4
+| <code>advaint_fl</code><sup>[[The Sonic Code Book/The Dictionary#ref-advaint_fl|18]]</sup>
+| VBla_04, Title/Credits
+|- id="row-demoint_fl"
+| <code>:52</code>
+| 6
+| <code>demoint_fl</code><sup>[[The Sonic Code Book/Mysteries Solved#ref-demoint_fl|14]]</sup><sup>[[The Sonic Code Book/The Dictionary#ref-demoint_fl|18]]</sup>
+| VBla_06 “(unused)”: originally the demo interrupt. No <code>demoint_fl</code> reference in the tree.
+|-
+| <code>:53</code>
+| 8
+| <code>gameint1_fl</code>
+| VBla_08, Levels
+|-
+| <code>:54</code>
+| <code>$A</code>
+| <code>gameint2_fl</code>
+| VBla_0A, Special Stage
+|-
+| <code>:55</code>
+| <code>$C</code>
+| <code>gameint3_fl</code>
+| VBla_0C, Title cards
+|-
+| <code>:56</code>
+| <code>$E</code>
+| <code>gameint4_fl</code><sup>[[The Sonic Code Book/What's in the Box#ref-INT.ASM|3]]</sup><sup>[[The Sonic Code Book/The Prototype#ref-INT.ASM|8]]</sup><sup>[[The Sonic Code Book/Cut Engine Features#ref-INT.ASM|13]]</sup><sup>[[The Sonic Code Book/Mysteries Solved#ref-INT.ASM|14]]</sup><sup>[[The Sonic Code Book/Fossils#ref-INT.ASM|15]]</sup><sup>[[The Sonic Code Book/The Demo Recorder#ref-INT.ASM|16]]</sup>
+| VBla_0E “(unused)”. <code>INT.ASM:241-242</code> is the routine: <code>addq.b #1,intcnt</code>, then it re-arms itself.
+|- id="row-pauseint_fl"
+| <code>:57</code>
+| <code>$10</code>
+| <code>pauseint_fl</code><sup>[[The Sonic Code Book/The Dictionary#ref-pauseint_fl|18]]</sup>
+| VBla_10, Paused
+|- id="row-fadeint_fl"
+| <code>:58</code>
+| <code>$12</code>
+| <code>fadeint_fl</code><sup>[[The Sonic Code Book/The Dictionary#ref-fadeint_fl|18]]</sup>
+| VBla_12, Palette fade
+|- id="row-stopint_fl"
+| <code>:59</code>
+| <code>$14</code>
+| <code>stopint_fl</code><sup>[[The Sonic Code Book/What's in the Box#ref-LOGO.ASM|3]]</sup><sup>[[The Sonic Code Book/The Calendar#ref-LOGO.ASM|7]]</sup><sup>[[The Sonic Code Book/Cut Engine Features#ref-LOGO.ASM|13]]</sup><sup>[[The Sonic Code Book/The Dictionary#ref-stopint_fl|18]]</sup>
+| VBla_14 “Sega screen PCM”. <code>LOGO.ASM:76</code> sets it while the SEGA chant plays.
+|- id="row-contint_fl"
+| <code>:60</code>
+| <code>$16</code>
+| <code>contint_fl</code><sup>[[The Sonic Code Book/The Dictionary#ref-contint_fl|18]]</sup>
+| VBla_16, Continue
+|- id="row-endingint_fl"
+| <code>:61</code>
+| <code>$18</code>
+| <code>endingint_fl</code><sup>[[The Sonic Code Book/The Dictionary#ref-endingint_fl|18]]</sup>
+| VBla_18, Ending
+|}
+
+== VRAM layout ==
+
+<code>EQU.LIB:67-72</code>.
+
+{| class="wikitable"
+! Line
+! Original
+! Value
+! Disassembly
+! Note
+|-
+| <code>:67</code>
+| <code>cgptbase</code>
+| <code>$0000</code>
+| —
+| Patterns.
+|- id="row-windbase"
+| <code>:68</code>
+| <code>windbase</code><sup>[[The Sonic Code Book/Cut Engine Features#ref-windbase|13]]</sup>
+| <code>$a000</code>
+| —
+| The '''window plane'''. Used only in the comment block <code>SCROLL.ASM:2263-2290</code>, the 2-player “player-1 & player-2” HUD.
+|-
+| <code>:69</code>
+| <code>sprbbase</code>
+| <code>$f800</code>
+| <code>vram_sprites</code>
+|
+|-
+| <code>:70</code>
+| <code>hscrbase</code>
+| <code>$fc00</code>
+| <code>vram_hscroll</code>
+|
+|-
+| <code>:71</code>
+| <code>scrabase</code>
+| <code>$c000</code>
+| <code>vram_fg</code>
+|
+|-
+| <code>:72</code>
+| <code>scrbbase</code>
+| <code>$e000</code>
+| <code>vram_bg</code>
+|
+|}
+
+<div class="mw-collapsible mw-collapsed">
+'''Told in Chapter 13: Cut Engine Features'''<br>'''Two players and a window plane'''
+<div class="mw-collapsible-content">
+[[The Sonic Code Book/Module Map#row-SCROLL.ASM|<code>SCROLL.ASM:2260-2309</code>]] is a [[#row-comment|<code>comment</code>]] block that draws '''lives for “player-1 & player-2”''' on the VDP’s '''window plane''' (<code>windbase $A000</code>), up to four icons each. It’s keyed on a variable whose comment asks the question directly:
+
+<pre>	tst.b	play_status			;1P or 2P &#32;?</pre>
+
+Level init once opened that window and cleared a '''dual mode''': <code>* move.w #0,dualmode</code> and <code>* move.w #$92*256+$02,(a6) ;window set</code> ([[The Sonic Code Book/Module Map#row-GAME.ASM|<code>GAME.ASM:73-75</code>]], and again at [[The Sonic Code Book/Module Map#row-ENDING.ASM|<code>ENDING.ASM:43</code>]]). In dual mode, the old VBlank DMAs a '''second sprite table''', [[The Sonic Code Book/The RAM Map#row-sprbuf2|<code>sprbuf2</code>]], to <code>$F000</code>.
+
+[[The Sonic Code Book/Cut Engine Features#Two players and a window plane|Go to Chapter 13: Cut Engine Features →]]
+</div>
+</div>
+
+<code>windbase</code> is one of the 2-player remnants. The others are in [[The Sonic Code Book/The RAM Map|the RAM map]].
+
+== The object status table ==
+
+<code>EQU.LIB:78-118</code>, the object field (SST) layout. “Size/comment” is the original’s comment, which starts with the field’s size.
+
+<div class="mw-collapsible mw-collapsed">
+'''Told in Chapter 18: The Dictionary'''<br>'''What the names add'''
+<div class="mw-collapsible-content">
+{| class="wikitable"
+! Field / variable
+! Original
+! Note
+|-
+| [[#row-mstno|<code>obAnim</code>]] + [[#row-mstno|<code>obPrevAni</code>]]
+| [[#row-mstno|<code>mstno</code>]] (one word, “master no”)
+| the “previous” byte is the low half of one field (<code>mstno+1</code>)
+|-
+| [[#row-obRender|<code>obRender</code>]] bits 2-3
+| [[#row-af_nomal|<code>af_nomal/af_scra/af_scrb/af_scrz</code>]]
+| a 2-bit “scroll ride mode”: screen, FG, BG, plane z
+|-
+| [[#row-obRender|<code>obRender</code>]] bit 6
+| [[#row-af_loop|<code>af_loop</code>]] “0 = loop left 1 = loop right”
+| the disasm’s high/low plane bit (“return Sonic to high plane”)
+|-
+| [[#row-cddat|<code>obStatus</code>]] bits
+| [[#row-cd_right|<code>cd_right</code>]], [[#row-cd_jump|<code>cd_jump</code>]], [[#row-cd_ball|<code>cd_ball</code>]], [[#row-cd_rideon|<code>cd_rideon</code>]], [[#row-cd_ballj|<code>cd_ballj</code>]] (roll-jump), [[#row-cd_push|<code>cd_push</code>]], [[#row-cd_water|<code>cd_water</code>]], [[#row-cd_die|<code>cd_die</code>]]
+| unnamed in the disasm
+|-
+| animation-script flags
+| [[#row-pc_lrrev|<code>pc_lrrev/pc_udrev/pc_alrev</code>]] <code>$20/$40/$60</code>
+| OR-ed into frame bytes
+|-
+| [[The Sonic Code Book/The RAM Map#row-v_vdp_buffer1|<code>v_vdp_buffer1</code>]], [[#row-v_vdp_buffer2|<code>v_vdp_buffer2</code>]]
+| [[The Sonic Code Book/The RAM Map#row-reg1|<code>reg1</code>]] “reg.1 data save”, [[The Sonic Code Book/The RAM Map#row-dmastack|<code>dmastack</code>]] “dma write address stack”
+|
+|-
+| [[The Sonic Code Book/The RAM Map#row-v_plc_buffer|<code>v_plc_buffer</code>]]
+| [[The Sonic Code Book/The RAM Map#row-v_plc_buffer|<code>divdevwk</code>]] “(16-1)*6”
+| 15 entries, not 16
+|-
+| [[The Sonic Code Book/The RAM Map#row-v_oscillate|<code>v_oscillate</code>]] + 16 pairs
+| [[The Sonic Code Book/The RAM Map#row-v_oscillate|<code>sysdirflag</code>]], <code>sysdirec0-15</code> / <code>sysdirspd0-15</code>
+|
+|-
+| <code>v_lani0-5</code>
+| [[The Sonic Code Book/The RAM Map#row-takicnt|<code>takicnt</code>]] (waterfall), [[The Sonic Code Book/The RAM Map#row-himacnt|<code>himacnt</code>]] (''himawari'', sunflower), [[The Sonic Code Book/The RAM Map#row-hanacnt|<code>hanacnt</code>]] (flower), [[The Sonic Code Book/The RAM Map#row-yogancnt|<code>yogancnt</code>]] (lava), [[The Sonic Code Book/The RAM Map#row-bakyuracnt|<code>bakyuracnt</code>]], [[The Sonic Code Book/The RAM Map#row-bomcnt|<code>bomcnt</code>]]
+| the animation counters, named per zone
+|-
+| [[The Sonic Code Book/The RAM Map#row-v_objstate|<code>v_objstate</code>]]
+| [[The Sonic Code Book/The RAM Map#row-v_objstate|<code>flagworkcnt</code>]], [[The Sonic Code Book/The RAM Map#row-flagworkcnt2|<code>flagworkcnt2</code>]], <code>flagwork ;126:</code>
+| “event flag work”
+|-
+| [[The Sonic Code Book/The RAM Map#row-v_debugspeedtimer|<code>v_debugspeedtimer</code>]]
+| [[The Sonic Code Book/The RAM Map#row-v_debugspeedtimer|<code>edittimer</code>]]
+| “edit” means debug mode
+|-
+| <code>v_communication_byte</code>
+| [[The Sonic Code Book/The RAM Map#row-t_flg|<code>t_flg</code>]] “timing flag”
+|
+|-
+| [[#row-id_Title|<code>id_Title</code>]]
+| [[#row-id_Title|<code>advamd</code>]] (“advertise”, inference)
+| game modes <code>logomd advamd demomd gamemd spgamemd continuemd endingmd enddemomd</code>
+|-
+| VBlank routines
+| [[#row-logoint_fl|<code>logoint_fl</code>]], [[#row-advaint_fl|<code>advaint_fl</code>]], [[#row-demoint_fl|<code>demoint_fl</code>]], <code>gameint1-4_fl</code>, [[#row-pauseint_fl|<code>pauseint_fl</code>]], [[#row-fadeint_fl|<code>fadeint_fl</code>]], [[#row-stopint_fl|<code>stopint_fl</code>]], [[#row-contint_fl|<code>contint_fl</code>]], [[#row-endingint_fl|<code>endingint_fl</code>]]
+| <code>VBla_06</code> is the demo’s, <code>VBla_0E</code> (<code>gameint4</code>) the load meter’s
+|}
+
+[[The Sonic Code Book/The Dictionary#What the names add|Go to Chapter 18: The Dictionary →]]
+</div>
+</div>
+
+Chapter 18 picks out the fields and bits whose names say something new.
+
+{| class="wikitable"
+! Line
+! Original
+! Offset
+! Size/comment
+! Disassembly
+|- id="row-actcnt"
+| <code>:78</code>
+| <code>actcnt equ 64</code><sup>[[The Sonic Code Book/Mysteries Solved#ref-actcnt|14]]</sup><sup>[[The Sonic Code Book/The Dictionary#ref-actcnt|18]]</sup>
+|
+| Unreferenced. The RAM has 128 slots (<code>EQU.LIB:430</code> “128 action”).
+| —
+|-
+| <code>:79</code>
+| <code>actwide equ $40</code>
+|
+| Slot size.
+| <code>object_size</code>
+|-
+| <code>:81-82</code>
+| <code>byte equ 1</code>, <code>word equ 2</code>
+|
+| Routine-number units: <code>cmpi.b #word*3,playerwk+r_no0</code> (<code>ACTION.ASM:44</code>) is routine 6.
+| —
+|-
+| <code>:84</code>
+| <code>actno</code>
+| <code>$00</code>
+| 1: action jump number
+| <code>obID</code>
+|- id="row-obRender"
+| <code>:85</code>
+| <code>actflg</code><sup>[[The Sonic Code Book/The Dictionary#ref-obRender|18]]</sup>
+| <code>$01</code>
+| 1: action flag
+| <code>obRender</code>
+|- id="row-sproffset"
+| <code>:86</code>
+| <code>sproffset</code><sup>[[The Sonic Code Book/Cut Gameplay#ref-sproffset|12]]</sup>
+| <code>$02</code>
+| 2: color & priority set
+| <code>obGfx</code>
+|-
+| <code>:87</code>
+| <code>patbase</code>
+| <code>$04</code>
+| 4: pattern base address
+| <code>obMap</code>
+|- id="row-hposi"
+| <code>:89</code>
+| <code>hposi</code><sup>[[The Sonic Code Book/Never Linked#ref-hposi|11]]</sup>
+| <code>$08</code>
+| 2: h_position (screen-space)
+| <code>obX</code> (screen-fixed objects)
+|- id="row-vposi"
+| <code>:90</code>
+| <code>vposi</code><sup>[[The Sonic Code Book/Never Linked#ref-vposi|11]]</sup>
+| <code>$0A</code>
+| 2: v_position
+| <code>obScreenY</code>
+|-
+| <code>:91</code>
+| <code>xposi</code>
+| <code>$08</code>
+| 4: x_position
+| <code>obX</code>
+|- id="row-obY"
+| <code>:92</code>
+| <code>yposi</code><sup>[[The Sonic Code Book/Cut Gameplay#ref-obY|12]]</sup>
+| <code>$0C</code>
+| 4: y_position
+| <code>obY</code>
+|- id="row-xspeed"
+| <code>:93</code>
+| <code>xspeed</code><sup>[[The Sonic Code Book/Cut Gameplay#ref-xspeed|12]]</sup>
+| <code>$10</code>
+| 2
+| <code>obVelX</code>
+|- id="row-yspeed"
+| <code>:94</code>
+| <code>yspeed</code><sup>[[The Sonic Code Book/Foot Collision#ref-yspeed|17]]</sup>
+| <code>$12</code>
+| 2
+| <code>obVelY</code>
+|-
+| <code>:95</code>
+| <code>mspeed</code>
+| <code>$14</code>
+| 2: “my_speed”
+| <code>obInertia</code>
+|- id="row-sprvs"
+| <code>:97</code>
+| <code>sprvs</code><sup>[[The Sonic Code Book/Fossils#ref-sprvs|15]]</sup><sup>[[The Sonic Code Book/Foot Collision#ref-sprvs|17]]</sup>
+| <code>$16</code>
+| 1: v_size
+| <code>obHeight</code>
+|- id="row-sprhs"
+| <code>:98</code>
+| <code>sprhs</code><sup>[[The Sonic Code Book/Foot Collision#ref-sprvs|17]]</sup>
+| <code>$17</code>
+| 1: h_size
+| <code>obWidth</code>
+|- id="row-sprpri"
+| <code>:99</code>
+| <code>sprpri</code><sup>[[The Sonic Code Book/The Prototype#ref-sprpri|8]]</sup>
+| <code>$18</code>
+| 1: priority
+| <code>obPriority</code>
+|- id="row-sprhsize"
+| <code>:100</code>
+| <code>sprhsize</code><sup>[[The Sonic Code Book/The Prototype#ref-sprhsize|8]]</sup>
+| <code>$19</code>
+| 1: sprite hsize
+| <code>obActWid</code>
+|-
+| <code>:101</code>
+| <code>sprvsize</code><sup>[[The Sonic Code Book/Foot Collision#ref-obHeight|17]]</sup>
+| <code>$16</code>
+| 1: sprite vsize (alias of <code>sprvs</code>)
+| <code>obHeight</code>
+|-
+| <code>:103</code>
+| <code>patno</code>
+| <code>$1A</code>
+| 1: pattern no
+| <code>obFrame</code>
+|-
+| <code>:104</code>
+| <code>patcnt</code>
+| <code>$1B</code>
+| 1: pattern change counter
+| <code>obAniFrame</code>
+|- id="row-mstno"
+| <code>:105</code>
+| <code>mstno</code><sup>[[The Sonic Code Book/Never Linked#ref-mstno|11]]</sup><sup>[[The Sonic Code Book/The Dictionary#ref-obAnim|18]]</sup>
+| <code>$1C</code>
+| '''2''': master no
+| <code>obAnim</code> + <code>obPrevAni</code> (one word in the original)
+|-
+| <code>:106</code>
+| <code>pattim</code>
+| <code>$1E</code>
+| 1: pattern timer
+| <code>obTimeFrame</code>
+|-
+| <code>:107</code>
+| <code>pattimm</code>
+| <code>$1F</code>
+| 1: pattern timer master
+| <code>obDelayAni</code>
+|-
+| <code>:108</code>
+| <code>colino</code>
+| <code>$20</code>
+| 1: collision no
+| <code>obColType</code>
+|-
+| <code>:109</code>
+| <code>colicnt</code>
+| <code>$21</code>
+| 1: collision counter (boss hit count etc.)
+| <code>obColProp</code>
+|- id="row-cddat"
+| <code>:110</code>
+| <code>cddat</code><sup>[[The Sonic Code Book/Mysteries Solved#ref-cddat|14]]</sup><sup>[[The Sonic Code Book/The Dictionary#ref-obStatus|18]]</sup>
+| <code>$22</code>
+| 1: condition data
+| <code>obStatus</code>
+|-
+| <code>:111</code>
+| <code>cdsts</code>
+| <code>$23</code>
+| 1: condition status (respawn-table index)
+| <code>obRespawnNo</code>
+|-
+| <code>:113</code>
+| <code>r_no0</code>
+| <code>$24</code>
+| 1: routin no 0
+| <code>obRoutine</code>
+|-
+| <code>:114</code>
+| <code>r_no1</code>
+| <code>$25</code>
+| 1: routin no 1
+| <code>ob2ndRout</code> (<code>obSolid</code>)
+|- id="row-direc"
+| <code>:115</code>
+| <code>direc</code><sup>[[The Sonic Code Book/Foot Collision#ref-direc|17]]</sup>
+| <code>$26</code>
+| '''2''': direction
+| <code>obAngle</code>
+|- id="row-userflag"
+| <code>:116</code>
+| <code>userflag</code><sup>[[The Sonic Code Book/Who Wrote What#ref-userflag|10]]</sup><sup>[[The Sonic Code Book/Cut Gameplay#ref-userflag|12]]</sup>
+| <code>$28</code>
+| '''2''': userflag
+| <code>obSubtype</code>
+|-
+| <code>:118</code>
+| <code>;$2a~$3f free</code>
+|
+| Object-private scratch.
+| <code>objoff_2A..3F</code>
+|}
+
+=== <code>cddat</code> bits ===
+
+<code>EQU.LIB:120-133</code>, the bits of <code>cddat</code> (<code>obStatus</code>). The disassembly names none of them in <code>Constants.asm</code>.
+
+{| class="wikitable"
+! Line
+! Bit
+! Original
+! Comment
+! Meaning
+|- id="row-cd_right"
+| <code>:121-122</code>
+| 0
+| <code>cd_right</code>, <code>cd_left</code><sup>[[The Sonic Code Book/The Dictionary#ref-cd_right|18]]</sup>
+| “0 = right 1 = left”
+|
+|- id="row-cd_jump"
+| <code>:123-124</code>
+| 1
+| <code>cd_walk</code>, <code>cd_jump</code><sup>[[The Sonic Code Book/The Dictionary#ref-cd_jump|18]]</sup>
+| “0 = walk 1 = jump”
+| in the air
+|- id="row-cd_ball"
+| <code>:125</code>
+| 2
+| <code>cd_ball</code><sup>[[The Sonic Code Book/Cut Gameplay#ref-cd_ball|12]]</sup><sup>[[The Sonic Code Book/The Dictionary#ref-cd_ball|18]]</sup>
+| “0 = walk 1 = ball”
+|
+|- id="row-cd_rideon"
+| <code>:126</code>
+| 3
+| <code>cd_rideon</code><sup>[[The Sonic Code Book/The Dictionary#ref-cd_rideon|18]]</sup>
+| “sprite ride on”
+| standing on an object
+|- id="row-cd_ballj"
+| <code>:127</code>
+| 4
+| <code>cd_ballj</code><sup>[[The Sonic Code Book/The Dictionary#ref-cd_ballj|18]]</sup>
+| “ball jump”
+| roll-jump
+|- id="row-cd_push"
+| <code>:128</code>
+| 5
+| <code>cd_push</code><sup>[[The Sonic Code Book/The Dictionary#ref-cd_push|18]]</sup>
+|
+|
+|- id="row-cd_water"
+| <code>:129</code>
+| 6
+| <code>cd_water</code><sup>[[The Sonic Code Book/The Dictionary#ref-cd_water|18]]</sup>
+|
+|
+|- id="row-cd_die"
+| <code>:130</code>
+| 7
+| <code>cd_die</code><sup>[[The Sonic Code Book/The Prototype#ref-cd_die|8]]</sup><sup>[[The Sonic Code Book/Cut Gameplay#ref-cd_die|12]]</sup><sup>[[The Sonic Code Book/Mysteries Solved#ref-cd_die|14]]</sup><sup>[[The Sonic Code Book/The Dictionary#ref-cd_die|18]]</sup>
+|
+|
+|-
+| <code>:132-133</code>
+| 1
+| <code>cd_down</code>, <code>cd_up</code>
+| (none)
+| used by <code>BOSS3.ASM</code>
+|}
+
+=== <code>actflg</code> bits ===
+
+<code>EQU.LIB:135-147</code>, the bits of <code>actflg</code> (<code>obRender</code>).
+
+{| class="wikitable"
+! Line
+! Bit
+! Original
+! Comment
+! Note
+|-
+| <code>:136</code>
+| 7
+| <code>af_screen</code>
+| “on screen”
+|
+|- id="row-af_loop"
+| <code>:137</code>
+| 6
+| <code>af_loop</code><sup>[[The Sonic Code Book/Cut Gameplay#ref-af_loop|12]]</sup><sup>[[The Sonic Code Book/Foot Collision#ref-af_loop|17]]</sup><sup>[[The Sonic Code Book/The Dictionary#ref-af_loop|18]]</sup>
+| '''“0 = loop left 1 = loop right”'''
+| See below.
+|-
+| <code>:138</code>
+| 5
+| <code>af_onespr</code>
+| “one sprite”
+|
+|-
+| <code>:139</code>
+| —
+| <code>af_onespr_d equ 32</code>
+|
+| The same bit, as a value.
+|-
+| <code>:140</code>
+| 4
+| <code>af_sprvsize</code>
+| “sprvsize check”
+|
+|-
+| <code>:141</code>
+| 1
+| <code>af_udrev</code>
+|
+|
+|-
+| <code>:142</code>
+| 0
+| <code>af_lrrev</code>
+|
+|
+|}
+
+; <code>af_loop</code>
+: <code>FCOL.ASM:397</code> tests it as the “loop flag check”. <code>PLAYER.ASM:1717-1748</code> sets and clears it.
+: The disassembly clears it with the comment “return Sonic to high plane” (<code>_incObj/01 Sonic.asm:1623-1648</code>).
+
+Bits 2-3 are a 2-bit '''“scroll ride mode”'''. Its four values are the four entries of the disassembly’s <code>BldSpr_ScrPos</code>:
+
+{| class="wikitable"
+! Line
+! Value
+! Original
+! Comment
+! <code>BldSpr_ScrPos</code> entry
+|- id="row-af_nomal"
+| <code>:144</code>
+| 0
+| <code>af_nomal</code><sup>[[The Sonic Code Book/The Dictionary#ref-af_nomal|18]]</sup>
+| screen-fixed
+| 0
+|-
+| <code>:145</code>
+| 4
+| <code>af_scra</code><sup>[[The Sonic Code Book/The Dictionary#ref-af_nomal|18]]</sup>
+| FG
+| <code>v_screenposx</code>
+|-
+| <code>:146</code>
+| 8
+| <code>af_scrb</code><sup>[[The Sonic Code Book/The Dictionary#ref-af_nomal|18]]</sup>
+| BG
+| <code>v_bgscreenposx</code>
+|- id="row-af_scrz"
+| <code>:147</code>
+| 12
+| <code>af_scrz</code><sup>[[The Sonic Code Book/Cut Engine Features#ref-af_scrz|13]]</sup><sup>[[The Sonic Code Book/The Dictionary#ref-af_nomal|18]]</sup>
+| “3_scrollz”
+| <code>v_bg3screenposx</code>
+|}
+
+<code>af_scrb</code> and <code>af_scrz</code> appear only after <code>end</code> in the unlinked <code>ACT.ASM:340-396</code>.
+
+=== <code>pc_*</code> animation flags ===
+
+<code>EQU.LIB:149-151</code>. Flip flags OR-ed into the frame bytes of animation scripts (<code>BELTC.ASM:226-228</code>, <code>FIRE.ASM:215</code>, <code>KANI.ASM:197</code>).
+
+{| class="wikitable"
+! Line
+! Original
+! Value
+|- id="row-pc_lrrev"
+| <code>:149</code>
+| <code>pc_lrrev</code><sup>[[The Sonic Code Book/The Dictionary#ref-pc_lrrev|18]]</sup>
+| <code>$20</code>
+|-
+| <code>:150</code>
+| <code>pc_udrev</code><sup>[[The Sonic Code Book/The Dictionary#ref-pc_lrrev|18]]</sup>
+| <code>$40</code>
+|-
+| <code>:151</code>
+| <code>pc_alrev</code><sup>[[The Sonic Code Book/The Dictionary#ref-pc_lrrev|18]]</sup>
+| <code>$60</code>
+|}
+
+The disassembly has no name for them, only <code>afEnd/afBack…</code>. The original writes those two as literal <code>-1</code>, <code>-2</code>.
+
+== Object IDs ==
+
+<code>EQU.LIB:157-296</code> is identical, line for line, to <code>ACTEQU.LIB:5-144</code> (<code>diff</code> clean). The full list, translated, is in [[The Sonic Code Book/Object IDs|the object-ID appendix]].
+
+== Sound-driver addresses ==
+
+<code>EQU.LIB:302-304</code>. Note the <code>0…h</code> hex notation, unlike the rest of the file.
+
+{| class="wikitable"
+! Line
+! Original
+! Value
+! Disassembly
+! Note
+|- id="row-sound"
+| <code>:302</code>
+| <code>sound equ 0071b4ch</code><sup>[[The Sonic Code Book/Five Images, One Cartridge#ref-sound|6]]</sup><sup>[[The Sonic Code Book/The Calendar#ref-sound|7]]</sup><sup>[[The Sonic Code Book/The Dictionary#ref-sound|18]]</sup><sup>[[The Sonic Code Book/Reading the Symbol Files#ref-sound|19]]</sup>
+| <code>$71B4C</code>
+| <code>UpdateMusic</code>
+| The separately built driver’s entry, called from the interrupts.
+|- id="row-pcm_end"
+| <code>:303</code>
+| <code>pcm_end equ 00745dch</code><sup>[[The Sonic Code Book/Five Images, One Cartridge#ref-pcm_end|6]]</sup><sup>[[The Sonic Code Book/Reading the Symbol Files#ref-pcm_end|19]]</sup>
+| <code>$745DC</code>
+| <code>Music81</code>
+| The end of the DAC driver block. Used only in a <code>comment \</code> copy loop, <code>IO.ASM:162-170</code>.
+|- id="row-pcm_top"
+| <code>:304</code>
+| <code>pcm_top equ 0072e7ch</code><sup>[[The Sonic Code Book/Five Images, One Cartridge#ref-pcm_top|6]]</sup><sup>[[The Sonic Code Book/Reading the Symbol Files#ref-pcm_top|19]]</sup>
+| <code>$72E7C</code>
+| <code>DACDriver</code>
+| The compressed Z80 program. <code>IO.ASM:158-160</code> unpacks it with <code>unlze</code> into <code>z80sram</code>.
+|}
+
+== Naming conventions in the RAM map ==
+
+<div class="mw-collapsible mw-collapsed">
+'''Told in Chapter 18: The Dictionary'''<br>'''EQU.LIB: the whole RAM map'''
+<div class="mw-collapsible-content">
+<code>EQU.LIB</code> is 910 lines: the RAM map, the object field (SST) layout, bit names, game modes and VBlank IDs. Its conventions make it easy to read once you know them.
+
+* '''Every variable is an offset from a named page.''' <code>ram00…ram70</code> cover <code>$FF0000…</code>, and <code>ramf0…ramff</code> are the 256-byte pages of <code>$FFF000-$FFFFFF</code>. So you write <code>ramf6+$4c</code>, not <code>$FFF64C</code>.
+* '''The comment starts with the size''': <code>;2:</code> for a word, <code>;$400:</code> for a buffer.
+* [[The Sonic Code Book/The RAM Map#row-ramfe|<code>ramfe</code>]] / [[The Sonic Code Book/The RAM Map#row-ramff|<code>ramff</code>]] are commented “'''just power_on clear'''”. They’re the disassembly’s <code>v_crossresetram</code>, the RAM that survives a soft reset.
+* ''gamen'' (画面, “screen”) is the word for a 256×256 chunk: “<code>82 gamen max</code>”.
+* <code>*_s</code> marks a lamppost-save copy, after [[The Sonic Code Book/Symbol Cross-Reference#row-save|<code>save</code>]], the lamppost object.
+* <code>scra/scrb/scrc/scrz</code> are FG, BG1, BG2 and BG3.
+* [[The Sonic Code Book/Symbol Cross-Reference#row-bitdev|<code>bitdev</code>]] (“bit development”) is the Nemesis decoder. Its [[The Sonic Code Book/The RAM Map#row-bitdev_a3|<code>bitdev_a3/d0/…</code>]] fields are the saved registers of an interrupted decode.
+* <code>divdev</code> (“division development”) is the PLC queue.
+* <code>kakure</code> (隠れ, “hidden”) is the cheat state: [[The Sonic Code Book/The RAM Map#row-kakureflag|<code>kakureflag</code>]], [[The Sonic Code Book/The RAM Map#row-kakurecnt|<code>kakurecnt</code>]].
+
+[[The Sonic Code Book/The Dictionary#EQU.LIB: the whole RAM map|Go to Chapter 18: The Dictionary →]]
+</div>
+</div>
+
+Chapter 18 lists the conventions. Below are the line numbers and the detail.
+
+; Base pages
+: <code>ram00…ram70</code> are <code>$FF0000…$FF7000</code>, and <code>ram80…rame0</code> are <code>$FF8000…$FFE000</code>: 4 KB pages (plus <code>ram68</code> at <code>$FF6800</code>). <code>ramf0…ramff</code> are the 256-byte pages of <code>$FFF000-$FFFFFF</code> (<code>EQU.LIB:312-364</code> and on). Every variable is <code>ramXX+$nnn</code>.
+: A comment above each group gives its page span, e.g. <code>;	ramc8 ~ ramcb	player cg work  (DMA send buffer)</code>.
+: The <code>$FF8000-$FFFFFF</code> half sits in <code>word_adr .section high32k</code> (<code>EQU.LIB:342</code>), the absolute-short addressable half.
+; Comment = size
+: <code>;2:</code>, <code>;4:</code>, <code>;$400:</code> gives the variable’s byte size before the description.
+; <code>ramfe</code>, <code>ramff</code>, <code>ramfc</code>, <code>ramfd</code>
+: <code>ramfe</code>/<code>ramff</code> are “'''just power_on clear'''” (<code>EQU.LIB:365-366</code>): the disassembly’s <code>v_crossresetram</code> (“only cleared on a cold-boot”).
+: <code>ramfc</code>/<code>ramfd</code> are “stack”.
+; ''gamen'' (画面, “screen”)
+: The original word for a 256×256 chunk. <code>82 gamen max</code> (<code>EQU.LIB:333/369</code>): the chunk buffer holds <code>$52</code> = 82 of them (disasm <code>v_256x256 ds.b $52*$200</code>).
+: <code>EQU.LIB:376</code>, <code>*4e 4f 50 51 52		$9a00-$a3ff	$a00</code>, notes that chunks <code>$4E-$52</code> (1-based) occupy <code>$FF9A00-$FFA3FF</code>.
+; <code>*_s</code>, <code>*_w</code>
+: <code>*_s</code> is a lamppost-save copy (“save” is the lamppost, object <code>save_act</code>).
+: <code>*_w</code> (<code>scra_h_posiw</code> …) are the copies the disassembly calls <code>*_dup</code>.
+; <code>pl_*</code>, <code>suu</code>, <code>_f</code>
+: <code>pl_*</code> is the player. <code>suu</code> (数) is a number: <code>pl_suu</code> (lives), <code>continue_suu</code>. <code>_f</code> is an update flag.
+; <code>scra/scrb/scrc/scrz</code>
+: FG / BG1 / BG2 / BG3 in disassembly terms (<code>EQU.LIB:579-586</code>). <code>scrz</code> is the disassembly’s <code>bg3</code>.
+; <code>bitdev</code>, <code>divdev</code>
+: <code>bitdev</code> (“bit development”) is the Nemesis decoder state.
+: <code>divdev</code> (“division development”) is the PLC queue. <code>IO.ASM:661-662</code>: <code>分割してデーターをＶＲＡＭにライトする</code>, “write data to VRAM in pieces”.
+; <code>kakure</code> (隠れ, “hidden”)
+: <code>kakureflag</code> (4 bytes) is the four cheat flags. <code>kakurecnt/2</code> are the title button counters.
+; <code>sysdirec0-15</code>, <code>sysdirspd0-15</code>
+: At <code>ramfe+$60…$9e</code>: 16 oscillator (value, speed) pairs. They’re the disassembly’s unnamed <code>ds.b $40</code>, “values which oscillate”. <code>sysdirflag</code> is <code>v_oscillate</code>.
+; <code>actwk00…actwk41</code> (<code>EQU.LIB:433-498</code>)
+: One EQU per slot, <code>actwk+$40*n</code>, but only up to <code>$41</code> (66 slots), although the work area is 128 slots.
+: <code>actwk40/41</code> are referenced only by the unlinked <code>PHOTO.ASM</code>.
+
+<div class="mw-collapsible mw-collapsed">
+'''Told in Chapter 13: Cut Engine Features'''<br>'''Plane “z”: a third scroll layer'''
+<div class="mw-collapsible-content">
+The Mega Drive has two scroll planes. Sonic Team planned for a third.
+
+In the original, scroll positions come in four sets: <code>scra</code>, <code>scrb</code>, <code>scrc</code> and '''<code>scrz</code>''', for the foreground, BG1, BG2 and '''BG3'''. <code>scrz</code> is the disassembly’s <code>bg3</code>. Layer z had its own everything:
+
+* '''Its own layouts.''' <code>MAPTBL.LIB</code> defines every act’s layout as a triple, <code>zoneN_Ma</code>, <code>zoneN_Mb</code>, <code>zoneN_Mz</code>. A third layout buffer, [[The Sonic Code Book/The RAM Map#row--mapwkz|<code>*mapwkz equ rama0+$800 ;128*8 gamen</code>]], is commented out of <code>EQU.LIB:381</code>, and [[The Sonic Code Book/Module Map#row-SCROLL.ASM|<code>SCROLL.ASM:2324-2326</code>]] keeps the commented-out code that loaded it.
+* '''Its own object lists.''' <code>ACTTBL.ASM</code> pairs every act’s list <code>asettblNM</code> with an <code>asettblNz</code>. The loader for them, <code>actsetz</code> ([[The Sonic Code Book/Module Map#row-ACTSET.ASM|<code>ACTSET.ASM:169-182</code>]], in a [[#row-comment|<code>comment</code>]] block), spawns objects from layer z’s scroll position (<code>scrz_h_posit + $200</code>) rather than the camera’s.
+* '''Its own render mode.''' An object’s “scroll ride mode” (render-flag bits 2–3) can be screen, FG, BG, or [[#row-af_scrz|<code>af_scrz equ 12 ;3_scrollz</code>]] (<code>EQU.LIB:147</code>): an object that scrolls with plane z.
+* '''Its own raster split.''' After [[The Sonic Code Book/Module Map#row-INT.ASM|<code>INT.ASM</code>]]’s first <code>end</code> is <code>h_int2</code> (<code>:422-443</code>), an HBlank handler that '''moves plane B to <code>$A000</code> and swaps the sprite table at a chosen scan line'''. Above the line you see one background; below it, another, with its own sprites.
+* '''A test tool.''' <code>zscrtestmv</code> (“z-scroll test move”, [[The Sonic Code Book/Module Map#row-GAME.ASM|<code>GAME.ASM:1156</code>]]) moves the split line up and down with the D-pad.
+
+[[The Sonic Code Book/Cut Engine Features#Plane “z”: a third scroll layer|Go to Chapter 13: Cut Engine Features →]]
+</div>
+</div>
+
+<code>scrz</code>, <code>af_scrz</code>, <code>*mapwkz</code> and <code>asetadrz/asetadrz2</code> (<code>EQU.LIB:643-644</code>) are plane z’s leftovers.
+
+== Commented-out EQUs ==
+
+Removed variables and old addresses, kept as <code>*</code> lines.
+
+<div class="mw-collapsible mw-collapsed">
+'''Told in Chapter 18: The Dictionary'''<br>'''Commented-out EQUs: things that moved'''
+<div class="mw-collapsible-content">
+* Sound RAM and the sound-request byte once lived in Z80 RAM ([[#row--soundram|<code>*soundram equ z80sram+$1c00</code>]]).
+* [[The Sonic Code Book/The RAM Map#row--mapwkz|<code>*mapwkz</code>]] was a third layout buffer, for plane z ([[The Sonic Code Book/Cut Engine Features|Chapter 13]]).
+* [[The Sonic Code Book/The RAM Map#row--rotbuf|<code>*rotbuf</code>]] was <code>ROT.ASM</code>’s buffer ([[The Sonic Code Book/Never Linked|Chapter 11]]).
+* [[The Sonic Code Book/The RAM Map#row--scdtblwk|<code>*scdtblwk</code>]] / [[The Sonic Code Book/The RAM Map#row--scdtblwk2|<code>*scdtblwk2</code>]] were the RAM homes of the collision arrays ([[The Sonic Code Book/Foot Collision|Chapter 17]]).
+* [[The Sonic Code Book/The RAM Map#row-v_scorelife|<code>*hiscore</code>]] was a high score. The slot became [[The Sonic Code Book/The RAM Map#row-extrascore|<code>extrascore</code>]].
+* [[The Sonic Code Book/The RAM Map#row--gametype|<code>*gametype</code>]] became [[The Sonic Code Book/The RAM Map#row-gametimer|<code>gametimer</code>]].
+* [[The Sonic Code Book/The RAM Map#row--plleverspd|<code>*plleverspd/*plmovespd/*plmvcond</code>]] are the old names of the speed registers.
+* [[The Sonic Code Book/The RAM Map#row--swbuffer|<code>*swbuffer equ rama0+$000&#32;;$400:</code>]] is the demo recorder’s first home in work RAM ([[The Sonic Code Book/The Demo Recorder|Chapter 16]]).
+
+The sound driver’s three entry points are hard-coded in an unusual notation, [[#row-sound|<code>sound equ 0071b4ch</code>]]. That fits a sound bank built somewhere else and delivered finished ([[The Sonic Code Book/Five Images, One Cartridge|Chapter 6]]).
+
+[[The Sonic Code Book/The Dictionary#Commented-out EQUs: things that moved|Go to Chapter 18: The Dictionary →]]
+</div>
+</div>
+
+Chapter 18 tells what moved. The table adds the lines and what replaced each one.
+
+{| class="wikitable"
+! Line
+! Text
+! Meaning
+|-
+| <code>:31-32</code>
+| <code>*soundram equ z80sram+$1c00</code>, <code>*kyflag equ soundram+10</code>
+| Sound work RAM and the request byte were once in Z80 RAM.
+|-
+| <code>:374</code>
+| <code>*swbuffer equ rama0+$000&#32;;$400:</code>
+| The demo-record buffer ([[The Sonic Code Book/The Demo Recorder|Chapter 16]]).
+|-
+| <code>:376</code>
+| <code>*4e 4f 50 51 52 $9a00-$a3ff $a00</code>
+| A note on the last 5 chunk slots.
+|-
+| <code>:381</code>
+| <code>*mapwkz equ rama0+$800 ;128*8 gamen</code>
+| Third (“z”) layout buffer, 128×8 chunks. Replaced by <code>hscrollwork</code> at the same address.
+|-
+| <code>:405</code>
+| <code>*rotbuf equ ramc0+$400 ;256*4:</code>
+| Rotation buffer (special stage).
+|-
+| <code>:410-411</code>
+| <code>*scdtblwk equ ram80+$000&#32;;$1000</code>, <code>*scdtblwk2 equ ram90+$000</code>
+| The collision arrays used to be built in RAM ([[The Sonic Code Book/Foot Collision#2. The collision arrays used to be generated at boot|Chapter 17]]).
+|-
+| <code>:519</code>
+| <code>*vscrbufadr equ ramf6+$0c ;4: v scroll buffer address</code>
+| Replaced by <code>reg1</code>.
+|-
+| <code>:522</code>
+| <code>*cellno equ ramf6+$12 ;2: cell no</code>
+| Replaced by <code>sprpage</code>.
+|-
+| <code>:619</code>
+| <code>*scrhithz equ ramf7+$52</code>
+| Replaced by <code>scrb_vz</code>.
+|-
+| <code>:632-634</code>
+| <code>*plleverspd</code>, <code>*plmovespd</code>, <code>*plmvcond</code>: “player lever speed / move speed / move condition”
+| Old names of <code>plmaxspdwk/pladdspdwk/plretspdwk</code> = <code>v_sonspeedmax/acc/dec</code>.
+|-
+| <code>:698-703</code>
+| <code>*takicnt … *hanatimer ;1: zone7</code>
+| The ending (zone 7) once had its own copies of the GHZ waterfall/flower counters. See below.
+|-
+| <code>:765</code>
+| <code>*gametype equ ramfe+$04 ;2: game type</code>
+| Replaced by <code>gametimer</code> (= <code>v_framecount</code>).
+|-
+| <code>:888</code>
+| <code>*hiscore equ ramff+$c0 ;4: high score</code>
+| '''A high score was planned.''' See below.
+|}
+
+; <code>:698-703</code>
+: Only <code>hanaa/hanab/hanac*</code> remain: the three ending flower sets, <code>v_lani3..5</code>.
+; <code>:888</code>
+: The slot became <code>extrascore</code>: REV01’s <code>v_scorelife</code>, the points needed for the next extra life ([[The Sonic Code Book/Cut Engine Features#The high score|Chapter 13]]).
+
+== What the original names add ==
+
+Notes on [[The Sonic Code Book/The RAM Map|the RAM map]], by address. Facts unless marked.
+
+<div class="mw-collapsible mw-collapsed">
+'''Told in Chapter 18: The Dictionary'''<br>'''What the names add'''
+<div class="mw-collapsible-content">
+{| class="wikitable"
+! Field / variable
+! Original
+! Note
+|-
+| [[#row-mstno|<code>obAnim</code>]] + [[#row-mstno|<code>obPrevAni</code>]]
+| [[#row-mstno|<code>mstno</code>]] (one word, “master no”)
+| the “previous” byte is the low half of one field (<code>mstno+1</code>)
+|-
+| [[#row-obRender|<code>obRender</code>]] bits 2-3
+| [[#row-af_nomal|<code>af_nomal/af_scra/af_scrb/af_scrz</code>]]
+| a 2-bit “scroll ride mode”: screen, FG, BG, plane z
+|-
+| [[#row-obRender|<code>obRender</code>]] bit 6
+| [[#row-af_loop|<code>af_loop</code>]] “0 = loop left 1 = loop right”
+| the disasm’s high/low plane bit (“return Sonic to high plane”)
+|-
+| [[#row-cddat|<code>obStatus</code>]] bits
+| [[#row-cd_right|<code>cd_right</code>]], [[#row-cd_jump|<code>cd_jump</code>]], [[#row-cd_ball|<code>cd_ball</code>]], [[#row-cd_rideon|<code>cd_rideon</code>]], [[#row-cd_ballj|<code>cd_ballj</code>]] (roll-jump), [[#row-cd_push|<code>cd_push</code>]], [[#row-cd_water|<code>cd_water</code>]], [[#row-cd_die|<code>cd_die</code>]]
+| unnamed in the disasm
+|-
+| animation-script flags
+| [[#row-pc_lrrev|<code>pc_lrrev/pc_udrev/pc_alrev</code>]] <code>$20/$40/$60</code>
+| OR-ed into frame bytes
+|-
+| [[The Sonic Code Book/The RAM Map#row-v_vdp_buffer1|<code>v_vdp_buffer1</code>]], [[#row-v_vdp_buffer2|<code>v_vdp_buffer2</code>]]
+| [[The Sonic Code Book/The RAM Map#row-reg1|<code>reg1</code>]] “reg.1 data save”, [[The Sonic Code Book/The RAM Map#row-dmastack|<code>dmastack</code>]] “dma write address stack”
+|
+|-
+| [[The Sonic Code Book/The RAM Map#row-v_plc_buffer|<code>v_plc_buffer</code>]]
+| [[The Sonic Code Book/The RAM Map#row-v_plc_buffer|<code>divdevwk</code>]] “(16-1)*6”
+| 15 entries, not 16
+|-
+| [[The Sonic Code Book/The RAM Map#row-v_oscillate|<code>v_oscillate</code>]] + 16 pairs
+| [[The Sonic Code Book/The RAM Map#row-v_oscillate|<code>sysdirflag</code>]], <code>sysdirec0-15</code> / <code>sysdirspd0-15</code>
+|
+|-
+| <code>v_lani0-5</code>
+| [[The Sonic Code Book/The RAM Map#row-takicnt|<code>takicnt</code>]] (waterfall), [[The Sonic Code Book/The RAM Map#row-himacnt|<code>himacnt</code>]] (''himawari'', sunflower), [[The Sonic Code Book/The RAM Map#row-hanacnt|<code>hanacnt</code>]] (flower), [[The Sonic Code Book/The RAM Map#row-yogancnt|<code>yogancnt</code>]] (lava), [[The Sonic Code Book/The RAM Map#row-bakyuracnt|<code>bakyuracnt</code>]], [[The Sonic Code Book/The RAM Map#row-bomcnt|<code>bomcnt</code>]]
+| the animation counters, named per zone
+|-
+| [[The Sonic Code Book/The RAM Map#row-v_objstate|<code>v_objstate</code>]]
+| [[The Sonic Code Book/The RAM Map#row-v_objstate|<code>flagworkcnt</code>]], [[The Sonic Code Book/The RAM Map#row-flagworkcnt2|<code>flagworkcnt2</code>]], <code>flagwork ;126:</code>
+| “event flag work”
+|-
+| [[The Sonic Code Book/The RAM Map#row-v_debugspeedtimer|<code>v_debugspeedtimer</code>]]
+| [[The Sonic Code Book/The RAM Map#row-v_debugspeedtimer|<code>edittimer</code>]]
+| “edit” means debug mode
+|-
+| <code>v_communication_byte</code>
+| [[The Sonic Code Book/The RAM Map#row-t_flg|<code>t_flg</code>]] “timing flag”
+|
+|-
+| [[#row-id_Title|<code>id_Title</code>]]
+| [[#row-id_Title|<code>advamd</code>]] (“advertise”, inference)
+| game modes <code>logomd advamd demomd gamemd spgamemd continuemd endingmd enddemomd</code>
+|-
+| VBlank routines
+| [[#row-logoint_fl|<code>logoint_fl</code>]], [[#row-advaint_fl|<code>advaint_fl</code>]], [[#row-demoint_fl|<code>demoint_fl</code>]], <code>gameint1-4_fl</code>, [[#row-pauseint_fl|<code>pauseint_fl</code>]], [[#row-fadeint_fl|<code>fadeint_fl</code>]], [[#row-stopint_fl|<code>stopint_fl</code>]], [[#row-contint_fl|<code>contint_fl</code>]], [[#row-endingint_fl|<code>endingint_fl</code>]]
+| <code>VBla_06</code> is the demo’s, <code>VBla_0E</code> (<code>gameint4</code>) the load meter’s
+|}
+
+[[The Sonic Code Book/The Dictionary#What the names add|Go to Chapter 18: The Dictionary →]]
+</div>
+</div>
+
+Chapter 18’s tables give the headline renames. These are the details behind them.
+
+<div class="mw-collapsible mw-collapsed">
+'''Told in Chapter 14: Mysteries Solved'''<br>'''RAM'''
+<div class="mw-collapsible-content">
+[[The Sonic Code Book/Mysteries Solved#RAM|Go to Chapter 14: Mysteries Solved →]]
+</div>
+</div>
+
+The disassembly’s “unused” RAM (<code>v_unused1</code>, <code>yu2</code>, <code>$FFF784-$FFF78F</code>, <code>f_water</code>, <code>intcnt</code> …), solved case by case.
+
+=== System, VDP and PLC (<code>$FFF6xx</code>) ===
+
+; <code>$FFF60C</code> · <code>reg1</code> “reg.1 data save” (= <code>v_vdp_buffer1</code>)
+: The shadow of VDP '''mode register 1''' (<code>$81xx</code>). The <code>tv_on</code>/<code>tv_off</code> macros (<code>MACRO.LIB:15-27</code>) OR/AND bit 6 (display enable) into it.
+; <code>$FFF640</code> · <code>dmastack</code> “dma write address stack” (= <code>v_vdp_buffer2</code>)
+: The RAM copy of the last DMA command word that <code>ravdma</code>/<code>racdma</code> write from RAM (<code>MACRO.LIB:160-161</code>, <code>186-187</code>).
+; <code>$FFF628</code> · <code>intcnt</code> “int counter” (= <code>v_vbla_0e_counter</code>)
+: Incremented only by the <code>gameint4_fl</code> routine (<code>INT.ASM:241</code>).
+; <code>$FFF64C</code> · <code>waterspeed</code> (= <code>f_water</code>)
+: Set to <code>$01</code> (<code>GAME.ASM:92</code>), and read as the step size of the water level (<code>GAME.ASM:392</code>; disasm <code>LZWaterFeatures.asm:67</code>, <code>move.b (f_water).w,d1</code>).
+: The disassembly’s “flag set for water” is a misnomer.
+; <code>$FFF650-$FFF665</code> (inside disasm <code>v_pal_buffer</code>)
+: <code>clchgcnt1</code> is the LZ conveyor palette counter (<code>COLOR.ASM:83-94</code>). <code>clchgcnt2/3</code> and <code>clchgflag1-3</code> are never named in code, but their bytes are used: SBZ’s palette cycle (<code>clchgst6</code>, <code>COLOR.ASM:164-196</code>) walks an array of (timer, counter) byte pairs from <code>clchgcnt1</code>, nine pairs in act 1 and seven in act 2.
+: <code>logotimer/logocnt</code> (= <code>v_pal_buffer+$10/+$12</code>) are cleared by <code>GM_Sega</code> (<code>LOGO.ASM:60-61</code>).
+: <code>sprflip</code> appears only in a <code>*</code> line (<code>SPRSCR.ASM:89</code>): a planned double-buffered sprite table, with <code>sprbuf2</code>.
+; <code>$FFF680</code> · <code>divdevwk</code> “(16-1)*6&#58; division development work” (= <code>v_plc_buffer</code>)
+: 15 PLC entries of 6 bytes. The disassembly sizes it <code>6*16</code>.
+; <code>$FFF6E0-$FFF6FA</code> · <code>bitdev_a3/d0/d1/d2/d5/d6/bitdevcnt/bitdevcnt2</code>
+: The disassembly’s <code>v_plc_ptrnemcode … v_plc_framepatternsleft</code>.
+: The original names say what they are: the saved registers <code>a3, d0, d1, d2, d5, d6</code> of the interrupted Nemesis decoder (<code>IO.ASM:689-695</code>).
+
+=== Scrolling and level state (<code>$FFF7xx</code>) ===
+
+; <code>$FFF720-$FFF726</code> · <code>scralim_n_*</code> (= <code>v_limitleft1…btm1</code>)
+: The “n” (next?) limits. The disassembly marks left/right/top “unused”.
+: <code>scralim_n_down</code> has 38 live references, <code>scralim_n_left/up</code> one write each (<code>SCROLL.ASM:40/47</code>), <code>scralim_n_right</code> none.
+; <code>$FFF732-$FFF739</code> · <code>scra_h_keep</code>, <code>scra_v_keep</code>, <code>scra_v_moving</code>, <code>scra_v_speed</code>
+: Only <code>scra_h_keep</code> (= <code>v_limitleft3</code>) is used. The three V ones are unreferenced (a disasm gap).
+; <code>$FFF770-$FFF77F</code> · <code>asetadr</code>, <code>asetadr2</code>, <code>asetadrz</code>, <code>asetadrz2</code>
+: The 16-byte <code>v_opl_data</code>: right/left pointers into the main list and into the “z” list (<code>ACTSET.ASM:31-34</code>).
+; <code>$FFF784-$FFF78F</code> · <code>zoomsize</code>, <code>screenx</code>, <code>screeny</code>, <code>rottimer</code>
+: The disasm gap after <code>v_ssrotate</code>. Only the unlinked <code>ROT.ASM</code> uses them: a zoom/rotation feature for the rotating stage that was not linked.
+; <code>$FFF7A2</code> · <code>photoflag</code>, <code>$FFF7A6</code> · <code>clearflag</code>
+: <code>photoflag</code> is unreferenced (cf. the unlinked <code>PHOTO.ASM</code>). <code>clearflag</code> appears only in the <code>*</code>-commented <code>MASIN.ASM:205</code>.
+; <code>$FFF7A4</code>, <code>$FFF7C0</code>–<code>$FFF7D0</code>&#58; object flags
+: <code>rideposi</code> = <code>v_obj31ypos</code>.
+: <code>sekichyuflag</code> (石柱 ''sekichū'', “stone pillar”) = <code>v_obj6B</code> (<code>$FFF7CB</code>).
+: <code>dai2rmvflag</code> (“dai2 remove flag”) = <code>f_obj56</code> (<code>$FFF7CE</code>).
+: <code>kassyaflag(0)</code> and <code>beltcflag(0)</code> (aliases) = <code>f_conveyrev</code>/<code>v_obj63</code> (<code>$FFF7C0/1</code>).
+: <code>specflag</code> = <code>f_bigring</code> (<code>$FFF7CD</code>). <code>emyscorecnt</code> (“enemy score count”, the chain counter) = <code>v_itembonus</code> (<code>$FFF7D0</code>).
+; <code>$FFF7B0-$FFF7BB</code> · level-art animation counters
+: Named per zone, all = disasm <code>v_lani0..5</code>. GHZ: <code>takicnt/himacnt/hanacnt</code> (waterfall / ''himawari'', sunflower / ''hana'', flower).
+: MZ: <code>yogancnt/yoganposi/bakyuracnt/efirecnt</code>. SBZ: <code>bomcnt/bomcnt2/bomtimer_m</code>. Ending: <code>hanaa/hanab/hanac</code>.
+: <code>bakyura</code> is unclear.
+; <code>$FFF7F0</code> · <code>hscrollwk</code> (16) (= <code>v_scroll_block_1_size…</code>)
+: Its only writer, <code>hscrollset</code> (<code>SCROLL.ASM:191-201</code>), is inside a <code>comment @</code> block in this REV01 tree.
+: That’s consistent with only the REV00 <code>Level Drawing.asm</code> (not the JP1 one) reading <code>v_scroll_block_1_size</code>.
+
+=== Object state and game state (<code>$FFFCxx</code>–<code>$FFFFxx</code>) ===
+
+; <code>$FFFC00</code> · <code>flagworkcnt</code> / <code>+1 flagworkcnt2</code> / <code>+2 flagwork ;126:</code> (= <code>v_objstate</code>)
+: The “event flag work buffer”: 2 counters + 126 flag bytes (<code>$80</code>; the disassembly reserves <code>$C0</code>).
+; <code>$FFFE0A</code> · <code>edittimer</code> (word)
+: = <code>v_debugspeedtimer</code> + <code>v_debugspeed</code>.
+: <code>editstack/editstack2</code> “edit stack” = <code>v_limittopdb/btmdb</code>. “Edit” is debug mode (<code>EDIT.ASM</code>).
+; <code>$FFFE31</code> · <code>plflag_s</code> (= <code>v_lastlamp+1</code>, disasm <code>ds.b 2</code>)
+: The lamppost save of <code>plflag</code> (<code>SAVE.ASM:152</code>, <code>173</code>).
+; <code>$FFFFEA</code> · <code>yu2</code> (= <code>v_unused2</code>)
+: Only cleared (<code>ADVA.ASM:80</code>). Meaning unknown.
+
+== MACRO.LIB ==
+
+<code>MACRO.LIB</code> is 268 lines.
+
+<div class="mw-collapsible mw-collapsed">
+'''Told in Chapter 18: The Dictionary'''<br>'''MACRO.LIB: the Z80 accent'''
+<div class="mw-collapsible-content">
+<code>MACRO.LIB</code> holds the VDP plumbing every module uses:
+
+{| class="wikitable"
+! Macro
+! Does
+|-
+| [[#row-di|<code>di</code>]], [[#row-ei|<code>ei</code>]]
+| disable / enable interrupts
+|-
+| [[#row-tv_on|<code>tv_on</code>]], [[#row-tv_off|<code>tv_off</code>]]
+| display on / off
+|-
+| <code>boxset</code>
+| tilemap → VRAM
+|-
+| <code>memclr</code>
+| clear memory
+|-
+| <code>ravdma</code>, [[#row-racdma|<code>racdma</code>]]
+| DMA to VRAM / CRAM, through the [[The Sonic Code Book/The RAM Map#row-dmastack|<code>dmastack</code>]] trick the disasm reproduces as [[#row-v_vdp_buffer2|<code>writeVRAM</code>]]
+|-
+| <code>filldma</code>, [[#row-copydma|<code>copydma</code>]]
+| VRAM fill and copy
+|-
+| <code>svram</code>, <code>svreg</code>, <code>scram</code>, <code>svsram</code>
+| set a VRAM / register / CRAM / VSRAM address
+|-
+| <code>ldirvm</code>, <code>ldircm</code>, <code>filvram</code>, <code>memcopy</code>, <code>boxfil</code>
+| defined, never used
+|}
+
+{| style="width:100%; margin:1.5em 0; border:3px solid #fc9000; border-radius:14px; border-collapse:separate; border-spacing:0; background:#fffbe0; color:#1b1830; box-shadow:4px 4px 0 rgba(252,144,0,0.35);"
+! style="padding:.55em 1em; text-align:left; font-weight:700;" | <span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#fc9000; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Ring bonus</span> An MSX programmer’s macros
+|-
+| style="padding:0 1.2em .4em;" |
+The names come from the Z80 and MSX world. <code>ldir</code> is the Z80 block-copy instruction, and <code>ldirvm</code> / <code>filvram</code> echo the MSX BIOS calls <code>LDIRVM</code> and <code>FILVRM</code>. [[#row-di|<code>di</code>]] / [[#row-ei|<code>ei</code>]] are Z80 mnemonics too. Whoever named them had written Z80 code before (inference).
+|}
+
+[[The Sonic Code Book/The Dictionary#MACRO.LIB: the Z80 accent|Go to Chapter 18: The Dictionary →]]
+</div>
+</div>
+
+Chapter 18 tells where the names come from. The table adds the lines, arguments, use counts and disassembly equivalents.
+
+Every macro uses <code>loop defl $</code> to re-define a backward-branch target on each expansion (x68k has no macro-local labels). VDP addresses are encoded inline as:
+
+<pre>(($3fff.and.yy)+$4000)*$10000+(($1c000.and.yy).shr.14)</pre>
+
+{| class="wikitable"
+! Line
+! Macro (args)
+! What it does
+! Uses in tree
+! Disassembly
+|- id="row-di"
+| <code>:4</code>
+| <code>di</code><sup>[[The Sonic Code Book/The Dictionary#ref-di|18]]</sup>
+| <code>move.w #$2700,sr</code>
+| 19
+| <code>disable_ints</code>
+|- id="row-ei"
+| <code>:8</code>
+| <code>ei</code><sup>[[The Sonic Code Book/The Dictionary#ref-ei|18]]</sup>
+| <code>move.w #$2300,sr</code>
+| 12
+| <code>enable_ints</code>
+|- id="row-tv_on"
+| <code>:15</code>
+| <code>tv_on</code><sup>[[The Sonic Code Book/The Dictionary#ref-tv_on|18]]</sup>
+| <code>reg1</code> → set bit 6 → VDP (display on). A commented fixed-value variant is on line 19.
+| 6
+| none (inline in the disasm)
+|- id="row-tv_off"
+| <code>:22</code>
+| <code>tv_off</code><sup>[[The Sonic Code Book/The Dictionary#ref-tv_off|18]]</sup>
+| The same, clearing bit 6.
+| 5
+| none
+|-
+| <code>:36</code>
+| <code>boxset xx,yy,zz,nn</code>
+| ROM tilemap <code>xx</code> → VRAM <code>yy</code>, <code>zz</code>×<code>nn</code> cells, via <code>bsr boxwrt</code> (<code>IO.ASM:307</code>).
+| 24
+| <code>copyTilemap</code> (+ <code>TilemapToVRAM</code>)
+|-
+| <code>:51</code>
+| <code>boxfil xx,yy,zz,nn</code>
+| Fill a VRAM box with word <code>xx</code> (<code>bsr boxfill</code>, <code>IO.ASM:351</code>).
+| 0
+| —
+|-
+| <code>:66</code>
+| <code>ldirvm xx,yy,zz</code>
+| CPU copy RAM→VRAM, <code>zz</code> words (“ldir” is the Z80 block-copy mnemonic).
+| 1 (<code>ADVA.ASM:75</code>)
+| —
+|-
+| <code>:83</code>
+| <code>ldircm xx,yy,zz</code>
+| CPU copy → CRAM.
+| 0
+| —
+|-
+| <code>:100</code>
+| <code>filvram xx,yy,zz</code>
+| CPU fill VRAM.
+| 0
+| —
+|-
+| <code>:116</code>
+| <code>memclr xx,yy</code>
+| Clear longwords. Loop count <code>#yy</code> with <code>dbra</code>, i.e. <code>yy+1</code> longs.
+| 25
+| <code>clearRAM</code> (computes <code>length/4-1</code>)
+|-
+| <code>:132</code>
+| <code>memcopy xx,yy,zz</code>
+| Copy longwords.
+| 0
+| —
+|- id="row-v_vdp_buffer2"
+| <code>:148</code>
+| <code>ravdma xx,yy,zz,nn</code>
+| DMA RAM→VRAM. See below.
+| 17
+| <code>writeVRAM</code> (the same <code>v_vdp_buffer2</code> trick)<sup>[[The Sonic Code Book/The Dictionary#ref-v_vdp_buffer2|18]]</sup>
+|- id="row-racdma"
+| <code>:175</code>
+| <code>racdma</code><sup>[[The Sonic Code Book/The Dictionary#ref-racdma|18]]</sup>
+| DMA RAM→CRAM.
+| 11
+| <code>writeCRAM</code>
+|-
+| <code>:201</code>
+| <code>filldma xx,yy,zz,nn</code>
+| DMA fill. Waits on status bit 1.
+| 5
+| <code>fillVRAM</code>
+|- id="row-copydma"
+| <code>:226</code>
+| <code>copydma</code><sup>[[The Sonic Code Book/The Dictionary#ref-copydma|18]]</sup>
+| DMA VRAM→VRAM copy.
+| 0
+| —
+|-
+| <code>:253</code>
+| <code>svram xx</code>
+| Set the VRAM write address.
+| 56
+| <code>locVRAM</code>
+|-
+| <code>:257</code>
+| <code>svreg xx,yy</code>
+| The same, into register/address <code>yy</code>.
+| 15
+| <code>locVRAM loc,dN</code>
+|-
+| <code>:261</code>
+| <code>scram xx</code>
+| <code>move.l #($c000+xx)*$10000,vdp_cmd</code>: the CRAM write address.
+| 3
+| none (literal <code>$C0000000</code>)
+|-
+| <code>:265</code>
+| <code>svsram xx</code>
+| The VSRAM write address (<code>+$10</code>).
+| 2
+| none (literal <code>$40000010</code>)
+|}
+
+; <code>ravdma</code>
+: <code>nn</code> is the auto-increment. Register 15 is set and restored only if <code>nn≠2</code>.
+: The last command word is written from <code>dmastack</code>.
+
+=== Details only the source shows ===
+
+; Mixed notation
+: <code>ravdma</code> line 156 mixes notations (<code>(80h+21)*100h</code>) where its twin <code>racdma</code> line 182 has <code>($80+21)*$100</code>: a copy that was hand-edited.
+; The older <code>tv_on</code>/<code>tv_off</code>
+: Both keep the older fixed-register version as <code>;</code> comments (<code>#($80+01)*256+01110100b</code>).
+: So mode 1 was once written as a constant, before <code>reg1</code> existed.
+; <code>blkl</code>, <code>blkb</code>
+: No <code>MACRO.LIB</code> macro has these names. They’re '''x68k directives''': “<code>blkl = assembler's macro (size,value)</code>” (<code>MAIN.ASM:19</code>).
+: They build the vector table (<code>blkl 13,error_pro</code>, <code>blkl 16,trap</code>) and the header memo field (<code>blkb $40,' '</code>, <code>MAIN.ASM:40</code>). The disassembly writes them out as explicit <code>dc.l</code> / <code>dc.b</code> lines.
+; Disassembly-only macros
+: <code>jhi…jmi</code>, <code>out_of_range</code>, <code>zonewarning</code>, <code>make_art_tile</code>, <code>gotoSRAM</code>… have no original counterpart. <code>MacroSetup.asm</code> is AS-compatibility.
+: <code>out_of_range</code> stands for a check the original types out by hand about 60 times, besides the ~38 calls to <code>frameoutchk</code> (<code>MUSI.ASM:57-67</code>, <code>RememberState</code>). See <code>TOGE.ASM:106-113</code>.
+: The data-table macros (<code>dbug</code>, <code>plcm</code>, <code>lhead</code>…) ''do'' have counterparts, defined in the modules that use them (below).
+
+=== Macros outside MACRO.LIB ===
+
+Eight more macros are defined inside the modules that use them, all data-table helpers. Uses count live lines only.
+
+{| class="wikitable"
+! Defined at
+! Macro (args)
+! Builds
+! Uses
+! Disassembly
+|- id="row-_inc"
+| <code>EDIT.ASM:200-204</code>
+| <code>dcblw x,y,z,zz,zzz</code>
+| A debug-list entry: ID, mappings, VRAM word, frame, subtype.
+| 120
+| <code>dbug</code> (<code>_inc/DebugList.asm:14</code>)<sup>[[The Sonic Code Book/The Demo Recorder#ref-_inc|16]]</sup>
+|-
+| <code>DEVTBL.ASM:52-55</code>
+| <code>dco x,y</code>
+| A PLC entry: art, VRAM address.
+| 189
+| <code>plcm</code>
+|-
+| <code>DEVTBL.ASM:57-63</code>
+| <code>dcn</code> (10 args)
+| A level header (<code>mapinittbl</code>).
+| 7
+| <code>lhead</code>
+|-
+| <code>COLOR.ASM:743-746</code>
+| <code>cdat x,y,z</code>
+| A palette-index entry (<code>colortbl</code>).
+| 20
+| <code>makePalEntry</code>
+|-
+| <code>SPRSCR.ASM:553-556</code>
+| <code>dclw x,y,z</code>
+| A special-stage mapping entry (<code>scrpattbl</code>).
+| 78
+| <code>specialStageData</code>
+|-
+| <code>BGSPR.ASM:53-57</code>
+| <code>dclwb</code> (6 args)
+| A scenery entry (<code>bgsprtbl</code>).
+| 4
+| plain <code>dc</code> lines
+|-
+| <code>FRIEND.ASM:19-22</code>
+| <code>dcwwl x,y,z</code>
+| An animal entry.
+| 7
+| plain <code>dc</code> lines
+|- id="row-comment"
+| <code>SPGAME.ASM:263-265</code>
+| <code>spmap xx,yy</code>
+| —
+| 0
+| none: all 7 uses are in the <code>comment</code> block it opens<sup>[[The Sonic Code Book/What's in the Box#ref-comment|3]]</sup><sup>[[The Sonic Code Book/The Prototype#ref-comment|8]]</sup><sup>[[The Sonic Code Book/Signed, Dated, and Slightly Sleep-Deprived#ref-comment|9]]</sup><sup>[[The Sonic Code Book/Never Linked#ref-comment|11]]</sup><sup>[[The Sonic Code Book/Cut Gameplay#ref-comment|12]]</sup><sup>[[The Sonic Code Book/Cut Engine Features#ref-comment|13]]</sup><sup>[[The Sonic Code Book/Mysteries Solved#ref-comment|14]]</sup><sup>[[The Sonic Code Book/Fossils#ref-comment|15]]</sup><sup>[[The Sonic Code Book/Foot Collision#ref-comment|17]]</sup>
+|}
+
+<code>dcblw</code> expands to <code>dc.l x*$1000000+y</code> / <code>dc.w zz+zzz*$100</code> / <code>dc.w z</code>, as in <code>EDIT.ASM:215</code>, <code>dcblw ring_act,ringpat,$27b2,0,$00</code>. The names spell the directives they emit ('''dc''' '''b'''yte+'''l'''ong, '''w'''ord) ''(inference)''.

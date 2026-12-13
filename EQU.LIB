@@ -1,0 +1,1314 @@
+; ---------------------------------------------------------------------------
+; Constants
+; ---------------------------------------------------------------------------
+
+Size_of_SegaPCM:		equ $6978
+Size_of_DAC_driver_guess:	equ $1760
+
+; Clocks
+Master_Clock:    equ 53693175
+M68000_Clock:    equ Master_Clock/7
+Z80_Clock:       equ Master_Clock/15
+FM_Sample_Rate:  equ M68000_Clock/(6*6*4)
+PSG_Sample_Rate: equ Z80_Clock/16
+
+; VDP addressses
+vdp_data_port:		equ $C00000
+vdp_control_port:	equ $C00004
+vdp_counter:		equ $C00008
+psg_input:		equ $C00011
+debug_reg:		equ $C0001C
+
+; Z80 addresses
+z80_ram:		equ $A00000	; start of Z80 RAM
+z80_ram_end:		equ $A02000	; end of non-reserved Z80 RAM
+ym2612_a0:		equ $A04000
+ym2612_d0:		equ $A04001
+ym2612_a1:		equ $A04002
+ym2612_d1:		equ $A04003
+z80_bus_request:	equ $A11100
+z80_reset:		equ $A11200
+
+; I/O addresses
+console_version:	equ $A10001
+port_1_data_hi:		equ $A10002
+port_1_data:		equ $A10003
+port_2_data_hi:		equ $A10004
+port_2_data:		equ $A10005
+port_1_control_hi:	equ $A10008
+port_1_control:		equ $A10009
+port_2_control_hi:	equ $A1000A
+port_2_control:		equ $A1000B
+expansion_control_hi:	equ $A1000C
+expansion_control:	equ $A1000D
+
+; Misc addresses
+sram_port:		equ $A130F1
+security_addr:		equ $A14000
+
+; VRAM data
+vram_fg:	equ $C000	; foreground namespace
+vram_bg:	equ $E000	; background namespace
+vram_sprites:	equ $F800	; sprite table
+vram_hscroll:	equ $FC00	; horizontal scroll table
+
+tile_size:	equ 8*8/2	; size of a single 8x8 tile
+chunk_size:	equ $200	; size of a single 256x256 chunk
+plane_size_64x32: equ 64*32*2	; size of plane in 512x256 mode
+
+; Game modes
+logomd:	equ ptr_GM_Sega-GameModeArray	; $00 [disasm: id_Sega]
+advamd:	equ ptr_GM_Title-GameModeArray	; $04 [disasm: id_Title]
+demomd:	equ ptr_GM_Demo-GameModeArray	; $08 [disasm: id_Demo]
+gamemd:	equ ptr_GM_Level-GameModeArray	; $0C [disasm: id_Level]
+spgamemd:	equ ptr_GM_Special-GameModeArray; $10 [disasm: id_Special]
+continuemd:	equ ptr_GM_Cont-GameModeArray	; $14 [disasm: id_Continue]
+endingmd:	equ ptr_GM_Ending-GameModeArray	; $18 [disasm: id_Ending]
+enddemomd:	equ ptr_GM_Credits-GameModeArray; $1C [disasm: id_Credits]
+
+; Levels
+id_GHZ:		equ 0
+id_LZ:		equ 1
+id_MZ:		equ 2
+id_SLZ:		equ 3
+id_SYZ:		equ 4
+id_SBZ:		equ 5
+id_EndZ:	equ 6
+id_SS:		equ 7
+
+; Colours
+cBlack:		equ $000		; colour black
+cWhite:		equ $EEE		; colour white
+cBlue:		equ $E00		; colour blue
+cGreen:		equ $0E0		; colour green
+cRed:		equ $00E		; colour red
+cYellow:	equ cGreen+cRed		; colour yellow
+cAqua:		equ cGreen+cBlue	; colour aqua
+cMagenta:	equ cBlue+cRed		; colour magenta
+
+; Joypad input
+bitUp:		equ 0
+bitDn:		equ 1
+bitL:		equ 2
+bitR:		equ 3
+bitB:		equ 4
+bitC:		equ 5
+bitA:		equ 6
+bitStart:	equ 7
+btnUp:		equ 1<<bitUp			; ($01)
+btnDn:		equ 1<<bitDn			; ($02)
+btnL:		equ 1<<bitL			; ($04)
+btnR:		equ 1<<bitR			; ($08)
+btnB:		equ 1<<bitB			; ($10)
+btnC:		equ 1<<bitC			; ($20)
+btnA:		equ 1<<bitA			; ($40)
+btnStart:	equ 1<<bitStart			; ($80)
+btnDir:		equ btnUp|btnDn|btnL|btnR	; ($0F)
+btnABC:		equ btnA|btnB|btnC		; ($70)
+
+; Object variables
+actno:		equ 0	; object ID number [disasm: obID]
+actflg:	equ 1	; bitfield for x/y flip, display mode [disasm: obRender]
+sproffset:		equ 2	; palette line & VRAM setting (2 bytes) [disasm: obGfx]
+patbase:		equ 4	; mappings address (4 bytes) [disasm: obMap]
+xposi:		equ 8	; x-axis position (2-4 bytes) [disasm: obX]
+vposi:	equ $A	; y-axis position for screen-fixed items (2 bytes) [disasm: obScreenY]
+yposi:		equ $C	; y-axis position (2-4 bytes) [disasm: obY]
+xspeed:		equ $10	; x-axis velocity (2 bytes) [disasm: obVelX]
+yspeed:		equ $12	; y-axis velocity (2 bytes) [disasm: obVelY]
+mspeed:	equ $14	; potential speed (2 bytes) [disasm: obInertia]
+sprvs:	equ $16	; height/2 [disasm: obHeight]
+sprhs:	equ $17	; width/2 [disasm: obWidth]
+sprpri:	equ $18	; sprite stack priority -- 0 is front [disasm: obPriority]
+sprhsize:	equ $19	; action width [disasm: obActWid]
+patno:	equ $1A	; current frame displayed [disasm: obFrame]
+patcnt:	equ $1B	; current frame in animation script [disasm: obAniFrame]
+mstno:		equ $1C	; current animation [disasm: obAnim]
+obPrevAni:	equ $1D	; previous animation
+pattim:	equ $1E	; time to next frame [disasm: obTimeFrame]
+pattimm:	equ $1F	; time to delay animation [disasm: obDelayAni]
+colino:	equ $20	; collision response type [disasm: obColType]
+colicnt:	equ $21	; collision extra property [disasm: obColProp]
+cddat:	equ $22	; orientation or mode [disasm: obStatus]
+cdsts:	equ $23	; respawn list index number [disasm: obRespawnNo]
+r_no0:	equ $24	; routine number [disasm: obRoutine]
+r_no1:	equ $25	; secondary routine number [disasm: ob2ndRout]
+obSolid:	equ r_no1 ; solid status flag
+direc:	equ $26	; angle [disasm: obAngle]
+userflag:	equ $28	; object subtype [disasm: obSubtype]
+
+; Object variables used by Sonic
+; (original names from AC.EVT's public constants, The Sonic Code Book Appendix B)
+nocolitimer:	equ $30	; time between flashes after getting hit (2 bytes) [disasm: flashtime]
+mutekitimer:	equ $32	; time left for invincibility (2 bytes) [disasm: invtime]
+speeduptimer:	equ $34	; time left for speed shoes (2 bytes) [disasm: shoetime]
+footdir:	equ $36	; angle of floor on Sonic's right side [disasm: angleright]
+angleleft:	equ $37	; angle of floor on Sonic's left side
+fcolflag:	equ $38	; flag set while running on an SBZ gear [disasm: sticktoconvex]
+;unused:	equ $39	; unused by Sonic
+dietimer:	equ $3A	; time left before level restarts after dying (2 bytes) [disasm: restartime]
+jumpflag:	equ $3C	; flag set while Sonic is jumping [disasm: jumping]
+rideactwkno:	equ $3D	; object index Sonic stands on [disasm: standonobject]
+falltimer:	equ $3E	; temporary D-Pad control lock timer (2 bytes) [disasm: locktime]
+
+; Miscellaneous object scratch-RAM
+objoff_25:	equ $25
+objoff_26:	equ $26
+objoff_29:	equ $29
+objoff_2A:	equ $2A
+objoff_2B:	equ $2B
+objoff_2C:	equ $2C
+objoff_2E:	equ $2E
+objoff_2F:	equ $2F
+objoff_30:	equ $30
+objoff_32:	equ $32
+objoff_33:	equ $33
+objoff_34:	equ $34
+objoff_35:	equ $35
+objoff_36:	equ $36
+objoff_37:	equ $37
+objoff_38:	equ $38
+yposi_m:	equ $38	; Code Book: Sonic's death height, written by KillSonic (COLI.ASM:295)
+objoff_39:	equ $39
+objoff_3A:	equ $3A
+objoff_3B:	equ $3B
+objoff_3C:	equ $3C
+objoff_3D:	equ $3D
+objoff_3E:	equ $3E
+objoff_3F:	equ $3F
+
+object_size_bits:	equ 6
+actwide:	equ 1<<object_size_bits	; disasm: object_size
+
+; Animation flags
+afEnd:		equ $FF	; return to beginning of animation
+afBack:		equ $FE	; go back (specified number) bytes
+afChange:	equ $FD	; run specified animation
+afRoutine:	equ $FC	; increment routine counter
+afReset:	equ $FB	; reset animation and 2nd object routine counter
+af2ndRoutine:	equ $FA	; increment 2nd routine counter
+
+; Background music
+bgm__First:	equ $81
+bgm_GHZ:	equ ((ptr_mus81-MusicIndex)/4)+bgm__First
+bgm_LZ:		equ ((ptr_mus82-MusicIndex)/4)+bgm__First
+bgm_MZ:		equ ((ptr_mus83-MusicIndex)/4)+bgm__First
+bgm_SLZ:	equ ((ptr_mus84-MusicIndex)/4)+bgm__First
+bgm_SYZ:	equ ((ptr_mus85-MusicIndex)/4)+bgm__First
+bgm_SBZ:	equ ((ptr_mus86-MusicIndex)/4)+bgm__First
+bgm_Invincible:	equ ((ptr_mus87-MusicIndex)/4)+bgm__First
+bgm_ExtraLife:	equ ((ptr_mus88-MusicIndex)/4)+bgm__First
+bgm_SS:		equ ((ptr_mus89-MusicIndex)/4)+bgm__First
+bgm_Title:	equ ((ptr_mus8A-MusicIndex)/4)+bgm__First
+bgm_Ending:	equ ((ptr_mus8B-MusicIndex)/4)+bgm__First
+bgm_Boss:	equ ((ptr_mus8C-MusicIndex)/4)+bgm__First
+bgm_FZ:		equ ((ptr_mus8D-MusicIndex)/4)+bgm__First
+bgm_GotThrough:	equ ((ptr_mus8E-MusicIndex)/4)+bgm__First
+bgm_GameOver:	equ ((ptr_mus8F-MusicIndex)/4)+bgm__First
+bgm_Continue:	equ ((ptr_mus90-MusicIndex)/4)+bgm__First
+bgm_Credits:	equ ((ptr_mus91-MusicIndex)/4)+bgm__First
+bgm_Drowning:	equ ((ptr_mus92-MusicIndex)/4)+bgm__First
+bgm_Emerald:	equ ((ptr_mus93-MusicIndex)/4)+bgm__First
+bgm__Last:	equ ((ptr_musend-MusicIndex-4)/4)+bgm__First
+
+; Sound effects
+sfx__First:	equ $A0
+sfx_Jump:	equ ((ptr_sndA0-SoundIndex)/4)+sfx__First
+sfx_Lamppost:	equ ((ptr_sndA1-SoundIndex)/4)+sfx__First
+sfx_A2:		equ ((ptr_sndA2-SoundIndex)/4)+sfx__First
+sfx_Death:	equ ((ptr_sndA3-SoundIndex)/4)+sfx__First
+sfx_Skid:	equ ((ptr_sndA4-SoundIndex)/4)+sfx__First
+sfx_A5:		equ ((ptr_sndA5-SoundIndex)/4)+sfx__First
+sfx_HitSpikes:	equ ((ptr_sndA6-SoundIndex)/4)+sfx__First
+sfx_Push:	equ ((ptr_sndA7-SoundIndex)/4)+sfx__First
+sfx_SSGoal:	equ ((ptr_sndA8-SoundIndex)/4)+sfx__First
+sfx_SSItem:	equ ((ptr_sndA9-SoundIndex)/4)+sfx__First
+sfx_Splash:	equ ((ptr_sndAA-SoundIndex)/4)+sfx__First
+sfx_AB:		equ ((ptr_sndAB-SoundIndex)/4)+sfx__First
+sfx_HitBoss:	equ ((ptr_sndAC-SoundIndex)/4)+sfx__First
+sfx_Bubble:	equ ((ptr_sndAD-SoundIndex)/4)+sfx__First
+sfx_Fireball:	equ ((ptr_sndAE-SoundIndex)/4)+sfx__First
+sfx_Shield:	equ ((ptr_sndAF-SoundIndex)/4)+sfx__First
+sfx_Saw:	equ ((ptr_sndB0-SoundIndex)/4)+sfx__First
+sfx_Electric:	equ ((ptr_sndB1-SoundIndex)/4)+sfx__First
+sfx_Drown:	equ ((ptr_sndB2-SoundIndex)/4)+sfx__First
+sfx_Flamethrower:equ ((ptr_sndB3-SoundIndex)/4)+sfx__First
+sfx_Bumper:	equ ((ptr_sndB4-SoundIndex)/4)+sfx__First
+sfx_Ring:	equ ((ptr_sndB5-SoundIndex)/4)+sfx__First
+sfx_SpikesMove:	equ ((ptr_sndB6-SoundIndex)/4)+sfx__First
+sfx_Rumbling:	equ ((ptr_sndB7-SoundIndex)/4)+sfx__First
+sfx_B8:		equ ((ptr_sndB8-SoundIndex)/4)+sfx__First
+sfx_Collapse:	equ ((ptr_sndB9-SoundIndex)/4)+sfx__First
+sfx_SSGlass:	equ ((ptr_sndBA-SoundIndex)/4)+sfx__First
+sfx_Door:	equ ((ptr_sndBB-SoundIndex)/4)+sfx__First
+sfx_Teleport:	equ ((ptr_sndBC-SoundIndex)/4)+sfx__First
+sfx_ChainStomp:	equ ((ptr_sndBD-SoundIndex)/4)+sfx__First
+sfx_Roll:	equ ((ptr_sndBE-SoundIndex)/4)+sfx__First
+sfx_Continue:	equ ((ptr_sndBF-SoundIndex)/4)+sfx__First
+sfx_Basaran:	equ ((ptr_sndC0-SoundIndex)/4)+sfx__First
+sfx_BreakItem:	equ ((ptr_sndC1-SoundIndex)/4)+sfx__First
+sfx_Warning:	equ ((ptr_sndC2-SoundIndex)/4)+sfx__First
+sfx_GiantRing:	equ ((ptr_sndC3-SoundIndex)/4)+sfx__First
+sfx_Bomb:	equ ((ptr_sndC4-SoundIndex)/4)+sfx__First
+sfx_Cash:	equ ((ptr_sndC5-SoundIndex)/4)+sfx__First
+sfx_RingLoss:	equ ((ptr_sndC6-SoundIndex)/4)+sfx__First
+sfx_ChainRise:	equ ((ptr_sndC7-SoundIndex)/4)+sfx__First
+sfx_Burning:	equ ((ptr_sndC8-SoundIndex)/4)+sfx__First
+sfx_Bonus:	equ ((ptr_sndC9-SoundIndex)/4)+sfx__First
+sfx_EnterSS:	equ ((ptr_sndCA-SoundIndex)/4)+sfx__First
+sfx_WallSmash:	equ ((ptr_sndCB-SoundIndex)/4)+sfx__First
+sfx_Spring:	equ ((ptr_sndCC-SoundIndex)/4)+sfx__First
+sfx_Switch:	equ ((ptr_sndCD-SoundIndex)/4)+sfx__First
+sfx_RingLeft:	equ ((ptr_sndCE-SoundIndex)/4)+sfx__First
+sfx_Signpost:	equ ((ptr_sndCF-SoundIndex)/4)+sfx__First
+sfx__Last:	equ ((ptr_sndend-SoundIndex-4)/4)+sfx__First
+
+; Special sound effects
+spec__First:	equ $D0
+sfx_Waterfall:	equ ((ptr_sndD0-SpecSoundIndex)/4)+spec__First
+spec__Last:	equ ((ptr_specend-SpecSoundIndex-4)/4)+spec__First
+
+flg__First:	equ $E0
+bgm_Fade:	equ ((ptr_flgE0-Sound_ExIndex)/4)+flg__First
+sfx_Sega:	equ ((ptr_flgE1-Sound_ExIndex)/4)+flg__First
+bgm_Speedup:	equ ((ptr_flgE2-Sound_ExIndex)/4)+flg__First
+bgm_Slowdown:	equ ((ptr_flgE3-Sound_ExIndex)/4)+flg__First
+bgm_Stop:	equ ((ptr_flgE4-Sound_ExIndex)/4)+flg__First
+flg__Last:	equ ((ptr_flgend-Sound_ExIndex-4)/4)+flg__First
+
+; Sonic frame IDs
+fr_Null:	equ 0
+fr_Stand:	equ 1
+fr_Wait1:	equ 2
+fr_Wait2:	equ 3
+fr_Wait3:	equ 4
+fr_LookUp:	equ 5
+fr_Walk11:	equ 6
+fr_Walk12:	equ 7
+fr_Walk13:	equ 8
+fr_Walk14:	equ 9
+fr_Walk15:	equ $A
+fr_Walk16:	equ $B
+fr_Walk21:	equ $C
+fr_Walk22:	equ $D
+fr_Walk23:	equ $E
+fr_Walk24:	equ $F
+fr_Walk25:	equ $10
+fr_Walk26:	equ $11
+fr_Walk31:	equ $12
+fr_Walk32:	equ $13
+fr_Walk33:	equ $14
+fr_Walk34:	equ $15
+fr_Walk35:	equ $16
+fr_Walk36:	equ $17
+fr_Walk41:	equ $18
+fr_Walk42:	equ $19
+fr_Walk43:	equ $1A
+fr_Walk44:	equ $1B
+fr_Walk45:	equ $1C
+fr_Walk46:	equ $1D
+fr_Run11:	equ $1E
+fr_Run12:	equ $1F
+fr_Run13:	equ $20
+fr_Run14:	equ $21
+fr_Run21:	equ $22
+fr_Run22:	equ $23
+fr_Run23:	equ $24
+fr_Run24:	equ $25
+fr_Run31:	equ $26
+fr_Run32:	equ $27
+fr_Run33:	equ $28
+fr_Run34:	equ $29
+fr_Run41:	equ $2A
+fr_Run42:	equ $2B
+fr_Run43:	equ $2C
+fr_Run44:	equ $2D
+fr_Roll1:	equ $2E
+fr_Roll2:	equ $2F
+fr_Roll3:	equ $30
+fr_Roll4:	equ $31
+fr_Roll5:	equ $32
+fr_Warp1:	equ $33
+fr_Warp2:	equ $34
+fr_Warp3:	equ $35
+fr_Warp4:	equ $36
+fr_Stop1:	equ $37
+fr_Stop2:	equ $38
+fr_Duck:	equ $39
+fr_Balance1:	equ $3A
+fr_Balance2:	equ $3B
+fr_Float1:	equ $3C
+fr_Float2:	equ $3D
+fr_Float3:	equ $3E
+fr_Float4:	equ $3F
+fr_Spring:	equ $40
+fr_Hang1:	equ $41
+fr_Hang2:	equ $42
+fr_Leap1:	equ $43
+fr_Leap2:	equ $44
+fr_Push1:	equ $45
+fr_Push2:	equ $46
+fr_Push3:	equ $47
+fr_Push4:	equ $48
+fr_Surf:	equ $49
+fr_BubStand:	equ $4A
+fr_Burnt:	equ $4B
+fr_Drown:	equ $4C
+fr_Death:	equ $4D
+fr_Shrink1:	equ $4E
+fr_Shrink2:	equ $4F
+fr_Shrink3:	equ $50
+fr_Shrink4:	equ $51
+fr_Shrink5:	equ $52
+fr_Float5:	equ $53
+fr_Float6:	equ $54
+fr_Injury:	equ $55
+fr_GetAir:	equ $56
+fr_WaterSlide:	equ $57
+
+; Boss locations
+; The main values are based on where the camera boundaries mainly lie
+; The end values are where the camera scrolls towards after defeat
+boss_ghz_x:	equ $2960		; Green Hill Zone
+boss_ghz_y:	equ $300
+boss_ghz_end:	equ boss_ghz_x+$160
+
+boss_lz_x:	equ $1DE0		; Labyrinth Zone
+boss_lz_y:	equ $C0
+boss_lz_end:	equ boss_lz_x+$250
+
+boss_mz_x:	equ $1800		; Marble Zone
+boss_mz_y:	equ $210
+boss_mz_end:	equ boss_mz_x+$160
+
+boss_slz_x:	equ $2000		; Star Light Zone
+boss_slz_y:	equ $210
+boss_slz_end:	equ boss_slz_x+$160
+
+boss_syz_x:	equ $2C00		; Spring Yard Zone
+boss_syz_y:	equ $4CC
+boss_syz_end:	equ boss_syz_x+$140
+
+boss_sbz2_x:	equ $2050		; Scrap Brain Zone Act 2 Cutscene
+boss_sbz2_y:	equ $510
+
+boss_fz_x:	equ $2450		; Final Zone
+boss_fz_y:	equ $510
+boss_fz_end:	equ boss_fz_x+$2B0
+
+; Tile flags (ASM68K-specific, replaces "make_art_tile" function from AS, added here for cross-compatibility)
+Tile_Prio:	equ	1<<15
+Tile_Pal1:	equ	0<<13
+Tile_Pal2:	equ	1<<13
+Tile_Pal3:	equ	2<<13
+Tile_Pal4:	equ	3<<13
+
+
+; Tile VRAM Locations
+
+; Shared
+ArtTile_GHZ_MZ_Swing:		equ $380
+ArtTile_MZ_SYZ_Caterkiller:	equ $4FF
+ArtTile_GHZ_SLZ_Smashable_Wall:	equ $50F
+
+; Green Hill Zone
+ArtTile_GHZ_Flower_4:		equ ArtTile_Level+$340
+ArtTile_GHZ_Edge_Wall:		equ $34C
+ArtTile_GHZ_Flower_Stalk:	equ ArtTile_Level+$358
+ArtTile_GHZ_Big_Flower_1:	equ ArtTile_Level+$35C
+ArtTile_GHZ_Small_Flower:	equ ArtTile_Level+$36C
+ArtTile_GHZ_Waterfall:		equ ArtTile_Level+$378
+ArtTile_GHZ_Flower_3:		equ ArtTile_Level+$380
+ArtTile_GHZ_Bridge:		equ $38E
+ArtTile_GHZ_Big_Flower_2:	equ ArtTile_Level+$390
+ArtTile_GHZ_Spike_Pole:		equ $398
+ArtTile_GHZ_Giant_Ball:		equ $3AA
+ArtTile_GHZ_Purple_Rock:	equ $3D0
+
+; Marble Zone
+ArtTile_MZ_Block:		equ $2B8
+ArtTile_MZ_Animated_Magma:	equ ArtTile_Level+$2D2
+ArtTile_MZ_Animated_Lava:	equ ArtTile_Level+$2E2
+ArtTile_MZ_Torch:		equ ArtTile_Level+$2F2
+ArtTile_MZ_Spike_Stomper:	equ $300
+ArtTile_MZ_Fireball:		equ $345
+ArtTile_MZ_Glass_Pillar:	equ $38E
+ArtTile_MZ_Lava:		equ $3A8
+
+; Spring Yard Zone
+ArtTile_SYZ_Bumper:		equ $380
+ArtTile_SYZ_Big_Spikeball:	equ $396
+ArtTile_SYZ_Spikeball_Chain:	equ $3BA
+
+; Labyrinth Zone
+ArtTile_LZ_Block_1:		equ $1E0
+ArtTile_LZ_Block_2:		equ $1F0
+ArtTile_LZ_Splash:		equ $259
+ArtTile_LZ_Gargoyle:		equ $2E9
+ArtTile_LZ_Water_Surface:	equ $300
+ArtTile_LZ_Spikeball_Chain:	equ $310
+ArtTile_LZ_Flapping_Door:	equ $328
+ArtTile_LZ_Bubbles:		equ $348
+ArtTile_LZ_Moving_Block:	equ $3BC
+ArtTile_LZ_Door:		equ $3C4
+ArtTile_LZ_Harpoon:		equ $3CC
+ArtTile_LZ_Pole:		equ $3DE
+ArtTile_LZ_Push_Block:		equ $3DE
+ArtTile_LZ_Blocks:		equ $3E6
+ArtTile_LZ_Conveyor_Belt:	equ $3F6
+ArtTile_LZ_Sonic_Drowning:	equ $440
+ArtTile_LZ_Rising_Platform:	equ ArtTile_LZ_Blocks+$69
+ArtTile_LZ_Orbinaut:		equ $467
+ArtTile_LZ_Cork:		equ ArtTile_LZ_Blocks+$11A
+
+; Star Light Zone
+ArtTile_SLZ_Seesaw:		equ $374
+ArtTile_SLZ_Fan:		equ $3A0
+ArtTile_SLZ_Pylon:		equ $3CC
+ArtTile_SLZ_Swing:		equ $3DC
+ArtTile_SLZ_Orbinaut:		equ $429
+ArtTile_SLZ_Fireball:		equ $480
+ArtTile_SLZ_Fireball_Launcher:	equ $4D8
+ArtTile_SLZ_Collapsing_Floor:	equ $4E0
+ArtTile_SLZ_Spikeball:		equ $4F0
+ArtTile_Splats:			equ $448	; Code Book: the original's "*$448" PLC hole
+
+; Scrap Brain Zone
+ArtTile_SBZ_Caterkiller:	equ $2B0
+ArtTile_SBZ_Moving_Block_Short:	equ $2C0
+ArtTile_SBZ_Door:		equ $2E8
+ArtTile_SBZ_Girder:		equ $2F0
+ArtTile_SBZ_Disc:		equ $344
+ArtTile_SBZ_Junction:		equ $348
+ArtTile_SBZ_Swing:		equ $391
+ArtTile_SBZ_Saw:		equ $3B5
+ArtTile_SBZ_Flamethrower:	equ $3D9
+ArtTile_SBZ_Collapsing_Floor:	equ $3F5
+ArtTile_SBZ_Orbinaut:		equ $429
+ArtTile_SBZ_Smoke_Puff_1:	equ ArtTile_Level+$448
+ArtTile_SBZ_Smoke_Puff_2:	equ ArtTile_Level+$454
+ArtTile_SBZ_Moving_Block_Long:	equ $460
+ArtTile_SBZ_Horizontal_Door:	equ $46F
+ArtTile_SBZ_Electric_Orb:	equ $47E
+ArtTile_SBZ_Trap_Door:		equ $492
+ArtTile_SBZ_Vanishing_Block:	equ $4C3
+ArtTile_SBZ_Spinning_Platform:	equ $4DF
+
+; Final Zone
+ArtTile_FZ_Boss:		equ $300
+ArtTile_FZ_Eggman_Fleeing:	equ $3A0
+ArtTile_FZ_Eggman_No_Vehicle:	equ $470
+
+; General Level Art
+ArtTile_Level:			equ $000
+ArtTile_Ball_Hog:		equ $302
+ArtTile_Bomb:			equ $400
+ArtTile_Crabmeat:		equ $400
+ArtTile_Missile_Disolve:	equ $41C ; Unused
+ArtTile_Buzz_Bomber:		equ $444
+ArtTile_Chopper:		equ $47B
+ArtTile_Yadrin:			equ $47B
+ArtTile_Jaws:			equ $486
+ArtTile_Newtron:		equ $49B
+ArtTile_Burrobot:		equ $4A6
+ArtTile_Basaran:		equ $4B8
+ArtTile_Roller:			equ $4B8
+ArtTile_Moto_Bug:		equ $4F0
+ArtTile_Button:			equ $50F
+ArtTile_Spikes:			equ $51B
+ArtTile_Spring_Horizontal:	equ $523
+ArtTile_Spring_Vertical:	equ $533
+ArtTile_Shield:			equ $541
+ArtTile_Invincibility:		equ $55C
+ArtTile_Game_Over:		equ $55E
+ArtTile_Title_Card:		equ $580
+ArtTile_Animal_1:		equ $580
+ArtTile_Animal_2:		equ $592
+ArtTile_Explosion:		equ $5A0
+ArtTile_Monitor:		equ $680
+ArtTile_HUD:			equ $6CA
+ArtTile_Sonic:			equ $780
+ArtTile_Points:			equ $797
+ArtTile_Lamppost:		equ $7A0
+ArtTile_Ring:			equ $7B2
+ArtTile_Lives_Counter:		equ $7D4
+
+; Eggman
+ArtTile_Eggman:			equ $400
+ArtTile_Eggman_Weapons:		equ $46C
+ArtTile_Eggman_Button:		equ $4A4
+ArtTile_Eggman_Spikeball:	equ $518
+ArtTile_Eggman_Trap_Floor:	equ $518
+ArtTile_Eggman_Exhaust:		equ ArtTile_Eggman+$12A
+
+; End of Level
+ArtTile_Giant_Ring:		equ $400
+ArtTile_Giant_Ring_Flash:	equ $462
+ArtTile_Prison_Capsule:		equ $49D
+ArtTile_Hidden_Points:		equ $4B6
+ArtTile_Warp:			equ $541
+ArtTile_Mini_Sonic:		equ $551
+ArtTile_Bonuses:		equ $570
+ArtTile_Signpost:		equ $680
+
+; Sega Screen
+ArtTile_Sega_Tiles:		equ $000
+
+; Title Screen
+ArtTile_Title_Japanese_Text:	equ $000
+ArtTile_Title_Foreground:	equ $200
+ArtTile_Title_Sonic:		equ $300
+ArtTile_Title_Trademark:	equ $510
+ArtTile_Level_Select_Font:	equ $680
+
+; Continue Screen
+ArtTile_Continue_Sonic:		equ $500
+ArtTile_Continue_Number:	equ $6FC
+
+; Ending
+ArtTile_Ending_Flowers:		equ $3A0
+ArtTile_Ending_Emeralds:	equ $3C5
+ArtTile_Ending_Sonic:		equ $3E1
+ArtTile_Ending_Eggman:		equ $524
+ArtTile_Ending_Rabbit:		equ $553
+ArtTile_Ending_Chicken:		equ $565
+ArtTile_Ending_Penguin:		equ $573
+ArtTile_Ending_Seal:		equ $585
+ArtTile_Ending_Pig:		equ $593
+ArtTile_Ending_Flicky:		equ $5A5
+ArtTile_Ending_Squirrel:	equ $5B3
+ArtTile_Ending_STH:		equ $5C5
+
+; Try Again Screen
+ArtTile_Try_Again_Emeralds:	equ $3C5
+ArtTile_Try_Again_Eggman:	equ $3E1
+
+; Special Stage
+ArtTile_SS_Background_Clouds:	equ $000
+ArtTile_SS_Background_Fish:	equ $051
+ArtTile_SS_Wall:		equ $142
+ArtTile_SS_Plane_1:		equ $200
+ArtTile_SS_Bumper:		equ $23B
+ArtTile_SS_Goal:		equ $251
+ArtTile_SS_Up_Down:		equ $263
+ArtTile_SS_R_Block:		equ $2F0
+ArtTile_SS_Plane_2:		equ $300
+ArtTile_SS_Extra_Life:		equ $370
+ArtTile_SS_Emerald_Sparkle:	equ $3F0
+ArtTile_SS_Plane_3:		equ $400
+ArtTile_SS_Red_White_Block:	equ $470
+ArtTile_SS_Ghost_Block:		equ $4F0
+ArtTile_SS_Plane_4:		equ $500
+ArtTile_SS_W_Block:		equ $570
+ArtTile_SS_Glass:		equ $5F0
+ArtTile_SS_Plane_5:		equ $600
+ArtTile_SS_Plane_6:		equ $700
+ArtTile_SS_Emerald:		equ $770
+ArtTile_SS_Zone_1:		equ $797
+ArtTile_SS_Zone_2:		equ $7A0
+ArtTile_SS_Zone_3:		equ $7A9
+ArtTile_SS_Zone_4:		equ $797
+ArtTile_SS_Zone_5:		equ $7A0
+ArtTile_SS_Zone_6:		equ $7A9
+
+; Special Stage Results
+ArtTile_SS_Results_Emeralds:	equ $541
+
+; Font
+ArtTile_Sonic_Team_Font:	equ $0A6
+ArtTile_Credits_Font:		equ $5A0
+
+; Error Handler
+ArtTile_Error_Handler_Font:	equ $7C0
+
+; ===========================================================================
+; Original EQU.LIB constants with no named counterpart in the disassembly
+; (The Sonic Code Book, Appendix C). Values the disassembly writes as raw
+; numbers. Comments in quotes are the original's own.
+; ===========================================================================
+actcnt:		equ 64		; EQU.LIB:78  object slot count (unreferenced)
+hposi:		equ $08		; EQU.LIB:89  2: h_position (screen-fixed objects)
+sprvsize:	equ $16		; EQU.LIB:101 1: sprite vsize (alias of sprvs)
+
+; cddat (obStatus) bits - EQU.LIB:121-133
+cd_right:	equ 0		; "0 = right 1 = left"
+cd_left:	equ 0
+cd_walk:	equ 1		; "0 = walk 1 = jump" (in the air)
+cd_jump:	equ 1
+cd_ball:	equ 2		; "0 = walk 1 = ball"
+cd_rideon:	equ 3		; "sprite ride on"
+cd_ballj:	equ 4		; "ball jump" (roll-jump)
+cd_push:	equ 5
+cd_water:	equ 6
+cd_die:		equ 7
+cd_down:	equ 1		; used by BOSS3.ASM
+cd_up:		equ 1
+
+; actflg (obRender) bits - EQU.LIB:136-147
+af_screen:	equ 7		; "on screen"
+af_loop:	equ 6		; "0 = loop left 1 = loop right"
+af_onespr:	equ 5		; "one sprite"
+af_onespr_d:	equ 32		; the same bit, as a value
+af_sprvsize:	equ 4		; "sprvsize check"
+af_udrev:	equ 1
+af_lrrev:	equ 0
+af_nomal:	equ 0		; screen-fixed
+af_scra:	equ 4		; FG
+af_scrb:	equ 8		; BG
+af_scrz:	equ 12		; "3_scrollz"
+
+; animation-script flags - EQU.LIB:149-151
+pc_lrrev:	equ $20
+pc_udrev:	equ $40
+pc_alrev:	equ $60
+
+; VBlank routine IDs - EQU.LIB:50-61
+logoint_fl:	equ 2		; Sega screen
+advaint_fl:	equ 4		; title / credits
+demoint_fl:	equ 6		; the demo interrupt (no reference in the tree)
+gameint1_fl:	equ 8		; levels
+gameint2_fl:	equ $A		; special stage
+gameint3_fl:	equ $C		; title cards
+gameint4_fl:	equ $E		; INT.ASM:241-242: addq.b #1,intcnt, then re-arms itself
+pauseint_fl:	equ $10		; paused
+fadeint_fl:	equ $12		; palette fade
+stopint_fl:	equ $14		; LOGO.ASM:76 sets it while the SEGA chant plays
+contint_fl:	equ $16		; continue
+endingint_fl:	equ $18		; ending
+	include "s1.sounddriver.ram.asm"
+
+; sign-extends a 32-bit integer to 64-bit
+; all RAM addresses are run through this function to allow them to work in both 16-bit and 32-bit addressing modes
+ramaddr function x,(-(x&$80000000)<<1)|x
+
+; Variables (v) and Flags (f)
+
+	phase ramaddr ( $FFFF0000 )
+v_ram_start_def:
+v_ram_start:		equ	v_ram_start_def&$FFFFFF	; 24-bit addressing
+
+v_256x256_def:		ds.b	$52*chunk_size		; 256x256 tile mappings ($52 chunks)
+workram:		equ	v_256x256_def&$FFFFFF	; 24-bit addressing [disasm: v_256x256]
+workram_end:	; disasm: v_256x256_end
+
+mapwka:		ds.b	$400		; level and background layouts [disasm: v_lvllayout]
+mapwka_end:	; disasm: v_lvllayout_end
+hscrollwork:	ds.b	$200		; background scroll buffer [disasm: v_bgscroll_buffer]
+bitdevwk:		ds.b	$200		; Nemesis graphics decompression buffer [disasm: v_ngfx_buffer]
+bitdevwk_end:	; disasm: v_ngfx_buffer_end
+pbuffer:		ds.b	$400		; sprite display queue, in order of priority [disasm: v_spritequeue]
+blockwk:		ds.b	$1800		; 16x16 tile mappings [disasm: v_16x16]
+
+playcgwk:		ds.b	tile_size*23	; buffered Sonic graphics ($17 cells) [disasm: v_sgfx_buffer]
+playcgwk_end:	; disasm: v_sgfx_buffer_end
+			ds.b	$20		; unused
+playposiwk:		ds.b	$100		; position tracking data for Sonic [disasm: v_tracksonic]
+hscrollbuff:	ds.b	$380		; scrolling table data [disasm: v_hscrolltablebuffer]
+hscrollbuff_end:	; disasm: v_hscrolltablebuffer_end
+			ds.b	$80		; would be unused, but data from v_hscrolltablebuffer can spill into here
+v_hscrolltablebuffer_end_padded:
+
+playerwk:		ds.b	actwide*$80	; object variable space ($40 bytes per object) [disasm: v_objspace]
+
+; Title screen objects
+v_sonicteam	= playerwk+actwide*2	; object variable space for the "SONIC TEAM PRESENTS" text ($40 bytes)
+v_titlesonic	= playerwk+actwide*1	; object variable space for Sonic in the title screen ($40 bytes)
+v_pressstart	= playerwk+actwide*2	; object variable space for the "PRESS START BUTTON" text ($40 bytes)
+v_titletm	= playerwk+actwide*3	; object variable space for the trademark symbol ($40 bytes)
+v_ttlsonichide	= playerwk+actwide*4	; object variable space for hiding part of Sonic ($40 bytes)
+
+; Level objects
+v_player	= playerwk+actwide*0	; object variable space for Sonic ($40 bytes)
+v_hud		= playerwk+actwide*1	; object variable space for the HUD ($40 bytes)
+
+v_titlecard	= playerwk+actwide*2	; object variable space for the title card ($100 bytes)
+v_ttlcardname	= v_titlecard+actwide*0		; object variable space for the title card zone name text ($40 bytes)
+v_ttlcardzone	= v_titlecard+actwide*1	; object variable space for the title card "ZONE" text ($40 bytes)
+v_ttlcardact	= v_titlecard+actwide*2	; object variable space for the title card act text ($40 bytes)
+v_ttlcardoval	= v_titlecard+actwide*3	; object variable space for the title card oval ($40 bytes)
+
+v_gameovertext1	= playerwk+actwide*2	; object variable space for the "GAME"/"TIME" in "GAME OVER"/"TIME OVER" text ($40 bytes)
+v_gameovertext2	= playerwk+actwide*3	; object variable space for the "OVER" in "GAME OVER"/"TIME OVER" text ($40 bytes)
+
+v_shieldobj	= playerwk+actwide*6	; object variable space for the shield ($40 bytes)
+v_starsobj1	= playerwk+actwide*8	; object variable space for the invincibility stars #1 ($40 bytes)
+v_starsobj2	= playerwk+actwide*9	; object variable space for the invincibility stars #2 ($40 bytes)
+v_starsobj3	= playerwk+actwide*10	; object variable space for the invincibility stars #3 ($40 bytes)
+v_starsobj4	= playerwk+actwide*11	; object variable space for the invincibility stars #4 ($40 bytes)
+
+v_splash	= playerwk+actwide*12	; object variable space for the water splash ($40 bytes)
+v_sonicbubbles	= playerwk+actwide*13	; object variable space for the bubbles that come out of Sonic's mouth/drown countdown ($40 bytes)
+v_watersurface1	= playerwk+actwide*30	; object variable space for the water surface #1 ($40 bytes)
+v_watersurface2	= playerwk+actwide*31	; object variable space for the water surface #1 ($40 bytes)
+
+v_endcard	= playerwk+actwide*23	; object variable space for the level results card ($1C0 bytes)
+v_endcardsonic	= v_endcard+actwide*0	; object variable space for the level results card "SONIC HAS" text ($40 bytes)
+v_endcardpassed	= v_endcard+actwide*1	; object variable space for the level results card "PASSED" text ($40 bytes)
+v_endcardact	= v_endcard+actwide*2	; object variable space for the level results card act text ($40 bytes)
+v_endcardscore	= v_endcard+actwide*3	; object variable space for the level results card score tally ($40 bytes)
+v_endcardtime	= v_endcard+actwide*4	; object variable space for the level results card time bonus tally ($40 bytes)
+v_endcardring	= v_endcard+actwide*5	; object variable space for the level results card ring bonus tally ($40 bytes)
+v_endcardoval	= v_endcard+actwide*6	; object variable space for the level results card oval ($40 bytes)
+
+v_lvlobjspace	= playerwk+actwide*32	; level object variable space ($1800 bytes)
+v_lvlobjend	= v_lvlobjspace+actwide*96
+playerwk_end	= v_lvlobjend
+
+; Special Stage objects
+v_ssrescard	= playerwk+actwide*23	; object variable space for the Special Stage results card ($140 bytes)
+v_ssrestext	= v_ssrescard+actwide*0	; object variable space for the Special Stage results card text ($40 bytes)
+v_ssresscore	= v_ssrescard+actwide*1	; object variable space for the Special Stage results card score tally ($40 bytes)
+v_ssresring	= v_ssrescard+actwide*2	; object variable space for the Special Stage results card ring bonus tally ($40 bytes)
+v_ssresoval	= v_ssrescard+actwide*3	; object variable space for the Special Stage results card oval ($40 bytes)
+v_ssrescontinue	= v_ssrescard+actwide*4	; object variable space for the Special Stage results card continue icon ($40 bytes)
+v_ssresemeralds	= playerwk+actwide*32	; object variable space for the emeralds in the Special Stage results ($180 bytes)
+
+; Continue screen objects
+v_continuetext	= playerwk+actwide*1	; object variable space for the continue screen text ($40 bytes)
+v_continuelight	= playerwk+actwide*2	; object variable space for the continue screen light spot ($40 bytes)
+v_continueicon	= playerwk+actwide*3	; object variable space for the continue screen icon ($40 bytes)
+
+; Ending objects
+v_endemeralds	= playerwk+actwide*16	; object variable space for the emeralds in the ending ($180 bytes)
+v_endemeralds_end	= playerwk+actwide*32
+v_endlogo	= playerwk+actwide*16	; object variable space for the logo in the ending ($40 bytes)
+
+; Credits objects
+v_credits	= playerwk+actwide*2	; object variable space for the credits text ($40 bytes)
+v_endeggman	= playerwk+actwide*2	; object variable space for Eggman after the credits ($40 bytes)
+v_tryagain	= playerwk+actwide*3	; object variable space for the "TRY AGAIN" text ($40 bytes)
+v_eggmanchaos	= playerwk+actwide*32	; object variable space for the emeralds juggled by Eggman ($180 bytes)
+
+v_snddriver_ram:	SMPS_RAM		; sound driver state
+			ds.b	$40		; unused
+
+gmmode:		ds.b	1		; game mode (00=Sega; 04=Title; 08=Demo; 0C=Level; 10=SS; 14=Cont; 18=End; 1C=Credit; +8C=PreLevel) [disasm: v_gamemode]
+			ds.b	1		; unused
+swdata:		ds.b	1		; joypad input - held, duplicate [disasm: v_jpadhold2]
+v_jpadpress2:		ds.b	1		; joypad input - pressed, duplicate
+swdata1:		ds.b	1		; joypad input - held [disasm: v_jpadhold1]
+v_jpadpress1:		ds.b	1		; joypad input - pressed
+			ds.b	6		; unused
+reg1:		ds.w	1		; VDP instruction buffer of register $81 (used for enabling/disabling display) [disasm: v_vdp_buffer1]
+			ds.b	6		; unused
+waittimer:		ds.w	1		; generic timer, decrements to 0 in vblank (word) [disasm: v_generictimer]
+vscroll:		ds.w	1		; screen position y (VDP) [disasm: v_scrposy_vdp]
+v_bgscrposy_vdp:	ds.w	1		; background screen position y (VDP)
+hscroll:		ds.w	1		; screen position x (VDP) [disasm: v_scrposx_vdp]
+v_bgscrposx_vdp:	ds.w	1		; background screen position x (VDP)
+vscroll3:	ds.w	1	; disasm: v_bg3scrposy_vdp
+hscroll3:	ds.w	1	; disasm: v_bg3scrposx_vdp
+			ds.b	2		; unused
+hintposi:		ds.w	1		; VDP H.interrupt register buffer (8Axx) [disasm: v_hbla_hreg]
+v_hbla_line = hintposi+1			; screen line where water starts and palette is changed by HBlank
+startcolor:		ds.b	1		; palette fading - start position in bytes [disasm: v_pfade_start]
+colorcnt:		ds.b	1		; palette fading - number of colours [disasm: v_pfade_size]
+
+v_misc_variables:
+intcnt:	ds.b	1		; tracks how many times vertical interrupts routine 0E occured (pretty much unused because routine 0E is unused) [disasm: v_vbla_0e_counter]
+			ds.b	1		; unused
+int_flg:		ds.b	1		; VBlank - routine counter [disasm: v_vbla_routine]
+			ds.b	1		; unused
+linkdata:		ds.b	1		; number of sprites on-screen [disasm: v_spritecount]
+			ds.b	5		; unused
+clchgcnt:		ds.w	1		; palette cycling - current reference number [disasm: v_pcyc_num]
+clchgtim:		ds.w	1		; palette cycling - time until the next change [disasm: v_pcyc_time]
+ranum:		ds.l	1		; pseudo random number buffer [disasm: v_random]
+pauseflag:		ds.w	1		; flag set to pause the game [disasm: f_pause]
+			ds.b	4		; unused
+dmastack:		ds.w	1		; VDP instruction buffer [disasm: v_vdp_buffer2]
+			ds.b	2		; unused
+hintflag:		ds.w	1		; flag set to change palette during HBlank (0000 = no; 0001 = change) [disasm: f_hbla_pal]
+waterposi:		ds.w	1		; water height, actual [disasm: v_waterpos1]
+waterposi_m:		ds.w	1		; water height, ignoring sway [disasm: v_waterpos2]
+watermoveposi:		ds.w	1		; water height, next target [disasm: v_waterpos3]
+waterspeed:		ds.b	1		; flag set for water [disasm: f_water]
+water_flag:		ds.b	1		; water event - routine counter [disasm: v_wtr_routine]
+waterflag:		ds.b	1		; water palette state when water is above/below the screen (00 = partly/all dry; 01 = all underwater) [disasm: f_wtr_state]
+waterflag2:	ds.b	1		; defers performing various tasks to the Horizontal Interrupt (H-Blank) [disasm: f_doupdatesinhblank]
+clchgcnt1:		ds.b	$30		; palette data buffer (used for palette cycling) [disasm: v_pal_buffer]
+v_misc_variables_end:
+
+divdevwk:		ds.b	6*16		; pattern load cues buffer (maximum $10 PLCs) [disasm: v_plc_buffer]
+v_plc_buffer_only_end:
+bitdev_a3:	ds.l	1		; pointer for nemesis decompression code ($1502 or $150C) [disasm: v_plc_ptrnemcode]
+bitdev_d0:	ds.l	1	; disasm: v_plc_repeatcount
+bitdev_d1:	ds.l	1	; disasm: v_plc_paletteindex
+bitdev_d2:	ds.l	1	; disasm: v_plc_previousrow
+bitdev_d5:		ds.l	1	; disasm: v_plc_dataword
+bitdev_d6:	ds.l	1	; disasm: v_plc_shiftvalue
+bitdevcnt:	ds.w	1	; disasm: v_plc_patternsleft
+bitdevcnt2:ds.w	1	; disasm: v_plc_framepatternsleft
+			ds.b	4		; unused
+divdevwk_end:	; disasm: v_plc_buffer_end
+
+v_levelvariables:				; variables that are reset between levels
+scra_h_posit:		ds.l	1		; screen position x [disasm: v_screenposx]
+scra_v_posit:		ds.l	1		; screen position y [disasm: v_screenposy]
+scrb_h_posit:		ds.l	1		; background screen position x [disasm: v_bgscreenposx]
+scrb_v_posit:		ds.l	1		; background screen position y [disasm: v_bgscreenposy]
+scrc_h_posit:	ds.l	1	; disasm: v_bg2screenposx
+scrc_v_posit:	ds.l	1	; disasm: v_bg2screenposy
+scrz_h_posit:	ds.l	1	; disasm: v_bg3screenposx
+scrz_v_posit:	ds.l	1	; disasm: v_bg3screenposy
+scralim_n_left:		ds.w	1		; left level boundary (unused) [disasm: v_limitleft1]
+scralim_n_right:		ds.w	1		; right level boundary (unused) [disasm: v_limitright1]
+scralim_n_up:		ds.w	1		; top level boundary (unused) [disasm: v_limittop1]
+scralim_n_down:		ds.w	1		; bottom level boundary [disasm: v_limitbtm1]
+scralim_left:		ds.w	1		; left level boundary [disasm: v_limitleft2]
+scralim_right:		ds.w	1		; right level boundary [disasm: v_limitright2]
+scralim_up:		ds.w	1		; top level boundary [disasm: v_limittop2]
+scralim_down:		ds.w	1		; bottom level boundary [disasm: v_limitbtm2]
+scrar_no:		ds.w	1		; unused [disasm: v_unused11]
+scra_h_keep:		ds.w	1		; left level boundary, at the end of an act [disasm: v_limitleft3]
+			ds.b	6		; unused
+scra_hz:		ds.w	1		; x-screen shift (new - last) * $100 [disasm: v_scrshiftx]
+scra_vz:		ds.w	1		; y-screen shift (new - last) * $100 [disasm: v_scrshifty]
+scra_vline:		ds.w	1		; screen shift when Sonic looks up/down [disasm: v_lookshift]
+scrh_flag:		ds.b	1		; unused [disasm: v_unused7]
+scrv_flag:		ds.b	1		; unused [disasm: v_unused8]
+zone_flag:		ds.b	1		; dynamic level event - routine counter [disasm: v_dle_routine]
+			ds.b	1		; unused
+scroll_start:		ds.b	1		; flag set to cancel background scrolling [disasm: f_nobgscroll]
+			ds.b	1		; unused
+scr_die:		ds.b	1		; unused [disasm: v_unused9]
+			ds.b	1		; unused
+scr_timer:		ds.b	1		; unused [disasm: v_unused10]
+			ds.b	1		; unused
+scra_h_count:		ds.b	1		; foreground x-block parity (for redraw) [disasm: v_fg_xblock]
+scra_v_count:		ds.b	1		; foreground y-block parity (for redraw) [disasm: v_fg_yblock]
+scrb_h_count:		ds.b	1		; background x-block parity (for redraw) [disasm: v_bg1_xblock]
+scrb_v_count:		ds.b	1		; background y-block parity (for redraw) [disasm: v_bg1_yblock]
+scrc_h_count:		ds.b	1		; secondary background x-block parity (for redraw) [disasm: v_bg2_xblock]
+scrc_v_count:		ds.b	1		; secondary background y-block parity (unused) [disasm: v_bg2_yblock]
+scrz_h_count:		ds.b	1		; teritary background x-block parity (for redraw) [disasm: v_bg3_xblock]
+scrz_v_count:		ds.b	1		; teritary background y-block parity (unused) [disasm: v_bg3_yblock]
+			ds.b	2		; unused
+scrflaga:	ds.w	1		; screen redraw flags for foreground [disasm: v_fg_scroll_flags]
+scrflagb:	ds.w	1		; screen redraw flags for background 1 [disasm: v_bg1_scroll_flags]
+scrflagc:	ds.w	1		; screen redraw flags for background 2 [disasm: v_bg2_scroll_flags]
+scrflagz:	ds.w	1		; screen redraw flags for background 3 [disasm: v_bg3_scroll_flags]
+limmoveflag:		ds.b	1		; flag for vertical background scrolling [disasm: f_bgscrollvert]
+			ds.b	3		; unused
+plmaxspdwk:		ds.w	1		; Sonic's maximum speed [disasm: v_sonspeedmax]
+pladdspdwk:		ds.w	1		; Sonic's acceleration [disasm: v_sonspeedacc]
+plretspdwk:		ds.w	1		; Sonic's deceleration [disasm: v_sonspeeddec]
+playpatno:		ds.b	1		; frame to display for Sonic [disasm: v_sonframenum]
+playwrtflag:		ds.b	1		; flag set to update Sonic's sprite frame [disasm: f_sonframechg]
+dirstk:		ds.b	1		; angle of collision block that Sonic or object is standing on [disasm: v_anglebuffer]
+			ds.b	1		; unused
+v_anglebuffer2:		ds.b	1		; other angle of collision block that Sonic or object is standing on
+			ds.b	1		; unused
+actset_rno:		ds.b	1		; ObjPosLoad - routine counter [disasm: v_opl_routine]
+			ds.b	1		; unused
+asetposi:		ds.w	1		; ObjPosLoad - screen variable [disasm: v_opl_screen]
+asetadr:		ds.b	$10		; ObjPosLoad - data buffer [disasm: v_opl_data]
+rotdir:		ds.w	1		; Special Stage angle [disasm: v_ssangle]
+rotspd:		ds.w	1		; Special Stage rotation speed [disasm: v_ssrotate]
+			ds.b	$C		; unused
+swbufcnt:		ds.w	1		; button push duration - in level [disasm: v_btnpushtime1]
+replaycnt:		ds.w	1		; button push duration - in demo [disasm: v_btnpushtime2]
+fouttimer:		ds.w	1		; palette fade/transition speed (0 is fastest) [disasm: v_palchgspeed]
+scdadr:		ds.l	1		; ROM address for collision index of current level [disasm: v_collindex]
+spbgno:		ds.w	1		; palette cycling in Special Stage - reference number [disasm: v_palss_num]
+spbgtim:		ds.w	1		; palette cycling in Special Stage - time until next change [disasm: v_palss_time]
+spbgcol:		ds.w	1		; palette cycling in Special Stage - index into palette cycle 2 (unused?) [disasm: v_palss_index]
+spbgflag:		ds.w	1		; Special Stage background animation [disasm: v_ssbganim]
+			ds.b	2		; unused
+rideposi:		ds.w	1		; y-position of object 31 (MZ stomper) [disasm: v_obj31ypos]
+			ds.b	1		; unused
+bossflag:		ds.b	1		; status of boss and prison capsule (01 = boss defeated; 02 = prison opened) [disasm: v_bossstatus]
+plposiwkadr:		ds.w	1		; position tracking reference number [disasm: v_trackpos]
+v_trackbyte = plposiwkadr+1			; low byte for position tracking
+bossstart:		ds.b	1		; flag set to lock screen during bosses [disasm: f_lockscreen]
+			ds.b	1		; unused
+loopmapno:		ds.b	1		; 256x256 level tile which contains a loop (GHZ/SLZ) [disasm: v_256loop1]
+loopmapno2:		ds.b	1		; 256x256 level tile which contains a loop (GHZ/SLZ) [disasm: v_256loop2]
+ballmapno:		ds.b	1		; 256x256 level tile which contains a roll tunnel (GHZ) [disasm: v_256roll1]
+ballmapno2:		ds.b	1		; 256x256 level tile which contains a roll tunnel (GHZ) [disasm: v_256roll2]
+yogancnt:		ds.b	1		; level graphics animation 0 - current frame [disasm: v_lani0_frame]
+takitimer:		ds.b	1		; level graphics animation 0 - time until next frame [disasm: v_lani0_time]
+himacnt:		ds.b	1		; level graphics animation 1 - current frame [disasm: v_lani1_frame]
+himatimer:		ds.b	1		; level graphics animation 1 - time until next frame [disasm: v_lani1_time]
+hanacnt:		ds.b	1		; level graphics animation 2 - current frame [disasm: v_lani2_frame]
+hanatimer:		ds.b	1		; level graphics animation 2 - time until next frame [disasm: v_lani2_time]
+efirecnt:		ds.b	1		; level graphics animation 3 - current frame [disasm: v_lani3_frame]
+efiretimer:		ds.b	1		; level graphics animation 3 - time until next frame [disasm: v_lani3_time]
+hanabcnt:		ds.b	1		; level graphics animation 4 - current frame [disasm: v_lani4_frame]
+hanabtimer:		ds.b	1		; level graphics animation 4 - time until next frame [disasm: v_lani4_time]
+hanaccnt:		ds.b	1		; level graphics animation 5 - current frame [disasm: v_lani5_frame]
+hanactimer:		ds.b	1		; level graphics animation 5 - time until next frame [disasm: v_lani5_time]
+			ds.b	2		; unused
+bigringcnt:		ds.w	1		; settings for giant ring graphics loading [disasm: v_gfxbigring]
+kassyaflag:		ds.b	1		; flag set to reverse conveyor belts in LZ/SBZ [disasm: f_conveyrev]
+kassyaflag0:		ds.b	6		; object 63 (LZ/SBZ platforms) variables [disasm: v_obj63]
+watercoliflag:		ds.b	1		; LZ water tunnel mode [disasm: f_wtunnelmode]
+playerflag:		ds.b	1		; Player control override flags (object ineraction, control enable) [disasm: f_playerctrl]
+waterstop:		ds.b	1		; LZ water tunnels (00 = enabled; 01 = disabled) [disasm: f_wtunnelallow]
+mizuflag:		ds.b	1		; LZ water slide mode [disasm: f_slidemode]
+sekichyuflag:		ds.b	1		; object 6B (SBZ stomper) variable [disasm: v_obj6B]
+plautoflag:		ds.b	1		; flag set to lock controls during ending sequence [disasm: f_lockctrl]
+specflag:		ds.b	1		; flag set when Sonic collects the giant ring [disasm: f_bigring]
+dai2rmvflag:		ds.b	1		; object 56 flag [disasm: f_obj56]
+			ds.b	1		; unused
+emyscorecnt:		ds.w	1		; item bonus from broken enemies, blocks etc. [disasm: v_itembonus]
+timebonus:		ds.w	1		; time bonus at the end of an act [disasm: v_timebonus]
+ringbonus:		ds.w	1		; ring bonus at the end of an act [disasm: v_ringbonus]
+bonus_f:		ds.b	1		; time/ring bonus update flag at the end of an act [disasm: f_endactbonus]
+edplayflag:		ds.b	1		; routine counter for Sonic in the ending sequence [disasm: v_sonicend]
+waterdirec:		ds.w	1		; LZ deformation offset, in units of $80 [disasm: v_lz_deform]
+			ds.b	6		; unused
+switchflag:		ds.b	$10		; flags set when Sonic stands on a switch [disasm: f_switch]
+hscrollwk:	ds.w	1	; disasm: v_scroll_block_1_size
+v_scroll_block_2_size:	ds.w	1		; unused
+v_scroll_block_3_size:	ds.w	1		; unused
+v_scroll_block_4_size:	ds.w	1		; unused
+			ds.b	8		; unused
+v_levelvariables_end:
+
+sprbuf:	ds.b	$280		; sprite table (last $80 bytes are overwritten by v_palette_water_fading) [disasm: v_spritetablebuffer]
+sprbuf_end:	; disasm: v_spritetablebuffer_end
+
+colorwk4 = sprbuf_end-$80	; duplicate underwater palette, used for transitions ($80 bytes)
+
+colorwk3:	; main underwater palette [disasm: v_palette_water]
+v_palette_water_line_1:	ds.b $20
+v_palette_water_line_2:	ds.b $20
+v_palette_water_line_3:	ds.b $20
+v_palette_water_line_4:	ds.b $20
+colorwk3_end:	; disasm: v_palette_water_end
+
+colorwk:		; main palette [disasm: v_palette]
+v_palette_line_1:	ds.b $20
+v_palette_line_2:	ds.b $20
+v_palette_line_3:	ds.b $20
+v_palette_line_4:	ds.b $20
+colorwk_end:	; disasm: v_palette_end
+
+colorwk2:	; duplicate palette, used for transitions [disasm: v_palette_fading]
+v_palette_fading_line_1:ds.b $20
+v_palette_fading_line_2:ds.b $20
+v_palette_fading_line_3:ds.b $20
+v_palette_fading_line_4:ds.b $20
+colorwk2_end:	; disasm: v_palette_fading_end
+
+flagworkcnt:		ds.b	$C0		; object state list [disasm: v_objstate]
+flagworkcnt_end:	; disasm: v_objstate_end
+			ds.b	$140		; stack
+stack:	; disasm: v_systemstack
+v_crossresetram:				; RAM beyond this point is only cleared on a cold-boot
+			ds.b	2		; unused
+gameflag:		ds.w	1		; restart level flag [disasm: f_restart]
+gametimer:		ds.w	1		; frame counter (adds 1 every frame) [disasm: v_framecount]
+v_framebyte = gametimer+1			; low byte for frame counter
+editno:		ds.b	1		; debug item currently selected (NOT the object number of the item) [disasm: v_debugitem]
+			ds.b	1		; unused
+editmode:		ds.w	1		; debug mode use & routine counter (when Sonic is a ring/item) [disasm: v_debuguse]
+edittimer:		ds.b	1		; debug mode - timer before movement starts [disasm: v_debugspeedtimer]
+v_debugspeed:		ds.b	1		; debug mode - movement speed
+systemtimer:		ds.l	1		; vertical interrupt counter (adds 1 every VBlank) [disasm: v_vbla_count]
+v_vbla_word = systemtimer+2 			; low word for vertical interrupt counter (2 bytes)
+v_vbla_byte = v_vbla_word+1			; low byte for vertical interrupt counter
+stageno:			ds.b	1		; current zone number [disasm: v_zone]
+v_act:			ds.b	1		; current act number
+pl_suu:		ds.b	1		; number of lives [disasm: v_lives]
+			ds.b	1		; unused
+pl_air:			ds.w	1		; air remaining while underwater [disasm: v_air]
+v_airbyte = pl_air+1				; low byte for air
+spstageno:		ds.b	1		; last special stage number [disasm: v_lastspecial]
+			ds.b	1		; unused
+continue_suu:		ds.b	1		; number of continues [disasm: v_continues]
+			ds.b	1		; unused
+pltimeover_f:		ds.b	1		; time over flag [disasm: f_timeover]
+plring_f2:		ds.b	1		; lives counter value (for actual number, see "v_lives") [disasm: v_lifecount]
+pl_suu_f:		ds.b	1		; lives counter update flag [disasm: f_lifecount]
+plring_f:		ds.b	1		; ring counter update flag [disasm: f_ringcount]
+pltime_f:		ds.b	1		; time counter update flag [disasm: f_timecount]
+plscore_f:		ds.b	1		; score counter update flag [disasm: f_scorecount]
+plring:		ds.w	1		; rings [disasm: v_rings]
+v_ringbyte = plring+1				; low byte for rings
+pltime:			ds.l	1		; time [disasm: v_time]
+v_timemin = pltime+1				; time - minutes
+v_timesec = pltime+2				; time - seconds
+v_timecent = pltime+3				; time - centiseconds
+plscore:		ds.l	1		; score [disasm: v_score]
+			ds.b	2		; unused
+plpower_b:		ds.b	1		; shield status (00 = no; 01 = yes) [disasm: v_shield]
+plpower_m:		ds.b	1		; invinciblity status (00 = no; 01 = yes) [disasm: v_invinc]
+plpower_s:		ds.b	1		; speed shoes status (00 = no; 01 = yes) [disasm: v_shoes]
+plpower_a:		ds.b	1		; an unused fourth player status (Goggles?) [disasm: v_unused1]
+
+plflag:		ds.b	2		; number of the last lamppost you hit [disasm: v_lastlamp]
+plxposi_s:		ds.w	1		; x-axis for Sonic to respawn at lamppost [disasm: v_lamp_xpos]
+plyposi_s:		ds.w	1		; y-axis for Sonic to respawn at lamppost [disasm: v_lamp_ypos]
+plring_s:		ds.w	1		; rings stored at lamppost [disasm: v_lamp_rings]
+pltime_s:		ds.l	1		; time stored at lamppost [disasm: v_lamp_time]
+zone_flag_s:		ds.b	1		; dynamic level event routine counter at lamppost [disasm: v_lamp_dle]
+			ds.b	1		; unused
+scralim_down_s:	ds.w	1		; level bottom boundary at lamppost [disasm: v_lamp_limitbtm]
+scra_h_posit_s:		ds.w	1		; x-axis screen at lamppost [disasm: v_lamp_scrx]
+scra_v_posit_s:		ds.w	1		; y-axis screen at lamppost [disasm: v_lamp_scry]
+scrb_h_posit_s:		ds.w	1		; x-axis BG screen at lamppost [disasm: v_lamp_bgscrx]
+scrb_v_posit_s:		ds.w	1		; y-axis BG screen at lamppost [disasm: v_lamp_bgscry]
+scrc_h_posit_s:		ds.w	1		; x-axis BG2 screen at lamppost [disasm: v_lamp_bg2scrx]
+scrc_v_posit_s:		ds.w	1		; y-axis BG2 screen at lamppost [disasm: v_lamp_bg2scry]
+scrz_h_posit_s:		ds.w	1		; x-axis BG3 screen at lamppost [disasm: v_lamp_bg3scrx]
+scrz_v_posit_s:		ds.w	1		; y-axis BG3 screen at lamppost [disasm: v_lamp_bg3scry]
+waterposi_m_s:		ds.w	1		; water position at lamppost [disasm: v_lamp_wtrpos]
+water_flag_s:		ds.b	1		; water routine at lamppost [disasm: v_lamp_wtrrout]
+waterflag_s:		ds.b	1		; water state at lamppost [disasm: v_lamp_wtrstat]
+plring_f2_s:		ds.b	1		; lives counter at lamppost [disasm: v_lamp_lives]
+			ds.b	2		; unused
+chaoscnt:		ds.b	1		; number of chaos emeralds [disasm: v_emeralds]
+chaosflag:		ds.b	6		; which individual emeralds you have (00 = no; 01 = yes) [disasm: v_emldlist]
+sysdirflag:		ds.w	1		; oscillation bitfield [disasm: v_oscillate]
+v_timingandscreenvariables:
+sysdirec0:	; disasm: v_timingvariables
+			ds.b	$40		; values which oscillate - for swinging platforms, et al
+			ds.b	$20		; unused
+sys_pattim:		ds.b	1		; synchronised sprite animation 0 - time until next frame (used for synchronised animations) [disasm: v_ani0_time]
+sys_patno:		ds.b	1		; synchronised sprite animation 0 - current frame [disasm: v_ani0_frame]
+sys_pattim2:		ds.b	1		; synchronised sprite animation 1 - time until next frame [disasm: v_ani1_time]
+sys_patno2:		ds.b	1		; synchronised sprite animation 1 - current frame [disasm: v_ani1_frame]
+sys_pattim3:		ds.b	1		; synchronised sprite animation 2 - time until next frame [disasm: v_ani2_time]
+sys_patno3:		ds.b	1		; synchronised sprite animation 2 - current frame [disasm: v_ani2_frame]
+sys_pattim4:		ds.b	1		; synchronised sprite animation 3 - time until next frame [disasm: v_ani3_time]
+sys_patno4:		ds.b	1		; synchronised sprite animation 3 - current frame [disasm: v_ani3_frame]
+sys_ringtimer:		ds.w	1		; synchronised sprite animation 3 - info buffer [disasm: v_ani3_buf]
+			ds.b	$26		; unused
+editstack:		ds.w	1		; level upper boundary, buffered for debug mode [disasm: v_limittopdb]
+editstack2:		ds.w	1		; level bottom boundary, buffered for debug mode [disasm: v_limitbtmdb]
+			ds.b	$C		; unused
+sysdirec0_end:	; disasm: v_timingvariables_end
+
+mapcheck:	ds.w	1		; very subtly (and perhaps unintentionally) used by FindNearestTile when encountering chunk 0 [disasm: v_chunk0collision]
+	if mapcheck<>ramaddr($FFFFFF00)
+		fatal "v_chunk0collision needs to be at address $FFFFFF00 so that FindNearestTile works correctly (currently offset by \{signedToString(v_chunk0collision-ramaddr($FFFFFF00))} bytes) ."
+	endif
+			ds.b	$E		; unused
+scra_h_posiw:	ds.l	1		; screen position x (duplicate) [disasm: v_screenposx_dup]
+scra_v_posiw:	ds.l	1		; screen position y (duplicate) [disasm: v_screenposy_dup]
+scrb_h_posiw:	ds.l	1		; background screen position x (duplicate) [disasm: v_bgscreenposx_dup]
+scrb_v_posiw:	ds.l	1		; background screen position y (duplicate) [disasm: v_bgscreenposy_dup]
+scrc_h_posiw:	ds.l	1	; disasm: v_bg2screenposx_dup
+scrc_v_posiw:	ds.l	1	; disasm: v_bg2screenposy_dup
+scrz_h_posiw:	ds.l	1	; disasm: v_bg3screenposx_dup
+scrz_v_posiw:	ds.l	1	; disasm: v_bg3screenposy_dup
+scrflagaw:	ds.w	1	; disasm: v_fg_scroll_flags_dup
+scrflagbw:	ds.w	1	; disasm: v_bg1_scroll_flags_dup
+scrflagcw:	ds.w	1	; disasm: v_bg2_scroll_flags_dup
+scrflagzw:	ds.w	1	; disasm: v_bg3_scroll_flags_dup
+			ds.b	$48		; unused
+v_timingandscreenvariables_end:
+
+advatimer:		ds.w	1		; level select - time until change when up/down is held [disasm: v_levseldelay]
+advacnt:		ds.w	1		; level select - item selected [disasm: v_levselitem]
+soundcnt:		ds.w	1		; level select - sound selected [disasm: v_levselsound]
+			ds.b	$3A		; unused
+	if Revision=0
+v_scorecopy:		ds.l	1		; score, duplicate
+	else
+extrascore:		ds.l	1		; points required for an extra life (JP1 only) [disasm: v_scorelife]
+	endif
+			ds.b	$1C		; unused
+kakureflag:		ds.b	1		; level select cheat flag [disasm: f_levselcheat]
+f_slomocheat:		ds.b	1		; slow motion & frame advance cheat flag
+f_debugcheat:		ds.b	1		; debug mode cheat flag
+f_creditscheat:		ds.b	1		; hidden credits & press start cheat flag
+kakurecnt:		ds.w	1		; number of times the d-pad is pressed on title screen [disasm: v_title_dcount]
+kakurecnt2:		ds.w	1		; number of times C is pressed on title screen [disasm: v_title_ccount]
+			ds.b	2		; unused
+yu2:		ds.w	1		; unused [disasm: v_unused2]
+debugwork:		ds.b	1		; unused [disasm: v_unused3]
+v_unused4:		ds.b	1		; unused
+v_unused5:		ds.b	1		; unused
+v_unused6:		ds.b	1		; unused
+demoflag:			ds.w	1		; demo mode flag (0 = no; 1 = yes; $8001 = ending) [disasm: f_demo]
+demono:		ds.w	1		; demo level number (not the same as the level number) [disasm: v_demonum]
+enddemono:		ds.w	1		; credits index number [disasm: v_creditsnum]
+			ds.b	2		; unused
+mdstatus:		ds.b	1		; Megadrive machine type [disasm: v_megadrive]
+			ds.b	1		; unused
+debugflag:		ds.w	1		; debug mode flag [disasm: f_debugmode]
+resetflg:			ds.l	1		; 'init' text string [disasm: v_init]
+v_ram_end:
+    if * > 0	; Don't declare more space than the RAM can contain!
+	fatal "The RAM variable declarations are too large by $\{*} bytes."
+    endif
+	dephase
+
+; Special stage
+v_ssbuffer1		= v_ram_start
+v_ssblockbuffer		= v_ssbuffer1+$1020 ; ($2000 bytes)
+v_ssblockbuffer_end	= v_ssblockbuffer+$80*$40
+v_ssbuffer2		= v_ram_start+$4000
+v_ssblocktypes		= v_ssbuffer2
+v_ssitembuffer		= v_ssbuffer2+$400 ; ($100 bytes)
+v_ssitembuffer_end	= v_ssitembuffer+$100
+v_ssbuffer3		= v_ram_start_def+$8000
+v_ssscroll_buffer	= bitdevwk+$100
+
+; Error handler
+	phase flagworkcnt
+v_regbuffer:	ds.b	$40	; stores registers d0-a7 during an error event
+v_spbuffer:	ds.l	1	; stores most recent sp address
+v_errortype:	ds.b	1	; error type
+	dephase
+
+	!org 0
+
+
+; ===========================================================================
+; Original EQU.LIB RAM names that share an address with a name above,
+; or that fall in an unnamed gap. From The Sonic Code Book, Appendix D.
+; ===========================================================================
+ram00           = $FFFF0000	; EQU.LIB:312    [disasm: v_256x256]
+ram10           = $FFFF1000	; EQU.LIB:313    [disasm: v_256x256+$1000]
+ram20           = $FFFF2000	; EQU.LIB:314    [disasm: v_256x256+$2000]
+ram30           = $FFFF3000	; EQU.LIB:315    [disasm: v_256x256+$3000]
+ram40           = $FFFF4000	; EQU.LIB:316    [disasm: v_256x256+$4000]
+ram50           = $FFFF5000	; EQU.LIB:317    [disasm: v_256x256+$5000]
+ram60           = $FFFF6000	; EQU.LIB:318    [disasm: v_256x256+$6000]
+ram68           = $FFFF6800	; EQU.LIB:319    [disasm: v_256x256+$6800]
+ram70           = $FFFF7000	; EQU.LIB:320    [disasm: v_256x256+$7000]
+ram80           = $FFFF8000	; EQU.LIB:344    [disasm: v_256x256+$8000]
+ram90           = $FFFF9000	; EQU.LIB:345    [disasm: v_256x256+$9000]
+rama0           = $FFFFA000	; EQU.LIB:346    [disasm: v_256x256+$A000]
+ramb0           = $FFFFB000	; EQU.LIB:347    [disasm: v_16x16]
+ramc0           = $FFFFC000	; EQU.LIB:348    [disasm: v_16x16+$1000]
+ramd0           = $FFFFD000	; EQU.LIB:349    [disasm: v_objspace]
+rame0           = $FFFFE000	; EQU.LIB:350    [disasm: v_objspace+$1000]
+ramf0           = $FFFFF000	; EQU.LIB:351    [disasm: v_snddriver_ram, v_snddriver_ram.v_sndprio]
+ramf1           = $FFFFF100	; EQU.LIB:352    [disasm: v_snddriver_ram+$100]
+ramf2           = $FFFFF200	; EQU.LIB:353    [disasm: v_snddriver_ram+$200]
+ramf3           = $FFFFF300	; EQU.LIB:354    [disasm: v_snddriver_ram+$300]
+ramf4           = $FFFFF400	; EQU.LIB:355    [disasm: v_snddriver_ram+$400]
+ramf5           = $FFFFF500	; EQU.LIB:356    [disasm: v_snddriver_ram+$500]
+ramf6           = $FFFFF600	; EQU.LIB:357    [disasm: v_gamemode]
+ramf7           = $FFFFF700	; EQU.LIB:358    [disasm: v_screenposx]
+ramf8           = $FFFFF800	; EQU.LIB:359    [disasm: v_spritetablebuffer]
+ramf9           = $FFFFF900	; EQU.LIB:360    [disasm: v_spritetablebuffer+$100]
+ramfa           = $FFFFFA00	; EQU.LIB:361    [disasm: v_palette_water_fading]
+ramfb           = $FFFFFB00	; EQU.LIB:362    [disasm: v_palette]
+ramfc           = $FFFFFC00	; EQU.LIB:363  stack  [disasm: v_objstate]
+ramfd           = $FFFFFD00	; EQU.LIB:364  stack  [disasm: unnamed ds at $FFFCC0 (“stack”) +$40]
+ramff           = $FFFFFF00	; EQU.LIB:366  just power_on clear  [disasm: v_chunk0collision]
+workcg          = $FFFF0000	; EQU.LIB:325  $2000  [disasm: v_256x256]
+rotmapwk        = $FFFF0000	; EQU.LIB:329  $4000  [disasm: v_256x256]
+rotcgdt         = $FFFF4000	; EQU.LIB:330  $2000  [disasm: v_256x256+$4000]
+mapwk           = $FFFF0000	; EQU.LIB:334    [disasm: v_256x256]
+scractwk        = $FFFF4000	; EQU.LIB:335    [disasm: v_256x256+$4000]
+scrcntwk        = $FFFF4400	; EQU.LIB:336    [disasm: v_256x256+$4400]
+swbuffer        = $FFFFA000	; EQU.LIB:374   (commented out in EQU.LIB)  [disasm: v_256x256+$A000]
+mapwkb          = $FFFFA440	; EQU.LIB:380  64*8 gamen  [disasm: v_lvllayout+$40]
+mapwkz          = $FFFFA800	; EQU.LIB:381  128*8 gamen (commented out in EQU.LIB)  [disasm: v_bgscroll_buffer]
+windowwk        = $FFFFAA00	; EQU.LIB:392  $200  [disasm: v_ngfx_buffer]
+spbgscrwk       = $FFFFAA00	; EQU.LIB:393    [disasm: v_ngfx_buffer]
+spbgscrwk2      = $FFFFAB00	; EQU.LIB:394    [disasm: v_ngfx_buffer+$100]
+rotbuf          = $FFFFC400	; EQU.LIB:405   (commented out in EQU.LIB)  [disasm: v_16x16+$1400]
+scdtblwk        = $FFFF8000	; EQU.LIB:410  $1000 (commented out in EQU.LIB)  [disasm: v_256x256+$8000]
+; scdtblwk2     = $FFFF9000	; EQU.LIB:411  (name already used by a ROM label)
+actwk           = $FFFFD000	; EQU.LIB:432    [disasm: v_objspace]
+actwk00         = $FFFFD000	; EQU.LIB:433    [disasm: v_objspace]
+actwk01         = $FFFFD040	; EQU.LIB:434    [disasm: v_objspace+$40]
+actwk3f         = $FFFFDFC0	; EQU.LIB:496    [disasm: v_objspace+$FC0]
+actwk40         = $FFFFE000	; EQU.LIB:497    [disasm: v_objspace+$1000]
+actwk41         = $FFFFE040	; EQU.LIB:498    [disasm: v_objspace+$1040]
+soundwk         = $FFFFF000	; EQU.LIB:506  sound work ram  [disasm: v_snddriver_ram, v_snddriver_ram.v_sndprio]
+pause_flg       = $FFFFF003	; EQU.LIB:507    [disasm: v_snddriver_ram.f_pausemusic]
+t_flg           = $FFFFF007	; EQU.LIB:508  timing flag  [disasm: v_snddriver_ram.v_communication_byte]
+kyflag          = $FFFFF00A	; EQU.LIB:509    [disasm: v_snddriver_ram.v_soundqueue0]
+swdata2         = $FFFFF606	; EQU.LIB:517  joy_stick 2 switch data (+1 edge)  [disasm: unused]
+sbufadr         = $FFFFF608	; EQU.LIB:518  now sprite buffer address save  [disasm: unused]
+vscrbufadr      = $FFFFF60C	; EQU.LIB:519  v scroll buffer address (commented out in EQU.LIB)  [disasm: v_vdp_buffer1]
+stacksave       = $FFFFF60E	; EQU.LIB:521  use screen clear routine (action)  [disasm: unused]
+cellno          = $FFFFF612	; EQU.LIB:522  cell no (commented out in EQU.LIB)  [disasm: unused]
+sprpage         = $FFFFF612	; EQU.LIB:523  sprite set number ( max.80 )  [disasm: unused]
+vscroll3stk     = $FFFFF622	; EQU.LIB:529  vscroll data 3 stack  [disasm: unused]
+cltbladr        = $FFFFF62E	; EQU.LIB:537  color table address  [disasm: unused]
+cgwrtcnt        = $FFFFF63C	; EQU.LIB:542  cg write counter  [disasm: unused]
+cgwrttim        = $FFFFF63E	; EQU.LIB:543  cg write timer  [disasm: unused]
+clchgcnt2       = $FFFFF652	; EQU.LIB:555  color change counter 2  [disasm: v_pal_buffer+$2]
+clchgcnt3       = $FFFFF654	; EQU.LIB:556  color change counter 3  [disasm: v_pal_buffer+$4]
+clchgflag1      = $FFFFF656	; EQU.LIB:557  color change flag 1  [disasm: v_pal_buffer+$6]
+clchgflag2      = $FFFFF658	; EQU.LIB:558  color change flag 2  [disasm: v_pal_buffer+$8]
+clchgflag3      = $FFFFF65A	; EQU.LIB:559  color change flag 3  [disasm: v_pal_buffer+$A]
+logotimer       = $FFFFF660	; EQU.LIB:561  logo timer  [disasm: v_pal_buffer+$10]
+logocnt         = $FFFFF662	; EQU.LIB:562  logo counter  [disasm: v_pal_buffer+$12]
+sprflip         = $FFFFF664	; EQU.LIB:563  sprite flip flag  [disasm: v_pal_buffer+$14]
+bitdev_a0       = $FFFFF680	; EQU.LIB:566  bitdev stack work a0  [disasm: v_plc_buffer]
+bitdevadr       = $FFFFF684	; EQU.LIB:567  bitdev vdp address  [disasm: v_plc_buffer+$4]
+scra_v_keep     = $FFFFF734	; EQU.LIB:598    [disasm: unused]
+scra_v_moving   = $FFFFF736	; EQU.LIB:599    [disasm: unused]
+scra_v_speed    = $FFFFF738	; EQU.LIB:600    [disasm: unused]
+scrhithz        = $FFFFF752	; EQU.LIB:619   (commented out in EQU.LIB)  [disasm: unused]
+scrb_vz         = $FFFFF752	; EQU.LIB:620    [disasm: unused]
+plleverspd      = $FFFFF760	; EQU.LIB:632  player lever speed (commented out in EQU.LIB)  [disasm: v_sonspeedmax]
+plmovespd       = $FFFFF762	; EQU.LIB:633  player move speed (commented out in EQU.LIB)  [disasm: v_sonspeedacc]
+plmvcond        = $FFFFF764	; EQU.LIB:634  player move condition (commented out in EQU.LIB)  [disasm: v_sonspeeddec]
+asetadr2        = $FFFFF774	; EQU.LIB:642  action set address  [disasm: v_opl_data+$4]
+asetadrz        = $FFFFF778	; EQU.LIB:643  action set address z  [disasm: v_opl_data+$8]
+asetadrz2       = $FFFFF77C	; EQU.LIB:644  action set address z  [disasm: v_opl_data+$C]
+zoomsize        = $FFFFF784	; EQU.LIB:648    [disasm: unused]
+screenx         = $FFFFF786	; EQU.LIB:649    [disasm: unused]
+screeny         = $FFFFF78A	; EQU.LIB:650    [disasm: unused]
+rottimer        = $FFFFF78E	; EQU.LIB:651    [disasm: unused]
+fintimer        = $FFFFF794	; EQU.LIB:656    [disasm: v_palchgspeed]
+photoflag       = $FFFFF7A2	; EQU.LIB:663    [disasm: unused]
+clearflag       = $FFFFF7A6	; EQU.LIB:665    [disasm: unused]
+takicnt         = $FFFFF7B0	; EQU.LIB:675  zone1  [disasm: v_lani0_frame]
+yogantimer      = $FFFFF7B1	; EQU.LIB:683    [disasm: v_lani0_time]
+yoganposi       = $FFFFF7B2	; EQU.LIB:684    [disasm: v_lani1_frame]
+yogantimer2     = $FFFFF7B3	; EQU.LIB:685    [disasm: v_lani1_time]
+bakyuracnt      = $FFFFF7B4	; EQU.LIB:686    [disasm: v_lani2_frame]
+bakyuratimer    = $FFFFF7B5	; EQU.LIB:687    [disasm: v_lani2_time]
+bomcnt          = $FFFFF7B0	; EQU.LIB:691  zone6  [disasm: v_lani0_frame]
+bomtimer        = $FFFFF7B1	; EQU.LIB:692    [disasm: v_lani0_time]
+bomcnt2         = $FFFFF7B2	; EQU.LIB:693    [disasm: v_lani1_frame]
+bomtimer2       = $FFFFF7B3	; EQU.LIB:694    [disasm: v_lani1_time]
+bomtimer_m      = $FFFFF7B4	; EQU.LIB:695    [disasm: v_lani2_frame]
+bomtimer2_m     = $FFFFF7B5	; EQU.LIB:696    [disasm: v_lani2_time]
+hanaacnt        = $FFFFF7B6	; EQU.LIB:704    [disasm: v_lani3_frame]
+hanaatimer      = $FFFFF7B7	; EQU.LIB:705    [disasm: v_lani3_time]
+beltcflag       = $FFFFF7C0	; EQU.LIB:715    [disasm: f_conveyrev]
+beltcflag0      = $FFFFF7C1	; EQU.LIB:716    [disasm: v_obj63]
+sprbuf2         = $FFFFC500	; EQU.LIB:739  sprite data buffer  [disasm: v_16x16+$1500]
+flagworkcnt2    = $FFFFFC01	; EQU.LIB:753    [disasm: v_objstate+$1]
+flagwork        = $FFFFFC02	; EQU.LIB:754    [disasm: v_objstate+$2]
+play_status     = $FFFFFE00	; EQU.LIB:762  1P or 2P ?  [disasm: v_systemstack (label)]
+gametype        = $FFFFFE04	; EQU.LIB:765  game type (commented out in EQU.LIB)  [disasm: v_framecount]
+plflag_s        = $FFFFFE31	; EQU.LIB:795  player flag  [disasm: v_lastlamp+$1]
+sysdirspd0      = $FFFFFE62	; EQU.LIB:823    [disasm: v_timingvariables+$2]
+sysdirec1       = $FFFFFE64	; EQU.LIB:824    [disasm: v_timingvariables+$4]
+sysdirspd1      = $FFFFFE66	; EQU.LIB:825    [disasm: v_timingvariables+$6]
+sysdirec2       = $FFFFFE68	; EQU.LIB:826    [disasm: v_timingvariables+$8]
+sysdirspd2      = $FFFFFE6A	; EQU.LIB:827    [disasm: v_timingvariables+$A]
+sysdirec3       = $FFFFFE6C	; EQU.LIB:828    [disasm: v_timingvariables+$C]
+sysdirspd3      = $FFFFFE6E	; EQU.LIB:829    [disasm: v_timingvariables+$E]
+sysdirec4       = $FFFFFE70	; EQU.LIB:830    [disasm: v_timingvariables+$10]
+sysdirspd4      = $FFFFFE72	; EQU.LIB:831    [disasm: v_timingvariables+$12]
+sysdirec5       = $FFFFFE74	; EQU.LIB:832    [disasm: v_timingvariables+$14]
+sysdirspd5      = $FFFFFE76	; EQU.LIB:833    [disasm: v_timingvariables+$16]
+sysdirec6       = $FFFFFE78	; EQU.LIB:834    [disasm: v_timingvariables+$18]
+sysdirspd6      = $FFFFFE7A	; EQU.LIB:835    [disasm: v_timingvariables+$1A]
+sysdirec7       = $FFFFFE7C	; EQU.LIB:836    [disasm: v_timingvariables+$1C]
+sysdirspd7      = $FFFFFE7E	; EQU.LIB:837    [disasm: v_timingvariables+$1E]
+sysdirec8       = $FFFFFE80	; EQU.LIB:838    [disasm: v_timingvariables+$20]
+sysdirspd8      = $FFFFFE82	; EQU.LIB:839    [disasm: v_timingvariables+$22]
+sysdirec9       = $FFFFFE84	; EQU.LIB:840    [disasm: v_timingvariables+$24]
+sysdirspd9      = $FFFFFE86	; EQU.LIB:841    [disasm: v_timingvariables+$26]
+sysdirec10      = $FFFFFE88	; EQU.LIB:842    [disasm: v_timingvariables+$28]
+sysdirspd10     = $FFFFFE8A	; EQU.LIB:843    [disasm: v_timingvariables+$2A]
+sysdirec11      = $FFFFFE8C	; EQU.LIB:844    [disasm: v_timingvariables+$2C]
+sysdirspd11     = $FFFFFE8E	; EQU.LIB:845    [disasm: v_timingvariables+$2E]
+sysdirec12      = $FFFFFE90	; EQU.LIB:846    [disasm: v_timingvariables+$30]
+sysdirspd12     = $FFFFFE92	; EQU.LIB:847    [disasm: v_timingvariables+$32]
+sysdirec13      = $FFFFFE94	; EQU.LIB:848    [disasm: v_timingvariables+$34]
+sysdirspd13     = $FFFFFE96	; EQU.LIB:849    [disasm: v_timingvariables+$36]
+sysdirec14      = $FFFFFE98	; EQU.LIB:850    [disasm: v_timingvariables+$38]
+sysdirspd14     = $FFFFFE9A	; EQU.LIB:851    [disasm: v_timingvariables+$3A]
+sysdirec15      = $FFFFFE9C	; EQU.LIB:852    [disasm: v_timingvariables+$3C]
+sysdirspd15     = $FFFFFE9E	; EQU.LIB:853    [disasm: v_timingvariables+$3E]
+hiscore         = $FFFFFFC0	; EQU.LIB:888  high score (commented out in EQU.LIB)  [disasm: v_scorelife]
+dualmode        = $FFFFFFE8	; EQU.LIB:895  dual mode flag  [disasm: unused]
+ramfe           = $FFFFFE00	; EQU.LIB:365  "just power_on clear" (page base; the RAM that survives a soft reset)  [disasm: v_systemstack]

@@ -1,0 +1,857 @@
+{{Sonic_Notes_AI_disclaimer}}
+
+''Appendix L''<br>''ROT, ENEMY, PHOTO, FHOLE and ACT, line by line''
+
+This page covers the five <code>.ASM</code> files that are in the tree but not in <code>AL.LNK</code>: ROT, ENEMY, PHOTO, FHOLE and ACT. It has one section per file, in date order, and ends with the notes that cross files. Line numbers are original-tree lines.
+
+None of these files is in <code>AL.LNK</code>, and '''none of the symbols they define is in <code>AC.EVT</code>'''. The hits that look like matches (<code>patchg</code>, <code>levermove</code>, <code>water</code>, <code>fire</code>) are other files’ definitions of the same names.
+
+{| class="wikitable"
+! Kind
+! What it is
+|-
+| K1
+| commented-out lines
+|-
+| K2
+| <code>comment @…@</code> blocks
+|-
+| K3
+| text after <code>end</code>, never assembled
+|-
+| K4
+| assembled but dead
+|}
+
+<div class="mw-collapsible mw-collapsed">
+'''Told in Chapter 15: Fossils'''<br>'''Four kinds of unused code'''
+<div class="mw-collapsible-content">
+Not all dead code is equally dead, and the difference matters when you cite it.
+
+{| class="wikitable"
+! Kind
+! Looks like
+! In the ROM?
+|-
+| '''1. Commented-out lines'''
+| <code>*</code> or <code>;</code> in column 1
+| no
+|-
+| '''2. [[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-comment|<code>comment</code>]] blocks'''
+| <code>comment @</code> … <code>@</code> (any delimiter; nearly always <code>@</code>)
+| no
+|-
+| '''3. Text after <code>end</code>'''
+| anything below the file’s <code>end</code> directive
+| no: the assembler stops reading
+|-
+| '''4. Assembled but dead'''
+| code after an unconditional <code>rts</code>/<code>bra</code>, a routine stubbed with <code>rts</code>, an unreferenced label
+| '''yes'''
+|}
+
+Only the first three are invisible in the ROM. Kind 4 is what the disassembly finds and wonders about: [[The Sonic Code Book/Mysteries Solved|Chapter 14]] is mostly kind 4 explained by kinds 1–3 sitting beside it.
+
+[[The Sonic Code Book/Fossils#Four kinds of unused code|Go to Chapter 15: Fossils →]]
+</div>
+</div>
+
+For an unlinked file every line is unused. The kinds still say which lines would have assembled.
+
+<div class="mw-collapsible mw-collapsed">
+'''Told in Chapter 11: Never Linked'''<br>'''Chapter 11: Never Linked'''
+<div class="mw-collapsible-content">
+<code>AL.LNK</code>, the linker’s response file, lists 112 modules. The tree holds 117 <code>.ASM</code> files. The five left over were never linked into any build we have. Nothing in them is in the ROM, and none of them defines a single symbol that appears in <code>AC.EVT</code>, the final program’s symbol file ([[The Sonic Code Book/Reading the Symbol Files|Chapter 19]]).
+
+Some of them still matter, though. Their ideas, names and even object IDs leaked into the code that did ship. The only direct traces in linked code are two stale <code>.extern rot,rotinit</code> lines ([[The Sonic Code Book/Module Map#row-GAME.ASM|<code>GAME.ASM:10</code>]], [[The Sonic Code Book/Module Map#row-ENDING.ASM|<code>ENDING.ASM:10</code>]]) that nothing uses, plus a handful of reused object IDs. Everything else in this chapter comes from reading the five files themselves.
+
+{| class="wikitable"
+! File
+! Saved
+! What it is
+|-
+| <code>ROT.ASM</code>
+| 1990-04-19
+| a software rotate/zoom renderer, the oldest code file in the tree
+|-
+| <code>ENEMY.ASM</code>
+| 1990-10-19
+| early enemies and an early title-screen Sonic
+|-
+| <code>PHOTO.ASM</code>
+| 1990-11-15
+| a cut “photo” game mode for staging screenshots
+|-
+| <code>FHOLE.ASM</code>
+| 1990-11-30 00:41
+| a hole Sonic could stand inside
+|-
+| <code>ACT.ASM</code>
+| 1991-03-11
+| test objects <code>act01</code>–<code>act06</code>, plus scenery sprites
+|}
+
+[[The Sonic Code Book/Never Linked|Go to Chapter 11: Never Linked →]]
+</div>
+</div>
+
+The chapter tells what each file is and what it left behind. This page keeps the line-level detail.
+
+== The five files ==
+
+Dates and sizes are the DOS timestamps of the originals.
+
+{| class="wikitable"
+! File
+! Date
+! Bytes
+! What it is
+! Verdict
+|-
+| ROT.ASM
+| 1990-04-19 07:45
+| 11598
+| a software '''rotate/zoom bitmap renderer'''
+| tech demo; the oldest code in the tree
+|-
+| ENEMY.ASM
+| 1990-10-19 06:45
+| 13095
+| two test enemies, an '''early Title-screen Sonic''', an early <code>patchg</code>
+| superseded
+|-
+| PHOTO.ASM
+| 1990-11-15 10:11
+| 8960
+| the '''“Photo” game mode''', a screenshot/mock-up stager
+| cut game mode
+|-
+| FHOLE.ASM
+| 1990-11-30 00:41
+| 2050
+| <code>fhole</code>, a hole sprite the player can stand in
+| abandoned GHZ-era object
+|-
+| ACT.ASM
+| 1991-03-11 11:04
+| 17098
+| test objects <code>act01</code>–<code>act06</code>; after <code>end</code>, scenery sprites and PHOTO’s objects
+| dropped from the link; its object IDs kept as stubs
+|}
+
+What each one is, and its shipped counterpart:
+
+; ROT.ASM
+: A software '''rotate/zoom bitmap renderer''' (“256 dot mode”): the CPU draws a 256×224 rotated tile map into a linear VRAM framebuffer. It has its own sine routine.
+: Counterpart: none in code. Its RAM variables <code>rotdir</code>/<code>rotspd</code> became the special stage’s rotation angle and speed (<code>v_ssangle</code>/<code>v_ssrotate</code>).
+: <code>zoomsize</code>/<code>screenx</code>/<code>screeny</code>/<code>rottimer</code> survive in EQU.LIB as the disasm’s “unused” <code>$FFF784–$FFF78F</code>. The “rotmap” naming survives as <code>rotmaptbl0–5</code> (the SS layouts).
+: Verdict: a tech demo, the oldest code in the tree. The special stage’s ancestor in name and RAM only.
+; ENEMY.ASM
+: Two test enemies (<code>enemy00</code>, a hopper, and <code>enemy01</code>, static), an '''early Title-screen Sonic''' (<code>advasp0</code>, frames S01–S10), an early <code>patchg</code> (the animation interpreter), <code>dirchk</code> and <code>levermove</code>.
+: Counterpart: <code>advasp0</code>/<code>patchg</code> → ADVASP.ASM (<code>TitleSonic</code> Obj0E, <code>AnimateSprite</code>). <code>enemy00/01</code> have no shipped match.
+: Verdict: superseded. Its title Sonic and <code>patchg</code> were moved out and rewritten.
+; PHOTO.ASM
+: The '''“Photo” game mode''', a screenshot/mock-up stager. Per zone it loads test art (<code>z2tescg</code>…), draws canned plane A/B screens, and places a posable Sonic and a few animated objects.
+: Post-<code>end</code>: five ICE memory dumps of Sonic’s object slot.
+: Counterpart: <code>play02</code> (Obj10, a blank <code>rts</code> in retail) was this mode’s posable Sonic, and <code>photoflag</code> (<code>$FFF7A2</code>, unused in retail) is its RAM flag.
+: Verdict: a cut game mode. Its data and mode number are gone.
+; FHOLE.ASM
+: <code>fhole</code> (“ana” = hole): a 64-px-wide hole sprite (ANA_A/ANA_B) the player can stand in (the solid top is 0x14 below the origin), or a display-only variant.
+: Counterpart: a sibling of SWITCH.ASM (written 3 minutes earlier, same header), which shipped as the unused <code>MagicSwitch</code> (Obj1D). FHOLE got no object ID.
+: Verdict: an abandoned GHZ-era object.
+; ACT.ASM
+: Before <code>end</code>: test objects <code>act01</code>–<code>act06</code> (object IDs 02–07). After <code>end</code>: background-scenery sprites (<code>bgspra/b/z</code>), drifting clouds <code>kumo</code>, <code>de1991</code>, and the <code>bomb</code>/<code>water</code>/<code>fire</code> objects used by PHOTO.ASM.
+: Counterpart: <code>act01–06</code> → the six labels in ACTION.ASM that fall through to <code>speedset</code> (disasm <code>NullObject</code>→<code>ObjectFall</code>, Obj02–07). <code>bgspr*</code> → BGSPR.ASM <code>bgspr</code> (Scenery Obj1C). <code>water</code> → ETCSPR.ASM (WaterSurface Obj1B). <code>fire</code> → FIRE.ASM (LavaBall Obj14).
+: Verdict: dropped from the link between 1991-03-11 and 1991-04-29. Its object IDs were kept as stubs.
+
+== ROT.ASM (1990-04-19): a software rotating bitmap ==
+
+<div class="mw-collapsible mw-collapsed">
+'''Told in Chapter 11: Never Linked'''<br>'''ROT.ASM: the special stage before the special stage'''
+<div class="mw-collapsible-content">
+The oldest code file in the tree predates <code>SONIC.DOC</code>’s plan by more than six months. <code>ROT.ASM</code> is a '''software rotate-and-zoom renderer''', headed <code>; 256 dot mode</code>. The 68000 walks a map of 16×16 blocks and plots it, rotated and scaled, pixel by pixel into VRAM that’s been laid out as a linear 256×224 framebuffer. There’s no help from the VDP at all: just the CPU, a sine table and a lot of <code>move.b</code>.
+
+It carries its own sine table, <code>sin</code>, in 2.14 fixed point, documented as <code>d0 = kakudo ($000~$fff)</code> (''kakudo'', 角度 = angle). The file has no <code>end</code> directive.
+
+Everything it draws is in the file: a 16×16 test map (<code>rotmap</code>) and one striped tile (<code>rottbl</code>). So it can still be run, as a model that follows its arithmetic instruction by instruction:
+
+[[The Sonic Code Book/Never Linked#ROT.ASM: the special stage before the special stage|Go to Chapter 11: Never Linked →]]
+</div>
+</div>
+
+The chapter tells what ROT left in the special stage. The twelve bytes are [[The Sonic Code Book/Mysteries Solved#Case 26: twelve unused bytes at $FFF784-$FFF78F|Case 26]].
+
+=== Header and setup ===
+
+; ROT.ASM&#58;1-4, &#58;6
+: Includes <code>equ.lib</code>/<code>macro.lib</code> (ROT.ASM:1-4). <code>.public rot,mode256,m256sub,rotinit</code> (ROT.ASM:6).
+; ROT.ASM&#58;480
+: There is '''no <code>end</code> directive''': the file ends at ROT.ASM:480 with a DOS EOF byte (0x1A). It’s the only one of the five without <code>end</code>.
+; ROT.ASM&#58;357
+: No Japanese. One romaji word: <code>d0 = kakudo ($000~$fff)</code>. ''Kakudo'' 角度 = “angle”.
+; <code>ROT.ASM:9-38</code> · <code>rotinit</code>
+: Sets <code>rotdir=0</code>, <code>rotspd=$100</code>, <code>zoomsize=256</code>, <code>screenx=screeny=0</code>, then calls <code>vraminit</code>.
+: Fills <code>rotcgdt+$100</code> with 31 identical 16×16 blocks. Each row is <code>rottbl</code> (<code>$0011,$2233,…,$eeff</code>): 16 one-pixel stripes of colours 0–F, one ''byte'' per pixel, with the colour in both nibbles.
+: Copies the 16×16-byte <code>rotmap</code> into <code>rotmapwk</code> with a row stride of <code>$100</code>. <code>rotmap</code> (ROT.ASM:41-57) is a test pattern: a diagonal of block 1, a horizontal bar on row 8 and a full row 15.
+; <code>ROT.ASM:59-79</code> · <code>vraminit</code>
+: Writes the same name table to plane A (<code>$C000</code>) and plane B (<code>$E000</code>). For each of 28 rows: 32 entries with <code>tile = column*28 + row</code>, then 32 zero words (the hidden half of the 64-wide plane).
+: So each screen column is 28 consecutive tiles = <code>$380</code> bytes of VRAM, and VRAM <code>$0000–$6FFF</code> becomes a '''linear, column-major 4bpp framebuffer''' of 256×224.
+
+=== The renderer: <code>rot</code> / <code>mode256</code> (<code>ROT.ASM:82-199</code>) ===
+
+The comment is <code>; 256 dot mode</code> (the H32, 256-pixel-wide display). Each call:
+
+{| class="wikitable"
+! Lines
+! Step
+|-
+| ROT.ASM:87-89
+| <code>rotdir += rotspd</code>. The same three lines exist in the shipped SPACT.ASM:145-147
+|-
+| ROT.ASM:90-104
+| <code>sin</code> returns a full rotation matrix. The scale is <code>zoomsize²>>8</code>, giving 16.16 per-pixel steps
+|-
+| ROT.ASM:106-126
+| precomputes <code>rotbuf</code>: 255 per-pixel deltas in a packed <code>$YYXX</code> word form, so the pixel loop advances with one <code>sub.w (a3)+,d5</code>. The comments <code>;$0081_0000</code>… trace the packing
+|-
+| ROT.ASM:148-197
+| 224 lines × 32 calls to <code>m256sub</code>, each sampling 8 pixels
+|-
+| ROT.ASM:195
+| <code>a1 -= $7000-4</code> per line
+|}
+
+Each <code>m256sub</code> call (ROT.ASM:341-351 for the write):
+
+# block number = <code><nowiki>rotmapwk[(Y>>4)*$100 + (X>>4)]</nowiki></code> (<code>lea rotmapwk+$800,a2</code>, so the signed row index is centred);
+# pixel = <code><nowiki>rotcgdt[block*$100 + (Y&15)*16 + (X&15)]</nowiki></code>;
+# even and odd pixels are masked <code>#$f0</code>/<code>#$0f</code> and OR’d into a longword;
+# that longword goes straight to <code>vdp_data</code>, with a VRAM address made from <code>a1</code>, inside a <code>di</code>/<code>ei</code> pair. <code>a1 += $380</code> per column.
+
+=== Dead code and the sine routine ===
+
+; <code>ROT.ASM:201-211</code> · K4
+: A dead fragment (there is no <code>end</code> to be after). It sits after <code>rts</code> (ROT.ASM:199) and before <code>m256sub:</code>, and is unreachable.
+: It’s a copy of <code>m256sub</code>’s VRAM-write tail: <code>moveq #0,d4 / move.w a1,d4 / … / di / move.l d4,4(a4) / move.l d7,(a4) / ei / adda.w #$0380,a1</code>.
+; <code>ROT.ASM:354-412</code> · <code>sin</code>
+: Header comment: <code>;	sin data calculate program / input (word) d0 = kakudo ($000~$fff) / output (word) d0 = sin data ($c000~$0~$4000)</code>.
+: It takes the input <code>lsr #4</code>, uses bits 10–11 as the quadrant, and looks up the 513-entry quarter-wave <code>sintbl</code> (ROT.ASM:414-479, amplitude <code>$4000</code> = 1.0 in 2.14).
+: It returns d0=cos, d1=sin, d2=−sin, d3=cos.
+: A different routine from the shipped <code>sinset</code> (ETC.ASM:51, disasm <code>CalcSine</code>: 256 steps per circle, amplitude <code>$100</code>).
+
+=== What’s left in EQU.LIB ===
+
+The shipped EQU.LIB still defines these (EQU.LIB:329-330, 646-651):
+
+{| class="wikitable"
+! ROT.ASM name
+! EQU.LIB
+! RAM
+! Retail use / disasm
+|-
+| <code>rotmapwk</code>
+| <code>ram00</code> “;$4000”
+| $FF0000
+| none by that name
+|-
+| <code>rotcgdt</code>
+| <code>ram40</code> “;$2000” (=32 blocks × $100, matches ROT’s use)
+| $FF4000
+| none
+|-
+| <code>rotdir</code>
+| <code>ramf7+$80</code>
+| $FFF780
+| SPACT.ASM, EDIT.ASM → <code>v_ssangle</code>
+|-
+| <code>rotspd</code>
+| <code>ramf7+$82</code>
+| $FFF782
+| SPACT.ASM, EDIT.ASM → <code>v_ssrotate</code>
+|-
+| <code>zoomsize</code>
+| <code>ramf7+$84</code>
+| $FFF784
+| unreferenced → disasm <code>ds.b $C&#32;; unused</code>
+|-
+| <code>screenx</code>/<code>screeny</code>
+| <code>ramf7+$86</code>/<code>+$8a</code>
+| $FFF786/$FFF78A
+| unreferenced (same gap)
+|-
+| <code>rottimer</code>
+| <code>ramf7+$8e</code>
+| $FFF78E
+| unreferenced (same gap)
+|-
+| <code>rotbuf</code>
+| '''commented out''': <code>*rotbuf equ ramc0+$400 ;256*4:</code> under <code>;	rot data buffer</code> (EQU.LIB:403-405)
+| —
+| —
+|}
+
+Because <code>rotbuf</code> is commented out, ROT.ASM '''no longer assembles''' against the final EQU.LIB.
+
+'''Dependents.''' GAME.ASM:10 and ENDING.ASM:10 still list <code>rot,rotinit</code> in <code>.extern</code>, but neither file references them (grep finds no other occurrence). The linker evidently tolerates unused externs. Nothing else refers to ROT.ASM.
+
+{| style="width:100%; margin:1.5em 0; border:3px solid #906cfc; border-radius:14px; border-collapse:separate; border-spacing:0; background:#f5f0ff; color:#1b1830; box-shadow:4px 4px 0 rgba(144,108,252,0.35);"
+! style="padding:.55em 1em; text-align:left; font-weight:700;" | <span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#906cfc; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Signpost</span> How slow, and what it led to
+|-
+| style="padding:0 1.2em .4em;" |
+* Every pixel goes through the 68000 to the VDP data port, with no DMA.
+* At roughly 14 instructions per pixel × 57,344 pixels, a frame costs several million cycles: tens of TV frames per rendered image. It could only be a demo, not a game mode. This is an estimate, not measured.
+* The shipped special stage is sprite/tile-based (SPRSCR.ASM), but it inherits ROT’s angle and speed variables, its <code>rotdir += rotspd</code> integration, and the “rotmap” name (<code>rotmaptbl0–5</code> in SPRSCR.LIB:1-2 = disasm <code>SS_1–SS_6</code>).
+* ROT.ASM is plausibly the first prototype of the rotating-maze idea, about seven months before most of the tree. That link is not proven.
+|}
+
+== ENEMY.ASM (1990-10-19): test enemies, an early title Sonic, an early <code>patchg</code> ==
+
+<div class="mw-collapsible mw-collapsed">
+'''Told in Chapter 11: Never Linked'''<br>'''ENEMY.ASM: early drafts, October 1990'''
+<div class="mw-collapsible-content">
+<code>ENEMY.ASM</code> holds four things:
+
+* '''A hopping test enemy, <code>enemy00</code>.''' It lands using Sonic’s own [[The Sonic Code Book/Symbol Cross-Reference#row-fcol|<code>fcol</code>]] (the disassembly’s [[The Sonic Code Book/Symbol Cross-Reference#row-fcol|<code>Sonic_AnglePos</code>]]) because there was no enemy floor routine yet. [[The Sonic Code Book/Symbol Cross-Reference#row-ObjFloorDist|<code>emycol_d</code>]], the disassembly’s [[The Sonic Code Book/Symbol Cross-Reference#row-ObjFloorDist|<code>ObjFloorDist</code>]], came later.
+* '''A static enemy''', with no behaviour to speak of.
+* '''An early title-screen Sonic.''' He moved to [[The Sonic Code Book/Module Map#row-ADVASP.ASM|<code>ADVASP.ASM</code>]] and became Obj0E.
+* '''An early [[The Sonic Code Book/Symbol Cross-Reference#row-AnimateSprite|<code>patchg</code>]]''', the animation driver the disassembly calls [[The Sonic Code Book/Symbol Cross-Reference#row-AnimateSprite|<code>AnimateSprite</code>]].
+
+The title Sonic is the interesting one. His frames were first drawn as separate body and arm sprites and then merged. You can see the join: piece counts are written as sums (<code>dc.b $0a+$05</code>), and four orphan frames survive with their labels commented out (<code>*tit06 equ $</code> …). The same additive counts appear in the shipped [[The Sonic Code Book/Module Map#row-ADVASP.ASM|<code>ADVASP.ASM</code>]].
+
+[[The Sonic Code Book/Never Linked#ENEMY.ASM: early drafts, October 1990|Go to Chapter 11: Never Linked →]]
+</div>
+</div>
+
+=== Header ===
+
+; ENEMY.ASM&#58;6
+: <code>.public enemy00,enemy01 *,advasp0,patchg</code>. <code>advasp0</code> and <code>patchg</code> have been commented out of the exports. ''Inference'': by this date they were already exported from another file, the predecessor of ADVASP.ASM.
+; Externs and EQUs
+: <code>.extern actionsub,frameout,speedset,speedset2,fcol</code>, and <code>sinset</code>.
+: A local <code>emymaxspd equ $0400</code> (ENEMY.ASM:10).
+; ENEMY.ASM&#58;598
+: The file ends with <code>end</code>, and nothing follows it.
+; Japanese
+: <code>;	マップ　テーブル</code> (ENEMY.ASM:345, 573) = “map table”.
+: The sprite-tool headers, e.g. <code>; E01 Ｈサイズ 040 Ｖサイズ 040</code> = “H size 40, V size 40” (pixel bounding box). The same format appears in all five files.
+
+=== <code>enemy00</code> (<code>ENEMY.ASM:13-105</code>): a hopping enemy ===
+
+; <code>ENEMY.ASM:23-36</code> · init
+: <code>sprvs=14</code>, <code>sprhs=7</code>, <code>patbase=enemypat</code>, <code>sproffset=$03d0</code>, priority 2, <code>colicnt=1</code>, <code>pattimm=48*2-1</code>, and <code>r_no1=word*2</code>, so it starts in the falling state.
+; <code>ENEMY.ASM:25-26</code> · K1
+: <code>*move.b #00,sprvo(a0)</code> / <code>*move.b #00,sprho(a0)</code>. '''The fields <code>sprvo</code>/<code>sprho</code> (sprite v/h offset) are absent from the final EQU.LIB.''' They also appear commented out in the SPACT.ASM <code>play02</code> block.
+; <code>ENEMY.ASM:45-101</code> · sub-states <code>emy00_0..3</code>
+: 0 = on ground: zero speed, <code>fcol</code>, face the player (<code>dirchk</code>), count 96 frames, then jump with <code>xspeed=∓$200</code> (toward the player) and <code>yspeed=-$600</code>.
+: 1 = rising: <code>speedset</code> with gravity, until <code>yspeed>=0</code>.
+: 2 = falling: <code>speedset</code> + <code>fcol</code> until it lands.
+: <code>emy00_3</code> is never reached.
+; Floor collision
+: '''It uses <code>fcol</code>.''' In the final ROM <code>fcol</code> is Sonic’s own floor routine (FCOL.ASM → disasm <code>Sonic_AnglePos</code>). Shipped badniks use <code>emycol_d</code> (DIRCOL.ASM 1991-04, <code>ObjFloorDist</code>).
+: ''Inference'': in Oct 1990 there was no enemy-specific floor check yet.
+; <code>ENEMY.ASM:271-282</code>, <code>ENEMY.ASM:285-331</code> · animations and mappings
+: <code>enemychg</code>: anim 0 = <code>00,01,01,00,02,02,-1</code> (8-frame timer), anim 1 = frame 3, anim 2 = frame 4. Mappings <code>enemypat</code> = E01–E05, 40×40.
+: '''No shipped mapping matches E01–E05.''' Checked against Crabmeat, and against USA.ASM <code>usa</code> (Obj4F “Splats”, the other hopping enemy, which is commented out to <code>rts</code> in the final tree, <code>usa: rts</code> at USA.ASM:13-14, with the real code in the <code>comment @</code> block from :16).
+
+=== <code>enemy01</code> (<code>ENEMY.ASM:107-132</code>) ===
+
+A display-only object: <code>enemypat2</code> frames E1 (48×48), E2 (48×32), E3 (8×8), <code>sproffset $2580</code>. Its <code>patchg</code> call is commented out (ENEMY.ASM:126-127). No shipped match found.
+
+=== <code>advasp0</code>: the early title-screen Sonic (<code>ENEMY.ASM:134-180</code>, <code>:334-565</code>) ===
+
+The same object as ADVASP.ASM <code>advasp0</code> (act no. 14, disasm <code>TitleSonic</code> Obj0E). The differences:
+
+{| class="wikitable"
+!
+! ENEMY.ASM (1990-10)
+! ADVASP.ASM (shipped)
+|-
+| dispatch
+| <code>jsr</code> table then <code>bra.w actionsub</code>, so it displays every frame, including during the delay
+| <code>jmp</code> table; the delay routine displays only after the timer expires
+|-
+| start pos
+| <code>hposi $0f8</code>, <code>vposi $0a0+12*8</code>
+| <code>$0f0</code>, <code>$096+09*8</code> (disasm <code>$F0</code>, <code>$DE</code>)
+|-
+| final Y
+| <code>$0a0</code>
+| <code>$096</code>
+|-
+| art
+| <code>sproffset $2100</code>, priority 0
+| <code>$2300</code>, priority 1
+|-
+| mappings
+| <code>advasppat</code> = tit00–tit07
+| renamed <code>sonicsppat</code>; the name <code>advasppat</code> is reused for <code>advasp1</code> (PSB/TM)
+|-
+| anim
+| <code>advaspchg</code>
+| renamed <code>sonicspchg</code>, same data <code>07; 00..07,-2,2</code>
+|}
+
+'''An earlier cut of the same 8-frame mappings''', with different tiles:
+
+* Frame 0 (S01) piece 1 is the same as the disasm’s <code>byte_A898</code> (<code>8,8,3×1,tile 0</code>), but pieces 4–9 differ (e.g. ENEMY <code>$30,$0e,$33,$28</code> vs disasm <code>$28,$30,4×3,$2F</code>).
+* Frames 1/2/5/6/7 add the same overlay pieces as the disasm frames 1/2/5/6/7 (the hand/arm group at tiles ~$1BE, ~$1AA, ~$1E5/$1FA), but with different tile numbers and sizes.
+
+'''Merged sub-sprites, with the leftovers kept.'''
+
+* Frame counts are written as sums: <code>dc.b $0a+$05</code> (ENEMY.ASM:364), <code>$02+$0a+$05</code> (<code>:385</code>), <code>$0f+$02+$04</code> (<code>:472</code>). Offsets are added piecewise: <code>$00+$38,…,$18+$20</code>.
+* After tit07 come four orphaned frames whose labels were commented out: <code>*tit06 equ $</code> (ENEMY.ASM:531, “S07”), <code>*tit07</code> (<code>:541</code>, “S08”), <code>*tit08</code> (<code>:548</code>, “S09”), <code>*tit09</code> (<code>:557</code>, “S10”).
+* They’re still assembled (they’re before <code>end</code>), but nothing points at them. Their pieces are exactly the overlay pieces merged into tit02/tit05–07 with <code>+$28</code>/<code>+$18</code>/<code>+$30</code> offsets.
+* Inside tit02 a second header line is commented out: <code>*	dc.b	$0a</code> under <code>; S02</code> (ENEMY.ASM:396-397). It’s the count of the frame that was pasted in.
+
+=== <code>patchg</code>: the early animation interpreter ===
+
+<code>ENEMY.ASM:207-267</code>, compared with ADVASP.ASM:96-167 (<code>AnimateSprite</code>):
+
+; Script lookup
+: ENEMY looks up the script (<code>add.w d0,d0 / adda.w (a1,d0.w),a1</code>) '''every frame, before''' the timer test. Shipped does it only when the timer expires.
+; Flip bits
+: ENEMY uses <code>andi.b #1,d0</code> (X-flip from <code>cddat</code> only) and <code>lsr.b #5,d1</code>.
+: Shipped has <code>*	andi.b	#3,d0</code> / <code>*	lsr.b	#5,d1</code> '''commented out''', replaced by <code>rol.b #3,d1 / eor / andi.b #3</code>, which takes both X and Y flip from <code>cddat</code>. Those commented lines in ADVASP.ASM are the remains of the ENEMY.ASM version.
+; Commands
+: ENEMY knows <code>-1</code> (loop), <code>-2</code> (back N), <code>-3</code> (change anim), <code>-4</code> (<code>r_no0+=2</code>).
+: Shipped adds <code>-5</code> (reset + <code>clr r_no1</code>) and <code>-6</code> (<code>r_no1+=2</code>): the disasm’s <code>afReset</code>/<code>af2ndRoutine</code>.
+
+=== <code>dirchk</code> and <code>levermove</code> ===
+
+{| class="wikitable"
+! Lines
+! Routine
+! What
+|-
+| ENEMY.ASM:183-190
+| <code>dirchk</code>
+| clears the flip bits and sets bit 0 if the player is to the right
+|-
+| ENEMY.ASM:192-203
+| <code>levermove</code>
+| sets <code>mspeed=emymaxspd</code>, and converts <code>direc</code> through <code>sinset</code> into <code>xspeed</code>/<code>yspeed</code>: free-direction movement
+|}
+
+The final <code>levermove</code> in AC.EVT is an '''unrelated''' routine with the same name, in PLAYER.ASM:284 (comment <code>プレイヤーが歩き状態のレバーのチェック</code> = “check the lever (D-pad) while the player is walking”).
+
+== PHOTO.ASM (1990-11-15): the “photo” game mode ==
+
+<div class="mw-collapsible mw-collapsed">
+'''Told in Chapter 11: Never Linked'''<br>'''PHOTO.ASM: a photo studio in a game mode'''
+<div class="mw-collapsible-content">
+<code>PHOTO.ASM</code> is a cut '''“photo” game mode''': a tool for staging screenshots, presumably for magazines and packaging. For each zone it:
+
+# loads test art (<code>z2tescg</code> and friends: “tes” = test);
+# draws canned plane A and plane B screens with <code>picset</code>;
+# poses Sonic at a fixed spot;
+# places water, fire and bomb objects for set dressing.
+
+Button '''A''' cycles through the stages, and '''Start''' exits to the title screen.
+
+[[The Sonic Code Book/Never Linked#PHOTO.ASM: a photo studio in a game mode|Go to Chapter 11: Never Linked →]]
+</div>
+</div>
+
+The chapter tells the mode, the posable Sonic and the ICE dumps. Obj10 is also [[The Sonic Code Book/Mysteries Solved#Case 9: the blank objects|Case 9]].
+
+<code>photo:</code> (PHOTO.ASM:21-133, exit via <code>photoend</code>) is a complete game-mode loop.
+
+=== Setup and loop ===
+
+; Setup
+: Fade out, <code>tv_off</code>, <code>scrinit</code>, clear all VRAM with <code>filldma</code>.
+: Loads <code>bombcg</code> to tile <code>$480</code> and <code>watercg</code> to <code>$4e0</code>. The <code>firecg</code> load at <code>$500</code> is commented out (PHOTO.ASM:39-41). Then the per-zone art from <code>phototbl</code>.
+: Clears <code>ramc0</code>/<code>ramf7</code>, sets the palette and calls <code>picset</code>.
+: Plays the zone music from <code>kyflagtbl</code> (<code>$81…$87</code>, one per zone).
+: Zeroes all eight scroll positions and sets VDP registers <code>$8B00/$8230/$8407/$857C</code>, with H-int off.
+; PHOTO.ASM&#58;88
+: Spawns the player as '''<code>play02_act</code>'''.
+; <code>PHOTO.ASM:94-129</code> · the loop
+: <code>pause</code>, <code>sync</code>, <code>action</code>, <code>patset</code>, <code>clchgctr</code> (palette cycle).
+: In stage 3, plane B’s H and V scroll are decremented every frame (PHOTO.ASM:104-108).
+: '''A''' (edge, <code>andi.b #$40</code>) cycles <code>stageno+1</code> through 0–2 and re-runs <code>picset</code> under <code>di</code>/<code>ei</code> (PHOTO.ASM:110-125).
+: '''Start''' (bit 7 of <code>swdata1</code>) exits. <code>photoend</code> sets <code>gmmode=advamd</code> (back to the title).
+: Leftovers: <code>btst.b #6,swdata1+1</code> at line <code>:110</code> has its result discarded; there’s <code>andi.b #$70</code> then <code>#$40</code>; and the <code>rts</code> at <code>:130</code> is commented out.
+
+=== <code>phototbl</code> (<code>PHOTO.ASM:138-145</code>) ===
+
+The palette number is packed into the top byte of each art pointer (<code>dc.l 09*$1000000+z2tescg</code>, read back with <code>move.b (a2),d0</code>). “tes” = test.
+
+{| class="wikitable"
+! Stage
+! Art
+! Palette
+|-
+| 0
+| <code>photocg</code>
+| 6
+|-
+| 1
+| <code>z2tescg</code>
+| 9
+|-
+| 2
+| <code>z3tescg</code>
+| 10
+|-
+| 3
+| <code>z4tescg</code>
+| 11
+|-
+| 4
+| <code>photocg</code>
+| 6
+|-
+| 5
+| <code>z6tescg</code>
+| 8
+|-
+| 6
+| <code>photocg</code>
+| 6
+|}
+
+=== <code>picset</code> (<code>PHOTO.ASM:147-305</code>) ===
+
+It draws 40×28 canned name tables to planes A and B with <code>boxset</code>, places Sonic (<code>xposi</code>/<code>yposi</code>/<code>mstno</code>/flip bits), and sometimes objects in <code>actwk40</code>:
+
+{| class="wikitable"
+! stageno
+! Routine
+! Shots
+! Extras
+|-
+| 0, 1 (and default)
+| <code>picset2</code>
+| 3: <code>z2tes2a/2b</code>, <code>z2tes3a/1b</code>, <code>z2tes1a/1b</code>
+| shot 2: two <code>water_act</code> objects at y <code>$a8</code>
+|-
+| 2
+| <code>picset3</code>
+| 1: <code>z3tes1a/1b</code>
+| <code>*move.b #fire_act,actno(a0)</code> commented out (PHOTO.ASM:211)
+|-
+| 3
+| <code>picset4</code>
+| 1: <code>z4tes1a</code> + a 32×32 <code>z4tes1b</code> tiled twice on plane B (diagonal scroll)
+| —
+|-
+| 4
+| <code>picset5</code>
+| 3: <code>photomap</code>…<code>photomap6</code>
+| backdrop colour <code>colorwk+0 = $0a00</code> (blue) / <code>$0a00</code> / <code>$0000</code>
+|-
+| 5
+| <code>picset6</code>
+| 1: <code>z6tesa/b</code>
+| two <code>bomb_act</code> objects, <code>pattim</code> 60 and 0 (out of phase)
+|}
+
+With the final zone order (1 = LZ, 2 = MZ, 3 = SLZ, 4 = SYZ, 5 = SBZ), the extras fit: water → LZ, fire → MZ, bombs → SBZ (the Bomb badnik). ''Inference'': the zone order was already the final one in Nov 1990. Stage 0 (GHZ) has no pictures of its own and falls through to the LZ set.
+
+=== Dead code before <code>end</code> (<code>PHOTO.ASM:280-305</code>) ===
+
+After <code>picset6</code>’s <code>rts</code>:
+
+# It decompresses <code>z6tescg</code> to <code>$ff9000</code> with <code>bitdevr</code>. Comments: <code>*$0000~$8fff</code> / <code>*$9000~$bfff</code>.
+# <code>lea z6tesb,a0</code> is immediately overwritten by <code>lea z6tesa,a0</code>.
+# It expands the 40×28 map’s tiles (<code>andi.w #$07ff</code>, ×32) into a '''linear bitmap at <code>$ff0000</code>''': the screen is rendered to RAM as raw tiles.
+
+Purpose unknown: possibly a screen grab for transfer to a PC, or feeding ROT-style code.
+
+=== The ICE dumps (K3, <code>PHOTO.ASM:310-346</code>) ===
+
+Five dumps, each <code>ERX68K>d 0ffd000,-2</code>: a word dump of <code>$FFD000</code> = <code>playerwk</code>. The prompt is the ERX68K in-circuit emulator. The <code>.CMD</code> scripts bind F8 to <code>"d 0ff"</code> (e.g. B.CMD key 8), and SPRSCR.ASM:962/1100 hold more dumps of the same kind.
+
+The dumps are the posing session that produced <code>picset</code>’s numbers:
+
+{| class="wikitable"
+! Dump
+! +$08,+$0A
+! +$0C
+! +$10
+! +$22/23 (anim, prev anim)
+! Matches
+|-
+| 1 (l.312)
+| <code>00DA 00C1</code>
+| <code>005A</code>
+| <code>0041</code>
+| <code>07 07</code>, <code>actflg=$83</code>
+| <code>play02init</code>’s commented defaults (below)
+|-
+| 2 (l.319)
+| <code>014A 00DB</code>
+| <code>00CA</code>
+| <code>005B</code>
+| <code>04 04</code>
+| no picset entry
+|-
+| 3 (l.328)
+| <code>00DA 010D</code>
+| <code>005A</code>
+| <code>008D</code>
+| <code>02 02</code>
+| <code>picset5</code> shot 0: x <code>$5a</code>, y <code>$8d</code>, mstno 2 (PHOTO.ASM:229-231)
+|-
+| 4 (l.335)
+| <code>00E3 010D</code>
+| <code>0063</code>
+| <code>008D</code>
+| <code>03 03</code>
+| shot 1: <code>$63,$8d</code>, mstno 3 (<code>:241-243</code>)
+|-
+| 5 (l.342)
+| <code>00EC 0117</code>
+| <code>006C</code>
+| <code>0097</code>
+| <code>02 02</code>
+| shot 2: <code>$6c,$97</code>, mstno 2 (<code>:251-253</code>)
+|}
+
+Dump 1 matches <code>*move.b #$03,actflg / *move.w #$005a,xposi / *move.w #$0041,yposi / *move.b #$07,mstno</code>, in the <code>play02</code> comment block in SPACT.ASM.
+
+'''The Nov 1990 object layout.''' Compared against the play02 init values and the final EQU.LIB:84-116:
+
+{| class="wikitable"
+! Offset
+! Dump
+! Note
+|-
+| <code>+$00</code>
+| actno <code>$10</code> = 16
+| = <code>play02_act</code> ✓
+|-
+| <code>+$02</code>
+| sproffset <code>$0780</code>
+| ✓ (play02 sets <code>$0780</code>)
+|-
+| <code>+$04</code>
+| patbase <code>$00014086</code> → <code>$00013A4E</code>
+| changes between dumps: the code moved between builds
+|-
+| <code>+$08</code>/<code>+$0A</code>
+| screen X/Y (world + <code>$80</code>)
+| the final EQU.LIB has <code>hposi equ $08</code>, <code>vposi equ $0a</code>
+|-
+| <code>+$0C</code>/<code>+$10</code>
+| world X/Y, as longs
+| the final EQU.LIB has <code>xposi equ $08</code>, <code>yposi equ $0c</code>
+|-
+| <code>+$1E,+$1F</code>
+| <code>$12,$09</code>
+| play02’s <code>sprvs=18</code>, <code>sprhs=9</code> (final: <code>$16</code>/<code>$17</code>)
+|-
+| <code>+$22/$23</code>
+| <code>mstno</code>/previous
+| final <code>$1c</code>
+|-
+| <code>+$2C</code>
+| <code>$02</code>
+| play02’s <code>sprpri=2</code> (final <code>$18</code>)
+|}
+
+* The separate screen-coordinate fields were merged away later. <code>hposi</code>/<code>vposi</code> survive only as aliases for screen-positioned objects.
+* So the object struct was rearranged after Nov 1990. That is fact for the fields matched above, and inference for the rest.
+* <code>actflg</code> reads <code>$80</code>/<code>$83</code>, without the <code>af_scra</code> value 4 that <code>picset</code> writes. ''Inference'': the scroll-ride bits 2–3 had a different encoding then, or weren’t used yet.
+
+=== The posable Sonic ===
+
+<code>play02</code> (ACTION.ASM act 16, disasm <code>Obj10</code>, “blank”) is <code>rts</code> followed by a <code>comment @…@</code> block in SPACT.ASM. That block is PHOTO’s companion: the D-pad moves Sonic one pixel, '''B''' cycles the flip bits, '''C''' steps <code>mstno</code> through 0–24, and it then calls <code>patchgmain</code>.
+
+Together with PHOTO’s A/Start handling, the workflow was: pose Sonic over a canned zone screen, read his coordinates with the ICE, and type them into <code>picset</code>.
+
+=== What’s left ===
+
+; <code>photomd</code>
+: Not in the final EQU.LIB mode list (EQU.LIB:38-45: logo/adva/demo/game/spgame/continue/ending/enddemo). MAIN.ASM’s <code>gmtbl</code> (MAIN.ASM:102-111) has eight slots, all used, so there’s no room for a photo slot.
+; <code>bomb_act</code>, <code>photoflag</code>
+: <code>bomb_act</code> is not defined anywhere. <code>photoflag equ ramf7+$a2</code> (EQU.LIB:663) is unreferenced. It’s <code>$FFF7A2</code>, the disasm’s <code>ds.b 2&#32;; unused</code> after <code>v_ssbganim</code>.
+; The art
+: <code>photocg</code>, <code>photomap1-6</code>, <code>z?tes*</code>, <code>bombcg</code> and <code>watercg</code> are defined nowhere in the tree, and are absent from AC.EVT. The art is lost. (<code>firecg</code> exists: it’s the LZ/MZ fire art, AC.EVT <code>$32A7C</code>.)
+; PHOTO.ASM&#58;6-8 · the externs
+: They copy GAME.ASM:6-9’s header, so the mode was cloned from GAME.ASM.
+: Of those externs, <code>scorewrt</code>, <code>scol</code> and <code>patset2</code> are not in AC.EVT. <code>scol</code> is commented out of COLI.ASM:6’s <code>.public</code>, and <code>scorewrt</code> is local to SCORE.ASM.
+
+== FHOLE.ASM (1990-11-30): <code>fhole</code>, a hole you can stand in ==
+
+<div class="mw-collapsible mw-collapsed">
+'''Told in Chapter 11: Never Linked'''<br>'''FHOLE.ASM: the hole, and its twin'''
+<div class="mw-collapsible-content">
+<code>fhole</code> (from ''ana'', 穴 = hole) is a 64-pixel hole graphic that the player stands ''inside'': the solid surface is 20 pixels below the object’s origin. Nothing of it reached the final game. It did reach the prototype ROM, as object <code>$1B</code>, the ID the water surface took later ([[The Sonic Code Book/The Prototype#The objects|Chapter 8]]).
+
+[[File:Sonic_Source_Code_Notes_proto_fhole.png|frame|center|alt=The two fhole frames: a hole in Green Hill's checkered ground, open at the top, and a deeper version|'''The hole you stand in.''' <code>fhole</code>'s two frames, <code>ANA_A</code> and <code>ANA_B</code>, drawn from the prototype ROM with its Green Hill level art (PLC 4, <code>$30C80</code>) and palette. The prototype's mappings match <code>FHOLE.ASM</code>'s byte for byte.]]
+
+It’s worth a look for its timestamp. <code>FHOLE.ASM</code> was saved at 00:41 on 30 November 1990, three minutes after [[The Sonic Code Book/Module Map#row-SWITCH.ASM|<code>SWITCH.ASM</code>]] (00:38). The two files share a header, an art base and a frame-out check. [[The Sonic Code Book/Module Map#row-SWITCH.ASM|<code>SWITCH.ASM</code>]] was linked, and shipped as the unused '''Obj1D''', the disassembly’s [[The Sonic Code Book/Symbol Cross-Reference#row-switch|<code>MagicSwitch</code>]] ([[The Sonic Code Book/Cut Gameplay#The first switch and door|Chapter 12]]). One late-night session produced both, and only one made it into the link list.
+
+[[The Sonic Code Book/Never Linked#FHOLE.ASM: the hole, and its twin|Go to Chapter 11: Never Linked →]]
+</div>
+</div>
+
+'''The twin.''' <code>.public fhole</code>. The <code>.extern</code> lines 7-8 are '''identical to SWITCH.ASM:7-8'''.
+
+* Both files have <code>sproffset $4000</code> (palette line 2, level-art tiles), <code>sprpri 5</code>, and the same frame-out check (<code>andi.w #$ff80 … cmpi.w #$280</code>).
+* FHOLE.ASM’s timestamp is 00:41, three minutes after SWITCH.ASM (00:38) on the same night.
+* SWITCH shipped (unused) as the disasm’s <code>MagicSwitch</code> (Obj1D, <code>_incObj/1D Unused Switch.asm</code>). FHOLE was never linked, and has no <code>_act</code> number in EQU.LIB/ACTEQU.LIB.
+
+'''Routines''' (FHOLE.ASM:18-73): init, move, ride, die, erase.
+
+; <code>userflag==0</code>
+: Sets priority 1 and jumps straight to <code>fholedie</code> (<code>r_no0 = word*3</code>): display + frame-out only, no collision.
+; <code>fholemove</code>
+: Otherwise it calls <code>rideonchk_h</code> with width <code>$40/2</code> and <code>d3=-$14</code>.
+: In HASHI.ASM:208-221 (<code>rideonchk_h</code> = disasm <code>Swing_Solid</code>) the surface is <code>yposi - d3</code>, i.e. '''0x14 px below the object’s origin''': the player stands ''inside'' the hole graphic.
+; <code>fholeride</code>
+: Uses <code>ridechk</code> + <code>rideplayset2</code> (disasm <code>ExitPlatform</code>/<code>MvSonicOnPtfm</code>).
+; FHOLE.ASM&#58;51-52 · K4
+: A dead <code>rts</code> after <code>bra.w fholefoutchk</code>.
+
+'''Mappings.''' <code>; ANA_A Ｈサイズ 064 Ｖサイズ 032</code> and <code>; ANA_B … 064 … 048</code> (FHOLE.ASM:80, 89). ''Ana'' 穴 = “hole”. Both are left/right mirrored halves (the second piece has flag <code>$08</code> = H-flip), using tiles <code>$89–$AA</code> of the level art. No code sets <code>patno</code>, so ANA_B is never selected.
+
+{| style="width:100%; margin:1.5em 0; border:3px solid #906cfc; border-radius:14px; border-collapse:separate; border-spacing:0; background:#f5f0ff; color:#1b1830; box-shadow:4px 4px 0 rgba(144,108,252,0.35);"
+! style="padding:.55em 1em; text-align:left; font-weight:700;" | <span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#906cfc; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Signpost</span> What FHOLE was
+|-
+| style="padding:0 1.2em .4em;" |
+An early GHZ (zone art at tile 0, palette 2) pit/dip object, made the same night as the switch and then dropped. Also, the <code>*ride on length</code> comments (FHOLE.ASM:38, 45) show that <code>*</code> after whitespace is a trailing comment.
+|}
+
+== ACT.ASM (1991-03-11): test objects, scenery sprites, PHOTO’s objects ==
+
+<div class="mw-collapsible mw-collapsed">
+'''Told in Chapter 11: Never Linked'''<br>'''ACT.ASM: the objects behind NullObject'''
+<div class="mw-collapsible-content">
+<code>ACT.ASM</code> (March 1991) holds '''<code>act01</code>–<code>act06</code>''', test objects for object IDs '''$02–$07'''. They exercise the sprite system: 32×256 columns, priority bits, 8×8 grids of hex digits.
+
+This file answers a disassembly puzzle. In the shipped [[The Sonic Code Book/Module Map#row-ACTION.ASM|<code>ACTION.ASM:215-220</code>]], the six labels <code>act01</code> … <code>act06</code> sit '''empty''', one above the other, directly above [[The Sonic Code Book/Symbol Cross-Reference#row-ObjectFall|<code>speedset</code>]] ([[The Sonic Code Book/Symbol Cross-Reference#row-ObjectFall|<code>ObjectFall</code>]]). Object IDs 02–07 therefore fall through into [[The Sonic Code Book/Symbol Cross-Reference#row-ObjectFall|<code>ObjectFall</code>]]. That fall-through is exactly what the disassembly calls '''[[The Sonic Code Book/Object IDs#row-NullObject|<code>NullObject</code>]]'''. The <code>.extern</code> that once pulled in the real routines is commented out ([[The Sonic Code Book/Module Map#row-ACTION.ASM|<code>ACTION.ASM:9</code>]]). In the prototype ROM they’re still linked: its objects $02–$07 are these six routines, instruction for instruction ([[The Sonic Code Book/The Prototype#The objects|Chapter 8]]).
+
+{| class="mw-collapsible mw-collapsed" style="width:100%; margin:1.5em 0; border:3px solid #2448d8; border-radius:14px; border-collapse:separate; border-spacing:0; background:#eef1ff; color:#1b1830; box-shadow:4px 4px 0 rgba(36,72,216,0.35);"
+! style="padding:.55em 1em; text-align:left; font-weight:700;" | <span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#2448d8; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Deep dive</span> What a NullObject actually does
+|-
+| style="padding:0 1.2em .4em;" |
+<pre>act01:
+act02:
+act03:
+act04:
+act05:
+act06:
+speedset:                 &#32;; = ObjectFall</pre>
+
+Six labels, no code. Spawn object $02–$07 and it runs [[The Sonic Code Book/Symbol Cross-Reference#row-ObjectFall|<code>ObjectFall</code>]] with whatever is in its slot, which is why the disassembly treats them as harmless placeholders. They were placeholders, for objects that lived in a file that left the link.
+|}
+
+[[The Sonic Code Book/Never Linked#ACT.ASM: the objects behind NullObject|Go to Chapter 11: Never Linked →]]
+</div>
+</div>
+
+The chapter tells how <code>act01</code>–<code>act06</code> became <code>NullObject</code> (also [[The Sonic Code Book/Mysteries Solved#Case 8: NullObject, IDs 02–07|Case 8]]).
+
+=== Header ===
+
+; ACT.ASM&#58;6
+: <code>.public act01,…,act06</code>.
+; ACT.ASM&#58;7-8, &#58;12 · K1
+: Commented out: <code>*	.public	bgspra,bgsprb,bgsprz</code> and <code>*	.public	kumo,de1991,bomb,water,fire</code> (ACT.ASM:7-8), and <code>*	globals	on</code> (<code>:12</code>).
+; Externs
+: <code>.extern frameout,sinset,speedset2,metpat</code> + <code>actionsub</code>.
+: <code>metpat</code> (AC.EVT <code>$2CA0E</code> = disasm <code>Map_SSWalls</code>, the special-stage wall mappings) and <code>sinset</code> are imported but never used.
+; ACT.ASM&#58;289, &#58;784
+: '''The first <code>end</code> is at ACT.ASM:289.''' Everything from <code>:291</code> to <code>:784</code> is never assembled. There’s a second <code>end</code> at <code>:784</code>.
+
+=== Before <code>end</code>: <code>act01</code>–<code>act06</code> (object IDs 02–07, ACTEQU.LIB:6-11) ===
+
+{| class="wikitable"
+! Obj
+! Init
+! Behaviour
+|-
+| act01
+| world (<code>$200,$60</code>), <code>act01pat</code>, <code>$64f0</code> (pal 3, tile <code>$4f0</code>), pri 3
+| toggles frames 0/1 every 17 frames
+|-
+| act02
+| (<code>$100,$40</code>), same pat/art, frame 3, pri 5
+| static (timer only)
+|-
+| act03
+| y <code>$40</code> (x line <code>*move.w #$0180,xposi</code> commented out), <code>sproffset $2680</code> (old <code>*$64f0</code> commented out)
+| cycles frames 2/3 every 21 frames
+|-
+| act04
+| <code>act04pat</code>, <code>$84f0</code>, <code>af_nomal</code> (screen space), pri 7
+| static; 16 frames, each one 8×8 tile <code>$0–$F</code>
+|-
+| act05
+| <code>vposi $a0</code> (hposi commented out), <code>*move.l #marupat</code> commented (''maru'' = circle) → <code>act04pat</code>, <code>$8470</code>
+| static
+|-
+| act06
+| nothing
+| empty object
+|}
+
+<code>act01pat</code> frames 2/3 are 8 stacked 32×32 pieces from y −128 to +96: a 32×256 column. Frames 0/1 are a single 32×32 with the priority bit set. ''Inference'': sprite-system tests (priority, tall sprites, sprite count).
+
+'''These IDs were really used.'''
+
+* GAME.ASM’s post-<code>end</code> <code>comment @</code> blocks <code>numactset</code>/<code>numactset2</code> spawn up to 52 <code>act04_act</code> objects at screen positions: an 8×8-sprite number/HUD layout test.
+* <code>testactset</code> spawns 40–80 <code>act06_act</code> objects in a grid (GAME.ASM:1173-1290+).
+
+'''In the shipped ACTION.ASM''' the extern is commented out (<code>*	.extern	act01,…,act06</code>, ACTION.ASM:9). The six labels are consecutive empty labels at ACTION.ASM:215-220, directly above <code>speedset</code>.
+
+So retail object IDs 02–07 fall through into <code>speedset</code>. That’s the disasm’s <code>NullObject</code> (“falls through to ObjectFall”, <code>_inc/Object Pointers.asm:145-146</code>), and its origin is the deleted ACT.ASM. The file was dropped from the link between 1991-03-11 and ACTION.ASM’s date, 1991-04-29.
+
+=== After <code>end</code> (K3, <code>ACT.ASM:291-784</code>) ===
+
+; <code>ACT.ASM:292-380</code> · <code>bgspra</code> / <code>bgsprb</code> / <code>bgsprz</code>
+: One background-sprite object per scroll layer (<code>af_scra</code>/<code>af_scrb</code>/<code>af_scrz</code>), priorities 3/7/0, <code>sproffset $0000</code>/<code>$0000</code>/<code>$8000</code>.
+: <code>bgspra</code> has the standard frame-out check. <code>bgsprb</code>/<code>bgsprz</code> have theirs commented out (<code>*	sub.w	scrb_h_posit,d0</code>, <code>:344-347</code>, <code>:372-375</code>).
+; <code>ACT.ASM:572-659</code> · the shared <code>bgsprpat</code>
+: <code>; B_SHIMA Ｈサイズ 144 Ｖサイズ 088</code>: a 48-piece 144×88 island (''shima'' 島).
+: <code>SAKAI1</code> 8×32 / <code>SAKAI2</code> 16×64, plus flipped copies (''sakai'' 境, “boundary/border”: probably the island’s edge pieces, by inference).
+; <code>ACT.ASM:663-747</code> · K2 inside K3
+: A further <code>comment @…@</code> block inside this already-dead region: <code>KUMO1</code> 88×48 (cloud), <code>TREE</code> 64×48, <code>BOO</code> 16×32 ×4 (''bō'' 棒 “pole”, by inference), <code>YASHI</code> 80×80 (palm tree) + <code>yashi2</code>, and <code>IWA</code> 80×64 (rock).
+; Shipped counterpart
+: BGSPR.ASM <code>bgspr</code> (1991-03-22, act 28, disasm <code>Scenery</code> Obj1C): one generic object driven by a <code>userflag</code>-indexed table (<code>hassya kou</code> = 発射口 “launch port”, <code>hashi pole</code>).
+: It keeps a commented copy of the old per-object init (<code>*	move.l	#bgsprpat,patbase(a0)</code> …, BGSPR.ASM:47-52). The GHZ scenery-as-sprites (island, palms, rocks, clouds on separate scroll layers) did not ship.
+; <code>ACT.ASM:382-413</code> · <code>kumo</code>
+: A cloud on scroll Z: <code>xspeed = userflag</code>, <code>speedset2</code>, and it wraps <code>+$200</code> when it leaves the left edge. Drifting cloud sprites, cut.
+; <code>ACT.ASM:415-474</code> · <code>de1991</code>
+: Mappings <code>td1991pat</code> (<code>:749-782</code>): <code>; DE</code> 128×88 and <code>; SEKKIN</code> 128×88 (''sekkin'' 接近, “approach”).
+: It clamps <code>hposi</code> to <code>$e0-$20</code> or <code>$168-$20</code> depending on the frame, then advances the routine. Nothing sets a speed, so something external must move it.
+: Dead code: <code>bra.w ?jump</code> makes <code>:437-441</code> unreachable. <code>:462-471</code> sit after <code>de1991die</code>’s <code>rts</code> (a timer <code>4*60</code>, then a jump to <code>$120-$80+scra_h_posit</code>).
+: The X offsets carry old values as trailing comments (<code>$00	*$e0+$20</code>, <code>:759-761</code>, <code>:774-776</code>).
+: Purpose unknown. “1991” plus a two-frame 128×88 graphic suggests a dated demo/show sprite, but that’s speculation.
+; <code>ACT.ASM:476-570</code> · <code>bomb</code>, <code>water</code>, <code>fire</code>
+: The objects PHOTO.ASM spawns. Their <code>patbase</code> lines are commented out (<code>*	move.l	#bombpat…</code>, <code>#waterpat</code>, <code>#firepat</code>), so the mappings already lived elsewhere.
+: <code>bomb</code>: 7 frames at 14-frame steps, then a 70-frame hold, <code>$6000</code>.
+: <code>water</code>: <code>$44e0</code>. It '''flickers by toggling H-flip every frame''' (<code>bchg.b #af_lrrev,actflg(a0)</code>, <code>:531</code>). The shipped ETCSPR.ASM <code>water</code> (disasm <code>WaterSurface</code> Obj1B) flickers by shifting X by 32 px on alternate frames (<code>btst.b #0,gametimer+1 … addi.w #32,d1</code>).
+: <code>fire</code>: a 4-frame loop every 8 frames, <code>$4380</code>. The shipped FIRE.ASM <code>fire</code> is the disasm’s <code>LavaBall</code> Obj14.
+: The commented <code>.public</code> on line 8 (<code>kumo,de1991,bomb,water,fire</code>) shows these used to be exported from here. ACTION.ASM now externs <code>water</code>/<code>fire</code>/<code>bgspr</code> from ETCSPR/FIRE/BGSPR.
+
+== Cross-file notes ==
+
+'''Nothing linked depends on any of the five files.''' The only references are leftover <code>.extern</code>s (GAME/ENDING → <code>rot,rotinit</code>) and the reused object-ID equates: <code>act01_act</code>–<code>act06_act</code> in EQU.LIB:158-163/ACTEQU.LIB:6-11, <code>water_act</code> and <code>fire_act</code>.
+
+'''Field names that changed or disappeared:'''
+
+{| class="wikitable"
+! Name
+! Fate
+|-
+| <code>sprvo</code>/<code>sprho</code> (ENEMY.ASM:25-26)
+| gone
+|-
+| <code>hposi</code>/<code>vposi</code>
+| separate screen fields at <code>$08</code>/<code>$0A</code> in Nov 1990 (the PHOTO dumps); aliases in the final EQU.LIB
+|-
+| <code>rotbuf</code>
+| commented out
+|-
+| <code>photomd</code>, <code>bomb_act</code>
+| gone
+|-
+| <code>zoomsize</code>, <code>screenx</code>, <code>screeny</code>, <code>rottimer</code>, <code>photoflag</code>
+| still defined, but dead
+|}
+
+'''Japanese text.''' Across the five files it’s only <code>マップ　テーブル</code> (“map table”) and the sprite-tool <code>Ｈサイズ/Ｖサイズ</code> (“H size/V size”) headers, plus the romaji <code>kakudo</code> (“angle”, ROT.ASM:357). No authorship or version strings appear in any of them.

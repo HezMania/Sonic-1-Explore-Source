@@ -1,0 +1,33 @@
+{{Sonic_Notes_AI_disclaimer}}
+
+''Appendix P''<br>''Where every claim comes from''
+
+== Primary ==
+
+* '''The original source tree:''' <code>source_original\</code>. 162 files, Shift-JIS (CP932), CRLF, dated 1990-04-19 to 1991-05-15. Read with <code>iconv -f CP932 -t UTF-8</code>, adding <code>-c</code> for <code>BOSS4/6/7.ASM</code> and <code>B7ETC.ASM</code> ([[The Sonic Code Book/The Workbench#The development machine|Chapter 4]]).
+* '''The Sonic Retro AS disassembly:''' <code>s1disasm-AS_2026-02\</code>, a February 2026 snapshot, built bit-perfect to REV01 with <code>-g MAP</code> for the address map. Upstream: [https://github.com/sonicretro/s1disasm https://github.com/sonicretro/s1disasm].
+* '''The Sonic Retro ''Sonic 2'' disassembly:''' <code>s2disasm_2026-12\</code>, commit <code>dc0296d9</code> (5 December 2026). Read, not built, and cited only for the split-screen comparison ([[The Sonic Code Book/Cut Engine Features#The split that Sonic 2 shipped|Chapter 13]]). Upstream: [https://github.com/sonicretro/s2disasm https://github.com/sonicretro/s2disasm].
+* '''The retail ROMs:''' <code>rom/sonic_rev00.bin</code> and <code>rom/sonic_rev01.bin</code>. The region field is blanked in the local dumps ([[The Sonic Code Book/Byte for Byte|Chapter 2]]).
+* '''The prototype ROM:''' <code>rom/Sonic the Hedgehog (16-bit) (Prototype).md</code>, 512 KB, MD5 <code>b06578c3412de1c5be765a59dec5ff1f</code>. Disassembled and compared with REV01 and with the tree’s commented-out code ([[The Sonic Code Book/The Prototype|Chapter 8]]).
+* '''Sega, ''Genesis Software Manual'', Rev. 02/20/92:''' <code><nowiki>docs\Genesis Software Manual - [1992-02-24] (Sega Ozisoft).pdf</nowiki></code>. Pages used: “Memory Mapping for Emulation” (p. 85) and “Memory Mode” (p. 75) ([[The Sonic Code Book/The ICE Age|Chapter 5]]).
+
+== Secondary ==
+
+* SCHG How-to: Fix demo playback: https://info.sonicretro.org/SCHG_How-to:Fix_demo_playback
+* Zax Corporation, Sega Retro: https://segaretro.org/Zax_Corporation
+* ZAX ERX 318P in-circuit emulator probe, VGCollect: https://vgcollect.com/item/167080
+* ZAX Z80H / ER308 / ERX 308P thread, SMS Power: https://www.smspower.org/forums/12038-ZAXZ80HInCircuitEmulatorER308ERX308PWasWhatsInADevkitAnyway
+* Mega Drive / Genesis development kit hardware (RetroReversing): https://frds.github.io/sega-mega-drive-genesis-development-kit/
+* Development Hardware (Sega Mega Drive), Exodus techdocs: http://techdocs.exodusemulator.com/Console/SegaMegaDrive/Hardware.html
+* Clownacy, “Everything That I Know About Sonic the Hedgehog’s Source Code”: https://clownacy.wordpress.com/2022/03/30/everything-that-i-know-about-sonic-the-hedgehogs-source-code/
+* The Cutting Room Floor, Sonic the Hedgehog (Genesis): [https://tcrf.net/Sonic_the_Hedgehog_(Genesis) https://tcrf.net/Sonic_the_Hedgehog_(Genesis)]. A saved copy is in <code>docs/research/</code> (<code>Sonic the Hedgehog (Genesis) - The Cutting Room Floor.html</code>), because TCRF serves anti-scraper content to automated fetchers. Its Unused Demo section reads: ''“Directly after the demo pointers, there is completely unreferenced demo data, located at 0x40C0 in REV00, and 0x40C2 in REV01. The demo shows Sonic slowly walking right, jumping once, then running for a few seconds. This data is also present in the prototype, Sonic 2, and the Sonic 3 prototype.”'' The recorder itself gets one line in a list of unused code (“Code to record the demo inputs.”) and no more. TCRF makes no claim about the 1990 Tokyo Toy Show prototype. That connection appears only in a disassembly comment, which calls it the “Tokyo Game Show prototype” (<code>_inc/MoveSonicInDemo.asm:117-120</code>; [[The Sonic Code Book/The Demo Recorder|Chapter 16]]).
+* Lost Media Wiki, the 1990 Tokyo Toy Show prototype: [https://lostmediawiki.com/Sonic_the_Hedgehog_(lost_Tokyo_Toy_Show_prototype_build_of_SEGA_Genesis/Mega_Drive_platformer;_1990) https://lostmediawiki.com/Sonic_the_Hedgehog_(lost_Tokyo_Toy_Show_prototype_build_of_SEGA_Genesis/Mega_Drive_platformer;_1990)]
+
+== Method ==
+
+* '''Identity.''' <code>AC.S28</code>, <code>TBL.S28</code> and <code>ACTTBL.S28</code> were loaded into an empty 512 KB image and compared byte for byte with both retail ROMs ([[The Sonic Code Book/Byte for Byte|Chapter 2]]).
+* '''Names.''' Every address in <code>AC.EVT</code>, <code>TBL.EQU</code> and <code>ACTTBL.EQU</code> was matched to a disassembly label at the same REV01 address ([[The Sonic Code Book/Symbol Cross-Reference|Appendix B]]). Module ranges come from the same map ([[The Sonic Code Book/Module Map|Appendix A]]).
+* '''Data.''' <code>TBL.ASM</code> and <code>ACTTBL.ASM</code> were reassembled with a throwaway 2500AD-syntax data assembler. Both match REV01 byte for byte when labels are aligned to even addresses ([[The Sonic Code Book/The Table Image|Appendix F]], [[The Sonic Code Book/Object Placement|Appendix G]]). The commented-out collision bitmap was run through the original converter and reproduces both shipped height arrays ([[The Sonic Code Book/Foot Collision|Chapter 17]]).
+* '''Dead code.''' Every commented-out line, <code>comment</code> block, post-<code>end</code> fragment and dead routine in the 120 modules was inventoried ([[The Sonic Code Book/Unused Code: Engine Files|the unused-code inventory]]).
+* '''Japanese.''' All hand-written Japanese was translated, with the original kept alongside ([[The Sonic Code Book/The Paper Trail|Appendix M]], [[The Sonic Code Book/Source Comments, Translated|Appendix N]], [[The Sonic Code Book/Boss Comments, Translated|Appendix O]]).
+* '''History.''' The demo recorder was investigated on 2026-09-20 and the whole tree on 2026-11-20. The book was assembled on 2026-12-03, when a cross-check against the source corrected a handful of counts, line numbers and dates in the earlier notes.

@@ -1,0 +1,322 @@
+{{Sonic_Notes_AI_disclaimer}}
+
+''Chapter 13''<br>''The machinery under the floor''
+
+[[The Sonic Code Book/Cut Gameplay|Chapter 12]] was about what you could have played. This one is about the machinery: the display tricks, data formats and game-flow decisions that changed underneath. Some are big. The engine was built for '''three''' background layers and '''two''' players, and the retail ROM still carries the empty sockets for both. Others are small turns of the screw: a camera dead zone, a palette that comes from a different place, a decompressor swapped for another.
+
+== Plane “z”: a third scroll layer ==
+
+The Mega Drive has two scroll planes. Sonic Team planned for a third.
+
+In the original, scroll positions come in four sets: <code>scra</code>, <code>scrb</code>, <code>scrc</code> and '''<code>scrz</code>''', for the foreground, BG1, BG2 and '''BG3'''. <code>scrz</code> is the disassembly’s <code>bg3</code>. Layer z had its own everything:
+
+* '''Its own layouts.''' <code>MAPTBL.LIB</code> defines every act’s layout as a triple, <code>zoneN_Ma</code>, <code>zoneN_Mb</code>, <code>zoneN_Mz</code>. A third layout buffer, [[The Sonic Code Book/The RAM Map#row--mapwkz|<code id="ref--mapwkz">*mapwkz equ rama0+$800 ;128*8 gamen</code>]], is commented out of <code>EQU.LIB:381</code>, and [[The Sonic Code Book/Module Map#row-SCROLL.ASM|<code id="ref-SCROLL.ASM">SCROLL.ASM:2324-2326</code>]] keeps the commented-out code that loaded it.
+* '''Its own object lists.''' <code>ACTTBL.ASM</code> pairs every act’s list <code>asettblNM</code> with an <code>asettblNz</code>. The loader for them, <code>actsetz</code> ([[The Sonic Code Book/Module Map#row-ACTSET.ASM|<code id="ref-ACTSET.ASM">ACTSET.ASM:169-182</code>]], in a [[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-comment|<code id="ref-comment">comment</code>]] block), spawns objects from layer z’s scroll position (<code>scrz_h_posit + $200</code>) rather than the camera’s.
+* '''Its own render mode.''' An object’s “scroll ride mode” (render-flag bits 2–3) can be screen, FG, BG, or [[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-af_scrz|<code id="ref-af_scrz">af_scrz equ 12 ;3_scrollz</code>]] (<code>EQU.LIB:147</code>): an object that scrolls with plane z.
+* '''Its own raster split.''' After [[The Sonic Code Book/Module Map#row-INT.ASM|<code id="ref-INT.ASM">INT.ASM</code>]]’s first <code>end</code> is <code>h_int2</code> (<code>:422-443</code>), an HBlank handler that '''moves plane B to <code>$A000</code> and swaps the sprite table at a chosen scan line'''. Above the line you see one background; below it, another, with its own sprites.
+* '''A test tool.''' <code>zscrtestmv</code> (“z-scroll test move”, [[The Sonic Code Book/Module Map#row-GAME.ASM|<code id="ref-GAME.ASM">GAME.ASM:1156</code>]]) moves the split line up and down with the D-pad.
+
+[[File:Sonic_Source_Code_Notes_plane_z_split.svg|frame|center|alt=A 320 by 224 screen: plane B from $E000 above line 176, plane B from $A000 below it as the layer-z band, with the register writes each interrupt makes|'''One plane B, two name tables.''' Every VBlank, the old <code>gameint1</code> points plane B at <code>$E000</code> and arms an HBlank after line 175. At line 176, <code>h_int2</code> points it at <code>$A000</code>, where <code>mapwrt4</code> drew layer z's three block rows. Drawn from <code>INT.ASM:407-510</code> and <code>SCROLL.ASM:2151-2173</code>. The line-176 split is <code>PHOTO.ASM:84</code>'s, and the prototype's.]]
+
+{| class="mw-collapsible mw-collapsed" style="width:100%; margin:1.5em 0; border:3px solid #2448d8; border-radius:14px; border-collapse:separate; border-spacing:0; background:#eef1ff; color:#1b1830; box-shadow:4px 4px 0 rgba(36,72,216,0.35);"
+! style="padding:.55em 1em; text-align:left; font-weight:700;" | <span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#2448d8; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Deep dive</span> h_int2: the mid-screen split
+|-
+| style="padding:0 1.2em .4em;" |
+<pre>h_int2:
+	tst.w	hintflag
+	beq.b	?end
+	movem.l	d0/a5/a0,-(sp)		;reg. push
+	move.w	#0,hintflag
+	move.w	#$84*256+%00000101,vdp_cmd	;scroll_b address = $a000
+	move.w	#$85*256+%01111100,vdp_cmd	;sprite atri. address = $f800
+*	ravdma	sprbuf,sprbbase,80*8/2,2	;sprite data out
+	svram	sprbbase
+	lea	sprbuf,a0
+	lea	vdp_data,a5
+	move.w	#80*8/4-1,d0
+?loop:
+	move.l	(a0)+,(a5)                 &#32;; 160 longwords by CPU, mid-frame
+	dbra	d0,?loop</pre>
+
+Register 4 (<code>$84</code>) moves plane B’s name table to <code>$A000</code>, which <code>EQU.LIB</code> also calls [[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-windbase|<code id="ref-windbase">windbase</code>]]. Register 5 (<code>$85</code>) points the sprite attribute table at <code>$F800</code>. The handler then copies a whole sprite table into it with the CPU; the DMA version above the loop is commented out. A matching old <code>gameint1</code>, after the file’s second <code>end</code> (<code>:445</code>), restores plane B to <code>$E000</code> every VBlank and latches [[The Sonic Code Book/The RAM Map#row-vscroll3|<code id="ref-vscroll3">vscroll3</code>]] into [[The Sonic Code Book/The RAM Map#row-vscroll3stk|<code id="ref-vscroll3stk">vscroll3stk</code>]] for the split.
+|}
+
+=== What’s left of it in the ROM ===
+
+Plane z never shipped, but its data structures did, so the disassembly is full of unexplained spare slots:
+
+{| class="wikitable"
+! Disassembly
+! What it was
+|-
+| every level’s '''second [[The Sonic Code Book/Object Placement#row-ObjPos_Index|<code id="ref-ObjPos_Index">ObjPos_Index</code>]] word is [[The Sonic Code Book/Object Placement#row-ObjPos_Null|<code id="ref-ObjPos_Null">ObjPos_Null</code>]]'''
+| the z object list, empty for every act
+|-
+| [[The Sonic Code Book/The Table Image#row-Level_Index|<code id="ref-Level_Index">Level_Index</code>]]’s '''third word per act''' (<code>byte_68D70</code> and friends: four zero bytes)
+| the z layout, a 1×1 dummy for most acts
+|-
+| [[The Sonic Code Book/The RAM Map#row-hscroll3|<code id="ref-v_bg3scrposx_vdp">v_bg3scrposx_vdp</code>]], [[The Sonic Code Book/The RAM Map#row-vscroll3|<code id="ref-v_bg3scrposy_vdp">v_bg3scrposy_vdp</code>]]
+| [[The Sonic Code Book/The RAM Map#row-hscroll3|<code id="ref-hscroll3">hscroll3</code>]]/[[The Sonic Code Book/The RAM Map#row-vscroll3|<code>vscroll3</code>]], the split layer’s scroll values
+|-
+| <code>v_opl_data+8</code> / <code>+$C</code>
+| [[The Sonic Code Book/The RAM Map#row-asetadrz|<code id="ref-asetadrz">asetadrz</code>]]/[[The Sonic Code Book/The RAM Map#row-asetadrz2|<code id="ref-asetadrz2">asetadrz2</code>]], <code>actsetz</code>’s list pointers, still initialised ([[The Sonic Code Book/Module Map#row-ACTSET.ASM|<code>ACTSET.ASM:32-34</code>]])
+|-
+| render-flag value 12 in <code>BldSpr_ScrPos</code>
+| [[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-af_scrz|<code>af_scrz</code>]]
+|-
+| [[The Sonic Code Book/Symbol Cross-Reference#row-Calc_VRAM_Pos_Unknown|<code id="ref-Calc_VRAM_Pos_Unknown">Calc_VRAM_Pos_Unknown</code>]], “not used”
+| [[The Sonic Code Book/Symbol Cross-Reference#row-Calc_VRAM_Pos_Unknown|<code id="ref-vramadrset2">vramadrset2</code>]], called only by <code>mapwrt4</code>, which drew 3 rows of layer z ([[The Sonic Code Book/Module Map#row-SCROLL.ASM|<code>SCROLL.ASM:2151-2173</code>]], commented)
+|}
+
+The four scroll copies that REV01 removed from [[The Sonic Code Book/Symbol Cross-Reference#row-scroll|<code id="ref-DeformLayers">DeformLayers</code>]] include the two plane-z ones ([[The Sonic Code Book/Module Map#row-SCROLL.ASM|<code>SCROLL.ASM:328-333</code>]]; see [[The Sonic Code Book/Fossils#REV00 kept as comments|Chapter 15]]). [[The Sonic Code Book/Mysteries Solved|Chapter 14]] has the last piece: the disassembly’s “abandoned” 3-row strip drawing code turns out to be GHZ’s second mountain band.
+
+== Two players and a window plane ==
+
+[[The Sonic Code Book/Module Map#row-SCROLL.ASM|<code>SCROLL.ASM:2260-2309</code>]] is a [[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-comment|<code>comment</code>]] block that draws '''lives for “player-1 & player-2”''' on the VDP’s '''window plane''' (<code>windbase $A000</code>), up to four icons each. It’s keyed on a variable whose comment asks the question directly:
+
+<pre>	tst.b	play_status			;1P or 2P &#32;?</pre>
+
+Level init once opened that window and cleared a '''dual mode''': <code>* move.w #0,dualmode</code> and <code>* move.w #$92*256+$02,(a6) ;window set</code> ([[The Sonic Code Book/Module Map#row-GAME.ASM|<code>GAME.ASM:73-75</code>]], and again at [[The Sonic Code Book/Module Map#row-ENDING.ASM|<code id="ref-ENDING.ASM">ENDING.ASM:43</code>]]). In dual mode, the old VBlank DMAs a '''second sprite table''', [[The Sonic Code Book/The RAM Map#row-sprbuf2|<code id="ref-sprbuf2">sprbuf2</code>]], to <code>$F000</code>.
+
+What’s left in the RAM map:
+
+{| class="wikitable"
+! Original
+! Address
+! Disassembly
+|-
+| <code>play_status ;1: 1P or 2P&#32;?</code> (<code>EQU.LIB:762</code>)
+| <code>$FFFE00</code>
+| the “unused” word at the start of <code>v_crossresetram</code>
+|-
+| <code>swdata2 ;joy_stick 2</code>
+| <code>$FFF606</code>
+| pad 2: '''still read every frame'''
+|-
+| <code>dualmode ;dual mode flag</code>
+| <code>$FFFFE8</code>
+| unused
+|-
+| [[The Sonic Code Book/The RAM Map#row-sprbuf2|<code>sprbuf2</code>]]
+| <code>$FFC500</code>
+| unused
+|}
+
+Every use of them is commented out, after an <code>end</code>, or in the unlinked <code>PHOTO.ASM</code>. Object <code>$10</code> is named [[The Sonic Code Book/Object IDs#row-play02_act|<code id="ref-play02_act">play02_act</code>]], but that’s PHOTO mode’s posable Sonic ([[The Sonic Code Book/Never Linked#PHOTO.ASM: a photo studio in a game mode|Chapter 11]]), not a second player.
+
+{| style="width:100%; margin:1.5em 0; border:3px solid #906cfc; border-radius:14px; border-collapse:separate; border-spacing:0; background:#f5f0ff; color:#1b1830; box-shadow:4px 4px 0 rgba(144,108,252,0.35);"
+! style="padding:.55em 1em; text-align:left; font-weight:700;" | <span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#906cfc; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Signpost</span> A wavy window
+|-
+| style="padding:0 1.2em .4em;" |
+After [[The Sonic Code Book/Module Map#row-GAME.ASM|<code>GAME.ASM</code>]]’s <code>end</code>, <code>windowset</code> (<code>:1334-1354</code>) fills a table [[The Sonic Code Book/The RAM Map#row-windowwk|<code id="ref-windowwk">windowwk</code>]] with sine-based <code>$91xx</code> words: VDP register 17, the window plane’s horizontal position, one value per line. An HBlank handler after [[The Sonic Code Book/Module Map#row-INT.ASM|<code>INT.ASM</code>]]’s second <code>end</code> (<code>:447-454</code>) writes the next word from that table on every scan line. Together they look like a wavy window-plane effect. What it was for isn’t recorded.
+|}
+
+=== The split that Sonic 2 shipped ===
+
+Dual mode never got a second player, but it did get the display trick a second player needs, and ''Sonic 2'' (1992) shipped that trick. Its two-player mode splits the screen in half with an HBlank handler, and that handler has the same shape as the old <code>h_int2</code> running in dual mode. The Sonic 2 column below comes from the Sonic Retro ''Sonic 2'' disassembly (<code>s2.asm</code>, [[The Sonic Code Book/Sources|Sources]]), so its names are the disassembly’s, not Sonic Team’s.
+
+{| class="wikitable"
+! Step
+! Sonic 1, the old handlers ([[The Sonic Code Book/Module Map#row-INT.ASM|<code>INT.ASM</code>]])
+! Sonic 2 (<code>s2.asm</code>)
+|-
+| VBlank resets the name table
+| plane B to <code>$E000</code> (<code>:465</code>)
+| plane A to <code>$C000</code> (<code>:754</code>)
+|-
+| VBlank keeps the lower half’s V-scroll for later
+| [[The Sonic Code Book/The RAM Map#row-vscroll3|<code>vscroll3</code>]] → [[The Sonic Code Book/The RAM Map#row-vscroll3stk|<code>vscroll3stk</code>]] (<code>:467</code>)
+| <code>Vscroll_Factor_P2</code> → <code>Vscroll_Factor_P2_HInt</code> (<code>:792</code>)
+|-
+| VBlank sends the upper half’s sprites
+| dual mode only: [[The Sonic Code Book/The RAM Map#row-sprbuf2|<code>sprbuf2</code>]] to <code>$F000</code> (<code>:469-474</code>, commented)
+| <code>Sprite_Table</code> (<code>:778</code>)
+|-
+| HBlank runs only when armed
+| tests and clears [[The Sonic Code Book/The RAM Map#row-hintflag|<code id="ref-hintflag">hintflag</code>]] (<code>:423-426</code>)
+| tests and clears <code>Hint_flag</code> (<code>:1182-1186</code>)
+|-
+| HBlank switches a name table to <code>$A000</code>
+| '''plane B''' (<code>:427</code>)
+| '''plane A''' (<code>:1199</code>)
+|-
+| HBlank loads the kept V-scroll
+| plane B’s, from [[The Sonic Code Book/The RAM Map#row-vscroll3stk|<code>vscroll3stk</code>]] (<code>:407-408</code>, an earlier version, commented)
+| both planes’, from <code>Vscroll_Factor_P2_HInt</code> (<code>:1202-1203</code>)
+|-
+| HBlank sends the lower half’s sprites
+| sprite table to <code>$F800</code>, [[The Sonic Code Book/The RAM Map#row-sprbuf|<code id="ref-sprbuf">sprbuf</code>]] copied by the CPU (<code>:428-437</code>)
+| <code>Sprite_Table_P2</code> by DMA (<code>:1220</code>)
+|-
+| Keeping it clean
+| nothing
+| waits for HBlank and turns the display off around the DMA (<code>:1190-1197</code>, <code>:1224-1230</code>)
+|}
+
+Two rows differ in kind. Sonic 2 switches '''plane A''', the level itself, so each half shows its own view of the act. The old <code>h_int2</code> switches only plane B, the background. And Sonic 2 makes the swap safe. <code>h_int2</code> pushes a 640-byte sprite table through the CPU in mid-frame, far more than one HBlank allows, while Sonic 2 turns the display off and uses DMA.
+
+{| style="width:100%; margin:1.5em 0; border:3px solid #906cfc; border-radius:14px; border-collapse:separate; border-spacing:0; background:#f5f0ff; color:#1b1830; box-shadow:4px 4px 0 rgba(144,108,252,0.35);"
+! style="padding:.55em 1em; text-align:left; font-weight:700;" | <span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#906cfc; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Signpost</span> Plane z, two players, or both?
+|-
+| style="padding:0 1.2em .4em;" |
+The tree doesn’t say what dual mode was for. For a second player: the name, the second sprite list, [[The Sonic Code Book/The RAM Map#row-play_status|<code id="ref-play_status">play_status</code>]] (<code>;1P or 2P&#32;?</code>) and pad 2, still read every frame. Against: the old split moves the background, not the level; [[The Sonic Code Book/The RAM Map#row-vscroll3|<code>vscroll3</code>]] is plane z’s scroll value; there’s one lives counter ([[The Sonic Code Book/The RAM Map#row-pl_suu|<code id="ref-pl_suu">pl_suu</code>]]) with a single 1P/2P marker; and pad 2’s only known job was a debug control for the Labyrinth water level ([[The Sonic Code Book/Module Map#row-GAME.ASM|<code>GAME.ASM:401-412</code>]]). It may have been plane z’s band, an early two-player split, or one mechanism meant for both ''(inference)''. Sonic 2 shows how small the last step was: switch register 2 instead of register 4, and load both planes’ scroll. The shared <code>$A000</code> proves nothing. Both games keep their usual name tables at <code>$C000</code> and <code>$E000</code>, which leaves <code>$A000</code> as the obvious spare.
+|}
+
+== The test stage ==
+
+Stage index 6, the slot the Ending uses, was once a '''“TEST STAGE”'''. It’s labelled that way all over the tree:
+
+{| class="wikitable"
+! Where
+! What
+|-
+| [[The Sonic Code Book/Module Map#row-ADVA.ASM|<code id="ref-ADVA.ASM">ADVA.ASM:575</code>]]
+| a commented level-select row <code>* dc.b tt,ee,ss,tt,sc,ss,tt,aa,gg,ee,…</code>: TEST STAGE
+|-
+| [[The Sonic Code Book/Module Map#row-COLOR.ASM|<code id="ref-COLOR.ASM">COLOR.ASM:233</code>]]
+| <code>;test stage color change</code>, a palette-cycle stub, now sharing GHZ’s
+|-
+| [[The Sonic Code Book/Module Map#row-SCROLL.ASM|<code>SCROLL.ASM:105</code>]]
+| scroll limits marked <code>; test zone</code> (the disassembly’s last “Ending” rows)
+|-
+| [[The Sonic Code Book/Module Map#row-SCROLL.ASM|<code>SCROLL.ASM:180</code>]]
+| start positions marked <code>;test stage</code>
+|-
+| [[The Sonic Code Book/Module Map#row-GAME.ASM|<code>GAME.ASM:1355-1393</code>]]
+| <code>testmapset</code>, after <code>end</code>: if [[The Sonic Code Book/The RAM Map#row-stageno|<code id="ref-stageno">stageno</code>]] is 6, '''build chunks in RAM''' and set the top-solid bit on a 4×3 patch
+|-
+| [[The Sonic Code Book/Module Map#row-DEVTBL.ASM|<code id="ref-DEVTBL.ASM">DEVTBL.ASM:10</code>]]
+| <code>.extern zone7cg,zone7map,zone7blk</code>: its own art, blocks and chunks, declared and defined nowhere
+|-
+| [[The Sonic Code Book/Module Map#row-GAME.ASM|<code>GAME.ASM:18</code>]]
+| <code>zone7demo</code> in a commented-out extern line: it even had a demo
+|}
+
+The slot became the Ending, and its rows are still labelled <code>;test zone</code> / <code>;test stage</code>.
+
+== How the data used to be packed ==
+
+Today’s Sonic 1 loads 16×16 blocks with Enigma ([[The Sonic Code Book/Symbol Cross-Reference#row-mapdevr|<code id="ref-mapdevr">mapdevr</code>]]) and 256×256 chunks with Kosinski ([[The Sonic Code Book/Symbol Cross-Reference#row-unlze|<code id="ref-unlze">unlze</code>]]). The commented-out lines beside those calls show earlier formats:
+
+* '''Blocks were raw''' and '''chunks were Nemesis.''' [[The Sonic Code Book/Module Map#row-ADVA.ASM|<code>ADVA.ASM:91-100</code>]] and [[The Sonic Code Book/Module Map#row-SCROLL.ASM|<code>SCROLL.ASM:2196-2210</code>]] keep a straight copy of <code>$300</code> blocks (<code>move.l (a0)+,(a4)+</code> in a <code>dbra</code> loop) and a call to [[The Sonic Code Book/Symbol Cross-Reference#row-bitdevr|<code id="ref-bitdevr">bitdevr</code>]], the Nemesis decoder, for the chunks.
+* '''Level art was decompressed directly''' at level load ([[The Sonic Code Book/Module Map#row-SCROLL.ASM|<code>SCROLL.ASM:2186-2192</code>]]) before the PLC queue existed. After [[The Sonic Code Book/Module Map#row-GAME.ASM|<code>GAME.ASM</code>]]’s <code>end</code>, a list of per-object [[The Sonic Code Book/Symbol Cross-Reference#row-bitdev|<code id="ref-bitdev">bitdev</code>]] art loads (<code>:1467-1502</code>) shows the same thing for objects.
+* '''Special blocks were patched in at load.''' <code>changeblockset</code> (after [[The Sonic Code Book/Module Map#row-GAME.ASM|<code>GAME.ASM</code>]]’s <code>end</code>, <code>:1037-1154</code>) writes entries into the 16×16 block table for GHZ (from block <code>$190</code>), MZ (<code>$168</code>), SBZ (<code>$254</code>) and the test stage.
+* '''The Z80 program was copied uncompressed''' ([[The Sonic Code Book/Module Map#row-IO.ASM|<code id="ref-IO.ASM">IO.ASM:162-171</code>]]), before it was Kosinski-packed.
+* '''An even earlier build had no sound driver at all.''' [[The Sonic Code Book/Module Map#row-IO.ASM|<code>IO.ASM:173-180</code>]] writes <code>$F3,$F3,$C3,$00,$00</code> into Z80 RAM: <code>di; di; jp $0000</code>, an idle loop.
+
+{| class="mw-collapsible mw-collapsed" style="width:100%; margin:1.5em 0; border:3px solid #2448d8; border-radius:14px; border-collapse:separate; border-spacing:0; background:#eef1ff; color:#1b1830; box-shadow:4px 4px 0 rgba(36,72,216,0.35);"
+! style="padding:.55em 1em; text-align:left; font-weight:700;" | <span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#2448d8; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Deep dive</span> The PCM voice loader
+|-
+| style="padding:0 1.2em .4em;" |
+The SEGA chant once had '''its own Z80 program'''. <code>voiceinit</code> ([[The Sonic Code Book/Module Map#row-IO.ASM|<code>IO.ASM:191-214</code>]], in a [[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-comment|<code>comment</code>]] block) copied a separate PCM player into Z80 RAM, and [[The Sonic Code Book/Module Map#row-LOGO.ASM|<code id="ref-LOGO.ASM">LOGO.ASM:73</code>]] called it: <code>*	bsr.w	voiceinit</code>. Its export is commented out of [[The Sonic Code Book/Module Map#row-IO.ASM|<code>IO.ASM:9</code>]] (<code>*	.public	voiceinit</code>). The shipped SEGA screen instead sends request <code>$E1</code> to the main sound driver ([[The Sonic Code Book/Module Map#row-LOGO.ASM|<code>LOGO.ASM:74-75</code>]]).
+|}
+
+== Presentation and game flow ==
+
+=== An animated SEGA logo ===
+
+After [[The Sonic Code Book/Module Map#row-LOGO.ASM|<code>LOGO.ASM</code>]]’s <code>end</code> (<code>:92-124</code>) is an older SEGA screen that '''swapped six full-screen 40×28 tilemaps''' every other frame, a flip-book, instead of the palette shine that shipped. Its maps came from <code>*	include	c:apa0.mc2</code> ([[The Sonic Code Book/Module Map#row-LOGO.ASM|<code>LOGO.ASM:124</code>]]), a file on another drive that isn’t in the tree. [[The Sonic Code Book/Module Map#row-COLOR.ASM|<code>COLOR.ASM:828-844</code>]] keeps earlier logo palettes, yellow and orange ramps where the shipped one is 64 × <code>$0EEE</code>.
+
+=== Who starts the music ===
+
+* '''The title card once started the zone music''', <code>$81 + stageno</code>, after a short delay ([[The Sonic Code Book/Module Map#row-ZONE.ASM|<code id="ref-ZONE.ASM">ZONE.ASM:24-31</code>]], with the delay set at [[The Sonic Code Book/Module Map#row-GAME.ASM|<code>GAME.ASM:126</code>]]). Now [[The Sonic Code Book/Symbol Cross-Reference#row-GM_Level|<code id="ref-GM_Level">GM_Level</code>]] plays it.
+* Before that, the '''level header''' started it: <code>*	bsr.w	bgmset</code> ([[The Sonic Code Book/Module Map#row-SCROLL.ASM|<code>SCROLL.ASM:2217-2225</code>]]). The header also had a separate act-2 palette field, and [[The Sonic Code Book/Module Map#row-DEVTBL.ASM|<code>DEVTBL.ASM:66-72</code>]] still describes “area 1 / area 2” fields.
+
+=== The high score ===
+
+<code>EQU.LIB:888</code> keeps one commented-out line:
+
+<pre>*hiscore	equ	ramff+$c0	;4: high score
+extrascore	equ	ramff+$c0	;4: extra score</pre>
+
+The slot became [[The Sonic Code Book/The RAM Map#row-extrascore|<code id="ref-extrascore">extrascore</code>]], the next 50,000-point extra-life threshold (REV01’s [[The Sonic Code Book/The RAM Map#row-v_scorelife|<code id="ref-v_scorelife">v_scorelife</code>]]). There’s no high-score table anywhere else.
+
+=== Loops and waits ===
+
+* '''The special stage restarted itself.''' After the goal, [[The Sonic Code Book/Module Map#row-SPACT.ASM|<code id="ref-SPACT.ASM">SPACT.ASM:334-341</code>]] once reset the rotation, put Sonic back at the start and rebuilt the map: a test loop for playing the same stage over and over. Now it goes back to the level.
+* '''The ending waited for a button.''' After the “SONIC THE HEDGEHOG” logo, [[The Sonic Code Book/Module Map#row-ENDING.ASM|<code>ENDING.ASM:439-441</code>]] waited for A, B or C before the credits. Now a five-second timer does it (<code>ESth_GotoCredits</code>).
+
+=== An older secret code ===
+
+The Japanese level-select code was once '''Up, Up, Down, Down, Left, Right, Left, Right''' (<code>*	dc.b	$01,$01,$02,$02,$04,$08,$04,$08</code>, [[The Sonic Code Book/Module Map#row-ADVA.ASM|<code>ADVA.ASM:333</code>]]). REV01 ships Up, Down, Down, Down, Left, Right; REV00 had Up, Down, Left, Right, which is also the US code.
+
+=== A stingier time bonus ===
+
+An early end-of-act routine sits after [[The Sonic Code Book/Module Map#row-GAME.ASM|<code>GAME.ASM</code>]]’s <code>end</code> (<code>:1429-1465</code>). Its time-bonus table is meaner than the one that shipped, and [[The Sonic Code Book/Module Map#row-GOLE.ASM|<code id="ref-GOLE.ASM">GOLE.ASM:157-158</code>]] keeps the same table, commented out, beside the live one:
+
+{| class="wikitable"
+! Time (s)
+! 0–14
+! 15–29
+! 30–44
+! 45–59
+! 60–74
+! 75–89
+! …
+! 4:00–4:59
+|-
+| old
+| 5000
+| 1000
+| 500
+| 400
+| 300
+| 300
+| …
+| 10
+|-
+| shipped (<code>TimeBonuses</code>)
+| 5000
+| 5000
+| 1000
+| 500
+| 400
+| 400
+| …
+| 50
+|}
+
+The old table paid 5,000 only under 15 seconds, and 10 points at four minutes.
+
+== The special stage ==
+
+<code>SPRSCR.LIB:394-637</code> keeps '''two cut special-stage layouts''' in a [[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-comment|<code>comment</code>]] block:
+
+* an early '''36×36''' layout written in '''decimal''', with a block numbering of its own. The shipped layouts are 64×64 grids, with mazes up to 58 cells across;
+* a '''64×64''' field of 0s and 1s: a test pattern the size of a shipped layout.
+
+[[File:Sonic_Source_Code_Notes_ss_early_layout.svg|frame|center|alt=A 36 by 36 grid with coloured runs of walls, two 2 by 2 red blocks and a red square ring|'''The early 36×36 layout, as a schematic.''' Its numbers don't match the final block set, so it's drawn one colour per value, not with guessed art. The runs that step 5-6-7-8 (and 9–12, 13–16) are shaded within one hue. What each value meant isn't recorded. <code>SPRSCR.LIB:396-503</code>.]]
+
+[[File:Sonic_Source_Code_Notes_ss_test_field.png|frame|center|alt=A 64 by 64 maze of blue special-stage wall blocks|'''The 64×64 test field''' (<code>SPRSCR.LIB:507-636</code>), drawn with the shipped special-stage block art, as the game draws a stage at angle 0. Value 1 is a wall in the final numbering too, so it's shown with the shipped blue wall block. Every other cell is 0.]]
+
+[[The Sonic Code Book/The Table Image|Appendix F]] has both as text. The renderer changed too: the layout was once a static table (<code>rotmaptbl</code>), and alternate frames drew the walls in reverse order to multiplex sprite priority (<code>sprscrset2</code>, [[The Sonic Code Book/Module Map#row-SPRSCR.ASM|<code id="ref-SPRSCR.ASM">SPRSCR.ASM:141-183</code>]]). The background once had its own map loader for three fish, three birds, bubbles ([[The Sonic Code Book/Symbol Cross-Reference#row-awa|<code id="ref-awa">awa</code>]]) and clouds (<code>kumo</code>) ([[The Sonic Code Book/Module Map#row-SPGAME.ASM|<code id="ref-SPGAME.ASM">SPGAME.ASM:262-314</code>]]).
+
+== Scrolling, deformation and level art ==
+
+* '''LZ’s ripple once covered the whole screen.''' The old [[The Sonic Code Book/Symbol Cross-Reference#row-Deform_LZ|<code id="ref-Deform_LZ">Deform_LZ</code>]] ([[The Sonic Code Book/Module Map#row-SCROLL.ASM|<code>SCROLL.ASM:518-538</code>]], in a [[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-comment|<code>comment</code>]] block) applies the wobble table to every line with no water-line test. The shipped ripple starts at [[The Sonic Code Book/The RAM Map#row-waterposi|<code id="ref-waterposi">waterposi</code>]].
+* '''The camera had no dead zone.''' [[The Sonic Code Book/Module Map#row-SCROLL.ASM|<code>SCROLL.ASM:954</code>]] and <code>:962-964</code> keep the original horizontal follow: subtract 160 (<code>$A0</code>) and scroll by whatever’s left, keeping Sonic dead centre. The shipped camera lets him drift between 144 and 160 pixels, and a trailing comment (<code>*$20</code>) shows that window was once twice as wide.
+* '''MZ had a “UFO” animation.''' [[The Sonic Code Book/Module Map#row-EFECT.ASM|<code id="ref-EFECT.ASM">EFECT.ASM:148-163</code>]] (in a [[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-comment|<code>comment</code>]] block) cycled 48 tiles of <code>ufocg</code> (<code>EFECTTBL.LIB:447-545</code>, not in the ROM) in five frames, driven by [[The Sonic Code Book/The RAM Map#row-bakyuracnt|<code id="ref-bakyuracnt">bakyuracnt</code>]]. Its timer is the one the shipped MZ torch uses, the disassembly’s [[The Sonic Code Book/The RAM Map#row-v_lani2_time|<code id="ref-v_lani2_time">v_lani2_time</code>]]. A second, different 48-tile lava block (<code>EFECTTBL.LIB:335-445</code>) didn’t ship either.
+
+{| style="width:100%; margin:1.5em 0; border:3px solid #906cfc; border-radius:14px; border-collapse:separate; border-spacing:0; background:#f5f0ff; color:#1b1830; box-shadow:4px 4px 0 rgba(144,108,252,0.35);"
+! style="padding:.55em 1em; text-align:left; font-weight:700;" | <span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#906cfc; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Signpost</span> Bakyura
+|-
+| style="padding:0 1.2em .4em;" |
+''Bakyura'' is the Japanese name of Bacura, the indestructible spinning panels in Namco’s ''Xevious''. Whether that’s what the UFO looked like is anyone’s guess.
+|}
+
+== Collision and physics ==
+
+* '''Terrain collision was eight-way.''' [[The Sonic Code Book/Module Map#row-DIRCOL.ASM|<code id="ref-DIRCOL.ASM">DIRCOL.ASM:21-43</code>]] dispatched on the speed’s direction to <code>dircol_l/r/u/d</code> and to four '''diagonal''' probes, <code>dircol_dl/ul/ur/dr</code>; <code>:121-132</code> keeps the diagonal branches in [[The Sonic Code Book/Symbol Cross-Reference#row-dircol2|<code id="ref-dircol2">dircol2</code>]]. The diagonal routines no longer exist anywhere. With the body commented out, the label [[The Sonic Code Book/Symbol Cross-Reference#row-dircol|<code id="ref-dircol">dircol</code>]] falls straight through into [[The Sonic Code Book/Symbol Cross-Reference#row-dircolm|<code id="ref-dircolm">dircolm</code>]], which is why both names sit at <code>$15446</code>, the disassembly’s [[The Sonic Code Book/Symbol Cross-Reference#row-dircol|<code id="ref-Sonic_WalkSpeed">Sonic_WalkSpeed</code>]].
+* '''Gravity was experimented with.''' The old [[The Sonic Code Book/Symbol Cross-Reference#row-ObjectFall|<code id="ref-speedset">speedset</code>]] ([[The Sonic Code Book/Symbol Cross-Reference#row-ObjectFall|<code id="ref-ObjectFall">ObjectFall</code>]]) after [[The Sonic Code Book/Module Map#row-ACTION.ASM|<code id="ref-ACTION.ASM">ACTION.ASM</code>]]’s <code>end</code> (<code>:633-655</code>) tries gravity on X, a much stronger <code>$300</code> gravity, and no gravity at all while an object is standing on something.
+* '''Hitting a solid from below bounced Sonic''': <code>*	neg.w	yspeed(a1)</code> ([[The Sonic Code Book/Module Map#row-RIDECHK.ASM|<code id="ref-RIDECHK.ASM">RIDECHK.ASM:221</code>]]). Now his Y speed is zeroed.
+
+{| style="width:100%; margin:1.5em 0; border:3px solid #904800; border-radius:14px; border-collapse:separate; border-spacing:0; background:#fff4e6; color:#1b1830; box-shadow:4px 4px 0 rgba(144,72,0,0.35);"
+! style="padding:.55em 1em; text-align:left; font-weight:700;" | <span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#904800; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Checkpoint</span>
+|-
+| style="padding:0 1.2em .4em;" |
+* The engine was designed for a third background layer, plane z, with its own layouts, object lists, render mode and raster split. Its empty slots are the disassembly’s [[The Sonic Code Book/Object Placement#row-ObjPos_Null|<code>ObjPos_Null</code>]] entries, the third [[The Sonic Code Book/The Table Image#row-Level_Index|<code>Level_Index</code>]] word, the <code>bg3</code> VDP copies and [[The Sonic Code Book/Symbol Cross-Reference#row-Calc_VRAM_Pos_Unknown|<code>Calc_VRAM_Pos_Unknown</code>]].
+* A 2-player mode with a window-plane HUD and a second sprite table got as far as RAM; pad 2 is still read every frame.
+* Dual mode had the split-screen machinery that Sonic 2’s two-player mode shipped: an HBlank that swaps a name table, a scroll value and a sprite list. Sonic 1’s swapped the background, not the level.
+* The Ending’s slot was a test stage with its own art, demo and RAM-built chunks.
+* Blocks were once raw, chunks Nemesis, the Z80 program uncompressed, and the SEGA chant its own Z80 program.
+|}

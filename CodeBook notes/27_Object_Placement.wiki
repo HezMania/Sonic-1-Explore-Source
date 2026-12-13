@@ -1,0 +1,791 @@
+{{Sonic_Notes_AI_disclaimer}}
+
+''Appendix G''<br>''ACTTBL.ASM, line by line''
+
+<code>ACTTBL.ASM</code> builds the object-placement image at <code>$6B000</code>: the index of every act’s object list, the lists themselves (in <code>ZONE1ACT.LIB</code>…<code>ZONE6ACT.LIB</code>), and the platform paths. This page walks <code>ACTTBL.ASM</code> by line range, then the ZONE files, then every commented-out entry.
+
+Line numbers are original-tree lines. Under a file’s heading, <code>:n</code> is a line of that file, and <code>ZONE2ACT:6</code> is short for <code>ZONE2ACT.LIB:6</code>. Object names are in [[The Sonic Code Book/Object IDs|Object IDs]].
+
+<div class="mw-collapsible mw-collapsed">
+'''Told in Chapter 18: The Dictionary'''<br>'''TBL and ACTTBL: two images that rebuild byte for byte'''
+<div class="mw-collapsible-content">
+<code>TBL.ASM</code> (<code>org $62900</code>) holds collision, the special-stage layouts, the animated level art, the level layouts and the giant-ring art. <code>ACTTBL.ASM</code> (<code>$6B000</code>) holds all object placement. Both are built as images of their own ([[The Sonic Code Book/Five Images, One Cartridge|Chapter 6]]).
+
+Assembled from the source with a small data assembler, '''both reproduce REV01 byte for byte''', provided every label is aligned to an even address. That’s how x68k behaves, and it’s what the disassembly’s <code>even</code> directives stand in for.
+
+{| class="mw-collapsible mw-collapsed" style="width:100%; margin:1.5em 0; border:3px solid #2448d8; border-radius:14px; border-collapse:separate; border-spacing:0; background:#eef1ff; color:#1b1830; box-shadow:4px 4px 0 rgba(36,72,216,0.35);"
+! style="padding:.55em 1em; text-align:left; font-weight:700;" | <span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#2448d8; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Deep dive</span> The alignment rule
+|-
+| style="padding:0 1.2em .4em;" |
+The throwaway assembler handled <code>dc.b/w/l</code>, <code>equ</code>, <code>include</code>, <code>comment @…@</code> and labels. <code>TBL</code> came out as 34,340 bytes at <code>$62900-$6AF23</code> and <code>ACTTBL</code> as 25,428 bytes at <code>$6B000-$71353</code>, with 0 mismatches against REV01, but only once labels were word-aligned. Example: [[The Sonic Code Book/The Table Image#row-rotmaptbl5|<code>rotmaptbl5</code>]] (<code>SPRSCR.LIB:341</code>) follows an odd-length table and lands on <code>$667A4</code>, and the ROM has a <code>00</code> pad byte in front of it.
+|}
+
+[[The Sonic Code Book/The Dictionary#TBL and ACTTBL: two images that rebuild byte for byte|Go to Chapter 18: The Dictionary →]]
+</div>
+</div>
+
+The image rebuilds byte for byte: 25,428 bytes, <code>$6B000-$71353</code> ([[The Sonic Code Book/The Table Image#The reassembly|the reassembly]]).
+
+== ACTTBL.ASM ==
+
+337 lines. Built by AL.BAT’s <code>:acttbl</code> target (<code>AL.BAT:62-69</code>), and exported with <code>cf -eb acttbl.sym acttbl.equ</code>.
+
+{| class="wikitable"
+! Lines
+! Content
+! Disassembly
+|-
+| <code>:3</code>
+| <code>include actequ.lib</code>
+|
+|-
+| <code>:6-34</code>
+| <code>asettbl</code> (label <code>:6</code>, rows <code>:7-34</code>): 7 zones × 4 acts × 2 words
+| <code>ObjPos_Index</code><sup>[[The Sonic Code Book/Five Images, One Cartridge#ref-ObjPos_Index|6]]</sup><sup>[[The Sonic Code Book/Cut Engine Features#ref-ObjPos_Index|13]]</sup><sup>[[The Sonic Code Book/Reading the Symbol Files#ref-ObjPos_Index|19]]</sup>
+|-
+| <code>:35-42</code>
+| <code>kassya10…kassya31</code>
+| <code>ObjPosLZPlatform_Index</code>
+|-
+| <code>:43-50</code>
+| <code>beltc10…beltc15</code> (+ <code>beltc10/11</code> again)
+| <code>ObjPosSBZPlatform_Index</code>
+|-
+| <code>:53-56</code>
+| the entry-format comment (out of date)
+|
+|-
+| <code>:57</code>
+| <code>asetsize equ 6</code>
+|
+|-
+| <code>:59-64</code>
+| the flag and flip constants
+|
+|-
+| <code>:66-81</code>
+| the 16 ring-group subtypes
+| the ring position table
+|-
+| <code>:84-89</code>
+| <code>include zone1act.lib … zone6act.lib</code>
+|
+|-
+| <code>:91-319</code>
+| <code>asettbl70</code>, the ending’s list
+| <code>ObjPos_End</code>
+|-
+| <code>:321-323</code>
+| end mark
+|
+|- id="row-ObjPos_Null"
+| <code>:326-332</code>
+| <code>asettbl10z…asettbl70z</code>, all on one empty list
+| <code>ObjPos_Null</code><sup>[[The Sonic Code Book/Cut Engine Features#ref-ObjPos_Null|13]]</sup>
+|-
+| <code>:334-336</code>
+| that empty list: <code>dc.w $ffff,$0000</code> + <code>dc.b $00,$00</code>
+| <code>ObjPos_Null</code><sup>[[The Sonic Code Book/Cut Engine Features#ref-ObjPos_Null|13]]</sup>
+|}
+
+=== The index ===
+
+; <code>:6-34</code> · <code>asettbl</code>
+: Each row is <code>asettblNM-asettbl, asettblNz-asettbl</code>. The second word always points at <code>ObjPos_Null</code>.
+: Act-4 slots reuse act 1 (GHZ/MZ/SLZ/SYZ/SBZ). The LZ act-4 slot is <code>asettbl23</code> (SBZ3).
+: FZ is <code>asettbl62</code>. The ending uses <code>asettbl70</code> four times.
+; <code>:35-42</code> · <code>kassya10…kassya31</code>
+: The LZ act-4 row reuses <code>kassya10/11</code>.
+; <code>:326-332</code> · <code>asettbl10z…asettbl70z</code>
+: <code>asettbl60z</code> and <code>asettbl70z</code> are written without colons.
+
+<div class="mw-collapsible mw-collapsed">
+'''Told in Chapter 13: Cut Engine Features'''<br>'''Plane “z”: a third scroll layer'''
+<div class="mw-collapsible-content">
+The Mega Drive has two scroll planes. Sonic Team planned for a third.
+
+In the original, scroll positions come in four sets: <code>scra</code>, <code>scrb</code>, <code>scrc</code> and '''<code>scrz</code>''', for the foreground, BG1, BG2 and '''BG3'''. <code>scrz</code> is the disassembly’s <code>bg3</code>. Layer z had its own everything:
+
+* '''Its own layouts.''' <code>MAPTBL.LIB</code> defines every act’s layout as a triple, <code>zoneN_Ma</code>, <code>zoneN_Mb</code>, <code>zoneN_Mz</code>. A third layout buffer, [[The Sonic Code Book/The RAM Map#row--mapwkz|<code>*mapwkz equ rama0+$800 ;128*8 gamen</code>]], is commented out of <code>EQU.LIB:381</code>, and [[The Sonic Code Book/Module Map#row-SCROLL.ASM|<code>SCROLL.ASM:2324-2326</code>]] keeps the commented-out code that loaded it.
+* '''Its own object lists.''' <code>ACTTBL.ASM</code> pairs every act’s list <code>asettblNM</code> with an <code>asettblNz</code>. The loader for them, <code>actsetz</code> ([[The Sonic Code Book/Module Map#row-ACTSET.ASM|<code>ACTSET.ASM:169-182</code>]], in a [[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-comment|<code>comment</code>]] block), spawns objects from layer z’s scroll position (<code>scrz_h_posit + $200</code>) rather than the camera’s.
+* '''Its own render mode.''' An object’s “scroll ride mode” (render-flag bits 2–3) can be screen, FG, BG, or [[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-af_scrz|<code>af_scrz equ 12 ;3_scrollz</code>]] (<code>EQU.LIB:147</code>): an object that scrolls with plane z.
+* '''Its own raster split.''' After [[The Sonic Code Book/Module Map#row-INT.ASM|<code>INT.ASM</code>]]’s first <code>end</code> is <code>h_int2</code> (<code>:422-443</code>), an HBlank handler that '''moves plane B to <code>$A000</code> and swaps the sprite table at a chosen scan line'''. Above the line you see one background; below it, another, with its own sprites.
+* '''A test tool.''' <code>zscrtestmv</code> (“z-scroll test move”, [[The Sonic Code Book/Module Map#row-GAME.ASM|<code>GAME.ASM:1156</code>]]) moves the split line up and down with the D-pad.
+
+[[The Sonic Code Book/Cut Engine Features#Plane “z”: a third scroll layer|Go to Chapter 13: Cut Engine Features →]]
+</div>
+</div>
+
+What the <code>asettblNz</code> lists were for.
+
+=== The format comment ===
+
+<code>:53-56</code>, out of date:
+
+<pre>*	dc.w	xposi,yposi			$3fff,$07ff
+*	dc.b	actno+setflag,userflag+hanten	$7f+$80,$3f+$c0
+* setflag	$00 = nomal	$80 = flag check
+* hanten	$00 = nomal	$40 = lr revers	$80 = ud revers	$c0 = allrevers</pre>
+
+''Hanten'' (反転) is “flip”. The comment puts the flip bits in the subtype byte (<code>userflag+hanten</code>, <code>$40/$80/$c0</code>) and Y ≤ <code>$07ff</code>.
+
+The data actually puts them in the Y word, with the constants below (<code>:61-64</code>).
+
+=== Flags and flips ===
+
+{| class="wikitable"
+! Line
+! Name
+! Value
+! Comment
+! Meaning
+|-
+| <code>:57</code>
+| <code>asetsize</code>
+| 6
+|
+|
+|-
+| <code>:59</code>
+| <code>nflag</code>
+| <code>$00</code>
+| “no flag”
+|
+|-
+| <code>:60</code>
+| <code>sflag</code>
+| <code>$80</code>
+| “set flag”
+| the respawn-tracking bit of the ID byte
+|- id="row-norv"
+| <code>:61</code>
+| <code>norv</code><sup>[[The Sonic Code Book/The Dictionary#ref-norv|18]]</sup>
+| <code>$0000</code>
+|
+| no flip, in the Y word
+|-
+| <code>:62</code>
+| <code>lrrv</code><sup>[[The Sonic Code Book/The Dictionary#ref-norv|18]]</sup>
+| <code>$4000</code>
+|
+| left-right flip, in the Y word
+|-
+| <code>:63</code>
+| <code>udrv</code><sup>[[The Sonic Code Book/The Dictionary#ref-norv|18]]</sup>
+| <code>$8000</code>
+|
+| up-down flip, in the Y word
+|-
+| <code>:64</code>
+| <code>alrv</code><sup>[[The Sonic Code Book/The Dictionary#ref-norv|18]]</sup>
+| <code>$c000</code>
+|
+| both flips, in the Y word
+|}
+
+=== Ring-group subtypes ===
+
+The names spell out the spacing: <code>ring_dx_dy</code> is the step from one ring to the next, and <code>m</code> means minus. The low nybble is the count−1, so <code>ring_18_00+2</code> is 3 rings, <code>$18</code> apart.
+
+This is the disassembly’s ring position table, named.
+
+{| class="wikitable"
+! Line
+! Name
+! Value
+! Step dx/dy
+! Meaning
+|-
+| <code>:66</code>
+| <code>ring_10_00</code>
+| <code>$00</code>
+| <code>$10</code> / 0
+| horizontal
+|-
+| <code>:67</code>
+| <code>ring_18_00</code>
+| <code>$10</code>
+| <code>$18</code> / 0
+| horizontal
+|-
+| <code>:68</code>
+| <code>ring_20_00</code>
+| <code>$20</code>
+| <code>$20</code> / 0
+| horizontal
+|-
+| <code>:69</code>
+| <code>ring_00_10</code>
+| <code>$30</code>
+| 0 / <code>$10</code>
+| vertical
+|-
+| <code>:70</code>
+| <code>ring_00_18</code>
+| <code>$40</code>
+| 0 / <code>$18</code>
+| vertical
+|-
+| <code>:71</code>
+| <code>ring_00_20</code>
+| <code>$50</code>
+| 0 / <code>$20</code>
+| vertical
+|-
+| <code>:72</code>
+| <code>ring_10_10</code>
+| <code>$60</code>
+| <code>$10</code> / <code>$10</code>
+| diagonal
+|-
+| <code>:73</code>
+| <code>ring_18_18</code>
+| <code>$70</code>
+| <code>$18</code> / <code>$18</code>
+| diagonal
+|-
+| <code>:74</code>
+| <code>ring_20_20</code>
+| <code>$80</code>
+| <code>$20</code> / <code>$20</code>
+| diagonal
+|-
+| <code>:75</code>
+| <code>ring_m10_10</code>
+| <code>$90</code>
+| −<code>$10</code> / <code>$10</code>
+| diagonal, the other way
+|-
+| <code>:76</code>
+| <code>ring_m18_18</code>
+| <code>$a0</code>
+| −<code>$18</code> / <code>$18</code>
+| diagonal, the other way
+|-
+| <code>:77</code>
+| <code>ring_m20_20</code>
+| <code>$b0</code>
+| −<code>$20</code> / <code>$20</code>
+| diagonal, the other way
+|-
+| <code>:78</code>
+| <code>ring_10_08</code>
+| <code>$c0</code>
+| <code>$10</code> / <code>$08</code>
+| shallow diagonal
+|-
+| <code>:79</code>
+| <code>ring_18_10</code>
+| <code>$d0</code>
+| <code>$18</code> / <code>$10</code>
+| shallow diagonal
+|-
+| <code>:80</code>
+| <code>ring_m10_08</code>
+| <code>$e0</code>
+| −<code>$10</code> / <code>$08</code>
+| shallow diagonal, the other way
+|-
+| <code>:81</code>
+| <code>ring_m18_10</code>
+| <code>$f0</code>
+| −<code>$18</code> / <code>$10</code>
+| shallow diagonal, the other way
+|}
+
+== The ZONE files ==
+
+Each entry is a <code>;name</code> comment line, then <code>dc.w x,y+flip</code> / <code>dc.b id+flag,sub</code>:
+
+<pre>;hashi pole
+	dc.w	$0430,$0378+lrrv
+	dc.b	bgspr_act+nflag,$03</pre>
+
+Each list ends with <code>;end mark & next start mark</code> / <code>dc.w $ffff,$0000</code> / <code>dc.b $00,$00</code>.
+
+The ZONE1ACT file ''starts'' with such a mark (<code>ZONE1ACT:3-5</code>). That supplies the 6-byte separator in front of <code>ObjPos_GHZ1</code>.
+
+Per-act headers read <code>;	zone N action set table</code>. SBZ3 is the odd one:
+
+; <code>ZONE2ACT:1783</code> · <code>;	zone 6 stage 3 action set table</code>
+: It heads <code>asettbl23</code>, in LZ’s act-4 slot. The FZ list (<code>asettbl62</code>) is plainly “zone 6”.
+
+=== The lists ===
+
+{| class="wikitable"
+! Label
+! File:line
+! Disassembly
+! Active entries
+|-
+| <code>asettbl10/11/12</code>
+| <code>ZONE1ACT:12/671/1426</code>
+| <code>ObjPos_GHZ1/2/3</code>
+| 214 / 244 / 286
+|-
+| <code>asettbl20/21/22/23</code>
+| <code>ZONE2ACT:6/594/1029/1786</code>
+| <code>ObjPos_LZ1/2/3</code>, <code>ObjPos_SBZ3</code>
+| 189 / 138 / 245 / 195
+|-
+| <code>kassya10,11</code> / <code>20,21</code> / <code>30,31</code>
+| <code>ZONE2ACT:2387…2456</code>
+| <code>ObjPos_LZ1pf1…LZ3pf2</code>
+| 8,8 / 8,8 / 12,9 waypoints
+|-
+| <code>asettbl30/31/32</code>
+| <code>ZONE3ACT:4/448/1057</code>
+| <code>ObjPos_MZ1/2/3</code>
+| 145 / 198 / 232
+|-
+| <code>asettbl40/41/42</code>
+| <code>ZONE4ACT:5/691/1267</code>
+| <code>ObjPos_SLZ1/2/3</code>
+| 223 / 187 / 250
+|-
+| <code>asettbl50/51/52</code>
+| <code>ZONE5ACT:7/599/1300</code>
+| <code>ObjPos_SYZ1/2/3</code>
+| 193 / 230 / 257
+|-
+| <code>asettbl60/61/62</code>
+| <code>ZONE6ACT:7/953/1863</code>
+| <code>ObjPos_SBZ1/2</code>, <code>ObjPos_FZ</code>
+| 308 / 292 / 2
+|-
+| <code>beltc10…15</code>
+| <code>ZONE6ACT:1895…1945</code>
+| <code>ObjPos_SBZ1pf1…pf6</code>
+| 8 each
+|-
+| <code>asettbl70</code>
+| <code>ACTTBL:91</code>
+| <code>ObjPos_End</code>
+| 57
+|}
+
+Every active list equals the REV01 objpos file (<code>* (JP1).bin</code> where one exists), entry for entry.
+
+=== Hand-written, not tool output ===
+
+The evidence is below. The conclusion is inference.
+
+; Copy-paste slips in the name comments
+: There’s one name comment per entry, slips included.
+: <code>;toge tate</code> (“vertical spikes”) heads 192 spike entries of every subtype, including sideways <code>$1x/$5x</code>.
+: <code>;scoli</code> heads 10 <code>item_act</code> entries. <code>;us 0</code> goes with subtype <code>$0d</code>.
+; A typo
+: <code>ZONE1ACT.LIB:2218</code>, <code>$0296=norv</code>: the GHZ3 Buzz Bomber (<code>hachi_act</code>) at x=<code>$2230</code> sits at y = 0 (<code>objpos/ghz3*.bin</code>: <code>2230 0000 a2 00</code>). Told in full below.
+; Arithmetic in coordinates
+: <code>$2000+$3c</code>, <code>$203c+$64</code> and <code>$203c+$c8</code>, for the three SLZ-boss seesaws <code>;sisoo	ボス用 1/2/3</code>, “for the boss” (<code>ZONE4ACT:2007-2017</code>).
+; Decimal subtypes
+: <code>shima_act+nflag,01</code> (<code>ZONE1ACT:1332</code>/<code>:1347</code>).
+; A missing <code>;</code>
+: It turned <code>pata</code> into a label (<code>ZONE6ACT:705</code>). Harmless: a label makes no bytes.
+; Space-indented lines
+: <code>ZONE5ACT:1762</code>/<code>:1807</code>, the REV01 lines.
+
+<div class="mw-collapsible mw-collapsed">
+'''Told in Chapter 18: The Dictionary'''<br>'''A retail bug from a typo'''
+<div class="mw-collapsible-content">
+<code>ZONE1ACT.LIB:2218</code> reads:
+
+<pre>	dc.w	$2230,$0296=norv</pre>
+
+That <code>=</code> should be <code>+</code>. x68k doesn’t choke on it: <code>=</code> is a comparison operator, so <code>$0296=norv</code> is “is <code>$0296</code> equal to 0?”, which is false, which is 0. The GHZ3 Buzz Bomber at X <code>$2230</code> is placed at '''Y = 0''' in both retail revisions. The disassembly’s <code>objpos/ghz3.bin</code> has the entry as <code>2230 0000 A2 00</code>, and the re-assembly reproduces the ROM byte only with that reading.
+
+[[The Sonic Code Book/The Dictionary#A retail bug from a typo|Go to Chapter 18: The Dictionary →]]
+</div>
+</div>
+
+=== The dated entry ===
+
+<div class="mw-collapsible mw-collapsed">
+'''Told in Chapter 9: Signed, Dated, and Slightly Sleep-Deprived'''<br>'''Signed and dated'''
+<div class="mw-collapsible-content">
+Most of the tree’s dates are file timestamps (see [[The Sonic Code Book/The Calendar|Chapter 7]]). A handful were typed into the source by hand, and those are the good ones.
+
+{| class="wikitable"
+! Where
+! Text
+! Meaning
+|-
+| [[The Sonic Code Book/Module Map#row-PLAYER.ASM|<code>PLAYER.ASM:995</code>]]
+| <code>clr.w mspeed(a0)  *3/12 naka</code>
+| Yuji Naka, 12 March 1991: slipping off a steep slope now zeroes ground speed
+|-
+| [[The Sonic Code Book/Module Map#row-PLAYER.ASM|<code>PLAYER.ASM:1271</code>]]
+| <code>*	move.w	#0,falltimer(a0)	*3/12 naka</code>
+| the same day: landing no longer clears the slope-slip control lock
+|-
+| [[The Sonic Code Book/Module Map#row-RIDECHK.ASM|<code>RIDECHK.ASM:238</code>]]
+| <code>*	addq.w	#4,d1		*4/18 naka</code>
+| 18 April 1991: the platform ride-on width is no longer padded by 4 px
+|-
+| [[The Sonic Code Book/Module Map#row-DIRCOL.ASM|<code>DIRCOL.ASM:174</code>]]
+| <code>*n4/28	move.w	d0,d1</code>
+| “n”, 28 April: the floor check now returns ''both'' sensor distances (below)
+|-
+| [[The Sonic Code Book/Module Map#row-BOSS7.ASM|<code>BOSS7.ASM:345-462</code>]]
+| seven lines ending <code>;5/1 wed</code>
+| 1 May 1991, a Wednesday: the [[The Sonic Code Book/The RAM Map#row-zone_flag|<code>zone_flag</code>]] advance moved from the fly-away state to the give-up state, and Eggman’s platform collision turns off once he’s airborne
+|-
+| [[The Sonic Code Book/Module Map#row-PLAYSUB.ASM|<code>PLAYSUB.ASM:165</code>]]
+| <code>*91/05/15 y.naka</code>
+| 15 May 1991: the drowning-bubble wobble table doubled and its stray <code>$04</code> fixed. This is the REV01 change the disassembly gates on <code>Revision=0</code>
+|-
+| <code>ZONE5ACT.LIB:1805</code>
+| <code>;dai2_3	９１／５／１４　中</code>
+| 14 May 1991, signed 中, presumably ''Naka''. It heads the SYZ3 floating block at <code>$1F38,$0549</code> (object <code>$56</code>, subtype <code>$37</code>), which is in the disassembly’s REV01 <code>objpos/syz3 (JP1).bin</code> and absent from REV00’s. A dated REV01 layout fix. Its <code>dc.b</code> line (<code>:1807</code>) and its sibling <code>dai2_3</code> entry at <code>:1762</code> are the only space-indented lines in all six ACT files: a different editor, or a different person
+|-
+| [[The Sonic Code Book/Module Map#row-PLAYER.ASM|<code>PLAYER.ASM:1981</code>]], <code>:2357</code>
+| <code>*1312551355152213551355135513551655135513666135551655513555135555  by M.Yumie</code>
+| a 64-digit string signed “M.Yumie”, above the animation table (and repeated in the old table after <code>end</code>). Not code. Meaning unknown
+|-
+| [[The Sonic Code Book/Module Map#row-STAFF.ASM|<code>STAFF.ASM:61-323</code>]]
+| mapping labels <code>CAROL</code>, <code>YU2</code>, <code>BIG</code>, <code>JINYA</code>, <code>RIE</code>, <code>MASATO</code>, <code>JIMITA</code>, <code>MACKY</code>, <code>FUJIO</code>, <code>PAPA</code>
+| the credits’ staff pseudonyms, used as cell names in the sprite tool
+|-
+| [[The Sonic Code Book/Module Map#row-BOSS7.ASM|<code>BOSS7.ASM:7-8</code>]], <code>:511-512</code>
+| <code>エンディングにいくのはここをサーチして下さい(Eが６こ)</code> / <code>EEEEEE</code>
+| “To get to the ending, search for this (six E’s)”: a grep bookmark on the <code>move.b #endingmd,gmmode</code> line
+|}
+
+[[The Sonic Code Book/Signed, Dated, and Slightly Sleep-Deprived#Signed and dated|Go to Chapter 9: Signed, Dated, and Slightly Sleep-Deprived →]]
+</div>
+</div>
+
+<code>ZONE5ACT.LIB:1805</code>, <code>;dai2_3 ９１／５／１４　中</code>: the one dated edit in the data files.
+
+It heads <code>$1f38,$0549 dai2_act,$37</code>, exactly the one object REV01 adds to SYZ3 over REV00 (<code>objpos/syz3.bin</code> vs <code>syz3 (JP1).bin</code>). <code>中</code> is probably a person’s initial (inference).
+
+REV00’s header reads <code>(C)SEGA 1991.APR</code> (<code>MAIN.ASM:29</code>), consistent with REV01 work in May.
+
+=== Comment vocabulary ===
+
+Comments that differ from the <code>*_act</code> name:
+
+{| class="wikitable"
+! Comment
+! Uses
+! Object
+|-
+| <code>;hashi pole</code>
+| 22×
+| <code>bgspr_act</code> subtype 3
+|-
+| <code>;kage</code>
+| 74×
+| <code>kageb_act</code>
+|-
+| <code>;toge hashi</code>
+| 4×
+| <code>thashi_act</code>
+|-
+| <code>;yogan</code>
+| 4×
+| <code>myogan_act</code>
+|-
+| <code>;switch</code>
+| 4×
+| <code>switch2_act</code>
+|-
+| <code>;masin switch</code>
+| 5×
+| <code>masin_act,$01</code>
+|-
+| <code>;fetama0</code>
+|
+|
+|-
+| <code>;dai2_3</code>
+|
+|
+|}
+
+=== Ten monitors that are barriers ===
+
+<code>ZONE6ACT.LIB:1093-1371</code> has ten SBZ2 entries commented <code>;scoli</code> but coded <code>item_act+sflag,$11..$17</code>.
+
+<div class="mw-collapsible mw-collapsed">
+'''Told in Chapter 12: Cut Gameplay'''<br>'''Ten monitors that should be walls'''
+<div class="mw-collapsible-content">
+<code>ZONE6ACT.LIB:1093-1371</code> has ten SBZ2 entries commented <code>;scoli</code> (the invisible solid barrier) but coded <code>item_act+sflag,$11..$17</code>. Those subtypes are exactly [[The Sonic Code Book/Symbol Cross-Reference#row-scoli|<code>scoli</code>]]’s size codes, <code>$11</code>, <code>$13</code>, <code>$15</code> and <code>$17</code>, and far beyond <code>Ani_Monitor</code>’s ten entries. They’re in the retail placement, too: <code>objpos/sbz2.bin</code> has <code>04f0 03d0 a6 15</code> and friends.
+
+{| style="width:100%; margin:1.5em 0; border:3px solid #906cfc; border-radius:14px; border-collapse:separate; border-spacing:0; background:#f5f0ff; color:#1b1830; box-shadow:4px 4px 0 rgba(144,108,252,0.35);"
+! style="padding:.55em 1em; text-align:left; font-weight:700;" | <span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#906cfc; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Signpost</span> Untested
+|-
+| style="padding:0 1.2em .4em;" |
+Barrier size codes typed onto a monitor ID look like a copy-and-edit slip. What these ten objects actually do in-game hasn’t been checked.
+|}
+
+{| style="width:100%; margin:1.5em 0; border:3px solid #904800; border-radius:14px; border-collapse:separate; border-spacing:0; background:#fff4e6; color:#1b1830; box-shadow:4px 4px 0 rgba(144,72,0,0.35);"
+! style="padding:.55em 1em; text-align:left; font-weight:700;" | <span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#904800; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Checkpoint</span>
+|-
+| style="padding:0 1.2em .4em;" |
+* Sonic once curled only near the jump apex, bounced off walls with restitution ½ (the <code>SonAni_Warp</code> animations), un-rolled with Down, had a victory jump and a revivable death.
+* Monitors were once random. The Eggman monitor was a “dud”. [[The Sonic Code Book/The RAM Map#row-v_unused1|<code>v_unused1</code>]] is the aqualung.
+* Splats is complete in comments; its wall check became Yadrin’s. Obj19 was a rideable, pushable boulder on Sonic’s own physics. The “unused GHZ log” is the spike bridge’s art.
+* The prison capsule was an eight-hit boss, the teleporter a launcher, and the FZ plasma had a timetable whose index arithmetic still runs.
+|}
+
+[[The Sonic Code Book/Cut Gameplay#Ten monitors that should be walls|Go to Chapter 12: Cut Gameplay →]]
+</div>
+</div>
+
+== Platform paths ==
+
+The <code>kassya*</code> (LZ) and <code>beltc*</code> (SBZ) tables are <code>dc.w count-1</code>, then <code>dc.w $base+ddd,$base+ddd,$sub</code>.
+
+The in-chunk offset is in '''decimal''': <code>$1000+120,$0200+026,$00</code> (<code>ZONE2ACT:2389</code>). The positions were read off as chunk + pixel.
+
+Each table is preceded by <code>*</code>-commented copies of the controller object entries (<code>ZONE2ACT:2380-2386</code>; <code>ZONE6ACT:1876-1893</code>):
+
+<pre>;kassya
+*	dc.w	$1070,$0280+norv
+*	dc.b	kassya_act+nflag,$80</pre>
+
+All 12 copies also exist as active entries in the act lists, e.g. <code>ZONE2ACT:293</code>, <code>:368</code>, <code>:952</code>, <code>:967</code>, <code>:1329</code>, <code>:1440</code> and <code>ZONE6ACT:364</code>, <code>:388</code>, <code>:421</code>, <code>:391</code>, <code>:826</code>, <code>:862</code>. They are cross-reference notes, not cut objects.
+
+== The ending list ==
+
+<code>asettbl70</code> (<code>ACTTBL:91-319</code>) holds 57 animals, all <code>usagi_act</code>. Each is commented with a two-letter animal code and an index.
+
+{| class="wikitable"
+! Code
+! Animal
+|-
+| <code>fl</code>
+| flicky
+|-
+| <code>us</code>
+| usagi (rabbit)
+|-
+| <code>pe</code>
+| penguin
+|-
+| <code>az</code>
+| azarashi (seal)
+|-
+| <code>bu</code>
+| buta (pig)
+|-
+| <code>ni</code>
+| niwatori (chicken)
+|-
+| <code>ri</code> / <code>re</code>
+| risu (squirrel)
+|}
+
+Subtype <code>$0A+n</code> selects the disassembly’s <code>Anml_EndVram</code> entry n:
+
+{| class="wikitable"
+! Subtypes
+! Animal
+|-
+| <code>$0A-$0C</code>
+| Flicky
+|-
+| <code>$0D-$0E</code>
+| Rabbit
+|-
+| <code>$0F-$10</code>
+| Penguin
+|-
+| <code>$11</code>
+| Seal
+|-
+| <code>$12</code>
+| Pig
+|-
+| <code>$13</code>
+| Chicken
+|-
+| <code>$14</code>
+| Squirrel
+|}
+
+The comment numbers are slightly off: <code>az 8</code> is used for <code>$11</code> (index 7), <code>bu 7</code> for <code>$12</code> (index 8), and <code>us 0</code> for <code>$0d</code>.
+
+== Commented-out entries ==
+
+<code>;</code>-commented lines (<code>;	dc.w …</code>) are cut objects. <code>*</code>-commented ones are the platform-path notes above. This is all of them. “In REV00?” compares with REV00’s objpos files (for LZ3, <code>lz3.bin</code>).
+
+<div class="mw-collapsible mw-collapsed">
+'''Told in Chapter 12: Cut Gameplay'''<br>'''Placements that were cut'''
+<div class="mw-collapsible-content">
+The object-placement files keep a few entries commented out, absent from both retail revisions:
+
+{| class="wikitable"
+! Zone
+! What
+! Where
+|-
+| SBZ1
+| a '''Giant Ring after the goal'''
+| <code>ZONE6ACT.LIB:935-937</code>
+|-
+| SBZ2
+| a '''Giant Ring and five hidden bonuses''' around the signpost (the signpost itself stays)
+| <code>ZONE6ACT.LIB:1829-1849</code>
+|-
+| GHZ2
+| two platforms
+| <code>ZONE1ACT.LIB:1330-1347</code>
+|-
+| LZ1
+| a spike
+| <code>ZONE2ACT.LIB:307</code>
+|}
+
+[[The Sonic Code Book/Cut Gameplay#Placements that were cut|Go to Chapter 12: Cut Gameplay →]]
+</div>
+</div>
+
+{| class="wikitable"
+! File:lines
+! Act
+! Entry
+! In REV00?
+! In REV01?
+|-
+| <code>ZONE1ACT:1330-1332</code>
+| GHZ2
+| <code>shima_act,01</code> (platform) at <code>$1a40,$0218</code>
+| no
+| no
+|-
+| <code>ZONE1ACT:1345-1347</code>
+| GHZ2
+| <code>shima_act,03</code> at <code>$1b30,$01e8</code>
+| no
+| no
+|-
+| <code>ZONE2ACT:307-309</code>
+| LZ1
+| <code>;toge tate</code> <code>toge_act,$40</code> at <code>$1098,$0210+udrv</code>
+| no
+| no
+|-
+| <code>ZONE2ACT:1445-1447</code>
+| LZ3
+| <code>;tekyu</code> <code>tekyu_act,$26</code> (spiked ball) at <code>$1320,$0410</code>
+| '''yes'''
+| no
+|-
+| <code>ZONE2ACT:1523-1525</code>
+| LZ3
+| <code>;uni</code> <code>uni_act+sflag,$00</code> (Orbinaut) at <code>$1520,$04e0</code>
+| '''yes'''
+| no
+|-
+| <code>ZONE6ACT:935-937</code>
+| SBZ1
+| <code>;bigring</code> at <code>$22b8,$02e0</code> (after the act’s last <code>bten</code> points)
+| no
+| no
+|-
+| <code>ZONE6ACT:1829-1849</code>
+| SBZ2
+| five <code>;bten</code> (<code>$1ec0…$1f20</code>, y <code>$540-$578</code>) and <code>;bigring</code> at <code>$1f40,$0550</code>, around the still-active <code>gole</code> at <code>$1ee0,$05a4</code>
+| no
+| no
+|}
+
+=== Changes with no trace ===
+
+<div class="mw-collapsible mw-collapsed">
+'''Told in Chapter 15: Fossils'''<br>'''REV00 kept as comments'''
+<div class="mw-collapsible-content">
+The tree is REV01 ([[The Sonic Code Book/Byte for Byte|Chapter 2]]). But when the team made the REV01 changes in May 1991, they often commented out the REV00 line rather than deleting it. Every one of these matches an <code>if Revision=0</code> block in the disassembly:
+
+{| class="wikitable"
+! Original
+! REV00 content
+|-
+| [[The Sonic Code Book/Module Map#row-MAIN.ASM|<code>MAIN.ASM:36</code>]]
+| the header <code>GM 00001009-00</code> and checksum <code>$264A</code>
+|-
+| [[The Sonic Code Book/Module Map#row-SCROLL.ASM|<code>SCROLL.ASM:328-333</code>]]
+| the four <code>…_vdp</code> scroll copies REV01 removed from [[The Sonic Code Book/Symbol Cross-Reference#row-scroll|<code>DeformLayers</code>]] (two of them are plane z’s: [[The Sonic Code Book/Cut Engine Features#Plane “z”: a third scroll layer|Chapter 13]])
+|-
+| [[The Sonic Code Book/Module Map#row-ETC.ASM|<code>ETC.ASM:272-305</code>]] ([[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-comment|<code>comment</code>]]), <code>:6</code>
+| <code>CalcSqrt</code>, REV00 only. <code>PLAYER</code>, <code>ADVA</code> and <code>ENDDEMO</code> still <code>.extern sqr</code>
+|-
+| [[The Sonic Code Book/Module Map#row-GAME.ASM|<code>GAME.ASM:778</code>]]
+| the demo input read marked <code>(old)</code> ([[The Sonic Code Book/The Demo Recorder|Chapter 16]])
+|-
+| [[The Sonic Code Book/Module Map#row-PLAYSUB.ASM|<code>PLAYSUB.ASM:159</code>]], <code>:169</code>
+| the drowning wobble row with its stray <code>$04</code>
+|-
+| [[The Sonic Code Book/Module Map#row-DEVTBL.ASM|<code>DEVTBL.ASM:210</code>]], <code>:362-364</code>, <code>:464</code>
+| PLC entries <code>Nem_LzSonic</code> (<code>mogakicg</code>, “struggling”), <code>Nem_Warp</code> (<code>backtocg</code>), <code>Nem_EndEggman</code> (<code>lboss</code>, “last boss”)
+|-
+| [[The Sonic Code Book/Module Map#row-EDIT.ASM|<code>EDIT.ASM:351-365</code>]]
+| the REV00 ending debug list: a bumper and 11 animals (<code>dc.w 02 *13</code>)
+|-
+| [[The Sonic Code Book/Module Map#row-ADVA.ASM|<code>ADVA.ASM:581-603</code>]] (after <code>end</code>)
+| the level-select text in REV00 order
+|-
+| <code>MAPTBL.LIB:656-659</code>
+| the REV00 SYZ background layout
+|-
+| <code>ZONE2ACT.LIB:1446</code>, <code>:1524</code>
+| LZ3’s REV00-only [[The Sonic Code Book/Symbol Cross-Reference#row-tekyu|<code>tekyu</code>]] and [[The Sonic Code Book/Symbol Cross-Reference#row-uni|<code>uni</code>]] placements
+|}
+
+[[The Sonic Code Book/Fossils#REV00 kept as comments|Go to Chapter 15: Fossils →]]
+</div>
+</div>
+
+These REV00→REV01 changes were edited or deleted in place:
+
+{| class="wikitable"
+! Where
+! REV00
+! REV01
+|-
+| LZ3
+| <code>1580 0550 ac 0c</code> (Jaws)
+| gone
+|-
+| LZ3
+| <code>1bc0 0030 61 30</code>, <code>1be0 0030 61 30</code> (<code>dai3</code>)
+| gone
+|-
+| LZ3 (<code>ZONE2ACT:1607-1609</code>)
+| spike <code>1720 0270+udrv toge $30</code>
+| moved to a different list position
+|-
+| GHZ3 (<code>ZONE1ACT:1900</code>)
+| spring y <code>$036f</code>
+| <code>$036e</code>
+|-
+| MZ1 (<code>ZONE3ACT:357-359</code>)
+| <code>scoli</code> subtype <code>$00</code>
+| <code>$11</code>
+|-
+| SBZ1 (e.g. <code>ZONE6ACT:72-74</code>)
+| twelve <code>scoli</code> entries <code>$71</code>
+| <code>$70</code>, and y+8
+|}
+
+REV01 additions: the SYZ3 <code>dai2,$37</code> dated 91/5/14 ([[#The dated entry|above]]), and an LZ1 ring at <code>$0e90,$0054</code> (<code>ZONE2ACT:211-213</code>).
+
+== ACTTBL.EQU ==
+
+<code>cf -eb acttbl.sym acttbl.equ</code> (<code>AL.BAT:68</code>) exports one symbol, checked against a re-assembly and the REV01 symbol map:
+
+{| class="wikitable"
+! Symbol
+! <code>.EQU</code> value
+! Assembled
+! Disassembly
+|- id="row-ObjPos_Index"
+| <code>asettbl</code>
+| <code>$06b000</code>
+| <code>$6B000</code>
+| <code>ObjPos_Index</code><sup>[[The Sonic Code Book/Five Images, One Cartridge#ref-ObjPos_Index|6]]</sup><sup>[[The Sonic Code Book/Cut Engine Features#ref-ObjPos_Index|13]]</sup><sup>[[The Sonic Code Book/Reading the Symbol Files#ref-ObjPos_Index|19]]</sup>
+|}
+
+Not exported: the per-act object-list labels, <code>kassya*</code> and <code>beltc*</code>. <code>TBL.EQU</code>, and how both files reach the program, are in [[The Sonic Code Book/The Table Image#TBL.EQU|The Table Image]].

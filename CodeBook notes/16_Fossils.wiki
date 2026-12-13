@@ -1,0 +1,352 @@
+{{Sonic_Notes_AI_disclaimer}}
+
+''Chapter 15''<br>''REV00 relics, debug hooks and old numbers''
+
+Programmers in 1991 didn’t have version control. They had a <code>*</code> key. When a line had to go, the safest thing was to switch it off and leave it where it was, in case it had to come back. Do that for nine months across 120 files and the source turns into a fossil bed: every layer of the game’s development lying where it was dropped.
+
+This chapter is the field guide. First, how to tell the layers apart. Then four kinds of fossil: REV00 code kept beside its REV01 replacement, test hooks, old tuning values, and the scrap heaps after <code>end</code>.
+
+== Four kinds of unused code ==
+
+Not all dead code is equally dead, and the difference matters when you cite it.
+
+{| class="wikitable"
+! Kind
+! Looks like
+! In the ROM?
+|-
+| '''1. Commented-out lines'''
+| <code>*</code> or <code>;</code> in column 1
+| no
+|-
+| '''2. [[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-comment|<code id="ref-comment">comment</code>]] blocks'''
+| <code>comment @</code> … <code>@</code> (any delimiter; nearly always <code>@</code>)
+| no
+|-
+| '''3. Text after <code>end</code>'''
+| anything below the file’s <code>end</code> directive
+| no: the assembler stops reading
+|-
+| '''4. Assembled but dead'''
+| code after an unconditional <code>rts</code>/<code>bra</code>, a routine stubbed with <code>rts</code>, an unreferenced label
+| '''yes'''
+|}
+
+Only the first three are invisible in the ROM. Kind 4 is what the disassembly finds and wonders about: [[The Sonic Code Book/Mysteries Solved|Chapter 14]] is mostly kind 4 explained by kinds 1–3 sitting beside it.
+
+{| class="mw-collapsible mw-collapsed" style="width:100%; margin:1.5em 0; border:3px solid #2448d8; border-radius:14px; border-collapse:separate; border-spacing:0; background:#eef1ff; color:#1b1830; box-shadow:4px 4px 0 rgba(36,72,216,0.35);"
+! style="padding:.55em 1em; text-align:left; font-weight:700;" | <span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#2448d8; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Deep dive</span> One routine, all four kinds
+|-
+| style="padding:0 1.2em .4em;" |
+[[The Sonic Code Book/Module Map#row-FCOL.ASM|<code id="ref-FCOL.ASM">FCOL.ASM</code>]]’s collision converter shows the layering in a dozen lines:
+
+<pre>scdcnv:
+*	nop                 &#32;; kind 1: the line the rts replaced
+	rts                 &#32;; the stub
+	lea	scdtbl,a1       &#32;; kind 4: assembled, never reached
+	lea	scdtblwk,a2
+	...
+*	rts                 &#32;; kind 1: an older stopping point</pre>
+
+and its input data is a kind-2 [[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-comment|<code>comment</code>]] block in <code>SCDTBL.LIB</code> ([[The Sonic Code Book/Foot Collision|Chapter 17]]).
+|}
+
+[[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-comment|<code>comment</code>]] blocks can nest other text that looks like delimiters, and some files use <code>\</code> as the delimiter precisely so a block can contain <code>@</code> blocks. [[The Sonic Code Book/Module Map#row-PLAYER.ASM|<code id="ref-PLAYER.ASM">PLAYER.ASM</code>]]’s block C (<code>:1277-1488</code>) is a <code>\</code> block with two <code>@</code> pairs inside; only the outer delimiter counts. The full per-file inventory of all four kinds is [[The Sonic Code Book/Unused Code: Engine Files|the unused-code inventory]].
+
+== REV00 kept as comments ==
+
+The tree is REV01 ([[The Sonic Code Book/Byte for Byte|Chapter 2]]). But when the team made the REV01 changes in May 1991, they often commented out the REV00 line rather than deleting it. Every one of these matches an <code>if Revision=0</code> block in the disassembly:
+
+{| class="wikitable"
+! Original
+! REV00 content
+|-
+| [[The Sonic Code Book/Module Map#row-MAIN.ASM|<code id="ref-MAIN.ASM">MAIN.ASM:36</code>]]
+| the header <code>GM 00001009-00</code> and checksum <code>$264A</code>
+|-
+| [[The Sonic Code Book/Module Map#row-SCROLL.ASM|<code id="ref-SCROLL.ASM">SCROLL.ASM:328-333</code>]]
+| the four <code>…_vdp</code> scroll copies REV01 removed from [[The Sonic Code Book/Symbol Cross-Reference#row-scroll|<code id="ref-DeformLayers">DeformLayers</code>]] (two of them are plane z’s: [[The Sonic Code Book/Cut Engine Features#Plane “z”: a third scroll layer|Chapter 13]])
+|-
+| [[The Sonic Code Book/Module Map#row-ETC.ASM|<code id="ref-ETC.ASM">ETC.ASM:272-305</code>]] ([[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-comment|<code>comment</code>]]), <code>:6</code>
+| <code>CalcSqrt</code>, REV00 only. <code>PLAYER</code>, <code>ADVA</code> and <code>ENDDEMO</code> still <code>.extern sqr</code>
+|-
+| [[The Sonic Code Book/Module Map#row-GAME.ASM|<code id="ref-GAME.ASM">GAME.ASM:778</code>]]
+| the demo input read marked <code>(old)</code> ([[The Sonic Code Book/The Demo Recorder|Chapter 16]])
+|-
+| [[The Sonic Code Book/Module Map#row-PLAYSUB.ASM|<code id="ref-PLAYSUB.ASM">PLAYSUB.ASM:159</code>]], <code>:169</code>
+| the drowning wobble row with its stray <code>$04</code>
+|-
+| [[The Sonic Code Book/Module Map#row-DEVTBL.ASM|<code id="ref-DEVTBL.ASM">DEVTBL.ASM:210</code>]], <code>:362-364</code>, <code>:464</code>
+| PLC entries <code>Nem_LzSonic</code> (<code>mogakicg</code>, “struggling”), <code>Nem_Warp</code> (<code>backtocg</code>), <code>Nem_EndEggman</code> (<code>lboss</code>, “last boss”)
+|-
+| [[The Sonic Code Book/Module Map#row-EDIT.ASM|<code id="ref-EDIT.ASM">EDIT.ASM:351-365</code>]]
+| the REV00 ending debug list: a bumper and 11 animals (<code>dc.w 02 *13</code>)
+|-
+| [[The Sonic Code Book/Module Map#row-ADVA.ASM|<code id="ref-ADVA.ASM">ADVA.ASM:581-603</code>]] (after <code>end</code>)
+| the level-select text in REV00 order
+|-
+| <code>MAPTBL.LIB:656-659</code>
+| the REV00 SYZ background layout
+|-
+| <code>ZONE2ACT.LIB:1446</code>, <code>:1524</code>
+| LZ3’s REV00-only [[The Sonic Code Book/Symbol Cross-Reference#row-tekyu|<code id="ref-tekyu">tekyu</code>]] and [[The Sonic Code Book/Symbol Cross-Reference#row-uni|<code id="ref-uni">uni</code>]] placements
+|}
+
+{| style="width:100%; margin:1.5em 0; border:3px solid #fc9000; border-radius:14px; border-collapse:separate; border-spacing:0; background:#fffbe0; color:#1b1830; box-shadow:4px 4px 0 rgba(252,144,0,0.35);"
+! style="padding:.55em 1em; text-align:left; font-weight:700;" | <span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#fc9000; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Ring bonus</span> The count says it all
+|-
+| style="padding:0 1.2em .4em;" |
+[[The Sonic Code Book/Module Map#row-EDIT.ASM|<code>EDIT.ASM:351</code>]] reads <code>dc.w 02 *13</code>: the ending’s debug list shrank from 13 entries (REV00) to 2 (REV01), and the old count rides along as a trailing comment. REV00’s list even carries the wrong Flicky tile, <code>$05A0</code>, that the disassembly’s <code>FixBugs</code> option corrects.
+|}
+
+Not every REV01 change left a trace. Three other REV00-only LZ3 entries, MZ1 and SBZ1 invisible-barrier tweaks and a GHZ3 spring move were edited in place.
+
+== Debug and test hooks ==
+
+The tree is full of switches the developers flipped while they worked. All of these are commented out or after an <code>end</code>:
+
+* '''Pad 2 moves the LZ water level''': Left and Right on controller 2 lower and raise it ([[The Sonic Code Book/Module Map#row-GAME.ASM|<code>GAME.ASM:401-412</code>]]).
+* '''Ten seconds of invulnerability''' after a hit, marked <code>;*** no dummy ***</code> ([[The Sonic Code Book/Module Map#row-COLI.ASM|<code id="ref-COLI.ASM">COLI.ASM:269</code>]]). It shipped as two.
+* '''Infinite invincibility''' (<code>*	bra.b	?end</code> skipping the countdown, [[The Sonic Code Book/Module Map#row-PLAYER.ASM|<code>PLAYER.ASM:141</code>]]), and a '''shield at level start''' ([[The Sonic Code Book/Module Map#row-GAME.ASM|<code>GAME.ASM:160</code>]], <code>*	move.b	#baria_act,actwk06</code>).
+* '''Hold A to switch off slope physics''' ([[The Sonic Code Book/Module Map#row-PLAYER.ASM|<code>PLAYER.ASM:910</code>]]).
+* '''Revive after death''': B or C revives Sonic, A goes back to the title ([[The Sonic Code Book/Module Map#row-PLAYER.ASM|<code>PLAYER.ASM:1654-1668</code>]]).
+* '''Special-stage rotation on A/B, stopped by Start''' ([[The Sonic Code Book/Module Map#row-SPACT.ASM|<code id="ref-SPACT.ASM">SPACT.ASM:130-144</code>]]).
+* '''A pause-mode background stepper''': while paused, Up/Down moves a background layer by one pixel and advances a single frame ([[The Sonic Code Book/Module Map#row-IO.ASM|<code id="ref-IO.ASM">IO.ASM:267-282</code>]]).
+* '''On-screen hex readouts''' of X, Y, speeds, angle and status, built from <code>act04</code> digit sprites, including a scrolling history ([[The Sonic Code Book/Module Map#row-PLAYER.ASM|<code>PLAYER.ASM:1489-1571</code>]], [[The Sonic Code Book/Module Map#row-GAME.ASM|<code>GAME.ASM:1173-1265</code>]], <code>:1395-1426</code>).
+* '''Alternative debug-HUD sources''' for <code>HudDebug</code>: Sonic’s speeds, the BG scroll, the boundaries and the free [[The Sonic Code Book/The RAM Map#row-debugwork|<code id="ref-debugwork">debugwork</code>]] long ([[The Sonic Code Book/Module Map#row-SCORE.ASM|<code id="ref-SCORE.ASM">SCORE.ASM:307-320</code>]]).
+* '''A frame viewer''': an animation that steps through all 82 of Sonic’s frames, listed <code>01</code> to <code>82</code> ([[The Sonic Code Book/Module Map#row-PLAYER.ASM|<code>PLAYER.ASM:2123-2128</code>]]). [[The Sonic Code Book/Symbol Cross-Reference#row-play02|<code id="ref-play02">play02</code>]] (Obj10) is a free-moving pose tool on top ([[The Sonic Code Book/Never Linked#PHOTO.ASM: a photo studio in a game mode|Chapter 11]]).
+* '''Object-capacity tests''' that fill 40–80 slots with <code>act06</code> in grids and rings ([[The Sonic Code Book/Module Map#row-GAME.ASM|<code>GAME.ASM:1266-1330</code>]]), and the CPU-load meter ([[The Sonic Code Book/Mysteries Solved|Chapter 14]]).
+* '''Exception test cases''' that trigger every 68000 exception, after <code>MDICE.ASM</code>’s <code>end</code> (<code>:274-293</code>).
+* '''One still assembled''': [[The Sonic Code Book/Module Map#row-GOLE.ASM|<code id="ref-GOLE.ASM">GOLE.ASM:126</code>]] clears invincibility at the goal with <code>clr.b plpower_m ************TEST</code>, and the tag shipped with it.
+
+{| class="mw-collapsible mw-collapsed" style="width:100%; margin:1.5em 0; border:3px solid #2448d8; border-radius:14px; border-collapse:separate; border-spacing:0; background:#eef1ff; color:#1b1830; box-shadow:4px 4px 0 rgba(36,72,216,0.35);"
+! style="padding:.55em 1em; text-align:left; font-weight:700;" | <span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#2448d8; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Deep dive</span> The editor-macro fingerprint
+|-
+| style="padding:0 1.2em .4em;" |
+<code>MAPTBL.LIB:1</code> and [[The Sonic Code Book/Module Map#row-ENDDEMO.ASM|<code id="ref-ENDDEMO.ASM">ENDDEMO.ASM:494</code>]] hold the same strange comment, in caret notation:
+
+<pre>*{^Idc.b^I^G^G^G^G^G^G^G^G^G^G$^>^>,$^>^>,…^G^G^B^;}</pre>
+
+It’s a '''recorded editor macro''': tab, delete ten characters (an address column), type <code>dc.b</code>, then sixteen times <code>$</code>, cursor-right twice, <code>,</code>. Run over a 16-byte hex-dump line, it produces a <code>dc.b $xx,…</code> line. That’s how ICE memory dumps became source: the collision arrays ([[The Sonic Code Book/Foot Collision|Chapter 17]]), the layouts, and the demo data ([[The Sonic Code Book/The Demo Recorder|Chapter 16]]). Which editor it belongs to isn’t known.
+|}
+
+== Tuning history ==
+
+Sonic Team kept old values beside new ones, either as trailing comments (<code>*old</code>) or as commented-out lines. Read together, they’re a record of the game being tuned:
+
+{| class="wikitable"
+! Constant
+! Old
+! Shipped
+! Where
+|-
+| Sonic top speed
+| <code>$C00</code>, <code>$800</code>
+| <code>$600</code>
+| [[The Sonic Code Book/Module Map#row-PLAYER.ASM|<code>PLAYER.ASM:14</code>]] (the <code>$C00</code>/<code>$018</code> pair may be the speed-shoe values, [[The Sonic Code Book/Module Map#row-ITEM.ASM|<code id="ref-ITEM.ASM">ITEM.ASM:11-17</code>]])
+|-
+| deceleration
+| <code>$40</code>
+| <code>$80</code>
+| <code>:17</code>
+|-
+| jump / underwater jump
+| <code>$700</code> / <code>$700</code>
+| <code>$680</code> / <code>$380</code>
+| <code>:19-20</code>
+|-
+| a measured jump arc
+| Y <code>$2F9-$36D</code> (apex 116 px), with a per-frame speed trace
+| —
+| <code>:807-810</code>
+|-
+| slope factor (walk)
+| <code>$38</code> → <code>$2A</code>
+| <code>$20</code>
+| <code>:921</code>
+|-
+| slope factor (roll)
+| <code>$20>>7</code>
+| <code>$50>>8</code>
+| <code>:952</code>
+|-
+| standing collision height
+| 18
+| 19
+| <code>:1683-1691</code>
+|-
+| roll sound
+| <code>$A1</code>
+| <code>$BE</code>
+| <code>:796</code>. Sound IDs were renumbered: <code>$A1</code> is now the lamppost
+|-
+| scattered rings
+| 48
+| 32
+| [[The Sonic Code Book/Module Map#row-RING.ASM|<code id="ref-RING.ASM">RING.ASM:183</code>]]
+|-
+| extra lives at
+| 50, 100, 200 rings
+| 100, 200
+| [[The Sonic Code Book/Module Map#row-RING.ASM|<code>RING.ASM:148</code>]]
+|-
+| junction rotation step
+| every 2 frames
+| every 8
+| [[The Sonic Code Book/Module Map#row-MAWARU.ASM|<code id="ref-MAWARU.ASM">MAWARU.ASM:133</code>]]
+|-
+| seesaw launch speeds
+| <code>$A10</code>, <code>$0DE</code>, <code>-$EE0</code>
+| <code>$AF0</code>, <code>$0CC</code>, <code>-$E00</code>
+| [[The Sonic Code Book/Module Map#row-SISOO.ASM|<code id="ref-SISOO.ASM">SISOO.ASM:196-200</code>]]
+|-
+| SLZ boss scroll limit
+| <code>$1FC8</code>
+| <code>$2160</code>
+| [[The Sonic Code Book/Module Map#row-BOSS4.ASM|<code id="ref-BOSS4.ASM">BOSS4.ASM:52</code>]]
+|-
+| GHZ boss position
+| X <code>$0200</code>, limit <code>$02C0</code>
+| <code>$2A00</code>, <code>$2AC0</code> (exactly <code>$2800</code> further)
+| [[The Sonic Code Book/Module Map#row-BOSS1.ASM|<code id="ref-BOSS1.ASM">BOSS1.ASM:180</code>]], <code>:289</code>
+|-
+| block-shatter sound
+| <code>$B9</code>
+| <code>$CB</code>
+| [[The Sonic Code Book/Module Map#row-BOSS5.ASM|<code id="ref-BOSS5.ASM">BOSS5.ASM:802</code>]], [[The Sonic Code Book/Module Map#row-BOSS6.ASM|<code id="ref-BOSS6.ASM">BOSS6.ASM:484</code>]]
+|-
+| final boss HP
+| 1 (<code>;TEST</code>)
+| 8
+| [[The Sonic Code Book/Module Map#row-BOSS7.ASM|<code id="ref-BOSS7.ASM">BOSS7.ASM:146</code>]]
+|-
+| enemy points
+| a flat 100
+| the chain table
+| [[The Sonic Code Book/Module Map#row-COLI.ASM|<code>COLI.ASM:201</code>]]
+|-
+| Sonic’s hurtbox
+| fixed <code>$14</code>/<code>$28</code>
+| from [[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-sprvs|<code id="ref-sprvs">sprvs</code>]]
+| [[The Sonic Code Book/Module Map#row-COLI.ASM|<code>COLI.ASM:30-32</code>]]
+|-
+| LZ slide speeds
+| <code>$06</code>/<code>$07</code>
+| <code>$0A</code>/<code>$0B</code>
+| [[The Sonic Code Book/Module Map#row-GAME.ASM|<code>GAME.ASM:712-718</code>]]
+|-
+| fan reach (horizontal / vertical band)
+| <code>20*8</code> / <code>2*8</code>–<code>4*8</code>
+| <code>30*8</code> / <code>12*8</code>–<code>14*8</code>
+| [[The Sonic Code Book/Module Map#row-FUN.ASM|<code id="ref-FUN.ASM">FUN.ASM:50-57</code>]]
+|-
+| smash-wall speed threshold
+| <code>$520</code>
+| <code>$480</code>
+| [[The Sonic Code Book/Module Map#row-BRKABE.ASM|<code id="ref-BRKABE.ASM">BRKABE.ASM:50</code>]]
+|-
+| Newtron glide speed
+| <code>$180</code>
+| <code>$200</code>
+| [[The Sonic Code Book/Module Map#row-KAMERE.ASM|<code id="ref-KAMERE.ASM">KAMERE.ASM:95</code>]]
+|-
+| lava-wall trigger range
+| <code>$E0</code>
+| <code>$C0</code>
+| [[The Sonic Code Book/Module Map#row-YOGAN.ASM|<code id="ref-YOGAN.ASM">YOGAN.ASM:285</code>]]
+|-
+| MZ grass-fire spread
+| 4 px/frame (<code>$40000</code>)
+| 1 px/frame
+| [[The Sonic Code Book/Module Map#row-YUKA.ASM|<code id="ref-YUKA.ASM">YUKA.ASM:308</code>]]
+|-
+| MZ2 lava-sink X position
+| <code>$0B50+$20</code>
+| <code>$0B80+$20</code>
+| [[The Sonic Code Book/Module Map#row-BOX.ASM|<code id="ref-BOX.ASM">BOX.ASM:213</code>]]
+|}
+
+{| style="width:100%; margin:1.5em 0; border:3px solid #906cfc; border-radius:14px; border-collapse:separate; border-spacing:0; background:#f5f0ff; color:#1b1830; box-shadow:4px 4px 0 rgba(144,108,252,0.35);"
+! style="padding:.55em 1em; text-align:left; font-weight:700;" | <span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#906cfc; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Signpost</span> The GHZ boss test arena
+|-
+| style="padding:0 1.2em .4em;" |
+Every old GHZ-boss value is exactly <code>$2800</code> lower than the shipped one, which puts the fight near the start of a level. The likeliest reading is a test placement, close to the spawn point, so the boss could be reached in seconds.
+|}
+
+{| style="width:100%; margin:1.5em 0; border:3px solid #fc9000; border-radius:14px; border-collapse:separate; border-spacing:0; background:#fffbe0; color:#1b1830; box-shadow:4px 4px 0 rgba(252,144,0,0.35);"
+! style="padding:.55em 1em; text-align:left; font-weight:700;" | <span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#fc9000; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Ring bonus</span> The hand-measured jump
+|-
+| style="padding:0 1.2em .4em;" |
+[[The Sonic Code Book/Module Map#row-PLAYER.ASM|<code>PLAYER.ASM:807-810</code>]] keeps a jump measured frame by frame: Sonic’s Y from <code>$36D</code> up to <code>$2F9</code> and back, an apex of 116 pixels, with the speed at every step. Someone sat at the ICE and recorded a jump by hand to see what <code>$700</code> felt like.
+|}
+
+== Where the scrap is ==
+
+Twenty-seven modules have non-blank text after <code>end</code>. The biggest piles, in non-blank lines:
+
+{| class="wikitable"
+! File
+! Lines
+! What’s in it
+|-
+| [[The Sonic Code Book/Module Map#row-GAME.ASM|<code>GAME.ASM</code>]]
+| 457
+| demo-recorder fragments, <code>changeblockset</code>, the hex readouts and capacity tests, the early end-of-act routine
+|-
+| <code>ACT.ASM</code>
+| 455
+| scenery sprites, <code>de1991</code>, PHOTO’s objects ([[The Sonic Code Book/Never Linked|Chapter 11]])
+|-
+| [[The Sonic Code Book/Module Map#row-SPRSCR.ASM|<code id="ref-SPRSCR.ASM">SPRSCR.ASM</code>]]
+| 450
+| old special-stage map setup, unfinished rotation code, a pasted <code>ERX68K>d 0ff8000,-2</code> session
+|-
+| [[The Sonic Code Book/Module Map#row-PLAYER.ASM|<code>PLAYER.ASM</code>]]
+| 306
+| the old animation engine, death sequence and speed tables
+|-
+| [[The Sonic Code Book/Module Map#row-BALL.ASM|<code id="ref-BALL.ASM">BALL.ASM</code>]]
+| 267
+| two versions of the boulder
+|-
+| [[The Sonic Code Book/Module Map#row-DAI4.ASM|<code id="ref-DAI4.ASM">DAI4.ASM</code>]]
+| 154
+| a copy of DAI2’s kinds table, LZ [[The Sonic Code Book/The RAM Map#row-waterstop|<code id="ref-waterstop">waterstop</code>]] code and all: DAI4 was cloned from DAI2
+|-
+| [[The Sonic Code Book/Module Map#row-INT.ASM|<code id="ref-INT.ASM">INT.ASM</code>]]
+| 131
+| plane z’s raster split, the window HBlank, the load meter
+|-
+| [[The Sonic Code Book/Module Map#row-HASHI.ASM|<code id="ref-HASHI.ASM">HASHI.ASM</code>]]
+| 125
+| the bridge-sag generator and older ride code
+|-
+| [[The Sonic Code Book/Module Map#row-EFECT.ASM|<code id="ref-EFECT.ASM">EFECT.ASM</code>]]
+| 100
+| an older lava shifter
+|-
+| [[The Sonic Code Book/Module Map#row-SHOOTER.ASM|<code id="ref-SHOOTER.ASM">SHOOTER.ASM</code>]]
+| 86
+| three older teleporter speed routines
+|}
+
+Some files have more than one <code>end</code>. <code>SPRSCR</code> and <code>PLAYER</code> contain three <code>end</code> lines, and <code>ACT</code>, <code>INT</code>, <code>YUKA</code> and <code>LOGO</code> contain two. A second <code>end</code> is just more scrap: the first one already stopped the assembler.
+
+{| style="width:100%; margin:1.5em 0; border:3px solid #d80000; border-radius:14px; border-collapse:separate; border-spacing:0; background:#fff0ec; color:#1b1830; box-shadow:4px 4px 0 rgba(216,0,0,0.35);"
+! style="padding:.55em 1em; text-align:left; font-weight:700;" | <span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#d80000; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Spikes</span> Some files have no <code>end</code> at all
+|-
+| style="padding:0 1.2em .4em;" |
+Twenty-four linked or unlinked <code>.ASM</code> modules simply run to the end of the file: <code>ACTSET</code>, <code>B7ETC</code>, <code>BOSS1</code>–<code>BOSS7</code>, <code>BRKABE</code>, <code>BRYUKA</code>, <code>COLOR</code>, <code>DIRCOL</code>, <code>ENDDEMO</code>, <code>FISH</code>, <code>ITEM</code>, <code>KAZARI</code>, <code>PLAYSUB</code>, <code>RIDECHK</code>, <code>RING</code>, <code>ROT</code>, <code>SCRCHK</code>, <code>SJUMP</code> and <code>STAFF</code> (plus the two table images, <code>TBL.ASM</code> and <code>ACTTBL.ASM</code>). So the eight boss files proper have no post-<code>end</code> scrap, but [[The Sonic Code Book/Module Map#row-MASIN.ASM|<code id="ref-MASIN.ASM">MASIN.ASM</code>]] does: its <code>end</code> is at <code>:282</code>, and the capsule’s cut boss code sits right after it.
+|}
+
+The per-file detail is in [[The Sonic Code Book/Unused Code: Engine Files|the unused-code inventory]].
+
+{| style="width:100%; margin:1.5em 0; border:3px solid #904800; border-radius:14px; border-collapse:separate; border-spacing:0; background:#fff4e6; color:#1b1830; box-shadow:4px 4px 0 rgba(144,72,0,0.35);"
+! style="padding:.55em 1em; text-align:left; font-weight:700;" | <span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#904800; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Checkpoint</span>
+|-
+| style="padding:0 1.2em .4em;" |
+* Only assembled-but-dead code reaches the ROM; commented lines, [[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-comment|<code>comment</code>]] blocks and post-<code>end</code> text explain it.
+* Ten REV00 changes survive as commented-out lines beside their REV01 replacements.
+* The test hooks show how the game was played during development: water on pad 2, revives on B/C, a frame stepper in pause.
+* The tuning trail runs from Sonic’s top speed (<code>$C00</code> → <code>$600</code>) to how fast MZ grass burns.
+|}

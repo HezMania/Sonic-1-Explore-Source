@@ -1,0 +1,122 @@
+{{Sonic_Notes_AI_disclaimer}}
+
+''Chapter 6''<br>''ROM layout''
+
+The disassembly has a comment just before the SEGA logo art that every Sonic hacker has scrolled past:
+
+<blockquote>
+“in rev00, it starts at $1DC00 … in rev01/rev02, it starts at $1E700 … From a technical standpoint, this padding serves no purpose.”
+</blockquote>
+
+From the disassembly’s point of view that’s fair. The padding is a run of <code>$FF</code> bytes that nothing reads. From the original’s point of view it does have a purpose: it’s the unused end of a slot.
+
+== Five images ==
+
+The REV01 ROM is five independently built images at fixed addresses, with <code>$FF</code> fill between them:
+
+{| class="wikitable"
+! Range
+! Image
+! Built from
+! In the tree?
+|-
+| <code>$000000-$01E271</code>
+| program
+| <code>AL.LNK</code> (112 modules) → <code>h:ac.s28</code>
+| '''yes''' (<code>AC.S28</code>)
+|-
+| <code>$01E272-$01E6FF</code>
+| gap, 1,166 × <code>$FF</code>
+| —
+|
+|-
+| <code>$01E700-$0628BF</code>
+| data
+| <code>data\data.asm</code> → <code>data\data.s28</code>
+| no
+|-
+| <code>$0628C0-$0628FF</code>
+| gap, 64 × <code>$FF</code>
+| —
+|
+|-
+| <code>$062900-$06AF23</code>
+| tables
+| <code>TBL.ASM</code> (<code>org $62900</code>)
+| '''yes''' (<code>TBL.S28</code>)
+|-
+| <code>$06AF24-$06AFFF</code>
+| gap, 220 × <code>$FF</code>
+| —
+|
+|-
+| <code>$06B000-$071353</code>
+| object placement
+| <code>ACTTBL.ASM</code>
+| '''yes''' (<code>ACTTBL.S28</code>)
+|-
+| <code>$071354-$07198F</code>
+| gap, 1,596 × <code>$FF</code>
+| —
+|
+|-
+| <code>$071990-$07FFFF</code>
+| sound bank
+| <code>sound\hegbnk.s28</code>
+| no
+|}
+
+[[File:Sonic_Source_Code_Notes_rom_map.svg|frame|center|alt=Two bars across the 512 KB address space: the October 1990 layout from SS.CMD, and the five REV01 images with $FF gaps between them|'''The cartridge to scale, then and now.''' Top: the nine files <code>SS.CMD</code> loaded in October 1990. Bottom: REV01's five images (<code>ACT</code> = <code>ACTTBL</code>, the object placement). The program grew from under <code>$10000</code> to <code>$1E272</code>, and the tables moved from <code>$10000</code> to <code>$62900</code>. The thin white slivers are the <code>$FF</code> gaps, and the arrow marks the one in front of <code>Nem_SegaLogo</code>. Drawn from the address ranges in this chapter and [[The Sonic Code Book/The ICE Age|Chapter 5]].]]
+
+== Why the SEGA logo moved ==
+
+The data image had a fixed origin. In REV00 it started at <code>$1DC00</code>. When the REV01 code changes pushed the program past <code>$1DC00</code>, the data origin moved up to <code>$1E700</code>, and the space in between stayed blank. That’s the whole mystery.
+
+The disassembly’s <code>align $100</code> before [[The Sonic Code Book/Object Placement#row-ObjPos_Index|<code id="ref-ObjPos_Index">ObjPos_Index</code>]] and the gap before the sound driver are the same thing for the other images: fixed origins, with whatever is left over in between filled with <code>$FF</code>.
+
+== The program knows the data by name ==
+
+The data image isn’t in the tree, but the program was linked against it. <code>h:data</code> is in the link (<code>AL.LNK</code>), and <code>AC.EVT</code> lists '''168 data symbols''': <code>logocg $1E700</code> (= [[The Sonic Code Book/Symbol Cross-Reference#row-Nem_SegaLogo|<code id="ref-Nem_SegaLogo">Nem_SegaLogo</code>]]), [[The Sonic Code Book/Symbol Cross-Reference#row-zone1map|<code id="ref-zone1map">zone1map</code>]], [[The Sonic Code Book/Symbol Cross-Reference#row-playcg|<code id="ref-playcg">playcg</code>]] (Sonic’s art), and so on. Yet <code>AC.S28</code> stops at <code>$1E271</code>. The data bytes came from <code>data\data.s28</code>, loaded separately (<code>S.CMD</code>: <code>ld data\data</code>).
+
+Three sound-bank symbols are in <code>AC.EVT</code> too:
+
+{| class="wikitable"
+! Original
+! Address
+! Disassembly
+|-
+| [[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-sound|<code id="ref-sound">sound</code>]]
+| <code>$71B4C</code>
+| [[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-sound|<code id="ref-UpdateMusic">UpdateMusic</code>]]
+|-
+| [[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-pcm_top|<code id="ref-pcm_top">pcm_top</code>]]
+| <code>$72E7C</code>
+| [[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-pcm_top|<code id="ref-DACDriver">DACDriver</code>]]
+|-
+| [[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-pcm_end|<code id="ref-pcm_end">pcm_end</code>]]
+| <code>$745DC</code>
+| —
+|}
+
+So the program was linked against the sound bank’s exported entry points, the same way it’s linked against [[The Sonic Code Book/Symbol Cross-Reference#row-TBL.EQU|<code id="ref-TBL.EQU">TBL.EQU</code>]]. <code>EQU.LIB</code> hard-codes them in an unusual notation ([[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-sound|<code>sound equ 0071b4ch</code>]]), which fits a bank that was built elsewhere and delivered finished.
+
+{| class="mw-collapsible mw-collapsed" style="width:100%; margin:1.5em 0; border:3px solid #2448d8; border-radius:14px; border-collapse:separate; border-spacing:0; background:#eef1ff; color:#1b1830; box-shadow:4px 4px 0 rgba(36,72,216,0.35);"
+! style="padding:.55em 1em; text-align:left; font-weight:700;" | <span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#2448d8; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Deep dive</span> How the images find each other
+|-
+| style="padding:0 1.2em .4em;" |
+* '''Tables:''' <code>TBL.ASM</code> is linked on its own (<code>l68 -c tbl -s</code>). <code>cf -eb</code> exports its public symbols into [[The Sonic Code Book/Symbol Cross-Reference#row-TBL.EQU|<code>TBL.EQU</code>]] as absolute <code>equ</code> lines (25 of them), and modules such as [[The Sonic Code Book/Module Map#row-FCOL.ASM|<code id="ref-FCOL.ASM">FCOL.ASM</code>]] pull them in with <code>.extern scddirtbl,scdtblwk,scdtblwk2,scdtbl</code>.
+* '''Placement:''' [[The Sonic Code Book/Symbol Cross-Reference#row-ACTTBL.EQU|<code id="ref-ACTTBL.EQU">ACTTBL.EQU</code>]] exports exactly one symbol, [[The Sonic Code Book/Symbol Cross-Reference#row-ACTTBL.EQU|<code id="ref-asettbl">asettbl equ $06b000</code>]] (= [[The Sonic Code Book/Object Placement#row-ObjPos_Index|<code>ObjPos_Index</code>]]).
+* '''Data:''' linked into the program as <code>h:data</code>, but written to its own S-record.
+* '''Sound:''' three absolute addresses in <code>EQU.LIB</code>.
+
+Change one image and only that image needs rebuilding, unless its origin or exports move.
+|}
+
+{| style="width:100%; margin:1.5em 0; border:3px solid #904800; border-radius:14px; border-collapse:separate; border-spacing:0; background:#fff4e6; color:#1b1830; box-shadow:4px 4px 0 rgba(144,72,0,0.35);"
+! style="padding:.55em 1em; text-align:left; font-weight:700;" | <span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#904800; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Checkpoint</span>
+|-
+| style="padding:0 1.2em .4em;" |
+* Five images: program, data, tables, placement, sound. Each built separately at a fixed address.
+* The disassembly’s mystery padding is the unused tail of each image’s slot.
+* The program was linked against the data and sound images by name, though neither is in the tree.
+|}

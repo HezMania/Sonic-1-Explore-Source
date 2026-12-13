@@ -1,0 +1,297 @@
+{{Sonic_Notes_AI_disclaimer}}
+
+''Chapter 8''<br>''The same source, ten weeks earlier''
+
+There’s a second witness. A prototype ROM of ''Sonic the Hedgehog'', 512 KB with a template header (<code>(C)SEGA 1989.JAN</code>, product code <code>GM 00000000-00</code>), has circulated for years with no build date and a list of objects nobody could explain. Set beside the tree, it explains itself. It’s the same program, built from the same files, about ten weeks before the last of them was saved.
+
+The tree’s dead code becomes the prototype’s live code. Routines that the source keeps in [[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-comment|<code id="ref-comment">comment</code>]] blocks or after <code>end</code> run in the prototype, instruction for instruction. And the objects the disassembly calls “null” or “unknown” all turn out to be files in the tree.
+
+{| style="width:100%; margin:1.5em 0; border:3px solid #906cfc; border-radius:14px; border-collapse:separate; border-spacing:0; background:#f5f0ff; color:#1b1830; box-shadow:4px 4px 0 rgba(144,108,252,0.35);"
+! style="padding:.55em 1em; text-align:left; font-weight:700;" | <span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#906cfc; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Signpost</span> What “identical” means here
+|-
+| style="padding:0 1.2em .4em;" |
+The prototype was disassembled and compared with REV01 (which equals the live source) and with the tree’s commented-out text. “Identical” means the same instructions once addresses are relocated. The ROM’s MD5 is <code>b06578c3412de1c5be765a59dec5ff1f</code>.
+|}
+
+== When it was built ==
+
+No date is written anywhere in the ROM. The tree supplies one, because three dated edits are missing from the prototype.
+
+{| class="wikitable"
+! Evidence
+! The tree
+! The prototype
+|-
+| Naka’s slope edit
+| <code>clr.w	mspeed(a0)	*3/12 naka</code> ([[The Sonic Code Book/Module Map#row-PLAYER.ASM|<code id="ref-PLAYER.ASM">PLAYER.ASM:995</code>]])
+| absent
+|-
+| Naka’s landing edit
+| <code>*	move.w	#0,falltimer(a0)	*3/12 naka</code> (<code>:1271</code>, commented out)
+| still live
+|-
+| The platform art move
+| <code>STEP</code>, <code>SHIMA</code>, <code>ELEV</code>, [[The Sonic Code Book/Module Map#row-PEDAL.ASM|<code id="ref-PEDAL.ASM">PEDAL.ASM</code>]] replace <code>#$4480</code> with <code>#$4000</code>, keeping the old line commented. The four files were saved between 10:52 and 10:57 on 11 March 1991
+| <code>#$4480</code> in all four
+|-
+| The bridge’s speed tags
+| <code>*n1/24</code> on the replaced halving, <code>*4/23</code> on the 3/4 reduction ([[The Sonic Code Book/Module Map#row-HASHI.ASM|<code id="ref-HASHI.ASM">HASHI.ASM:169-171</code>]])
+| runs the 3/4 version
+|-
+| [[The Sonic Code Book/Symbol Cross-Reference#row-brobo|<code id="ref-brobo">brobo</code>]]
+| [[The Sonic Code Book/Module Map#row-BROBO.ASM|<code id="ref-BROBO.ASM">BROBO.ASM</code>]], saved 16 March
+| the object table ends at <code>$5E</code> [[The Sonic Code Book/Symbol Cross-Reference#row-sisoo|<code id="ref-sisoo">sisoo</code>]], before it
+|}
+
+Files whose objects the prototype matches exactly were last saved as late as 28 February ([[The Sonic Code Book/Module Map#row-SJUMP.ASM|<code id="ref-SJUMP.ASM">SJUMP.ASM</code>]]). Every file whose object has changed since was saved on 11 March or later.
+
+{| style="width:100%; margin:1.5em 0; border:3px solid #906cfc; border-radius:14px; border-collapse:separate; border-spacing:0; background:#f5f0ff; color:#1b1830; box-shadow:4px 4px 0 rgba(144,108,252,0.35);"
+! style="padding:.55em 1em; text-align:left; font-weight:700;" | <span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#906cfc; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Signpost</span> Late February to early March 1991
+|-
+| style="padding:0 1.2em .4em;" |
+The prototype was built before the morning of 11 March 1991, and probably after about 21–28 February. The lower bound is weak: a save doesn’t have to change code. On <code>SONIC.DOC</code>’s plan that falls just after the planned master release (18 February), when the game was due to go to procurement (23 February) ([[The Sonic Code Book/The Calendar#The plan|Chapter 7]]). The build also has a special stage but no continue, ending or credits modes, and no Labyrinth water system yet.
+|}
+
+== The comments were live code ==
+
+[[The Sonic Code Book/Fossils|Chapter 15]] reads the tree’s [[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-comment|<code>comment</code>]] blocks and post-<code>end</code> text as older code that was switched off. The prototype proves it. Each of these is dead or commented in the tree and running in the prototype:
+
+{| class="wikitable"
+! The tree
+! In the prototype
+|-
+| [[The Sonic Code Book/Module Map#row-INT.ASM|<code id="ref-INT.ASM">INT.ASM:457-510</code>]], the old <code>gameint1</code> after the second <code>end</code>
+| the VBlank level routine, CPU-load peak logic included
+|-
+| [[The Sonic Code Book/Module Map#row-INT.ASM|<code>INT.ASM:239-240</code>]], <code>*bsr.w action</code> / <code>*bsr.w patset</code> in <code>gameint4</code>
+| live: VBlank routine <code>$E</code> ran the objects
+|-
+| [[The Sonic Code Book/Module Map#row-IO.ASM|<code id="ref-IO.ASM">IO.ASM:43-53</code>]], the commented bus request in [[The Sonic Code Book/Symbol Cross-Reference#row-swread|<code id="ref-swread">swread</code>]]
+| live
+|-
+| [[The Sonic Code Book/Module Map#row-MAIN.ASM|<code id="ref-MAIN.ASM">MAIN.ASM:68-70</code>]], <code>*nop</code> <code>*nop</code> in the checksum test
+| live, with no <code>bne cs_error</code>
+|-
+| [[The Sonic Code Book/Module Map#row-GAME.ASM|<code id="ref-GAME.ASM">GAME.ASM:149</code>]], <code>*bsr.w changeblockset</code>
+| called at level start, with a shorter version of the routine
+|-
+| [[The Sonic Code Book/Module Map#row-GAME.ASM|<code>GAME.ASM:1156</code>]], <code>zscrtestmv</code> (after <code>end</code>)
+| called every frame
+|-
+| [[The Sonic Code Book/Module Map#row-SCROLL.ASM|<code id="ref-SCROLL.ASM">SCROLL.ASM:318-333</code>]], the locked-scroll tests and the plane-z copies
+| live
+|-
+| [[The Sonic Code Book/Module Map#row-SCROLL.ASM|<code>SCROLL.ASM:1145</code>]], <code>*	addi.w	#$20,d0</code> in <code>scroll_vv</code>
+| live
+|-
+| [[The Sonic Code Book/Module Map#row-ADVA.ASM|<code id="ref-ADVA.ASM">ADVA.ASM:91-96</code>]], the raw block copy on the title screen
+| live
+|-
+| [[The Sonic Code Book/Module Map#row-DEVTBL.ASM|<code id="ref-DEVTBL.ASM">DEVTBL.ASM:361-364</code>]], the <code>backtocg</code> PLC
+| live, as PLC <code>$13</code>
+|-
+| [[The Sonic Code Book/Module Map#row-RING.ASM|<code id="ref-RING.ASM">RING.ASM:148-154</code>]], an extra life at 50 and 100 rings
+| live
+|-
+| [[The Sonic Code Book/Module Map#row-COLI.ASM|<code id="ref-COLI.ASM">COLI.ASM:201</code>]], a flat kill score
+| live: every badnik is worth 100
+|}
+
+Some post-<code>end</code> code is assembled but still uncalled, exactly as orphaned as it is in the tree: <code>testmapset</code> (the test stage’s chunk patch), <code>windowset</code>, <code>playset</code> (the two-player lives display), <code>numactset</code>, <code>mapwrt4</code> and <code>actsetz</code>. The tree’s authors swept these behind <code>end</code> some time after this build.
+
+== The objects ==
+
+The prototype’s object table (<code>$008580</code>) has 94 entries, <code>$01</code>–<code>$5E</code>. Every one has its original routine in the tree, though some survive only in comments.
+
+[[File:Sonic_Source_Code_Notes_proto_objects.svg|frame|center|alt=A grid of object IDs $01 to $8C, coloured by how the prototype's object relates to the original source: identical, older, only in dead code, declared but empty, or absent|'''The prototype's objects, against the tree.''' Each prototype object was compared instruction by instruction with REV01 (which equals the live source) and with the tree's commented-out and post-<code>end</code> code. Orange marks objects the prototype runs from code the tree keeps only in comments, after <code>end</code>, or in an unlinked file. Everything from <code>$5F</code> <code>brobo</code> on came later. Names are <code>ACTEQU.LIB</code>'s, except at <code>$1B</code>, where the prototype has <code>fhole</code>.]]
+
+{| class="wikitable"
+! ID
+! Prototype
+! Original
+! What it says
+|-
+| <code>$02</code>–<code>$07</code>
+| sprite tests
+| <code>act01</code>–<code>act06</code>, <code>ACT.ASM</code>
+| The disassembly’s [[The Sonic Code Book/Object IDs#row-NullObject|<code id="ref-NullObject">NullObject</code>]] IDs held these tests ([[The Sonic Code Book/Never Linked#ACT.ASM: the objects behind NullObject|Chapter 11]]).
+|-
+| <code>$08</code>, <code>$0A</code>–<code>$0C</code>, <code>$16</code>
+| [[The Sonic Code Book/Symbol Cross-Reference#row-ObjectFall|<code id="ref-speedset">speedset</code>]]
+| empty labels, like [[The Sonic Code Book/Module Map#row-ACTION.ASM|<code id="ref-ACTION.ASM">ACTION.ASM:215-220</code>]]
+| Declared but unwritten: the LZ objects didn’t exist yet.
+|-
+| <code>$10</code>
+| the posable Sonic
+| [[The Sonic Code Book/Symbol Cross-Reference#row-play02|<code id="ref-play02">play02</code>]], the [[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-comment|<code>comment</code>]] block at [[The Sonic Code Book/Module Map#row-SPACT.ASM|<code id="ref-SPACT.ASM">SPACT.ASM:751-830</code>]]
+|
+|-
+| <code>$19</code>
+| the rolling boulder
+| [[The Sonic Code Book/Symbol Cross-Reference#row-ball|<code id="ref-ball">ball</code>]], Version C ([[The Sonic Code Book/Module Map#row-BALL.ASM|<code id="ref-BALL.ASM">BALL.ASM:18-219</code>]], [[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-comment|<code>comment</code>]] block)
+| [[The Sonic Code Book/Unused Code: Objects, HASHI to MIZU#BALL.ASM: the GHZ giant ball|Appendix J]]
+|-
+| <code>$1B</code>
+| a hole to stand in
+| <code>fhole</code>, <code>FHOLE.ASM</code>, never linked in the final
+| Not water: the water surface took <code>$1B</code> later.
+|-
+| <code>$1D</code>
+| the first switch
+| [[The Sonic Code Book/Symbol Cross-Reference#row-switch|<code id="ref-switch">switch</code>]], [[The Sonic Code Book/Module Map#row-SWITCH.ASM|<code id="ref-SWITCH.ASM">SWITCH.ASM</code>]]
+| Identical, mappings included.
+|-
+| <code>$1E</code>
+| the Ball Hog
+| the '''walking''' [[The Sonic Code Book/Symbol Cross-Reference#row-buta|<code id="ref-buta">buta</code>]], after [[The Sonic Code Book/Module Map#row-BUTA.ASM|<code id="ref-BUTA.ASM">BUTA.ASM</code>]]’s <code>end</code> (<code>:394-461</code>)
+| [[The Sonic Code Book/Cut Gameplay#The Ball Hog walked|The Ball Hog walked]]
+|-
+| <code>$20</code>
+| its cannonball
+| [[The Sonic Code Book/Symbol Cross-Reference#row-bbomb|<code id="ref-bbomb">bbomb</code>]], which turns into [[The Sonic Code Book/Symbol Cross-Reference#row-bakuha|<code id="ref-bakuha">bakuha</code>]] (<code>:126-128</code>)
+|
+|-
+| <code>$2A</code>
+| a GHZ-style door
+| the door after [[The Sonic Code Book/Module Map#row-DOOR.ASM|<code id="ref-DOOR.ASM">DOOR.ASM</code>]]’s <code>end</code> (<code>:273-321</code>)
+| The partner of <code>$1D</code>.
+|-
+| <code>$4A</code>
+| the warp
+| [[The Sonic Code Book/Symbol Cross-Reference#row-backto|<code id="ref-backto">backto</code>]], [[The Sonic Code Book/Module Map#row-PLAYSUB.ASM|<code id="ref-PLAYSUB.ASM">PLAYSUB.ASM:514-557</code>]]
+| Spawned by the giant ring (below).
+|-
+| <code>$4F</code>
+| Splats
+| [[The Sonic Code Book/Symbol Cross-Reference#row-usa|<code id="ref-usa">usa</code>]], the [[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-comment|<code>comment</code>]] block at [[The Sonic Code Book/Module Map#row-USA.ASM|<code id="ref-USA.ASM">USA.ASM:16-89</code>]]
+| In Marble Zone: its PLC and debug list, at tile <code>$4E4</code> ([[The Sonic Code Book/Cut Gameplay#Splats, the rabbit|Splats, the rabbit]]).
+|-
+| <code>$54</code>
+| the lava tag
+| [[The Sonic Code Book/Symbol Cross-Reference#row-yoganc|<code id="ref-yoganc">yoganc</code>]], matching the commented [[The Sonic Code Book/Module Map#row-YOGAN.ASM|<code id="ref-YOGAN.ASM">YOGAN.ASM:376-385</code>]]
+|
+|}
+
+Most of the rest are older drafts of the shipped objects. The capsule (<code>$3E</code>) already aliases <code>masincenter</code>, so its hittable centre was gone by this build. And the Buzz Bomber missile’s [[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-cd_die|<code id="ref-cd_die">cd_die</code>]] branch was already unreachable ([[The Sonic Code Book/Questions#Q36 · The missile’s dissolve|Appendix Q]]).
+
+{| class="mw-collapsible mw-collapsed" style="width:100%; margin:1.5em 0; border:3px solid #2448d8; border-radius:14px; border-collapse:separate; border-spacing:0; background:#eef1ff; color:#1b1830; box-shadow:4px 4px 0 rgba(36,72,216,0.35);"
+! style="padding:.55em 1em; text-align:left; font-weight:700;" | <span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#2448d8; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Deep dive</span> The full object map
+|-
+| style="padding:0 1.2em .4em;" |
+{| class="wikitable"
+! ID
+! Address
+! Original
+! Relation to the source
+|-
+| <code>$01</code>
+| <code>$E810</code>
+| [[The Sonic Code Book/Symbol Cross-Reference#row-play00|<code id="ref-play00">play00</code>]], PLAYER
+| older: no water code, no time-over, the commented <code>andi.w #$7ff</code> lines (<code>:71-72</code>) live
+|-
+| <code>$09</code>
+| <code>$10CB8</code>
+| [[The Sonic Code Book/Symbol Cross-Reference#row-play01|<code id="ref-play01">play01</code>]], SPACT
+| older: the [[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-comment|<code>comment</code>]] block <code>:130-143</code> (A/B change the rotation speed) live
+|-
+| <code>$0D</code>
+| <code>$C6EA</code>
+| [[The Sonic Code Book/Symbol Cross-Reference#row-gole|<code id="ref-gole">gole</code>]], GOLE
+| older: the time-bonus table is the commented <code>:157-158</code>
+|-
+| <code>$0E</code>, <code>$0F</code>
+| <code>$6A56</code>, <code>$6AD6</code>
+| [[The Sonic Code Book/Symbol Cross-Reference#row-advasp0|<code id="ref-advasp0">advasp0</code>]], [[The Sonic Code Book/Symbol Cross-Reference#row-advasp1|<code id="ref-advasp1">advasp1</code>]], ADVASP
+| <code>$0F</code> has no TM frame yet
+|-
+| <code>$11</code>
+| <code>$4E56</code>
+| [[The Sonic Code Book/Symbol Cross-Reference#row-hashi|<code id="ref-hashi">hashi</code>]], HASHI
+| identical; the shared ride code is older
+|-
+| <code>$12</code>–<code>$15</code>
+|
+| [[The Sonic Code Book/Symbol Cross-Reference#row-signal|<code id="ref-signal">signal</code>]], [[The Sonic Code Book/Symbol Cross-Reference#row-mfire|<code id="ref-mfire">mfire</code>]], [[The Sonic Code Book/Symbol Cross-Reference#row-fire|<code id="ref-fire">fire</code>]], [[The Sonic Code Book/Symbol Cross-Reference#row-buranko|<code id="ref-buranko">buranko</code>]]
+| [[The Sonic Code Book/Symbol Cross-Reference#row-fire|<code>fire</code>]] has an 8-entry speed table; [[The Sonic Code Book/Symbol Cross-Reference#row-buranko|<code>buranko</code>]] has no zone-6 block
+|-
+| <code>$17</code>, <code>$18</code>
+|
+| [[The Sonic Code Book/Symbol Cross-Reference#row-thashi|<code id="ref-thashi">thashi</code>]], [[The Sonic Code Book/Symbol Cross-Reference#row-shima|<code id="ref-shima">shima</code>]]
+| identical ([[The Sonic Code Book/Symbol Cross-Reference#row-shima|<code>shima</code>]] with the old <code>#$4480</code>)
+|-
+| <code>$1A</code>, <code>$1C</code>
+|
+| [[The Sonic Code Book/Symbol Cross-Reference#row-break|<code id="ref-break">break</code>]], [[The Sonic Code Book/Symbol Cross-Reference#row-bgspr|<code id="ref-bgspr">bgspr</code>]]
+| [[The Sonic Code Book/Symbol Cross-Reference#row-bgspr|<code>bgspr</code>]] has three entries with no counterpart in the tree
+|-
+| <code>$1F</code>, <code>$22</code>–<code>$29</code>
+|
+| [[The Sonic Code Book/Symbol Cross-Reference#row-kani|<code id="ref-kani">kani</code>]], [[The Sonic Code Book/Symbol Cross-Reference#row-hachi|<code id="ref-hachi">hachi</code>]], [[The Sonic Code Book/Symbol Cross-Reference#row-htama|<code id="ref-htama">htama</code>]], [[The Sonic Code Book/Symbol Cross-Reference#row-bakuha|<code>bakuha</code>]], [[The Sonic Code Book/Symbol Cross-Reference#row-ring|<code id="ref-ring">ring</code>]], [[The Sonic Code Book/Symbol Cross-Reference#row-item|<code id="ref-item">item</code>]], [[The Sonic Code Book/Symbol Cross-Reference#row-yarare|<code id="ref-yarare">yarare</code>]], [[The Sonic Code Book/Symbol Cross-Reference#row-usagi|<code id="ref-usagi">usagi</code>]], [[The Sonic Code Book/Symbol Cross-Reference#row-tensuu|<code id="ref-tensuu">tensuu</code>]]
+| mostly identical; the animals have no ending variants
+|-
+| <code>$2B</code>–<code>$2F</code>
+|
+| [[The Sonic Code Book/Symbol Cross-Reference#row-fish|<code id="ref-fish">fish</code>]], [[The Sonic Code Book/Symbol Cross-Reference#row-fish2|<code id="ref-fish2">fish2</code>]], [[The Sonic Code Book/Symbol Cross-Reference#row-mogura|<code id="ref-mogura">mogura</code>]], [[The Sonic Code Book/Symbol Cross-Reference#row-item2|<code id="ref-item2">item2</code>]], [[The Sonic Code Book/Symbol Cross-Reference#row-yuka|<code id="ref-yuka">yuka</code>]]
+| [[The Sonic Code Book/Symbol Cross-Reference#row-mogura|<code>mogura</code>]]’s init is the commented [[The Sonic Code Book/Module Map#row-MOGURA.ASM|<code id="ref-MOGURA.ASM">MOGURA.ASM:36-45</code>]]
+|-
+| <code>$30</code>–<code>$37</code>
+|
+| [[The Sonic Code Book/Symbol Cross-Reference#row-ochi|<code id="ref-ochi">ochi</code>]], [[The Sonic Code Book/Symbol Cross-Reference#row-turi|<code id="ref-turi">turi</code>]], [[The Sonic Code Book/Symbol Cross-Reference#row-switch2|<code id="ref-switch2">switch2</code>]], [[The Sonic Code Book/Symbol Cross-Reference#row-box|<code id="ref-box">box</code>]], [[The Sonic Code Book/Symbol Cross-Reference#row-zone|<code id="ref-zone">zone</code>]], [[The Sonic Code Book/Symbol Cross-Reference#row-yfire|<code id="ref-yfire">yfire</code>]], [[The Sonic Code Book/Symbol Cross-Reference#row-toge|<code id="ref-toge">toge</code>]], [[The Sonic Code Book/Symbol Cross-Reference#row-flyring|<code id="ref-flyring">flyring</code>]]
+| [[The Sonic Code Book/Symbol Cross-Reference#row-box|<code>box</code>]] spawns lava geysers from a hard-coded list with no counterpart in the tree
+|-
+| <code>$38</code>–<code>$3F</code>
+|
+| [[The Sonic Code Book/Symbol Cross-Reference#row-baria|<code id="ref-baria">baria</code>]], [[The Sonic Code Book/Symbol Cross-Reference#row-gameover|<code id="ref-gameover">gameover</code>]], [[The Sonic Code Book/Symbol Cross-Reference#row-stclear|<code id="ref-stclear">stclear</code>]], [[The Sonic Code Book/Symbol Cross-Reference#row-jyama|<code id="ref-jyama">jyama</code>]], [[The Sonic Code Book/Symbol Cross-Reference#row-brkabe|<code id="ref-brkabe">brkabe</code>]], [[The Sonic Code Book/Symbol Cross-Reference#row-boss1|<code id="ref-boss1">boss1</code>]], [[The Sonic Code Book/Symbol Cross-Reference#row-masin|<code id="ref-masin">masin</code>]], [[The Sonic Code Book/Symbol Cross-Reference#row-yarare2|<code id="ref-yarare2">yarare2</code>]]
+| [[The Sonic Code Book/Symbol Cross-Reference#row-gameover|<code>gameover</code>]] has no continue; [[The Sonic Code Book/Symbol Cross-Reference#row-stclear|<code>stclear</code>]]’s next-stage table matches nothing in the tree
+|-
+| <code>$40</code>–<code>$49</code>
+|
+| [[The Sonic Code Book/Symbol Cross-Reference#row-musi|<code id="ref-musi">musi</code>]], [[The Sonic Code Book/Symbol Cross-Reference#row-sjump|<code id="ref-sjump">sjump</code>]], [[The Sonic Code Book/Symbol Cross-Reference#row-kamere|<code id="ref-kamere">kamere</code>]], [[The Sonic Code Book/Symbol Cross-Reference#row-aruma|<code id="ref-aruma">aruma</code>]], [[The Sonic Code Book/Symbol Cross-Reference#row-kageb|<code id="ref-kageb">kageb</code>]], [[The Sonic Code Book/Symbol Cross-Reference#row-yturi|<code id="ref-yturi">yturi</code>]], [[The Sonic Code Book/Symbol Cross-Reference#row-fblock|<code id="ref-fblock">fblock</code>]], [[The Sonic Code Book/Symbol Cross-Reference#row-bobin|<code id="ref-bobin">bobin</code>]], [[The Sonic Code Book/Symbol Cross-Reference#row-btama|<code id="ref-btama">btama</code>]], [[The Sonic Code Book/Symbol Cross-Reference#row-taki|<code id="ref-taki">taki</code>]]
+| [[The Sonic Code Book/Symbol Cross-Reference#row-musi|<code>musi</code>]] and [[The Sonic Code Book/Symbol Cross-Reference#row-aruma|<code>aruma</code>]] use the commented <code>bmi</code>/[[The Sonic Code Book/Symbol Cross-Reference#row-RememberState|<code id="ref-frameoutchk">frameoutchk</code>]] lines
+|-
+| <code>$4B</code>
+| <code>$7EC0</code>
+| [[The Sonic Code Book/Symbol Cross-Reference#row-bigring|<code id="ref-bigring">bigring</code>]], RING
+| older: spawns [[The Sonic Code Book/Symbol Cross-Reference#row-backto|<code>backto</code>]]
+|-
+| <code>$4C</code>–<code>$5E</code>
+|
+| [[The Sonic Code Book/Symbol Cross-Reference#row-myogan|<code id="ref-myogan">myogan</code>]], [[The Sonic Code Book/Symbol Cross-Reference#row-yogan|<code id="ref-yogan">yogan</code>]], [[The Sonic Code Book/Symbol Cross-Reference#row-yogan2|<code id="ref-yogan2">yogan2</code>]], [[The Sonic Code Book/Symbol Cross-Reference#row-yado|<code id="ref-yado">yado</code>]], [[The Sonic Code Book/Symbol Cross-Reference#row-bryuka|<code id="ref-bryuka">bryuka</code>]], [[The Sonic Code Book/Symbol Cross-Reference#row-dai|<code id="ref-dai">dai</code>]], [[The Sonic Code Book/Symbol Cross-Reference#row-break2|<code id="ref-break2">break2</code>]], [[The Sonic Code Book/Symbol Cross-Reference#row-bat|<code id="ref-bat">bat</code>]], [[The Sonic Code Book/Symbol Cross-Reference#row-dai2|<code id="ref-dai2">dai2</code>]], [[The Sonic Code Book/Symbol Cross-Reference#row-tekyu|<code id="ref-tekyu">tekyu</code>]], [[The Sonic Code Book/Symbol Cross-Reference#row-fetama|<code id="ref-fetama">fetama</code>]], [[The Sonic Code Book/Symbol Cross-Reference#row-elev|<code id="ref-elev">elev</code>]], [[The Sonic Code Book/Symbol Cross-Reference#row-pedal|<code id="ref-pedal">pedal</code>]], [[The Sonic Code Book/Symbol Cross-Reference#row-step|<code id="ref-step">step</code>]], [[The Sonic Code Book/Symbol Cross-Reference#row-hashira|<code id="ref-hashira">hashira</code>]], [[The Sonic Code Book/Symbol Cross-Reference#row-fun|<code id="ref-fun">fun</code>]], [[The Sonic Code Book/Symbol Cross-Reference#row-sisoo|<code>sisoo</code>]]
+| [[The Sonic Code Book/Symbol Cross-Reference#row-sisoo|<code>sisoo</code>]] is the seesaw with no spiked ball
+|}
+|}
+
+== The giant ring warp ==
+
+The prototype’s giant ring makes Sonic vanish and reappear, and fans have long wondered whether that was an early special-stage entry. It isn’t. On touch, the ring (<code>$7F3C</code>) does this:
+
+<pre>	move.b	#1,$19(a0)		; sprpri: the commented RING.ASM:326
+	move.b	#$4A,$D1C0.w		; object $4A into slot 7
+	moveq	#$13,d0
+	bsr.w	divdevset		; PLC $13: backtocg
+	bra.w	frameout</pre>
+
+Object <code>$4A</code> is [[The Sonic Code Book/Symbol Cross-Reference#row-backto|<code>backto</code>]], identical to [[The Sonic Code Book/Module Map#row-PLAYSUB.ASM|<code>PLAYSUB.ASM:514-557</code>]]. It sits on Sonic and plays its own animation (<code>backtochg0</code>, <code>:696-698</code>). On its second frame it deletes Sonic and plays sound <code>$A8</code>. 120 frames later it puts him back where he was. The ring cleared its own respawn bit when it loaded, so it’s there again next time. No special stage, no [[The Sonic Code Book/The RAM Map#row-specflag|<code id="ref-specflag">specflag</code>]].
+
+[[File:Sonic_Source_Code_Notes_proto_backto.png|frame|center|alt=Seven frames of the backto warp effect: a flash and streaks, then sparkles spreading out|'''The warp, frame by frame.''' <code>backto</code>'s seven mapping frames, drawn entirely from the prototype ROM: its mappings (<code>$F9F2</code>), its art (PLC <code>$13</code>, <code>$26C48</code>, loaded at tile <code>$541</code>) and its palette. The same mappings are <code>backtopat</code> in <code>PLAYSUB.ASM</code>.]]
+
+The final ring sets [[The Sonic Code Book/The RAM Map#row-specflag|<code>specflag</code>]] and goes to the special stage instead. Between the two, a version that waited 120 frames and then re-created the ring survives commented out in [[The Sonic Code Book/Module Map#row-RING.ASM|<code>RING.ASM:394-412</code>]] ([[The Sonic Code Book/Cut Gameplay#The giant ring came back|The giant ring came back]]). That’s the same two seconds.
+
+== Plane z, half wired ==
+
+[[The Sonic Code Book/Cut Engine Features#Plane “z”: a third scroll layer|Chapter 13]] reconstructs a third scroll layer from fragments. The prototype shows how far it got. Its scroll variables run: [[The Sonic Code Book/Symbol Cross-Reference#row-scroll|<code id="ref-scroll">scroll</code>]] copies <code>scrz</code> into [[The Sonic Code Book/The RAM Map#row-hscroll3|<code id="ref-hscroll3">hscroll3</code>]]/[[The Sonic Code Book/The RAM Map#row-vscroll3|<code id="ref-vscroll3">vscroll3</code>]], and <code>zscrtestmv</code> moves it with the D-pad every frame. Level start sets the split line (<code>hintposi = $8AAF</code>, line 176), and the VBlank routine writes it to the VDP each frame.
+
+Everything that would draw it is compiled and disconnected. <code>mapwrt4</code>, <code>actsetz</code> and <code>h_int2</code> are all present and uncalled. The HBlank vector points at a palette-DMA handler instead, and no code ever writes <code>$8014</code>, so HBlank interrupts never fire at all.
+
+== The object slot moved ==
+
+One structural change shows up in every object: [[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-sprpri|<code id="ref-sprpri">sprpri</code>]] is at <code>$19</code> and [[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-sprhsize|<code id="ref-sprhsize">sprhsize</code>]] at <code>$18</code>, the reverse of <code>EQU.LIB</code>. The prototype’s [[The Sonic Code Book/Symbol Cross-Reference#row-DisplaySprite|<code id="ref-actionsub">actionsub</code>]] reads the priority as a byte and shifts it with <code>lsl.w #7</code>, which is the code commented out at [[The Sonic Code Book/Module Map#row-ACTION.ASM|<code>ACTION.ASM:258</code>]] and <code>:274-275</code>. The final reads [[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-sprpri|<code>sprpri</code>]] as a word, which needs it at an even offset. So the two fields most likely swapped for that optimisation ''(inference)''.
+
+{| style="width:100%; margin:1.5em 0; border:3px solid #904800; border-radius:14px; border-collapse:separate; border-spacing:0; background:#fff4e6; color:#1b1830; box-shadow:4px 4px 0 rgba(144,72,0,0.35);"
+! style="padding:.55em 1em; text-align:left; font-weight:700;" | <span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#904800; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Checkpoint</span>
+|-
+| style="padding:0 1.2em .4em;" |
+* The prototype is the tree’s own program, built in late February or early March 1991, before Naka’s 3/12 edits and the 3/11 art move.
+* Its live code includes much of what the tree keeps in comments and after <code>end</code>: proof that those are older versions, not drafts that never ran.
+* Its mystery objects are all in the tree. IDs 02–07 are <code>ACT.ASM</code>, <code>$1B</code> is <code>FHOLE.ASM</code>, and the “warp” is [[The Sonic Code Book/Symbol Cross-Reference#row-backto|<code>backto</code>]], spawned by the giant ring.
+|}

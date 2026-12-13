@@ -1,0 +1,212 @@
+{{Sonic_Notes_AI_disclaimer}}
+
+''Chapter 10''<br>''The people in the comments''
+
+No file in the tree has an author line. Apart from Naka’s initials ([[The Sonic Code Book/Signed, Dated, and Slightly Sleep-Deprived|Chapter 9]]), nobody signs anything. And yet you can ''hear'' people in this source. One writes <code>*</code> headers in clipped noun phrases. Another writes whole sentences, cracks jokes, and shouts at the objects (“Fall!!”). One misspells “regular” the same way every time.
+
+This chapter is about them: who commented how, what they called things, and what the boss files reveal about the people who wrote them at the very end of the schedule. Authorship here is always '''inference'''. The styles cluster clearly; the names behind them aren’t written down.
+
+== Where the Japanese is ==
+
+Japanese is unevenly spread. Outside the bosses, 1,464 lines contain Japanese or full-width characters. But 982 of those are tool output: the sprite editor writes a size header above every mapping frame, <code>; U01 Ｈサイズ 024 Ｖサイズ 040</code> (“H size 24, V size 40”). Take those out and you’re left with '''about 480 hand-written lines in 29 files'''. Four files hold most of them: <code>SISOO</code> (the seesaw), <code>FRIEND</code> (the animals), <code>PLAYER</code> and <code>FIRE</code>.
+
+The nine boss files are a different world: about 1,685 lines with Japanese, roughly 1,600 of them written by hand once the size headers and box banners are gone. They’re the most heavily annotated files in the tree.
+
+And the '''core engine has none at all''': <code>GAME</code>, <code>INT</code>, <code>ACTION</code>, <code>COLOR</code>, <code>DIRCOL</code>, <code>SPGAME</code> and <code>EQU.LIB</code> are pure ASCII. The demo and attract code is English too.
+
+== Four styles ==
+
+{| class="wikitable"
+! Cluster
+! Files
+! Marks
+|-
+| '''Sentence style'''
+| BOSS2-7, B7ETC, FIRE, FRIEND, SISOO, SCRCHK’s zone handlers
+| full <code>;</code> sentences ending in 。, colloquial and playful (<code>のってるか～い</code> “ya ridin’?”, <code>シュボッ</code> “fwoosh”, <code>ぜってーまじー</code> “seriously no good”, <code>いないっぴょーん</code> “not here~”), loanwords in hiragana (<code>えっぐまん</code>, <code>こりじょん</code>), circled numbers, <code>?worknai</code> labels, the misspelling <code>reguler</code>, ASCII message words (<code>"SP"</code>, <code>"SW"</code>, <code>"GO"</code>), PC-98 <code>ＥＸＩＴ</code> banners, graded “shouldn’t happen” comments
+|-
+| '''Terse <code>*</code> style'''
+| PLAYER, SPACT, SCROLL, COLI, FCOL, TOGE, BOX, OCHI, RIDECHK, MAWARU, BREAK
+| noun-phrase <code>*</code> headers above labels, full-width digits, <code>ﾟ</code> as a degree sign, romaji label comments (<code>nomal</code>, <code>barans</code>, <code>baund</code>, <code>sukebo</code> = skateboard, <code>tukamu</code> = grab). Naka’s <code>*</code>-style signed notes sit in this cluster’s files (PLAYER, RIDECHK) and in PLAYSUB
+|-
+| '''English + library'''
+| GAME, INT, ACTION, COLOR, DIRCOL, SPGAME, EQU.LIB, IO, most small objects
+| terse English. IO and FCOL put a Japanese title over an English [[The Sonic Code Book/Symbol Cross-Reference#row-break|<code id="ref-break">in/out/break</code>]] block
+|-
+| '''Older boss style'''
+| BOSS1, MASIN (the oldest boss file, 04-21)
+| column-1 labels, <code>*</code> state comments. BOSS1’s fall routine (<code>boss1_5</code>) was rewritten in the sentence style, and BOSS2-5 copy BOSS1’s comments verbatim
+|}
+
+{| style="width:100%; margin:1.5em 0; border:3px solid #906cfc; border-radius:14px; border-collapse:separate; border-spacing:0; background:#f5f0ff; color:#1b1830; box-shadow:4px 4px 0 rgba(144,108,252,0.35);"
+! style="padding:.55em 1em; text-align:left; font-weight:700;" | <span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#906cfc; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Signpost</span> Two people, or one person who changed?
+|-
+| style="padding:0 1.2em .4em;" |
+BOSS1 and MASIN use column-1 labels, <code>*</code> state comments, <code>?worknai</code> (“no work”) labels and <code>;z=0:ok z=1:no</code>. BOSS2-7 and B7ETC use indented <code>?jt:</code> jump tables, <code>;----</code> section rules, <code>ワークアサイン</code> / <code>ヴァリューアサイン</code> (“work assign”, “value assign”) blocks, the misspellings <code>reguler</code> and <code>distination</code>, and a lot of exclamation marks. BOSS1’s own <code>boss1_5</code> was later rewritten in the second style. That might be a second programmer taking over the bosses, or one programmer whose habits changed. The same hand shows up elsewhere: <code>reguler</code> in [[The Sonic Code Book/Module Map#row-FRIEND.ASM|<code id="ref-FRIEND.ASM">FRIEND.ASM</code>]], <code>?jt:</code> in [[The Sonic Code Book/Module Map#row-SCRCHK.ASM|<code id="ref-SCRCHK.ASM">SCRCHK.ASM</code>]], dense Japanese in [[The Sonic Code Book/Module Map#row-SISOO.ASM|<code id="ref-SISOO.ASM">SISOO.ASM</code>]] (which is BOSS4’s seesaw). The files can’t settle it.
+|}
+
+== The old man in the airship ==
+
+The boss notes never once say “Robotnik”. Eggman is <code>Ｍｒ．エッグマン</code> in section headers, <code>エッグマン</code> in face names, <code>えっぐまん</code> in hiragana in BOSS7 and B7ETC, and <code>おやじ</code>, “the old man” or “pops”, in labels ([[The Sonic Code Book/Symbol Cross-Reference#row-boss1oyaji|<code id="ref-boss1oyaji">boss1oyaji</code>]], <code>bossoyaji</code>, [[The Sonic Code Book/Symbol Cross-Reference#row-b7oyaji|<code id="ref-b7oyaji">b7oyaji</code>]]).
+
+His things have plain names too:
+
+{| class="wikitable"
+! Original
+! Reading
+! What it is
+|-
+| 飛行船
+| ''hikōsen'', “airship”
+| the Egg Mobile
+|-
+| 飛行機
+| ''hikōki'', “aeroplane”
+| the FZ escape craft
+|-
+| 鬼火
+| ''onibi'', “will-o’-wisps”
+| the FZ plasma balls (from the “lamp”, ランプ)
+|-
+| エネミー製造機
+| “enemy-making machine”
+| the prison capsule
+|-
+| 絆創膏
+| “sticking plaster”
+| the boss-items frame the disassembly calls <code>.cross</code>
+|-
+| 針 / 鉄球
+| “needle” / “iron ball”
+| the SYZ boss’s spike, the GHZ wrecking ball
+|}
+
+And his faces each have a name: 笑う (laughing), びっくり (startled), 汗かき (sweating), 黒こげ (charred), 怒ってる (angry), 驚く (surprised) and どっひゃー (shocked, roughly “whoa-ho!”).
+
+<gallery>
+File:Sonic_Source_Code_Notes_eggman_normal.png|alt=Eggman, normal|ノーマル · normal
+File:Sonic_Source_Code_Notes_eggman_laugh_1.png|alt=Eggman laughing, frame 1|笑う① · laughing
+File:Sonic_Source_Code_Notes_eggman_laugh_2.png|alt=Eggman laughing, frame 2|笑う②
+File:Sonic_Source_Code_Notes_eggman_surprised.png|alt=Eggman surprised|驚く③ · surprised
+File:Sonic_Source_Code_Notes_eggman_sweat.png|alt=Eggman sweating|汗 · sweat
+File:Sonic_Source_Code_Notes_eggman_charred.png|alt=Eggman charred|黒こげ · charred
+</gallery>
+
+'''The GHZ boss's faces, under the names <code>BOSS1.ASM</code> gives them''' in its frame table (<code>boss1pat</code>, frames 2–7). These mappings are live code in the original, drawn over <code>boss1cg</code> (<code>Nem_Eggman</code>). The face object plays them by animation: <code>boss1chg5</code> alternates "surprised" with the normal face for a hit, and <code>boss1chg6</code> is commented 汗かきエッグマン, "sweating Eggman".
+
+The ship’s own frame remembers when it carried its pilot. <code>boss1sp0</code>, the Egg Mobile, has two pieces commented out at the top ([[The Sonic Code Book/Module Map#row-BOSS1.ASM|<code id="ref-BOSS1.ASM">BOSS1.ASM:596-597</code>]]), and they’re byte for byte the two pieces of <code>boss1sp1</code>, Eggman’s head and face. Ship and pilot were one sprite before Eggman became an object of his own that could pull faces.
+
+<gallery>
+File:Sonic_Source_Code_Notes_eggman_ship_with_pilot.png|alt=Egg Mobile with Eggman in it|with the two commented lines
+File:Sonic_Source_Code_Notes_eggman_ship.png|alt=Egg Mobile, empty|as shipped
+</gallery>
+
+'''The Egg Mobile frame, then and now.''' Left: <code>boss1sp0</code> with its two commented-out pieces restored. Right: as assembled. The ship's body is in palette line 1, shown with Green Hill's colours.
+
+== Bosses by zone number, not by play order ==
+
+Boss files are numbered by '''internal zone ID + 1''', not by the order you meet them. BOSS7 is the exception: Final Zone is zone ID 5 (stage <code>$0502</code>, Scrap Brain act 3), the same as BOSS6, so it simply takes the next number.
+
+{| class="wikitable"
+! File
+! Zone
+! Disassembly object
+|-
+| BOSS1
+| Green Hill
+| Obj3D, Obj48 (the ball)
+|-
+| BOSS2
+| Labyrinth
+| Obj77
+|-
+| BOSS3
+| Marble
+| Obj73, Obj74 (fire)
+|-
+| BOSS4
+| Star Light
+| Obj7A, Obj7B (spikeball)
+|-
+| BOSS5
+| Spring Yard
+| Obj75, Obj76 (blocks)
+|-
+| BOSS6
+| Scrap Brain 2 Eggman
+| Obj82, Obj83 (crumbling floor)
+|-
+| BOSS7 + B7ETC
+| Final Zone
+| Obj85; Obj84 (pistons), Obj86 (lamp and plasma)
+|}
+
+BOSS6 even calls itself “boss 1 of ZONE 6”, and BOSS7 opens with <code>最後の大ボスだーっ！！</code>, “It’s the last big boss!!”. The same 1-based zone numbering runs through <code>SONIC.DOC</code> ([[The Sonic Code Book/The Paper Trail|Appendix M]]) and the <code>ZONE1ACT.LIB</code>…<code>ZONE6ACT.LIB</code> file names.
+
+== A holiday spent on bosses ==
+
+BOSS1, 3, 4 and 5 were last saved between '''14:35 and 15:46 on 1991-04-29'''. BOSS6 and B7ETC were saved at '''02:05 and 03:00 the same day'''. That was a Monday, and a Japanese public holiday (Greenery Day, the start of Golden Week). BOSS2 and BOSS7 kept going until the final REV01 day, 15 May. MASIN, the capsule, is the oldest boss file, from 21 April.
+
+== The bosses, as their authors described them ==
+
+The boss comments are design notes as much as code comments. Read in order, they tell you what each fight was meant to be. (Full tables in [[The Sonic Code Book/Boss Comments, Translated|Appendix O]].)
+
+'''Green Hill (BOSS1).''' A seven-state airship: “slowly comes down from above, advances to its set position, waits, moves left and right, explodes, falls, flees”. On arrival it lowers a chain, link by link (<code>鎖を降ろす</code>). The ball is “the chain’s main body”, and the links only watch for the body’s death. Eggman laughs when Sonic gets hurt. The ship mapping still has Eggman’s head pieces commented out (<code>:596-597</code>): ship and pilot were one sprite before his face became its own object.
+
+'''Labyrinth (BOSS2).''' The states are “wait ①, escape ①–⑥, wait ②”. This boss never attacks. It waits for Sonic to pass X <code>$1DA0</code>, then climbs to tuned waypoints, swaying on the way (<code>左右に揺れるはず</code>, “it ''should'' sway”). It rubber-bands, too: the climb slows when Sonic falls more than 9 cells behind, slows again past 14, and past 19 the comment says <code>止まってていいよ</code>, “you can stay stopped”.
+
+{| style="width:100%; margin:1.5em 0; border:3px solid #d80000; border-radius:14px; border-collapse:separate; border-spacing:0; background:#fff0ec; color:#1b1830; box-shadow:4px 4px 0 rgba(216,0,0,0.35);"
+! style="padding:.55em 1em; text-align:left; font-weight:700;" | <span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#d80000; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Spikes</span> The charred face that never shows
+|-
+| style="padding:0 1.2em .4em;" |
+In <code>bossoyaji</code>, <code>tst.b bomb_flag(a0)</code> ([[The Sonic Code Book/Module Map#row-BOSS2.ASM|<code id="ref-BOSS2.ASM">BOSS2.ASM:385</code>]]) tests the ''face'' object’s own field, but only the body (<code>a1</code>) ever sets <code>bomb_flag</code>. So the “charred Eggman” frame (<code>黒こげエッグマン</code>, <code>:387</code>) can’t appear in this fight. The disassembly keeps the test as <code>tst.b objoff_3D(a0)</code> without flagging it. Nearby, the moving-flame code sits behind a <code>?pass</code> label that nothing branches to (<code>:429-432</code>), so the LZ ship never shows its moving flame either.
+|}
+
+'''Marble (BOSS3).''' A “pendulum” (振り子): swing between X <code>$1910</code> and <code>$1830</code>, rise at each end, hold 80 frames at the top while Eggman laughs, drop a fireball. The dropped fire is a “running flame” (the mother) that splits into a “double” (分身) and leaves “spreading flames” (children) every 16 px. The author doubts themself in writing: <code>要らないかもしれない</code> “might not be needed”, on an <code>and</code> that is in fact required, and <code>恐らく要らない</code> “probably unneeded”. And the lava-fireball spawner computes a random 0 or 1 that it then throws away (<code>:256</code>).
+
+'''Star Light (BOSS4).''' “Find the seesaws!! There should be three!” The boss scans the object list for them, stops for 40 frames over a seesaw end and drops a spiked bomb, but never onto the seesaw Sonic is standing on, or one that already holds a ball. The bomb is a 240-frame time bomb that blinks faster as it runs down. It launches Sonic with its own inverted Y speed, can hit the boss on the way up, and splits into four shards (the <code>"SP"</code> marker) only if the timer expires. This is the loosest file in the set: <code>ぜってーまじー</code> (“jumping here is seriously no good”), <code>ばっふぁ</code> (a hiragana “buffer”), and an Engrish label comment, <code><nowiki>?There_are_no_balls_Then_go_ATTACK!!</nowiki></code>.
+
+'''Spring Yard (BOSS5).''' “Place 10 blocks in one go!” The floor is ten objects, and each stores its index in ''both'' bytes of [[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-userflag|<code id="ref-userflag">userflag</code>]] (“We’re using both digits! That’s why $0101”), so the boss can signal one block by writing the high byte. “First, follow me” (<code>まず、ついてこい</code>) is −1. The boss attacks only at a block’s centre ±1 (“so it’s a little off”), only when Sonic is under the same block, and never twice before turning round. When Sonic isn’t there: <code>いないっぴょーん</code>, “not here~”.
+
+'''Scrap Brain 2 (BOSS6).''' Eggman waits until Sonic is within <code>$80</code> px, laughs for three seconds, crouches, jumps to the switch, and writes <code>"SW"</code> into its [[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-userflag|<code>userflag</code>]] (<code>;スイッチにスイッチ（？？）</code>, “switch to the switch (??)”). Then he tells the floor <code>"GO"</code>: <code>;落ちろ！！</code>, “Fall!!”. He has 16 HP that are set and never used. The standing-Eggman animations that the Final Zone reuses live here, with poses named standing, laughing, crouching-jumping, angry, fleeing, jumping-aboard, and “arms-spread old man”.
+
+'''Final Zone (BOSS7 + B7ETC).''' “It’s the last big boss!!” Six parts, four pistons and a lamp. Eggman doesn’t move until the art queue is empty and the camera reaches <code>$2450</code>, and he stirs the random-number generator while he waits. Each round picks a piston pair (“bottom two / outer two / top two / middle two”) and one of the two to ride: <code>いくぜ！</code>, “Here we go!”. At zero HP: <code>ＯＨ　ＭＹ 　ＧＯＤ！！</code>, he runs, jumps into the waiting aeroplane and flies off, <code>鳥になって・・・</code>, “becoming a bird…”. And the escaping ship can still be hit: “What, he’s even going to fight?!”
+
+'''The capsule (MASIN).''' The “enemy-making machine” with a “detonation switch”. Eight animals ride inside. Its release routine counts them with a joke:
+
+{| style="width:100%; margin:1.5em 0; border:3px solid #006c00; border-radius:14px; border-collapse:separate; border-spacing:0; background:#effae6; color:#1b1830; box-shadow:4px 4px 0 rgba(0,108,0,0.35);"
+! style="padding:.55em 1em; text-align:left; font-weight:700;" | <span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#006c00; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">In the original</span> <code>MASIN.ASM:167</code>
+|-
+| style="padding:0 1.2em .4em;" |
+<code>（ウサギは１羽２羽です。念のため。）</code>
+
+“(Rabbits are counted ''ichi-wa, ni-wa''. Just in case.)”
+
+Japanese counts birds with 羽 (''wa''), and by an old tradition rabbits too. The capsule releases rabbits and birds, so the programmer explains why the rabbit count uses the bird counter.
+|}
+
+== Habits you can recognise ==
+
+'''Talking to the objects.''' Imperatives and cheers aimed at sprites: いくぜ！ (here we go), 落ちろ！！ (fall!!), もう一度落ちろ！ (fall once more), まず、ついてこい (first, follow me), 攻撃していいよ (you can attack now), さようなら (goodbye), エンディングだぜ！！ (it’s the ending!!).
+
+'''Graded alarm.''' Branches that “should never happen” get a severity: 少し困る “a bit of a problem” (a failed [[The Sonic Code Book/Symbol Cross-Reference#row-actwkchk2|<code id="ref-actwkchk2">actwkchk2</code>]], in BOSS2-6), 好ましくない “undesirable”, 非常に困る “very troublesome”, and at the top, ぜってーまじー, “seriously, seriously bad”. And sometimes しかたない, “can’t be helped”.
+
+'''Self-doubt.''' 要らないかもしれない (might not be needed), 恐らく、いい加減な値が入っている (there’s probably a haphazard value in here), はず (supposedly), なにかを伝える (tells ''something''), うまくいかなかったら消す (delete if it doesn’t work), <code>（？？）</code>, <code>???</code>, <code>TEST</code>.
+
+'''Sound effects as comments.''' [[The Sonic Code Book/Module Map#row-FIRE.ASM|<code id="ref-FIRE.ASM">FIRE.ASM:109</code>]] plays sound <code>$AE</code> with the comment <code>;シュボッ。</code>, “Fwoosh!”. [[The Sonic Code Book/Module Map#row-SISOO.ASM|<code>SISOO.ASM:104</code>]] calls the ride-on check with <code>;のってるか〜い。</code>, “ya ridin’~?”, the wavy dash doing the drawl. Onomatopoeia (ちろちろ flicker, フワフワ floaty, くねくね wiggly, ぴょーん boing) turns up throughout the sentence-style files.
+
+'''Tuning by editing in place.''' Old values stay as trailing comments instead of being deleted (<code>;1fc8</code>, <code>;a10</code>, <code>;-$e00</code>, <code>*b9,d0</code>), and test values stay as <code>*</code> lines (<code>$0200</code>, <code>$02c0</code>, HP 1 marked <code>;TEST</code>). [[The Sonic Code Book/Fossils|Chapter 15]] turns those into a tuning history.
+
+'''Magic words.''' The bosses pass messages between objects as two ASCII characters in [[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-userflag|<code>userflag</code>]]: <code>"SP"</code> (split, BOSS4), <code>"SW"</code> (switch) and <code>"GO"</code> (BOSS6). <code>"SW"</code> and <code>"GO"</code> assemble to <code>$5357</code> and <code>$474F</code>, as you’d expect. <code>"SP"</code> assembles to '''<code>$0020</code>'''. Nothing in the tree defines a symbol called <code>SP</code>, so why x68k does that isn’t known. Perhaps it reads <code>SP</code> as the stack pointer (inference). It’s harmless, because the writer and the tester agree.
+
+'''Typos and romaji.''' Label comments in [[The Sonic Code Book/Module Map#row-PLAYER.ASM|<code id="ref-PLAYER.ASM">PLAYER.ASM</code>]] are romaji with their own spelling: <code>nomal</code>, <code>barans</code>, <code>baund</code>, <code>sukebo</code> (スケボー, skateboard), <code>tukamu</code> (掴む, grab), <code>iki wo suu</code> (breathe in), <code>kieru</code> (vanish). Elsewhere: <code>MANMAKA</code> for ''mannaka'' (“middle”) in BURANKO, <code>B0BIN03</code> with a zero in BOBIN, <code>SWICH</code> in SWITCH and SWITCH2, <code>JAMP</code> in SJUMP, <code>Z5RIGHT</code> for “Z5 LIGHT” in SIGNAL, <code>sisoo_fjag</code> for “flag” in SISOO, and <code>スピードテーブ</code> (“speed tabl”) in FRIEND.
+
+{| style="width:100%; margin:1.5em 0; border:3px solid #904800; border-radius:14px; border-collapse:separate; border-spacing:0; background:#fff4e6; color:#1b1830; box-shadow:4px 4px 0 rgba(144,72,0,0.35);"
+! style="padding:.55em 1em; text-align:left; font-weight:700;" | <span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#904800; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Checkpoint</span>
+|-
+| style="padding:0 1.2em .4em;" |
+* The core engine is commented in terse English. The Japanese lives in the player, the gimmicks, the animals and above all the bosses.
+* At least two comment styles run through the bosses. BOSS1 and MASIN are older, and BOSS1 was partly rewritten in the newer style.
+* Eggman is “the old man” and never “Robotnik”. Boss files are numbered by zone ID, not play order.
+* Most of the bosses were last saved on a public holiday, 29 April 1991, some of them at 2 and 3 in the morning.
+|}

@@ -1,0 +1,242 @@
+{{Sonic_Notes_AI_disclaimer}}
+
+''Chapter 9''<br>''Notes in the margins''
+
+Source code isn’t only code. People leave things in it: initials next to an edit, a date, a note to a colleague, a joke, a bookmark. Sonic’s tree has all of those. This chapter collects the ones that are ''notes'', the comments that tell us who did what and when, where a piece of code came from, and what things used to be called.
+
+The full translations of every Japanese comment are in [[The Sonic Code Book/Source Comments, Translated|Appendix N]] (everything except the bosses) and [[The Sonic Code Book/Boss Comments, Translated|Appendix O]] (<code>BOSS1-7</code>, <code>B7ETC</code>, <code>MASIN</code>). The people behind the comment styles get [[The Sonic Code Book/Who Wrote What|Chapter 10]].
+
+== Signed and dated ==
+
+Most of the tree’s dates are file timestamps (see [[The Sonic Code Book/The Calendar|Chapter 7]]). A handful were typed into the source by hand, and those are the good ones.
+
+{| class="wikitable"
+! Where
+! Text
+! Meaning
+|-
+| [[The Sonic Code Book/Module Map#row-PLAYER.ASM|<code id="ref-PLAYER.ASM">PLAYER.ASM:995</code>]]
+| <code>clr.w mspeed(a0)  *3/12 naka</code>
+| Yuji Naka, 12 March 1991: slipping off a steep slope now zeroes ground speed
+|-
+| [[The Sonic Code Book/Module Map#row-PLAYER.ASM|<code>PLAYER.ASM:1271</code>]]
+| <code>*	move.w	#0,falltimer(a0)	*3/12 naka</code>
+| the same day: landing no longer clears the slope-slip control lock
+|-
+| [[The Sonic Code Book/Module Map#row-RIDECHK.ASM|<code id="ref-RIDECHK.ASM">RIDECHK.ASM:238</code>]]
+| <code>*	addq.w	#4,d1		*4/18 naka</code>
+| 18 April 1991: the platform ride-on width is no longer padded by 4 px
+|-
+| [[The Sonic Code Book/Module Map#row-DIRCOL.ASM|<code id="ref-DIRCOL.ASM">DIRCOL.ASM:174</code>]]
+| <code>*n4/28	move.w	d0,d1</code>
+| “n”, 28 April: the floor check now returns ''both'' sensor distances (below)
+|-
+| [[The Sonic Code Book/Module Map#row-BOSS7.ASM|<code id="ref-BOSS7.ASM">BOSS7.ASM:345-462</code>]]
+| seven lines ending <code>;5/1 wed</code>
+| 1 May 1991, a Wednesday: the [[The Sonic Code Book/The RAM Map#row-zone_flag|<code id="ref-zone_flag">zone_flag</code>]] advance moved from the fly-away state to the give-up state, and Eggman’s platform collision turns off once he’s airborne
+|-
+| [[The Sonic Code Book/Module Map#row-PLAYSUB.ASM|<code id="ref-PLAYSUB.ASM">PLAYSUB.ASM:165</code>]]
+| <code>*91/05/15 y.naka</code>
+| 15 May 1991: the drowning-bubble wobble table doubled and its stray <code>$04</code> fixed. This is the REV01 change the disassembly gates on <code>Revision=0</code>
+|-
+| <code>ZONE5ACT.LIB:1805</code>
+| <code>;dai2_3	９１／５／１４　中</code>
+| 14 May 1991, signed 中, presumably ''Naka''. It heads the SYZ3 floating block at <code>$1F38,$0549</code> (object <code>$56</code>, subtype <code>$37</code>), which is in the disassembly’s REV01 <code>objpos/syz3 (JP1).bin</code> and absent from REV00’s. A dated REV01 layout fix. Its <code>dc.b</code> line (<code>:1807</code>) and its sibling <code>dai2_3</code> entry at <code>:1762</code> are the only space-indented lines in all six ACT files: a different editor, or a different person
+|-
+| [[The Sonic Code Book/Module Map#row-PLAYER.ASM|<code>PLAYER.ASM:1981</code>]], <code>:2357</code>
+| <code>*1312551355152213551355135513551655135513666135551655513555135555  by M.Yumie</code>
+| a 64-digit string signed “M.Yumie”, above the animation table (and repeated in the old table after <code>end</code>). Not code. Meaning unknown
+|-
+| [[The Sonic Code Book/Module Map#row-STAFF.ASM|<code id="ref-STAFF.ASM">STAFF.ASM:61-323</code>]]
+| mapping labels <code>CAROL</code>, <code>YU2</code>, <code>BIG</code>, <code>JINYA</code>, <code>RIE</code>, <code>MASATO</code>, <code>JIMITA</code>, <code>MACKY</code>, <code>FUJIO</code>, <code>PAPA</code>
+| the credits’ staff pseudonyms, used as cell names in the sprite tool
+|-
+| [[The Sonic Code Book/Module Map#row-BOSS7.ASM|<code>BOSS7.ASM:7-8</code>]], <code>:511-512</code>
+| <code>エンディングにいくのはここをサーチして下さい(Eが６こ)</code> / <code>EEEEEE</code>
+| “To get to the ending, search for this (six E’s)”: a grep bookmark on the <code>move.b #endingmd,gmmode</code> line
+|}
+
+So two of the dated notes (14 and 15 May) sit on REV01 changes, and Naka signs edits in the player, the collision code and the object placement. The SYZ3 note is the only date written in full-width Japanese characters. Laid on the calendar, the notes run from 12 March to the day of the final link ([[The Sonic Code Book/The Calendar#Dated evidence|Chapter 7]]).
+
+{| style="width:100%; margin:1.5em 0; border:3px solid #006c00; border-radius:14px; border-collapse:separate; border-spacing:0; background:#effae6; color:#1b1830; box-shadow:4px 4px 0 rgba(0,108,0,0.35);"
+! style="padding:.55em 1em; text-align:left; font-weight:700;" | <span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#006c00; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">In the original</span> The bookmark in the final boss
+|-
+| style="padding:0 1.2em .4em;" |
+<code>エンディングにいくのはここをサーチして下さい(Eが６こ)</code>
+
+“If you want to get to the ending, search for this (six E’s).”
+
+Thirty lines later, <code>;		EEEEEE</code> sits on the line that switches the game mode to the ending. It’s a programmer’s sticky note: the fastest way to the end of the game was a text search.
+|}
+
+=== The 4/28 edit: two sensors, two answers ===
+
+The [[The Sonic Code Book/Module Map#row-DIRCOL.ASM|<code>DIRCOL.ASM</code>]] note is the odd one out. It’s signed with a bare <code>n</code> (Naka’s other notes say <code>naka</code>), and it’s in the routine that decides which of Sonic’s two foot sensors wins when he lands from a jump.
+
+{| class="mw-collapsible mw-collapsed" style="width:100%; margin:1.5em 0; border:3px solid #2448d8; border-radius:14px; border-collapse:separate; border-spacing:0; background:#eef1ff; color:#1b1830; box-shadow:4px 4px 0 rgba(36,72,216,0.35);"
+! style="padding:.55em 1em; text-align:left; font-weight:700;" | <span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#2448d8; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Deep dive</span> What <code>*n4/28</code> changed
+|-
+| style="padding:0 1.2em .4em;" |
+<code>dircolchk</code> (disasm <code>loc_14DD0</code>, the tail of [[The Sonic Code Book/Symbol Cross-Reference#row-Sonic_HitFloor|<code id="ref-Sonic_HitFloor">Sonic_HitFloor</code>]]) arrives with one sensor’s distance in <code>d0</code> and the other’s in <code>d1</code>. It keeps the nearer surface in <code>d1</code> and its angle in <code>d3</code>:
+
+<pre>dircolchk:
+	move.b	dirstk+2,d3
+	cmp.w	d0,d1
+	ble.b	?jump		*>=
+	move.b	dirstk+0,d3
+*n4/28	move.w	d0,d1
+	exg	d0,d1
+?jump:</pre>
+
+The old line copied the nearer distance over the farther one, so both registers came back equal. The <code>exg</code> keeps the farther distance in <code>d0</code>. [[The Sonic Code Book/Module Map#row-PLAYER.ASM|<code>PLAYER.ASM:1078-1089</code>]] (disasm [[The Sonic Code Book/Symbol Cross-Reference#row-Sonic_Floor|<code id="ref-Sonic_Floor">Sonic_Floor</code>]]) uses exactly that: if the near sensor is too deep for this frame’s fall speed, Sonic still lands as long as the ''far'' sensor is within range (<code>cmp.b d2,d0</code> / <code>blt.b ?end</code>). Before the edit that second test only repeated the first. The disassembly has the <code>exg</code> with no hint that it was ever a copy.
+|}
+
+{| style="width:100%; margin:1.5em 0; border:3px solid #906cfc; border-radius:14px; border-collapse:separate; border-spacing:0; background:#f5f0ff; color:#1b1830; box-shadow:4px 4px 0 rgba(144,108,252,0.35);"
+! style="padding:.55em 1em; text-align:left; font-weight:700;" | <span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#906cfc; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Signpost</span> A date from the future?
+|-
+| style="padding:0 1.2em .4em;" |
+[[The Sonic Code Book/Module Map#row-DIRCOL.ASM|<code>DIRCOL.ASM</code>]] was last saved on '''1991-04-27''' at 17:27, a day ''before'' the note’s “4/28”. Either the PC’s clock was off, the note was typed ahead of the save it belongs to, or it’s from another year. The tree doesn’t say which.
+|}
+
+== Provenance notes ==
+
+Some comments say where a piece of code came from. These are the ones that rewrite a bit of history.
+
+'''Kosinski is LZEXE.''' Above [[The Sonic Code Book/Symbol Cross-Reference#row-unlze|<code id="ref-unlze">unlze</code>]] (the disassembly’s [[The Sonic Code Book/Symbol Cross-Reference#row-unlze|<code id="ref-KosDec">KosDec</code>]]), [[The Sonic Code Book/Module Map#row-IO.ASM|<code id="ref-IO.ASM">IO.ASM:1020-1021</code>]] says:
+
+{| style="width:100%; margin:1.5em 0; border:3px solid #006c00; border-radius:14px; border-collapse:separate; border-spacing:0; background:#effae6; color:#1b1830; box-shadow:4px 4px 0 rgba(0,108,0,0.35);"
+! style="padding:.55em 1em; text-align:left; font-weight:700;" | <span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#006c00; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">In the original</span> <code>IO.ASM:1020-1021</code>
+|-
+| style="padding:0 1.2em .4em;" |
+<code>LZEXE で圧縮したデータから dellze でヘッダと展開部を取り除いた / データを展開するプログラム</code>
+
+“A program that decompresses data which was compressed with LZEXE and then had its header and decompressor stripped by dellze.”
+|}
+
+The format the community named “Kosinski” is the output of LZEXE, the MS-DOS executable packer, with the EXE wrapper removed by a tool called <code>dellze</code>. The block is also written in another dialect from the rest of the file: a <code>*****</code> banner, <code>*	XDEF	unlze</code>, and a label without a colon. So the routine was probably imported whole.
+
+'''The sound driver’s interface note.''' [[The Sonic Code Book/Module Map#row-IO.ASM|<code>IO.ASM:232-233</code>]] reads:
+
+{| style="width:100%; margin:1.5em 0; border:3px solid #006c00; border-radius:14px; border-collapse:separate; border-spacing:0; background:#effae6; color:#1b1830; box-shadow:4px 4px 0 rgba(0,108,0,0.35);"
+! style="padding:.55em 1em; text-align:left; font-weight:700;" | <span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#006c00; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">In the original</span> <code>IO.ASM:232-233</code>
+|-
+| style="padding:0 1.2em .4em;" |
+<code>pause_flg ($fff003) に１をセットすると、ポーズがかかります。８０ｈをセットすると再び曲が鳴り始めます。</code>
+
+“Setting pause_flg ($fff003) to 1 pauses. Setting 80h makes the music start again.”
+|}
+
+It’s in polite です/ます form, it writes hex Intel-style (<code>80h</code>, where the rest of the tree uses <code>$</code>), and it wraps mid-word (かかりま / す). It was pasted from the sound team’s documentation. The code agrees with it: [[The Sonic Code Book/Module Map#row-IO.ASM|<code>IO.ASM:245</code>]] writes <code>#1</code> and <code>:287</code> writes <code>#$80</code>.
+
+'''Smaller notes to colleagues.'''
+
+* <code>AL.BAT:82</code>, <code>rem 以下にＡＳＭファイルを追加してください。</code> = “Please add ASM files below.” The full-rebuild list was kept by hand, by whoever added a module.
+* [[The Sonic Code Book/Module Map#row-FIRE.ASM|<code id="ref-FIRE.ASM">FIRE.ASM:205</code>]], “Fireball animation table. The mappings are in yuka.asm.” True: [[The Sonic Code Book/Symbol Cross-Reference#row-firepat|<code id="ref-firepat">firepat</code>]] is public in [[The Sonic Code Book/Module Map#row-YUKA.ASM|<code id="ref-YUKA.ASM">YUKA.ASM</code>]].
+* [[The Sonic Code Book/Module Map#row-SCRCHK.ASM|<code id="ref-SCRCHK.ASM">SCRCHK.ASM:206</code>]], <code>;boss2.asmでセット。</code> = “Set in boss2.asm.” The LZ boss’s position moved out of the level events and into the boss.
+
+== Cut names in the source ==
+
+'''“SPARKLING” was Spring Yard and “CLOCK WORK” was Scrap Brain.''' The source says so in three places.
+
+# '''The level-select text''' has the commented-out row <code>* dc.b ss,pp,aa,rr,kk,ll,ii,nn,gg,sc,zz,oo,nn,ee,…</code> (“SPARKLING ZONE STAGE 1”) directly above the live SPRING YARD row, and <code>* dc.b cc,ll,oo,cc,kk,sc,ww,oo,rr,kk,…</code> directly above SCRAP BRAIN ([[The Sonic Code Book/Module Map#row-ADVA.ASM|<code id="ref-ADVA.ASM">ADVA.ASM:560</code>]], <code>:570</code>). The plain-text draft after <code>end</code> pairs them the same way: <code>*dc.b sparkling zone area 1</code> above <code>dc.b spring yard zone area 1</code> ([[The Sonic Code Book/Module Map#row-ADVA.ASM|<code>ADVA.ASM:593-594</code>]]), and <code>*dc.b clock work zone area 1</code> above <code>dc.b scrap brain zone area 1</code> (<code>:597-598</code>).
+# '''The title-card position table''' carries <code>; SPARKLING</code> / <code>; SPRING YARD</code> and <code>; CLOCK WORK</code> / <code>; SCRAP BRAIN</code> headers over shared rows ([[The Sonic Code Book/Module Map#row-ZONE.ASM|<code id="ref-ZONE.ASM">ZONE.ASM:149-155</code>]]).
+# '''Complete title-card mappings''' survive in [[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-comment|<code id="ref-comment">comment</code>]] blocks ([[The Sonic Code Book/Module Map#row-ZONE.ASM|<code>ZONE.ASM:720-742</code>]], <code>:769-790</code>).
+
+{| style="width:100%; margin:1.5em 0; border:3px solid #fc9000; border-radius:14px; border-collapse:separate; border-spacing:0; background:#fffbe0; color:#1b1830; box-shadow:4px 4px 0 rgba(252,144,0,0.35);"
+! style="padding:.55em 1em; text-align:left; font-weight:700;" | <span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#fc9000; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Ring bonus</span> The missing W
+|-
+| style="padding:0 1.2em .4em;" |
+<code>CLOCK WORK</code>’s title-card mapping has 8 pieces, and they spell <code>C L O C K _ O R K</code>. The card font has no '''W''', so its slot is just a gap. Somebody would have had to draw one, and by then the zone was Scrap Brain anyway.
+|}
+
+<gallery>
+File:Sonic_Source_Code_Notes_card_sparkling.png|alt=Title card text: SPARKLING|cut · SPARKLING
+File:Sonic_Source_Code_Notes_card_spring_yard.png|alt=Title card text: SPRING YARD|shipped · SPRING YARD
+</gallery>
+
+<gallery>
+File:Sonic_Source_Code_Notes_card_clock_work.png|alt=Title card text: CLOCK, a gap, then ORK|cut · CLOCK WORK
+File:Sonic_Source_Code_Notes_card_scrap_brain.png|alt=Title card text: SCRAP BRAIN|shipped · SCRAP BRAIN
+</gallery>
+
+'''The cut title cards, drawn from their commented-out mappings''' (<code>ZONE.ASM:720-742</code>, <code>:769-790</code>) with the shipped card font (<code>zonecg</code>, <code>Nem_TitleCard</code>), beside the cards that replaced them. The gap in CLOCK WORK is the W the font never had. The '''K''' is still in the shipped font, at tile <code>$22</code>, even though no shipped card spells a K. Only these two cut names used it.
+
+The same table shows that Star Light’s card once reused GREEN HILL’s text frame ([[The Sonic Code Book/Module Map#row-ZONE.ASM|<code>ZONE.ASM:147</code>]], <code>:596</code>).
+
+'''“SONIC HAS COLLECTED”''' ([[The Sonic Code Book/Module Map#row-ZONE.ASM|<code>ZONE.ASM:1152-1192</code>]], a [[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-comment|<code>comment</code>]] block) was the special-stage result line. It was replaced by <code>SONIC GOT THEM ALL</code> (<code>:1115</code>).
+
+'''A mid-boss that never was.''' In the pattern-load cues, [[The Sonic Code Book/Module Map#row-DEVTBL.ASM|<code id="ref-DEVTBL.ASM">DEVTBL.ASM:483</code>]] heads the SBZ2 Eggman art with <code>;最後の一歩手前の中ボスだ！！</code> “It’s the mid-boss one step before the very last!!”, and <code>:490</code> heads the FZ cue with <code>; 最後の決戦だ！！</code> “It’s the final showdown!!”. So the SBZ2 encounter was thought of as a mid-boss, though in the shipped game it’s never fought. Its boss music is commented out too ([[The Sonic Code Book/Module Map#row-SCRCHK.ASM|<code>SCRCHK.ASM:561-562</code>]]). The whole encounter is younger than the prototype ([[The Sonic Code Book/The Prototype|Chapter 8]]): its level-event table gives Scrap Brain a bare <code>rts</code> (<code>$495E</code>), its object table stops at <code>$5E</code>, short of the SBZ2 Eggman (<code>$82</code>) and his floor (<code>$83</code>), and its only boss-music request is Green Hill’s (<code>$4A5E</code>).
+
+== Comments that contradict the code ==
+
+Comments drift. Code gets retuned, the comment stays. These ones say something the code doesn’t do.
+
+{| class="wikitable"
+! Where
+! Comment
+! Code
+|-
+| [[The Sonic Code Book/Module Map#row-BOSS4.ASM|<code id="ref-BOSS4.ASM">BOSS4.ASM:54</code>]]
+| <code>horizon_V equ $0200 ;通常の横スピード。今回は絶対１以下！！！</code> “normal horizontal speed. This time absolutely 1 or less!!!”
+| <code>$0200</code> (2 px/frame), as shipped
+|-
+| [[The Sonic Code Book/Module Map#row-BOSS3.ASM|<code id="ref-BOSS3.ASM">BOSS3.ASM:205</code>]]
+| <code>;要らないかもしれない。</code> “might not be needed”
+| the <code>and</code> it labels is what wraps the state counter
+|-
+| [[The Sonic Code Book/Module Map#row-BOSS3.ASM|<code>BOSS3.ASM:639</code>]]
+| child timer <code>$34</code>
+| <code>$67</code> (also in the disasm)
+|-
+| [[The Sonic Code Book/Module Map#row-BOSS2.ASM|<code id="ref-BOSS2.ASM">BOSS2.ASM:24-31</code>]]
+| waypoint deltas
+| the constants they describe have since moved
+|-
+| [[The Sonic Code Book/Module Map#row-BOSS6.ASM|<code id="ref-BOSS6.ASM">BOSS6.ASM:243</code>]] vs <code>:318</code>
+| frame 9 is “surprised ②” in one place and “angry ②” in the other
+| —
+|-
+| [[The Sonic Code Book/Module Map#row-FRIEND.ASM|<code id="ref-FRIEND.ASM">FRIEND.ASM:190</code>]]
+| <code>;縦も横もスピードを消す。</code> “clear both vertical and horizontal speed”
+| <code>clr.w xspeed(a0)</code> only
+|-
+| [[The Sonic Code Book/Module Map#row-FRIEND.ASM|<code>FRIEND.ASM:299-300</code>]]
+| <code>通常のフリッキー</code> “normal Flicky” / <code>;こいつは、本当に普通のフリッキー。</code> “this one really is a normal Flicky” (commented out)
+| falls through into the back-and-forth Flicky
+|-
+| [[The Sonic Code Book/Module Map#row-PLAYER.ASM|<code>PLAYER.ASM:2082-2099</code>]]
+| GetAir = frame 74; the damage animations = <code>75/76/77, 78-82</code> (the <code>PLAY.TST</code> spec, [[The Sonic Code Book/The Paper Trail|Appendix M]])
+| GetAir is <code>86,86,10,11</code>. Each damage animation is its first frame only, and 78-82 moved to the death animation
+|-
+| [[The Sonic Code Book/Module Map#row-SCROLL.ASM|<code id="ref-SCROLL.ASM">SCROLL.ASM:1015</code>]]
+| <code>*普通　$60 上　$08　下　$c8</code> “normal $60, up $08, down $c8”
+| [[The Sonic Code Book/Module Map#row-PLAYER.ASM|<code>PLAYER.ASM</code>]] drives looking '''up''' to <code>$C8</code> and '''down''' to <code>$08</code>
+|-
+| [[The Sonic Code Book/Module Map#row-FCOL.ASM|<code id="ref-FCOL.ASM">FCOL.ASM:690</code>]]
+| “building the rotated scd data”
+| <code>rts</code> ([[The Sonic Code Book/Foot Collision|Chapter 17]])
+|}
+
+{| style="width:100%; margin:1.5em 0; border:3px solid #d80000; border-radius:14px; border-collapse:separate; border-spacing:0; background:#fff0ec; color:#1b1830; box-shadow:4px 4px 0 rgba(216,0,0,0.35);"
+! style="padding:.55em 1em; text-align:left; font-weight:700;" | <span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#d80000; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Spikes</span> The Flicky that isn’t
+|-
+| style="padding:0 1.2em .4em;" |
+<code>endfleky_00</code>, “normal Flicky”, has had its only instruction commented out, so it falls straight into <code>endfleky_01</code>. The note on the dead line insists “this one really is a normal Flicky”. It isn’t any more: it flaps back and forth like its neighbour.
+|}
+
+{| style="width:100%; margin:1.5em 0; border:3px solid #906cfc; border-radius:14px; border-collapse:separate; border-spacing:0; background:#f5f0ff; color:#1b1830; box-shadow:4px 4px 0 rgba(144,108,252,0.35);"
+! style="padding:.55em 1em; text-align:left; font-weight:700;" | <span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#906cfc; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Signpost</span> Up or down?
+|-
+| style="padding:0 1.2em .4em;" |
+The [[The Sonic Code Book/Module Map#row-SCROLL.ASM|<code>SCROLL.ASM:1015</code>]] comment is only wrong if 上/下 mean “looking up/down”. If they mean “upper/ lower bound of the value”, it’s right. The code is unambiguous either way: up drives [[The Sonic Code Book/The RAM Map#row-scra_vline|<code id="ref-scra_vline">scra_vline</code>]] to <code>$C8</code> ([[The Sonic Code Book/Module Map#row-PLAYER.ASM|<code>PLAYER.ASM:354</code>]]), down to <code>$08</code> (<code>:362</code>).
+|}
+
+{| style="width:100%; margin:1.5em 0; border:3px solid #904800; border-radius:14px; border-collapse:separate; border-spacing:0; background:#fff4e6; color:#1b1830; box-shadow:4px 4px 0 rgba(144,72,0,0.35);"
+! style="padding:.55em 1em; text-align:left; font-weight:700;" | <span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#904800; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Checkpoint</span>
+|-
+| style="padding:0 1.2em .4em;" |
+* Yuji Naka signs edits in the player, the collision code and the object placement, dated from 12 March to 15 May 1991. Two of them are REV01 changes.
+* [[The Sonic Code Book/Module Map#row-DIRCOL.ASM|<code>DIRCOL.ASM</code>]]’s <code>n4/28</code> turned a register copy into the <code>exg</code> that lets Sonic land on his far foot.
+* Kosinski is LZEXE output with the EXE wrapper stripped, and the pause note was pasted from the sound team’s docs.
+* Spring Yard was SPARKLING, Scrap Brain was CLOCK WORK (without a W), and the SBZ2 Eggman was planned as a mid-boss.
+|}

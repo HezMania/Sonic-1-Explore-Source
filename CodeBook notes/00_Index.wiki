@@ -1,0 +1,87 @@
+{{Sonic_Notes_AI_disclaimer}}
+
+Notes from the original 1991 source
+
+Sonic Team’s own source tree for ''Sonic the Hedgehog'' (Mega Drive), set against the Sonic Retro disassembly and the retail ROMs. What the original adds, what was cut, and who left notes in the margins.
+
+== Contents ==
+
+=== Before You Press Start ===
+
+* [[The Sonic Code Book/Before You Press Start|Before You Press Start]]<br>What the source tree is, the codebases we compare it with, and the call-out boxes.
+
+=== Part I · The Box in the Attic ===
+
+The tree itself, how it was built, the hardware it ran on, and when it was written.
+
+* 1 [[The Sonic Code Book/Press Start|Press Start]]<br>The whole book in one lap. The biggest finds, each with a link to the chapter that proves it.
+* 2 [[The Sonic Code Book/Byte for Byte|Byte for Byte]]<br>The tree’s own build outputs are the retail REV01 ROM. How we know, and the hand-typed checksum that proves the timing.
+* 3 [[The Sonic Code Book/What's in the Box|What's in the Box]]<br>162 files from an MS-DOS machine. What kinds of file they are, one line on each, what’s missing, and which half of the game you can rebuild from them.
+* 4 [[The Sonic Code Book/The Workbench|The Workbench]]<br>x68k, l68, a RAM disk called h:, a 1989 batch file, and the PC-98 hiding in four boss files.
+* 5 [[The Sonic Code Book/The ICE Age|The ICE Age]]<br>Nine in-circuit-emulator scripts, Sega’s own emulation memory map, and the register that turned a Mega Drive into a dev kit.
+* 6 [[The Sonic Code Book/Five Images, One Cartridge|Five Images, One Cartridge]]<br>The REV01 ROM is five separately built images at fixed addresses. The disassembly’s “padding that serves no purpose” is the space between them.
+* 7 [[The Sonic Code Book/The Calendar|The Calendar]]<br>From an April 1990 rotation demo to the 15 May 1991 final link, and how the REV00→REV01 pass can be dated to a single week.
+* 8 [[The Sonic Code Book/The Prototype|The Prototype]]<br>The prototype ROM set against the tree. It was built in early 1991, and it runs code the tree keeps only in comments.
+
+=== Part II · Voices in the Margins ===
+
+Signatures, dates, Japanese notes, and the people you can still hear in the comments.
+
+* 9 [[The Sonic Code Book/Signed, Dated, and Slightly Sleep-Deprived|Signed, Dated, and Slightly Sleep-Deprived]]<br>Yuji Naka’s initials, a full-width Japanese date, an LZEXE confession, two lost zone names, and the comments that lie.
+* 10 [[The Sonic Code Book/Who Wrote What|Who Wrote What]]<br>Terse stars, chatty sentences, an old man called Eggman, a holiday spent on bosses, and comments that talk to the objects.
+
+=== Part III · The Cutting Room Floor ===
+
+Code that never shipped, and the disassembly mysteries it explains.
+
+* 11 [[The Sonic Code Book/Never Linked|Never Linked]]<br>A rotate-and-zoom renderer, a photo mode, an early title Sonic, a hole, and the test objects behind NullObject.
+* 12 [[The Sonic Code Book/Cut Gameplay|Cut Gameplay]]<br>Splats, a rideable boulder, a spike bridge, an aqualung, a capsule you could punch, and how Sonic used to jump.
+* 13 [[The Sonic Code Book/Cut Engine Features|Cut Engine Features]]<br>A third scroll plane, a 2-player HUD, a test stage, an animated SEGA logo, and how the data used to be packed.
+* 14 [[The Sonic Code Book/Mysteries Solved|Mysteries Solved]]<br>About forty-five disassembly puzzles, from three stray nops to “@ERO DIVIDE”, closed with the original source.
+* 15 [[The Sonic Code Book/Fossils|Fossils]]<br>The four kinds of unused code, REV00 lines kept as comments, the test hooks, the tuning trail, and where the scrap piles up.
+
+=== Part IV · Deep Dives ===
+
+Four subsystems read line by line against the disassembly.
+
+* 16 [[The Sonic Code Book/The Demo Recorder|The Demo Recorder]]<br>The routine that captured the attract demos, still in the ROM behind a single rts, and the debugger script that gave it somewhere to write.
+* 17 [[The Sonic Code Book/Foot Collision|Foot Collision]]<br>Sonic’s terrain collision with its real names, a disabled push-back, collision arrays that were once built at boot, and the pixel masks they came from.
+* 18 [[The Sonic Code Book/The Dictionary|The Dictionary]]<br>The RAM map with its real names, Z80-flavoured macros, the object list, two data images that rebuild byte for byte, and a typo that shipped.
+* 19 [[The Sonic Code Book/Reading the Symbol Files|Reading the Symbol Files]]<br>The debugger’s symbol table, 840 lines long, and how it ties every original name to a disassembly label.
+
+=== Appendices · Maps and Names ===
+
+Where each original module landed in the ROM, and what every public symbol is called now.
+
+* A [[The Sonic Code Book/Module Map|Module Map]]<br>All 112 linked modules in link order, with their REV01 address ranges and the disassembly files that cover them.
+* B [[The Sonic Code Book/Symbol Cross-Reference|Symbol Cross-Reference]]<br>All 820 addresses in AC.EVT, TBL.EQU and ACTTBL.EQU, mapped to disassembly labels and files.
+
+=== Appendices · Definitions and Data ===
+
+The equates, the RAM map, the object IDs, and the two data images that rebuild byte for byte.
+
+* C [[The Sonic Code Book/EQU.LIB and MACRO.LIB|EQU.LIB and MACRO.LIB]]<br>Hardware EQUs, game modes, VRAM layout, the object fields and their bits, naming conventions, removed EQUs, and every MACRO.LIB macro.
+* D [[The Sonic Code Book/The RAM Map|The RAM Map]]<br>All 395 RAM symbols of EQU.LIB against the disassembly’s Variables.asm, page by page.
+* E [[The Sonic Code Book/Object IDs|Object IDs]]<br>Every object ID in ACTEQU.LIB, with its original name, a translation and the disassembly’s id_ constant.
+* F [[The Sonic Code Book/The Table Image|The Table Image]]<br>Every label of the TBL.ASM image at $62900, its six include files, the cut data inside them, and TBL.EQU.
+* G [[The Sonic Code Book/Object Placement|Object Placement]]<br>The ACTTBL.ASM image at $6B000, with its index, flags and ring groups, every act’s list, every commented-out entry, and ACTTBL.EQU.
+
+=== Appendices · The Unused-Code Inventory ===
+
+Every commented-out line, comment block, post-end fragment and dead routine, file by file.
+
+* H [[The Sonic Code Book/Unused Code: Engine Files|Unused Code: Engine Files]]<br>Every commented-out line, comment block, post-end fragment and dead routine in the 27 system and engine modules.
+* I [[The Sonic Code Book/Unused Code: Player, Rings and Monitors|Unused Code: Player, Rings and Monitors]]<br>PLAYER, PLAYSUB, RING and ITEM line by line, with their old names, old physics, old animations and the tuning trail.
+* J [[The Sonic Code Book/Unused Code: Objects, HASHI to MIZU|Unused Code: Objects, HASHI to MIZU]]<br>The per-file inventory of dead code in the object modules HASHI to MIZU, from Splats and the boulder to the old tuning values.
+* K [[The Sonic Code Book/Unused Code: Objects, MAWARU to MASIN, and the Bosses|Unused Code: Objects, MAWARU to MASIN, and the Bosses]]<br>The per-file inventory of dead code in the late object files, the boss files and the prison capsule, with the bosses’ RAM fields and tuning EQUs.
+* L [[The Sonic Code Book/Unused Code: The Unlinked Files|Unused Code: The Unlinked Files]]<br>The five source files that never reached the link, with their routines, tables, ICE dumps and the traces they left in the shipped code.
+
+=== Appendices · Translations and Sources ===
+
+The tree’s Japanese, translated in full, where every claim comes from, and readers’ questions answered.
+
+* M [[The Sonic Code Book/The Paper Trail|The Paper Trail]]<br>The four non-code documents in the tree, translated in full with notes.
+* N [[The Sonic Code Book/Source Comments, Translated|Source Comments, Translated]]<br>Every hand-written Japanese comment in the tree except the boss files, with notes.
+* O [[The Sonic Code Book/Boss Comments, Translated|Boss Comments, Translated]]<br>The Japanese in BOSS1–7, B7ETC and MASIN, translated, with a narrative per boss.
+* P [[The Sonic Code Book/Sources|Sources]]<br>The primary sources on disk, the secondary references, and the method.
+* Q [[The Sonic Code Book/Questions|Questions]]<br>Forty-five reader questions about the tree, each answered from the source or pointed at the page that already answers it.

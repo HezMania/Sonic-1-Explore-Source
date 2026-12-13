@@ -1,0 +1,574 @@
+{{Sonic_Notes_AI_disclaimer}}
+
+''Appendix M''<br>''SONIC.DOC, PLAY.TST, 68K.LIB, A.BAT''
+
+Four files in the tree aren’t source code. Three are documents: a schedule, an animation spec and a crib sheet. The fourth is a three-line batch-file joke. All are Shift-JIS with CRLF line ends and a trailing DOS EOF byte (<code>$1A</code>):
+
+<pre>iconv -f CP932 -t UTF-8 SONIC.DOC | tr -d '\r\032'</pre>
+
+Each translation keeps the original text beside the English so you can check it. Translator’s notes are kept apart from the translation.
+
+{| class="wikitable"
+! File
+! Date
+! What it is
+|-
+| [[#68K.LIB: the Bcc crib sheet|<code>68K.LIB</code>]]
+| 1990-08-21
+| a one-page 68000 <code>Bcc</code> condition-code crib sheet
+|-
+| [[#PLAY.TST: Sonic’s animation spec|<code>PLAY.TST</code>]]
+| 1990-10-10
+| Sonic’s animation-pattern spec: every state, its frames and its animation ID
+|-
+| [[#SONIC.DOC: remaining work and schedule|<code>SONIC.DOC</code>]]
+| 1990-11-07
+| the remaining-work list and the week-by-week schedule to master
+|-
+| [[#A.BAT: press something|<code>A.BAT</code>]]
+| 1990-12-07
+| a test of the <code>batkey</code> utility
+|}
+
+== SONIC.DOC: remaining work and schedule ==
+
+<code>SONIC.DOC</code>, 1,301 bytes, dated '''1990-11-07'''. It’s the oldest schedule in the tree (<code>PLAY.TST</code> is an older design document). Two halves: a checklist of work still to do, then a week-by-week schedule from '''11/05 to 2/18''' (master release), plus a procurement handover on 2/23.
+
+=== Part 1: outstanding work ===
+
+'''Player'''
+
+{| class="wikitable"
+! Original
+! Translation
+|-
+| ＊プレイヤー
+| '''* Player'''
+|-
+| プレイヤーが物を押す処理
+| Handling for the player pushing objects
+|-
+| プレイヤーが水に入ったときの処理
+| Handling for when the player enters water
+|-
+| やられたときのリングの処理
+| Ring handling when the player is hit
+|-
+| アイテムを取ったときの処理
+| Handling for when an item is collected
+|-
+| 無敵の処理
+| — invincibility handling
+|-
+| バリアの処理
+| — barrier (shield) handling
+|-
+| スピードアップの処理
+| — speed-up handling
+|-
+| アクアラングの処理
+| — aqualung handling
+|-
+| リングを取ったときの処理
+| Handling for when a ring is collected
+|-
+| プレイヤーが狭いところに当たる処理
+| Handling for the player hitting a narrow space
+|-
+| 狭いところで元に戻らない処理
+| Handling for not returning to normal in a narrow space
+|-
+| ジャンプ後地面に着いても少しの間回転させる処理
+| Handling to keep spinning briefly after landing from a jump
+|-
+| エネミーに下から回転して当たったときの処理
+| Handling for hitting an enemy from below while spinning
+|-
+| やられパターンの直し
+| Fix the damage animation pattern
+|}
+
+'''Enemies and stages'''
+
+{| class="wikitable"
+! Original
+! Translation
+|-
+| エネミー
+| Enemies
+|-
+| 中ボスエネミー
+| Mid-boss enemies
+|-
+| 大ボスエネミー
+| Main boss enemies
+|-
+| チャレンジングステージ
+| Challenging Stage
+|-
+| ステージ最後の点数計算
+| End-of-stage score tally
+|-
+| スペシャルステージ
+| Special Stage
+|-
+| エンディング
+| Ending
+|}
+
+'''Zone gimmicks'''
+
+{| class="wikitable"
+! Original
+! Translation
+|-
+| ＺＯＮＥ１　しかけ
+| '''ZONE 1 gimmicks'''
+|-
+| ボールの動き
+| — ball movement
+|-
+| 橋の落下
+| — bridge collapse
+|-
+| 地面の上下
+| — ground rising and falling
+|-
+| 遠景の雲のスクロール
+| — distant-background cloud scrolling
+|-
+| ＺＯＮＥ２　しかけ　　２６個−３
+| '''ZONE 2 gimmicks''': 26 items, −3
+|-
+| ＺＯＮＥ３　しかけ
+| '''ZONE 3 gimmicks'''
+|-
+| ＺＯＮＥ４　しかけ
+| '''ZONE 4 gimmicks'''
+|-
+| ＺＯＮＥ５　しかけ　　８個
+| '''ZONE 5 gimmicks''': 8 items
+|-
+| ＺＯＮＥ６　しかけ　１８個
+| '''ZONE 6 gimmicks''': 18 items
+|}
+
+=== Part 2: schedule ===
+
+Dates are MM/DD, running from November 1990 into February 1991.
+
+{| class="wikitable"
+! Date
+! Original
+! Translation
+|-
+| 11/05
+| リングやアイテムの処理
+| Ring and item handling
+|-
+| 11/12
+| ＺＯＮＥ３
+| ZONE 3
+|-
+| 11/19
+| ＺＯＮＥ３
+| ZONE 3
+|-
+| 11/26
+| ＺＯＮＥ２
+| ZONE 2
+|-
+| 12/03
+| ＺＯＮＥ５　＆　サンプルロム作成（２ゾーン分）
+| ZONE 5 & build '''sample ROM''' (2 zones’ worth)
+|-
+| 12/10
+| ＺＯＮＥ５
+| ZONE 5
+|-
+| 12/17
+| ＺＯＮＥ２
+| ZONE 2
+|-
+| 12/24
+| ＺＯＮＥ６　＆　ＣＥＳ用ロム作成（４ゾーン分）
+| ZONE 6 & build '''CES ROM''' (4 zones’ worth)
+|-
+| 12/31
+| 休み
+| Holiday
+|-
+| 01/07
+| ＺＯＮＥ６　＆　大ボスエネミー
+| ZONE 6 & main boss enemies
+|-
+| 01/14
+| ＺＯＮＥ４
+| ZONE 4
+|-
+| 01/21
+| ＺＯＮＥ４
+| ZONE 4
+|-
+| 01/28
+| スペシャルステージ　＆　αロム作成
+| Special Stage & build '''alpha ROM'''
+|-
+| 02/04
+| エンディング　＆　βロム作成
+| Ending & build '''beta ROM'''
+|-
+| 02/11
+| チェック
+| Testing
+|-
+| 02/18
+| マスターリリース（３研へ）
+| '''Master release''' (to R&D 3)
+|-
+| 02/23
+| 調達へ
+| To procurement
+|}
+
+=== Translator’s notes ===
+
+<ul>
+<li>
+<p>'''「３研」''' is short for 第3研究開発部, Sega’s Consumer R&D Department 3. 「調達」 is procurement, i.e. the handover to manufacturing.</p>
+</li>
+<li>
+<p>'''The schedule did not hold.''' It targets a master on 1991-02-18. The last file in the tree was saved on 1991-05-15 and REV00 shipped on 1991-06-23: about three months of slip ([[The Sonic Code Book/The Calendar|Chapter 7]]).</p>
+</li>
+<li>
+<p>'''「アクアラング」 (aqualung)''' is listed as a fourth power-up beside invincibility, the shield and the speed shoes. The source confirms it was a real monitor item that got cut: the monitor type <code>itemchg8 *akuarangu</code> (<code>ITEM.ASM:368</code>), a stub that only <code>rts</code>es (<code>ITEM.ASM:295-296</code>), a monitor frame labelled <code>MIZU</code> (“water”), and the flag <code>plpower_a</code> (<code>EQU.LIB:792</code>), which is the disassembly’s <code>v_unused1</code> “(Goggles?)” ([[The Sonic Code Book/Cut Gameplay|Chapter 12]]).</p>
+</li>
+<li>
+<p>'''「チャレンジングステージ」 and 「スペシャルステージ」 are separate entries''', two lines apart, with the end-of-stage score tally between them. The final game has one bonus stage. What “Challenging Stage” meant isn’t stated anywhere in the tree.</p>
+</li>
+<li>
+<p>'''「しかけ」 (shikake)''' means a gimmick, contraption or trap: the level-mechanism objects. The counts (“26 items, −3”, “8 items”, “18 items”) are per-zone work estimates. ZONE 2’s “−3” presumably marks three already done or dropped.</p>
+</li>
+<li>
+<p>'''The zone numbers are internal IDs plus one''' (<code>stageno + 1</code>), the same numbering as the <code>ZONE1ACT.LIB</code> … <code>ZONE6ACT.LIB</code> files. ZONE 1 = Green Hill, ZONE 2 = Labyrinth, ZONE 3 = Marble, ZONE 4 = Star Light, ZONE 5 = Spring Yard, ZONE 6 = Scrap Brain. That’s '''not''' play order. Two checks in the source:</p>
+* <code>GAME.ASM:236</code> writes the water-palette test as <code>cmpi.b #2-1,stageno</code>, “zone 2, minus 1”: the water zone is Labyrinth.
+* <code>replaytbl</code> (<code>GAME.ASM:791-799</code>) maps <code>stageno</code> 2 → <code>zone1demo</code> (byte-identical to <code>Intro - MZ.bin</code>) and <code>stageno</code> 4 → <code>zone2demo</code> (<code>Intro - SYZ.bin</code>), which puts Marble at ZONE 3 and Spring Yard at ZONE 5.
+<p>So read the schedule as build targets, not a play sequence. ZONE 1’s gimmick list (ball movement, bridge collapse, rising and falling ground, distant cloud scrolling) is Green Hill. Its “ball movement” is the cut rolling boulder ([[The Sonic Code Book/Cut Gameplay|Chapter 12]]).</p>
+</li>
+</ul>
+
+== PLAY.TST: Sonic’s animation spec ==
+
+<code>PLAY.TST</code>, 1,236 bytes, dated '''1990-10-10''': the earliest design document in the tree, a month older than <code>SONIC.DOC</code>. It lists every Sonic animation: the state that selects it, the inputs it covers, the frame numbers it plays, and an animation ID (0–24) in the right-hand column.
+
+* '''Inputs:''' <code>UDLR</code> = Up/Down/Left/Right; <code>LR</code> = Left/Right only. The degree values (0°/45°/90°/135°) are the ground angle, so a “running” animation has a frame set per slope step.
+* '''Frames:''' pattern numbers into Sonic’s sprite set.
+* '''ID:''' the animation index, written in full-width digits in the original.
+
+=== When there is speed 「スピードがある時」 ===
+
+{| class="wikitable"
+! Animation
+! 原文
+! Inputs
+! Frames
+! ID
+|-
+| Running
+| 走りパターン
+| UDLR 0°
+| 06 07 08 09 10 11
+| 0
+|-
+|
+|
+| UDLR 45°
+| 12 13 14 15 16 17
+|
+|-
+|
+|
+| UDLR 90°
+| 18 19 20 21 22 23
+|
+|-
+|
+|
+| UDLR 135°
+| 24 25 26 27 28 29
+|
+|-
+| High-speed running
+| 高速走りパターン
+| UDLR 0°
+| 30 31 32 33
+| 1
+|-
+|
+|
+| UDLR 45°
+| 34 35 36 37
+|
+|-
+|
+|
+| UDLR 90°
+| 38 39 40 41
+|
+|-
+|
+|
+| UDLR 135°
+| 42 43 44 45
+|
+|-
+| Spinning
+| 回転パターン
+| LR
+| 46 47 48 49 50
+| 2
+|-
+|
+|
+| LR
+| 46 47 50 48 49 50
+| 3
+|-
+| Pushing walk
+| 押し歩きパターン
+| LR
+| 69 70 71 72
+| 4
+|}
+
+=== When speed is 0 「スピードが０の時」 ===
+
+{| class="wikitable"
+! Animation
+! 原文
+! Inputs
+! Frames
+! ID
+|-
+| Standing
+| 立ちパターン
+| LR
+| 01 02 03 04
+| 5
+|-
+| Balancing
+| バランスパターン
+| LR
+| 58 59
+| 6
+|-
+| Looking up
+| 上向きパターン
+| LR
+| 05
+| 7
+|-
+| Crouching
+| しゃがみパターン
+| LR
+| 57
+| 8
+|}
+
+=== When stopping 「止まった時」 ===
+
+{| class="wikitable"
+! Animation
+! 原文
+! Inputs
+! Frames
+! ID
+|-
+| Spin bounce
+| 回転バウンドパターン
+| UDLR 0°
+| 51
+| 9
+|-
+|
+|
+| UDLR 45°
+| 52
+| 10
+|-
+|
+|
+| UDLR 90°
+| 53
+| 11
+|-
+|
+|
+| UDLR 135°
+| 54
+| 12
+|-
+| Stop (skid)
+| ストップパターン
+| LR
+| 55 56
+| 13
+|}
+
+=== When airborne 「空中の時」 ===
+
+{| class="wikitable"
+! Animation
+! 原文
+! Inputs
+! Frames
+! ID
+|-
+| Falling through the air
+| 空中落下パターン
+| LR
+| 60 63
+| 14
+|-
+|
+|
+| LR
+| 60 61 83 62 84
+| 15
+|-
+| Spring jump
+| バネジャンプパターン
+| LR
+| 64
+| 16
+|}
+
+=== Special cases 「特殊な時」 ===
+
+{| class="wikitable"
+! Animation
+! 原文
+! Inputs
+! Frames
+! ID
+|-
+| Grabbing / hanging
+| つかみパターン
+| LR
+| 65 66
+| 17
+|-
+| Collecting an item
+| アイテム取りパターン
+| LR
+| 67 67+A 67+B
+| 18
+|-
+| Zone clear
+| ゾーンクリアパターン
+| LR
+| 67 68
+| 19
+|-
+| Skateboard
+| スケボーパターン
+| LR
+| 73
+| 20
+|-
+| Breathing in
+| 息を吸うパターン
+| LR
+| 74
+| 21
+|-
+| Fire damage
+| 炎のダメージパターン
+| LR
+| 75 78 79 80 81 82
+| 22
+|-
+| Underwater damage
+| 水中のダメージパターン
+| LR
+| 76 78 79 80 81 82
+| 23
+|-
+| Normal damage
+| 通常のダメージパターン
+| LR
+| 77 78 79 80 81 82
+| 24
+|}
+
+=== Translator’s notes ===
+
+* '''This is a spec, not a record of what shipped.''' The October 1990 design matches the older, per-angle animation system that survives after <code>PLAYER.ASM</code>’s <code>end</code> ([[The Sonic Code Book/Cut Gameplay|Chapter 12]]). The shipped table differs in places: <code>PLAYER.ASM</code>’s comments still quote this document, and [[The Sonic Code Book/Signed, Dated, and Slightly Sleep-Deprived|Chapter 9]] lists where comment and code disagree.
+* '''「スケボー」''' is the standard clipping of スケートボード, skateboard. The skateboard animation survives in the shipped game: it’s the disassembly’s <code>SonAni_Surf</code>, labelled <code>sukebo</code> in <code>PLAYER.ASM</code> ([[The Sonic Code Book/Mysteries Solved|Chapter 14]]).
+* '''「回転バウンド」 (spin bounce)''' is a real bounce. <code>PLAYER.ASM</code> once resolved air collisions by reflecting Sonic’s velocity off the surface, with a ball losing half its speed (<code>PLAYER.ASM:1277-1488</code>), and the shipped animation table still has the four per-angle animations under 回転バウンドパターン headers (<code>plchg09-12</code>, <code>PLAYER.ASM:2032-2047</code>). The disassembly calls them <code>SonAni_Warp1-4</code> ([[The Sonic Code Book/Cut Gameplay|Chapter 12]]).
+* '''Three damage animations''' (fire, underwater, normal) differ only in their first frame (75 / 76 / 77) and share the same five-frame tail (78–82). In the shipped game each is just its first frame, and 78–82 became the death animation.
+* '''「アイテム取りパターン」 lists <code>67 67+A 67+B</code>''': one base frame plus two variants. The document doesn’t say what A and B are.
+* '''Frames 60 61 83 62 84''' break the otherwise ascending numbering. 83 and 84 are far outside the surrounding range, so they were probably added after the rest of the set was numbered.
+
+== 68K.LIB: the Bcc crib sheet ==
+
+<code>68K.LIB</code>, 419 bytes, dated '''1990-08-21'''. It’s the second-oldest file in the tree, after <code>ROT.ASM</code> (1990-04-19), and older than every linked module.
+
+Despite the <code>.LIB</code> extension it isn’t an include file. Nothing includes it, and feeding it to the assembler would fail. It’s a programmer’s reference card left in the working directory: which <code>Bcc</code> to use after a <code>CMP</code>, for unsigned and signed operands. The same table appears twice, first in full-width Japanese characters, then in plain ASCII.
+
+<pre>Bcc  {.B/.W}  &lt;label>
+
+CMP  X,Y      (computes Y − X)
+
+Condition              Unsigned    Signed
+X &lt;  Y                 HI          GT
+X &lt;= Y                 CC          GE
+X =  Y                 EQ          EQ
+X&#32;!= Y                 NE          NE
+X >  Y                 CS          LT
+X >= Y                 LS          LE
+
+                       PL
+                       MI
+                       VC
+                       VS</pre>
+
+{| class="wikitable"
+! Original
+! Translation
+|-
+| 条件式
+| Condition expression
+|-
+| 符号無し
+| Unsigned
+|-
+| 符号付き
+| Signed
+|-
+| （Ｙ−Ｘを実行している）
+| (it computes Y − X)
+|}
+
+=== Translator’s notes ===
+
+* '''The parenthesis is the whole point of the card.''' <code>CMP X,Y</code> in Motorola order computes <code>Y − X</code>, destination minus source, which is the opposite of how the mnemonic reads left to right. It’s the classic source of inverted branches. The table lets you skip the reasoning: find the relation on the left, read the condition on the right.
+* '''The table is correct.''' With <code>Y − X</code>: <code>X &lt; Y</code> means <code>Y > X</code>, unsigned higher, hence <code>HI</code>. <code>X > Y</code> means the subtraction borrows, hence <code>CS</code>. The signed column follows the same way.
+* The four trailing conditions (<code>PL</code>, <code>MI</code>, <code>VC</code>, <code>VS</code>) have no relations: they test the N and V flags directly, not a comparison.
+* The ASCII half has character for character the same content. It was probably retyped so the file could be printed or read on a terminal without Japanese support.
+* Somebody still got caught: <code>FCOL.ASM:167</code> has <code>ble.b ?jump *>=</code>, a programmer checking which way a comparison goes ([[The Sonic Code Book/Foot Collision|Chapter 17]]).
+
+== A.BAT: press something ==
+
+<code>A.BAT</code> (1990-12-07) is the only other Japanese file that isn’t source code: a three-line test of the <code>batkey</code> utility, not development documentation.
+
+<pre>echo off
+batkey 2 何か押してみな          → "press something and see"
+if ERRORLEVEL 14 goto no
+:ok
+echo ｃｒを押したな              → "you pressed CR"
+goto end
+:no
+echo ｃｒ以外を押したな          → "you pressed something other than CR"
+:end
+echo ERRORLEVEL</pre>

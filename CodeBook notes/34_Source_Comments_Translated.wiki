@@ -1,0 +1,2235 @@
+{{Sonic_Notes_AI_disclaimer}}
+
+''Appendix N''<br>''Every Japanese line outside the bosses''
+
+Translations of every hand-written Japanese comment in the original Sonic 1 source tree, except <code>BOSS1-7.ASM</code>, <code>B7ETC.ASM</code> and <code>MASIN.ASM</code> ([[The Sonic Code Book/Boss Comments, Translated|Appendix O]]) and the standalone documents ([[The Sonic Code Book/The Paper Trail|Appendix M]]). The dev notes are told as a story in [[The Sonic Code Book/Signed, Dated, and Slightly Sleep-Deprived|Chapter 9]] and [[The Sonic Code Book/Who Wrote What|Chapter 10]].
+
+Scope: every <code>.ASM/.LIB/.BAT/.PRG</code> file in the original tree '''except''' BOSS1–7.ASM, B7ETC.ASM, MASIN.ASM, SONIC.DOC, PLAY.TST, 68K.LIB and A.BAT. Line numbers are the original tree’s (the UTF-8 copies in the original tree keep the same numbering). Disasm counterparts come from [[The Sonic Code Book/Symbol Cross-Reference|Appendix B]].
+
+'''Totals:''' 1,464 lines contain CJK or full-width characters. '''982 of them (67%) are tool-generated sprite-size lines''' (<code>; NAME  Ｈサイズ nnn Ｖサイズ nnn</code>, see §2). That leaves '''482 hand-written lines in 29 files'''. (The per-file table in §4.1 sums to 478. The four-line gap between the two counts hasn’t been tracked down, so read it as “about 480”.) Four files account for 378 of them (SISOO 124, FRIEND 111, PLAYER 95, FIRE 48). All 180 of ZONE.ASM’s Japanese lines are tool size-lines. ICD_BLK4.PRG has '''no Japanese at all''': it’s pure ASCII English (§5).
+
+----
+
+== 0. Dev-note highlights ==
+
+{| class="wikitable"
+! #
+! Where
+! Original
+! English
+! Why it matters
+|-
+| 1
+| <code>ZONE5ACT.LIB:1805</code> (SYZ act 3, <code>asettbl52</code>)
+| <code>;dai2_3					９１／５／１４　中</code>
+| “dai2 #3 — 91/5/14 — 中”
+| '''The tree’s only date written in full-width Japanese.''' (Other dated notes are in ASCII: <code>*3/12 naka</code>, <code>*4/18 naka</code>, <code>*n4/28</code>, <code>;5/1 wed</code>, <code>*91/05/15 y.naka</code>. See [[The Sonic Code Book/Signed, Dated, and Slightly Sleep-Deprived|Chapter 9]].) The entry it tags (<code>$1f38,$0549</code>, <code>dai2_act</code>, flag <code>$37</code>) '''exists only in REV01''': the disasm’s <code>objpos/syz3 (JP1).bin</code> has obj <code>$56</code> sub <code>$37</code> at <code>$1F38,$0549</code>, and REV00’s <code>objpos/syz3.bin</code> doesn’t. So this is the REV01 SYZ3 floating-block addition, dated '''14 May 1991'''. 中 is a single kanji after the date. It could be an initial/signature (e.g. 中 = Naka) or 中 “middle”. ''Inference: signature; not provable.''
+|-
+| 2
+| <code>IO.ASM:1020-1021</code> (<code>unlze</code> = disasm <code>KosDec</code>)
+| <code>*	LZEXE で圧縮したデータから dellze でヘッダと展開部を取り除いた</code> / <code>*	データを展開するプログラム</code>
+| “Program that decompresses data that was compressed with '''LZEXE''', with the header and the decompression part removed by '''dellze'''.”
+| '''Tool provenance for the Kosinski format.''' “Kosinski” is the data an LZEXE-packed file holds once a tool called <code>dellze</code> has stripped the EXE header and the unpacker stub. LZEXE is the 1989–90 MS-DOS EXE packer. <code>dellze</code> isn’t otherwise known (presumably an in-house or freeware stripper). The block also has a foreign-assembler look: a <code>*****</code> banner, <code>*	XDEF	unlze</code>, and the label <code>unlze</code> with no colon. ''Inference: imported code.''
+|-
+| 3
+| <code>ZONE.ASM:720-742</code>, <code>769-790</code> (inside <code>comment @</code> blocks, before <code>end</code>)
+| <code>; SPARKLING</code> / <code>; CLOCK WORK</code> letter maps (the letters carry tool size-lines)
+| —
+| '''Old zone names in disabled title-card maps.''' “SPARKLING” sits between SPRING YARD and SCRAP BRAIN. The “CLOCK WORK” map has 8 pieces (<code>dc.b $08</code>): C L O C K, a gap at x=$00/$10, then O R K. '''The W is missing''', and the card font has no W tile. Also <code>ZONE.ASM:596 *	dc.w	zonesp00-zonepat</code> is a disabled duplicate slot.
+|-
+| 4
+| <code>ZONE.ASM:1152-1192</code> (<code>comment @</code>)
+| letters <code>SONIC HAS COLLECTED</code>
+| —
+| The special-stage result text was originally “SONIC HAS COLLECTED”. It was replaced by the live <code>*SONIC GOT THEM ALL</code> (<code>ZONE.ASM:1115</code>).
+|-
+| 5
+| <code>DEVTBL.ASM:483</code> (<code>ddev30</code> = disasm <code>PLC_EggmanSBZ2</code>)
+| <code>;最後の一歩手前の中ボスだ！！</code>
+| “It’s the mid-boss one step before the very last!!”
+| Exclamatory dev aside. The English index entry (<code>DEVTBL.ASM:112</code>) calls it “zone6 act2 Boss.”. The retail SBZ2 Eggman is never fought, so this “mid-boss” label may reflect a plan for a real SBZ2 fight. ''Inference.''
+|-
+| 6
+| <code>DEVTBL.ASM:490</code> (<code>ddev31</code> = <code>PLC_FZBoss</code>)
+| <code>; 最後の決戦だ！！</code>
+| “It’s the final showdown!!”
+| Dev aside.
+|-
+| 7
+| <code>AL.BAT:82</code> (<code>:allasm</code> section)
+| <code>rem 以下にＡＳＭファイルを追加してください。</code>
+| “Please add ASM files below.”
+| Instruction to other team members: the full-rebuild list is maintained by hand.
+|-
+| 8
+| <code>FCOL.ASM:690</code> (<code>scdcnv</code> = <code>ConvertCollisionArray</code>)
+| <code>;　ｓｃｄを９０度回転させたデータの作成</code>
+| “Creation of the data with the scd rotated by 90°.”
+| '''Describes code that isn’t there.''' The body is <code>*	nop</code> + <code>rts</code>. The rotated collision array is shipped pre-built instead.
+|-
+| 9
+| <code>PLAYER.ASM:2082-2087</code> (<code>plchg21</code> = <code>SonAni_GetAir</code>)
+| <code>*息を吸うパターン	LR		74			２１</code>
+| “Breathing-in pattern, LR, frame 74, [#21]”
+| '''Stale comment.''' The code is <code>86,86,10,11,-3,00</code>. The old <code>74,-1</code> data is kept commented out at 2086-2087.
+|-
+| 10
+| <code>PLAYER.ASM:2088-2099</code> (<code>plchg22-24</code>)
+| <code>炎の/水中の/通常のダメージパターン … 75/76/77 78 79 80 81 82</code>
+| “Fire / underwater / normal damage pattern: 75/76/77, then 78-82”
+| '''Comment ≠ code.''' Each animation is just its first frame (<code>75,-1</code>, <code>76,-1</code>, <code>77,-1</code>). The shrink frames 78-82 went to #25 (死に “death” = disasm <code>Shrink</code>).
+|-
+| 11
+| <code>PLAYER.ASM:1025-1043</code> (inside <code>comment @</code>)
+| <code>*ジャンプ時の回転アタックチェック</code>
+| “Spin-attack check while jumping”
+| '''Cut feature.''' <code>rollatackchk</code> would curl Sonic into a ball mid-jump once <code>yspeed ≥ -$400</code>, and had a commented-out SFX <code>$a1</code>. It has no disasm counterpart.
+|-
+| 12
+| <code>PLAYER.ASM:1489-1521</code> (inside <code>comment @</code>)
+| <code>*プレイヤー方向スプライトのデータセット</code>
+| “Data set for the player-direction sprites”
+| '''Dead debug readout.''' <code>dirsprset</code> writes xposi, yposi and mspeed through <code>sprnumset</code> into object slots <code>actwk10+…</code>, i.e. hex digits on screen.
+|-
+| 13
+| <code>PLAYER.ASM:2178-2440</code> (<code>comment \</code>), JP at 2218-2243, 2373-2397
+| <code>*パターンチェンジ</code>, <code>plchg02: ;nomal 0ﾟ</code> …
+| “Pattern change”
+| '''A whole older animation routine plus its tables''', disabled. The old table kept separate normal/fast run animations per angle (<code>plchg02-09</code>: 0°, 45°, 90°, 135°).
+|-
+| 14
+| <code>SISOO.ASM:196-200</code>
+| <code>move.w #-$af0,d1 *a10</code>, <code>move.w #-$0cc,d2 *0de</code>, <code>move.w #-$e00,d1 *-$ee0</code>
+| —
+| '''Tuning trail.''' The previous values of the seesaw launch speeds survive as trailing <code>*</code> comments (<code>$a10→$af0</code>, <code>$0de→$0cc</code>, <code>-$ee0→-$e00</code>).
+|-
+| 15
+| <code>SISOO.ASM:104</code>
+| <code>jsr ridechk ;のってるか～い。</code>
+| “Ya ridin’~?”
+| Jokey colloquial comment (wavy-dash drawl).
+|-
+| 16
+| <code>FIRE.ASM:109</code>
+| <code>move.w #$ae,d0 ;シュボッ。</code>
+| “Fwoosh!”
+| Onomatopoeia used as the SFX comment.
+|-
+| 17
+| <code>FIRE.ASM:205</code>
+| <code>;火の玉のパターンチェンジテーブル。マップはyuka.asm。</code>
+| “Fireball animation table. The mappings are in yuka.asm.”
+| Cross-file pointer. '''Verified:''' <code>firepat</code> is <code>.public</code> in <code>YUKA.ASM:6</code>.
+|-
+| 18
+| <code>SCRCHK.ASM:206</code> (commented out)
+| <code>;		move.w	#$1e24,xposi(a1)	;boss2.asmでセット。</code>
+| “Set in boss2.asm.”
+| Responsibility moved: BOSS2 now positions itself. Nearby, <code>SCRCHK.ASM:548</code> says in English <code>; zone 1 boss cg set</code> while loading PLC 30 (the SBZ2 Eggman): a copy-paste comment. <code>SCRCHK.ASM:561-562</code> also disables the boss BGM for SBZ2 with <code>*</code>.
+|-
+| 19
+| <code>IO.ASM:232-233</code>
+| <code>*	　pause_flg ($fff003) に１をセットすると、ポーズがかかりま</code> / <code>*	す。８０ｈをセットすると再び曲が鳴り始めます。</code>
+| “Setting pause_flg ($fff003) to 1 pauses [the sound]. Setting 80h makes the music start playing again.”
+| '''Interface note from the sound side.''' It’s in polite です/ます form, uses Intel-style <code>80h</code> (the tree uses <code>$</code> everywhere else), and wraps mid-word (かかりま/す). It reads as pasted from the sound driver’s documentation. Code matches: <code>IO.ASM:245 #1</code>, <code>287 #$80</code>.
+|-
+| 20
+| <code>FRIEND.ASM:299-300</code>
+| <code>endfleky_00:	;$0a+00	通常のフリッキー</code> / <code>;		clr.b	userflag(a0)	;こいつは、本当に普通のフリッキー。</code>
+| “Normal Flicky” / (commented out) “This guy really is a normal Flicky.”
+| '''Comment ≠ behaviour.''' With its only line commented out, <code>endfleky_00</code> falls through into <code>endfleky_01</code>, the “back-and-forth Flicky”.
+|-
+| 21
+| <code>FRIEND.ASM:190</code>
+| <code>clr.w	xspeed(a0)	;縦も横もスピードを消す。</code>
+| “Clear both vertical and horizontal speed.”
+| '''Comment ≠ code.''' A <code>clr.w</code> clears only xspeed.
+|-
+| 22
+| <code>FRIEND.ASM:73</code>, <code>:111</code>
+| <code>エンディング用。スピードテーブ。</code>
+| “For the ending. Speed tabl.”
+| Typo: テーブ for テーブル. Also <code>SISOO.ASM:279 sisoo_fjag</code> (typo for flag).
+|-
+| 23
+| <code>SCROLL.ASM:1015</code>
+| <code>*普通　$60 上　$08　下　$c8</code>
+| “Normal $60, up $08, down $c8”
+| Probably '''inverted''': in PLAYER.ASM the up lever drives <code>scra_vline</code> to <code>$c8</code> (<code>:354</code>) and down to <code>$08</code> (<code>:362</code>). It’s only right if 上/下 means “upper/lower bound of the value”.
+|-
+| 24
+| <code>SCROLL.ASM:1551</code>, <code>:1697</code>, <code>:1467</code>
+| <code>*ＺＯＮＥ３　森</code>, <code>*ＺＯＮＥ３　山</code>, <code>*ＺＯＮＥ３＆ＺＯＮＥ６</code>
+| “ZONE3 forest”, “ZONE3 mountains”, “ZONE3 & ZONE6”
+| The headers label '''disabled''' <code>comment @</code> blocks (1552-1605, 1698-1751, 1466-1517). Those MZ/SBZ redraw paths were replaced by the live table-driven <code>zone3wrttbl</code>/<code>zone6wrttbl</code>.
+|-
+| 25
+| <code>ZONE4ACT.LIB:2007/2011/2015</code>
+| <code>;sisoo	ボス用 1</code> … <code>3</code>
+| “seesaw for the boss 1–3”
+| SLZ3 boss seesaws (flag <code>$ff</code>). The flag is matched by <code>SISOO.ASM:54 ;ボス４用の物か？</code> “Is this one for Boss 4?”. The comment numbers bosses by zone (Boss 4 = SLZ).
+|-
+| 26
+| <code>PLAYER.ASM:692</code> (<code>hedcolchk</code>)
+| <code>*プレイヤーの頭がつっかえるかどうかのチェック</code>
+| “Check whether the player’s head gets stuck [against the ceiling]”
+| Gives the real purpose of what the disasm calls <code>Sonic_SquashUnused</code>.
+|-
+| 27
+| <code>ACT.ASM</code> (unlinked) size-line names <code>DE</code>, <code>SEKKIN</code> under <code>td1991pat</code> (<code>:749-768</code>)
+| —
+| —
+| Old object maps named <code>td1991…</code> (meaning unknown; “1991” suggests a dated test/demo object). SEKKIN may be 接近 “approach”. ''Uncertain.'' <code>ACT.ASM:663-747</code> also disables maps for a cloud (KUMO), tree, palms (YASHI) and rock (IWA).
+|}
+
+Typos and English romaji in the Japanese-commented code (for completeness): <code>nomal</code>, <code>barans</code>, <code>baund</code>, <code>sukebo</code> (スケボー), <code>tukamu</code> (掴む), <code>iki wo suu</code> (息を吸う), <code>kieru</code> (消える) in PLAYER.ASM’s animation labels. <code>MANMAKA</code> for MANNAKA (真ん中) in BURANKO. <code>B0BIN03</code> (zero for O) in BOBIN. <code>SWICH</code> in SWITCH/SWITCH2. <code>JAMP</code> for JUMP in SJUMP. <code>Z5RIGHT</code> for “Z5 LIGHT” (ライト) in SIGNAL. <code>?reguler</code> in FRIEND.
+
+----
+
+== 1. Translator’s glossary (applies to every table below) ==
+
+{| class="wikitable"
+! Term
+! Reading
+! Meaning in this code
+|-
+| ワーク
+| wāku
+| work RAM; an object’s RAM slot (<code>actwk</code>)
+|-
+| フラグ
+| furagu
+| flag
+|-
+| パターン
+| patān
+| sprite frame (<code>patno</code>); パターンチェンジ = animation (<code>patchg</code>)
+|-
+| マップ
+| mappu
+| sprite mappings (<code>…pat</code> tables)
+|-
+| あたり / 当たり / コリジョン
+| atari / korijon
+| collision; <code>atari…</code> routines
+|-
+| キャラ(クター)
+| kyara
+| character = 8×8 tile / font glyph
+|-
+| しかけ
+| shikake
+| gimmick (level object)
+|-
+| 処理
+| shori
+| processing / handling
+|-
+| アクション
+| akushon
+| object routine; <code>r_no0</code> = action number; アクションを進める = “advance the routine” (<code>addq.b #word,r_no0</code>)
+|-
+| イニシアル / イニシャル
+| inisharu
+| initialisation routine
+|-
+| フレームアウト
+| furēmu auto
+| off-screen deletion (<code>frameout</code>)
+|-
+| スクロールに乗る
+| sukurōru ni noru
+| “rides the scroll” = positioned in level coordinates (<code>af_scra</code>)
+|-
+| プライオリティ(ー)
+| puraioritī
+| sprite priority (<code>sprpri</code>); “lower” = larger number
+|-
+| 本体
+| hontai
+| “main body” = the parent object
+|-
+| レバー
+| rebā
+| the D-pad (“lever”)
+|-
+| scd
+| —
+| the per-block collision-shape index (<code>ZONESCD.LIB</code>, <code>FCOL.ASM</code>). Expansion unknown.
+|-
+| 飛ぶ
+| tobu
+| “jump” in the ''branch'' sense (as in FRIEND.ASM:176)
+|}
+
+----
+
+== 2. Tool-generated sprite-size lines (982 lines, collapsed) ==
+
+Format: <code>; NAME&lt;pad to col 19>Ｈサイズ nnn Ｖサイズ nnn</code> = “NAME — H size nnn, V size nnn”. The sizes are zero-padded decimal '''pixels'''. Each line sits right above a sprite frame’s piece-count byte in a mappings table. The fixed columns, full-width Ｈ/Ｖ and identical formatting in 76 files point to '''the output of the art/mapping converter''', not to any one author. That makes these lines useless as an authorship signal. (LOGO.ASM:43-44 has two hand-copied ones with a <code>*</code> prefix: <code>*SEGABACK Ｈサイズ 192 Ｖサイズ 064</code> and <code>*SEGA Ｈサイズ 320 Ｖサイズ 224</code>. These document the <code>boxset</code> sizes on the next lines: 24×8 cells and 40×28 cells.)
+
+Count per file: ZONE 180, FIRE 82, YOGAN 28, ENDDEMO 27, BROBO 26, IMO 24, AWA 22, STAFF 21+1, ENEMY 21, PLAYSUB 21, TURI 21, RING 20, CONT 18, ELE 18, HACHI 18, MAWARU 18, BUTA 17, ENDING 17, FRIEND 16, ACT 15, THASHI 15, YUKA 15, KAMERE 14, SPRSCR 14, BREAK 12, ETCSPR 12, ITEM 12, MIZU 12, YADO 12, ADVASP 11, BALL 10, GOLE 10, BAT 9, DOOR 9, DAI2 8, PATA 8, ARUMA 7, KANI 7, MOGURA 7, BURANKO 6, DAI 6, FISH 6, MUSI 6, SAVE 6, SHIMA 6, SIGNAL 6, SJUMP 6, TOGE 6, YARI 6, KASSYA 5, NOKO 5, SISOO 5, DAI3 4, KAGEB 4, SCORE 4, TEKYU 4, UNI 4, BOBIN 3, BRKABE 3, BTEN 3, DAI4 3, FETAMA 3, FUN 3, HASHI 3, KAZARI 3, OCHI 3, SWITCH2 3, YUKAE 3, BOX 2, BRYUKA 2, FHOLE 2, JYAMA 2, LOGO 2(<code>*</code>), PEDAL 2, USA 2, BELT 1, BGSPR 1, ELEV 1, FBLOCK 1, HAGURUMA 1, STEP 1, SWITCH 1, YUKAI 1.
+
+The '''frame names''' are the useful part. They’re the artists’ or converter’s names for each frame. The informative ones:
+
+{| class="wikitable"
+! File
+! Names → meaning
+|-
+| ZONE.ASM (title cards)
+| Single letters G R E N H I L A B Y T M S P D '''K''' C O Z, plus <code>ACT</code>, <code>1/2/3</code>, <code>FINAL</code>, <code>GAME</code>/<code>OVER</code>/<code>TIME</code>, <code>BONUS</code>, <code>CONTINUE</code>, <code>S_SONIC3/4</code>, <code>C1-C6</code> (emeralds). K exists only for the disabled SPARKLING / CLOCK WORK cards (§0 #3).
+|-
+| ITEM.ASM (<code>itempat</code> = <code>Map_Monitor</code>)
+| <code>A01-A03</code> static, <code>HAZURE</code> “dud/miss” (= Eggman monitor), <code>1UP</code>, <code>SPED</code> (speed shoes), <code>BARIA</code> “barrier” (shield), <code>MUTEKI</code> “invincible”, <code>KANE</code> “money” (= rings), <code>SUPER</code> (the ‘S’ monitor), <code>MIZU</code> “water” (goggles), <code>AITEMO2</code> (broken monitor).
+|-
+| STAFF.ASM
+| Credit cards by first word: <code>STAFF GAME CAROL PROGRAM YU2 CHARA_DE BIG DESIGN JINYA RIE PRODUCE MASATO SOUND JIMITA MACKY THANKS FUJIO PAPA SEGA</code>, <code>TRY AGAIN</code>, <code>TEAM PRESENTS</code>. These are the retail credit names, so nothing new.
+|-
+| AWA.ASM (bubbles)
+| <code>A01-A09</code> bubbles, <code>N01-N10</code> countdown numbers, <code>KIHOU1-3</code> 気泡 “air bubble”.
+|-
+| ACT.ASM (unlinked)
+| <code>B_SHIMA</code> island, <code>SAKAI1/2</code> 境 “boundary”, (disabled) <code>KUMO1</code> 雲 cloud, <code>TREE</code>, <code>BOO</code> 棒? “pole”, <code>YASHI</code> 椰子 palm, <code>IWA</code> 岩 rock, <code>DE</code>, <code>SEKKIN</code> (see §0 #27).
+|-
+| ETCSPR
+| <code>HASHIRA</code> 柱 pillar, <code>SUIMEN1-3</code> 水面 water surface, <code>BOU1/2</code> 棒 pole, <code>BEN1-3</code> 弁 valve.
+|-
+| MIZU
+| <code>TATE</code> 縦 vertical, <code>YOKO</code> 横 horizontal, <code>SHIBUKI1-3</code> 飛沫 splash, <code>2_MIZU</code>.
+|-
+| DAI/DAI2/DAI3/DAI4
+| <code>UGOKUDAI</code> 動く台 moving platform, <code>TOBIRA</code> 扉 door, <code>UKABUIWA</code> 浮かぶ岩 floating rock, <code>UKUISHI</code> 浮く石 floating stone, <code>SEKICHYU</code> 石柱 stone pillar, <code>FE_OCHI</code> iron (Fe) faller, <code>Z5DAI02/03</code> zone-5 platform.
+|-
+| SHIMA, BURANKO, TEKYU, FETAMA
+| <code>UKISHIMA</code> 浮島 floating island. <code>WA</code> 輪 link, <code>MARU</code> circle, <code>MANMAKA</code>/<code>MANNAKA</code> 真ん中 centre. <code>TETSUKYU</code> 鉄球 iron ball. <code>FE_TAMA</code> iron ball, <code>NEMOTO</code> 根元 base.
+|-
+| SAVE, SJUMP, SIGNAL
+| <code>B_TAMA</code>/<code>R_TAMA</code> blue/red ball (lamppost). <code>JAMP1-3</code>, <code>S_JUMP1-3</code> (springs). <code>Z5RIGHT01-06</code> = zone-5 “light”.
+|-
+| BALL, OCHI
+| <code>TERI</code> 照り “shine/glint”.
+|-
+| KAGEB, BELT, HAGURUMA
+| <code>KAGE</code> 影 shadow. HAGURUMA = 歯車 gear.
+|-
+| BRKABE, FHOLE, JYAMA, NOKO, KASSYA, KAZARI, YARI, YOGAN
+| <code>BR_KABE</code> breakable 壁 wall, <code>ANA</code> 穴 hole, <code>JAMA</code> 邪魔 obstacle, <code>SASAE</code> 支え support, <code>KASSYA</code> 滑車 pulley, <code>KAZARI</code> 飾り ornament, <code>yari</code> 槍 spear (<code>11yari</code>, <code>19yari</code>), <code>Y_*</code> 溶岩 lava.
+|-
+| ENDING, SPRSCR
+| <code>ROGO</code> logo, <code>HOUSEKI</code> 宝石 gem, <code>GOAL_B1</code>.
+|-
+| BGSPR
+| <code>HASSYA</code> 発射 launch.
+|}
+
+----
+
+== 3. Per-file translations (hand-written lines) ==
+
+Translations keep the original’s register. Repeated identical comments get one row with every line number.
+
+=== AL.BAT (1) ===
+
+{| class="wikitable"
+! Line
+! Original
+! English
+! Annotates
+|-
+| 82
+| <code>rem 以下にＡＳＭファイルを追加してください。</code>
+| “Please add ASM files below.”
+| header of the <code>:allasm</code> x68k list (dev note, §0 #7)
+|}
+
+=== BOX.ASM (1) — <code>box</code> = disasm <code>PushBlock</code> ===
+
+{| class="wikitable"
+! 131
+! <code>*溶岩に落ちた後の動き専用</code>
+! “Dedicated to the movement after [the block] has fallen into lava”
+! <code>boxmove2</code> (MZ block sinking in lava)
+|}
+
+=== BREAK.ASM (6) — <code>break2pat</code> = <code>Map_CFlo</code> ===
+
+{| class="wikitable"
+! Line
+! Original
+! English
+! Annotates
+|-
+| 526-527, 530
+| <code>*ＺＯＮＥ３用</code>
+| “For ZONE3” (MZ)
+| <code>break2sp0/1</code>
+|-
+| 528-529, 553
+| <code>*ＺＯＮＥ４用</code>
+| “For ZONE4” (SLZ)
+| <code>break2sp2/3</code>
+|}
+
+=== COLI.ASM (5) — player-vs-object collision ===
+
+{| class="wikitable"
+! Line
+! Original
+! English
+! Annotates
+|-
+| 25
+| <code>*しゃがみパターン</code>
+| “crouching pattern”
+| <code>cmpi.b #57,patno(a0)</code>: shrinks the hitbox when ducking
+|-
+| 122
+| <code>*エネミー死ぬし　プレイヤーも死ぬ</code>
+| “The enemy dies, and the player dies too”
+| type <code>$00</code> (<code>*$00</code> at 121): enemy, so either side can die
+|-
+| 124
+| <code>*プレイヤーのみ死ぬ</code>
+| “Only the player dies”
+| type <code>$80</code> (harmful)
+|-
+| 126
+| <code>*アイテム取る</code>
+| “Take item”
+| type <code>$40</code>
+|-
+| 127
+| <code>*リング取る</code>
+| “Take ring”
+| also <code>$40</code>. The comment list omits <code>$c0</code>, which the code handles at 131-132 (<code>pcolspecial</code>).
+|}
+
+=== DEVTBL.ASM (2) — PLC (<code>divdevtbl</code>) entries ===
+
+{| class="wikitable"
+! 483
+! <code>;最後の一歩手前の中ボスだ！！</code>
+! “It’s the mid-boss one step before the very last<nowiki>!!</nowiki>”
+! <code>ddev30</code> = <code>PLC_EggmanSBZ2</code> (§0 #5)
+|-
+| 490
+| <code>; 最後の決戦だ！！</code>
+| “It’s the final showdown!!”
+| <code>ddev31</code> = <code>PLC_FZBoss</code>
+|}
+
+=== ENDING.ASM (3) — <code>endpl</code> = <code>EndSonic</code> ===
+
+{| class="wikitable"
+! 259
+! <code>*カオスエメラルドが開ききったらフラッシュアウトする</code>
+! “Once the Chaos Emeralds have fully spread out, flash out [to white]”
+! <code>endplwait2</code>
+|-
+| 268
+| <code>*フラッシュアウトが終わったら画面を書き換える</code>
+| “When the flash-out is over, rewrite the screen”
+| <code>endplwait3</code> (clears <code>actwk10</code>)
+|-
+| 295
+| <code>*カオスエメラルドを６個持っていないとき</code>
+| “When [the player] doesn’t have all 6 Chaos Emeralds”
+| <code>endplwait5</code>
+|}
+
+=== ETC.ASM (1) ===
+
+{| class="wikitable"
+! 321
+! <code>; Ｘ，Ｙ共に０か？</code>
+! “Are X and Y both 0?”
+! <code>or.w d3,d4</code> in <code>atan</code> (= <code>CalcAngle</code>)
+|}
+
+=== FCOL.ASM (3) ===
+
+{| class="wikitable"
+! 425
+! <code>*ブロックのｓｃｄチェックサブルーチン</code>
+! “Block scd-check subroutine”
+! <code>scdchk</code> = <code>FindFloor</code>
+|-
+| 560
+| <code>*ブロックのｓｃｄチェックサブルーチン（９０度回転版）</code>
+| “Block scd-check subroutine (90°-rotated version)”
+| <code>scdchk_r</code> = <code>FindWall</code>
+|-
+| 690
+| <code>;　ｓｃｄを９０度回転させたデータの作成</code>
+| “Creation of the 90°-rotated scd data”
+| <code>scdcnv</code> = <code>ConvertCollisionArray</code>. Body is only <code>rts</code> (§0 #8).
+|}
+
+The neighbouring English interface lines use romaji: <code>out d1 = kuikomi/atarinasi data</code> = 食い込み “penetration [depth]” / 当たりなし “no collision”.
+
+=== FIRE.ASM (48) — <code>mfire</code> = <code>LavaMaker</code>, <code>fire</code> = <code>LavaBall</code> (the <code>fire6</code> Flamethrower section has no JP) ===
+
+{| class="wikitable"
+! Line
+! Original
+! English
+! Annotates
+|-
+| 17
+| <code>;	マスターファイアー</code>
+| “Master fire”
+| header of <code>mfire</code> (the fireball ''spawner'')
+|-
+| 28
+| <code>;火の玉が発生する時間。1～6</code>
+| “Time until a fireball spawns. 1–6”
+| <code>mfiretbl: dc.b 1*30 … 6*30</code> (1–6 = multiples of 30 frames)
+|-
+| 31, 74
+| <code>;アクションを進める。</code>
+| “Advance the action.”
+| <code>addq.b #word,r_no0(a0)</code>
+|-
+| 32-33
+| <code>;userflagの上位４ビットで</code> / <code>;発生する間隔を設定する。</code>
+| “Use the upper 4 bits of userflag to set the spawn interval.”
+| <code>move.b userflag…; lsr.w #4</code>
+|-
+| 37
+| <code>;高さデータを消去。</code>
+| “Erase the height data.”
+| <code>andi.b #$0f,userflag(a0)</code>. The cleared upper nibble was just called the ''interval'', so the comment is inconsistent.
+|-
+| 38
+| <code>;レギュラーの処理。</code>
+| “Regular processing.”
+| <code>mfiremove</code>
+|-
+| 39
+| <code>;発生タイミングをみる。</code>
+| “Check the spawn timing.”
+| <code>subq.b #1,pattim(a0)</code>
+|-
+| 42
+| <code>;スクロール中に存在するか？</code>
+| “Is it within the scrolled-in (on-screen) area?”
+| <code>bsr scronchk</code>
+|-
+| 44
+| <code>;ワークが空いているか？</code>
+| “Is a work slot free?”
+| <code>bsr actwkchk</code>
+|-
+| 46
+| <code>;実際の火の玉を発生させる。</code>
+| “Spawn the actual fireball.”
+| <code>move.b #fire_act,actno(a1)</code>
+|-
+| 49
+| <code>;userflagをコピー(下位4ビット)</code>
+| “Copy userflag (lower 4 bits).”
+|
+|-
+| 55
+| <code>;	火の玉のアクション</code>
+| “Fireball action”
+| header of <code>fire</code>
+|-
+| 65 / 66 / 67
+| <code>;初期設定</code> / <code>;アクション</code> / <code>;消滅</code>
+| “Initialisation” / “Action” / “Vanish”
+| <code>fire_move_tbl</code>
+|-
+| 68
+| <code>;スピードのテーブル。</code>
+| “Speed table.”
+| <code>firetbl</code>
+|-
+| 75
+| <code>;ステータスセット。</code>
+| “Set status.”
+| <code>sprvs</code>
+|-
+| 77
+| <code>;パターンベースアドレス。</code>
+| “Pattern (mappings) base address.”
+| <code>move.l #firepat,patbase</code>
+|-
+| 80-82
+| <code>;ＺＯＮＥ４だけ</code> / <code>;スプライトのオフセットが</code> / <code>;違っている。</code>
+| “Only in ZONE4 is the sprite (VRAM) offset different.”
+| <code>cmpi.b #4-1,stageno</code> → <code>$0480</code> (SLZ)
+|-
+| 90-92
+| <code>;ＺＯＮＥ３のボス用。</code> / <code>;プライオリティを下げる。</code> / <code>;userflag+1 が $ff になっている。</code>
+| “For the ZONE3 boss. Lower the priority. (userflag+1 is set to $ff.)”
+| MZ boss fireballs, <code>addq.b #(5-3),sprpri</code>
+|-
+| 94-97
+| <code>;スピード</code> / <code>;userflagから</code> / <code>;縦方向の速度を</code> / <code>;セットアップ。</code>
+| “Speed: set up the vertical speed from userflag.”
+| <code>firetbl(pc,d0.w)</code>
+|-
+| 98
+| <code>;横のサイズ。</code>
+| “Horizontal size.”
+| <code>sprhsize</code>
+|-
+| 100
+| <code>;横に飛ぶ火の玉用。( 6,7 )</code>
+| “For fireballs that fly sideways (types 6, 7).”
+|
+|-
+| 109
+| <code>;シュボッ。</code>
+| “Fwoosh!”
+| SFX <code>$ae</code> (§0 #16)
+|-
+| 120
+| <code>;フレームアウトのチェック。</code>
+| “Frame-out check.”
+| <code>firefoutchk</code>
+|-
+| 131-132
+| <code>;0 0～3は、基本的に同じ。</code> / <code>;1 初期のスピードが違うだけ。</code>
+| “0–3 are basically the same; only the initial speed differs.”
+| <code>firekindtbl</code>
+|-
+| 142
+| <code>;下向きの加速度を食らって落ちてくる。</code>
+| “Gets hit by downward acceleration and falls back down.”
+| <code>fire_ud</code>
+|-
+| 147
+| <code>;消滅に変更。</code>
+| “Change to vanish.”
+|
+|-
+| 156 / 166 / 176 / 187
+| <code>;一定の速度で上がっていく。</code> / <code>…落ちていく。</code> / <code>…左に進む。</code> / <code>…右に進む。</code>
+| “Rises / falls / moves left / moves right at a constant speed.”
+| <code>fire_up/down/left/right</code>
+|-
+| 200
+| <code>;消滅。</code>
+| “Vanish.”
+| <code>firedie</code>
+|-
+| 205
+| <code>;	火の玉のパターンチェンジテーブル。マップはyuka.asm。</code>
+| “Fireball animation table. The mappings are in yuka.asm.”
+| <code>firechg</code> (verified, §0 #17)
+|-
+| 209 / 211
+| <code>;縦用</code> / <code>;横用</code>
+| “For vertical” / “For horizontal”
+| <code>firechg0</code>/<code>firechg2</code>
+|-
+| 218, 224
+| <code>;patchgでr_no0を進めている。</code>
+| “patchg advances r_no0 here.”
+| the <code>-4</code> (afRoutine) command
+|}
+
+=== FRIEND.ASM (111) — <code>usagi</code> (“rabbit”) = disasm <code>Animals</code> ===
+
+{| class="wikitable"
+! Line
+! Original
+! English
+! Annotates
+|-
+| 32-41
+| <code>;0:イニシアル・種類を選ぶ。</code> <code>;1:落下中。</code> <code>;2:ウサギ</code> <code>;3:ニワトリ</code> <code>;4:ペンギン</code> <code>;5:あざらし</code> <code>;6:こぶた</code> <code>;7:フリッキー</code> <code>;8:リス</code> <code>;9:マシンから逃げ出すとき。</code>
+| “0: init, choose type. 1: falling. 2: rabbit. 3: chicken. 4: penguin. 5: seal. 6: piglet. 7: Flicky. 8: squirrel. 9: when escaping from the machine.”
+| <code>usagi_move_tbl</code> (machine = the capsule)
+|-
+| 58
+| <code>;ＺＯＮＥ毎の動物のテーブル。</code>
+| “Table of animals per ZONE.”
+| <code>zonefriend</code>
+|-
+| 59-64
+| <code>;1 ウサギ・フリッキー</code> <code>;2 ペンギン・あざらし</code> <code>;3 リス・あざらし</code> <code>;4 こぶた・フリッキー</code> <code>;5 こぶた・鶏</code> <code>;6 ウサギ・鶏</code>
+| “1 rabbit/Flicky, 2 penguin/seal, 3 squirrel/seal, 4 piglet/Flicky, 5 piglet/chicken, 6 rabbit/chicken”
+| matches retail GHZ/LZ/MZ/SLZ/SYZ/SBZ. Lines 59-62 write chicken in katakana, 63-64 in kanji (鶏).
+|-
+| 65
+| <code>;スピードとマップテーブルアドレス。</code>
+| “Speeds and mapping-table addresses.”
+| <code>friendtbl</code>
+|-
+| 73, 87
+| <code>;エンディング用。スピードテーブ。</code> / <code>;エンディング用。マップテーブルアドレス。</code>
+| “For the ending. Speed tabl[e].” / “For the ending. Mapping-table addresses.”
+| <code>endspdtbl</code>, <code>endmap</code> (typo, §0 #22)
+|-
+| 111-113
+| <code>;	endspdtbl:	;2+2 エンディング用。スピードテーブ。</code> / <code>;	endmap:&#32;; 4 エンディング用。…</code> / <code>;	endcg_tbl:&#32;; 2 sproffset 用。</code>
+| Layout doc: “endspdtbl 2+2 bytes, ending speed table; endmap 4, mapping address; endcg_tbl 2, for sproffset”
+| comment-only
+|-
+| 115
+| <code>;	patno == 2　は常に縦のパターン</code>
+| “patno == 2 is always the upright (vertical) frame”
+|
+|-
+| 119
+| <code>;エンディング用。</code>
+| “For the ending.”
+| <code>tst.b userflag(a0)</code>
+|-
+| 125
+| <code>;種類を設定。</code>
+| “Set the type.”
+|
+|-
+| 132-133
+| <code>;スピードを</code> / <code>;設定。</code>
+| “Set the speed.”
+|
+|-
+| 136-137, 167
+| <code>;全ての動物に共通な</code> / <code>;ステータスをセット。</code>
+| “Set the status common to all animals.”
+|
+|-
+| 146
+| <code>;モードを進める。</code>
+| “Advance the mode.”
+|
+|-
+| 147-148
+| <code>;ＺＯＮＥごとの２匹から</code> / <code>;どちらかを選択する。</code>
+| “Pick one of this ZONE’s two animals.”
+| <code>bsr random; andi.w #1</code>
+|-
+| 150
+| <code>;ＺＯＮＥの番号を得る。</code>
+| “Get the ZONE number.”
+|
+|-
+| 156
+| <code>;各動物ごとのステータスをセット</code>
+| “Set each animal’s own status”
+|
+|-
+| 175-176
+| <code>;ボスを倒したのか？</code> / <code>;ボスを倒した場合。すぐに飛ぶ。</code>
+| “Was a boss beaten? If a boss was beaten, branch (飛ぶ) straight away.”
+| <code>tst.b bossflag; bne ?machine</code>
+|-
+| 179-180
+| <code>;普通のモンスターを倒した時は点数を</code> / <code>;出す。</code>
+| “When an ordinary monster is defeated, display the points.”
+| spawns <code>tensuu_act</code> (点数 = points)
+|-
+| 189
+| <code>;脱出待ちのアクション。</code>
+| “Action: waiting to escape.”
+|
+|-
+| 190
+| <code>;縦も横もスピードを消す。</code>
+| “Clear both vertical and horizontal speed.”
+| <code>clr.w xspeed(a0)</code> only (§0 #21)
+|-
+| 193
+| <code>;落下中の判定</code>
+| “Falling-state handling”
+| <code>usagimove</code>
+|-
+| 194
+| <code>;表示範囲の判定。</code>
+| “Display-range check.”
+|
+|-
+| 196
+| <code>;yspeedに加速度を加えてから新位置を計算。</code>
+| “Add the acceleration to yspeed, then compute the new position.”
+| <code>speedset</code>
+|-
+| 199
+| <code>;地形とのコリジョン（地面を見ている）</code>
+| “Collision with terrain (looking at the floor)”
+| <code>jsr emycol_d</code> (= <code>ObjFloorDist</code>)
+|-
+| 200
+| <code>;ｙ方向のスピードが入っている。</code>
+| “[d1] holds the y-direction speed.”
+| Probably inaccurate: <code>ObjFloorDist</code> returns the floor ''distance'' in d1.
+|-
+| 203
+| <code>;落下終了。</code>
+| “Fall finished.”
+| <code>usagisub</code>
+|-
+| 204
+| <code>;移動スピードをセット。</code>
+| “Set the movement speed.”
+|
+|-
+| 210
+| <code>;動物ごとのr_no0をセット。</code>
+| “Set the per-animal r_no0.”
+|
+|-
+| 211, 213-214
+| <code>;ボスから助けられた者か？</code> / <code>;ボスから助けられた者は</code> / <code>;たまに右に進む。</code>
+| “Is it one rescued from a boss? Those rescued from a boss sometimes go right.”
+| <code>btst #4,systemtimer+3</code>
+|-
+| 215 / 216, 259
+| <code>;スピードを反転。</code> / <code>;方向フラグをセット。</code>
+| “Reverse the speed.” / “Set the direction flag.”
+| <code>bchg #af_lrrev</code> (toggles)
+|-
+| 221-225
+| <code>;ウサギ ５種類に共通のアクション。</code> <code>;ペンギン</code> <code>;あざらし</code> <code>;こぶた</code> <code>;リス</code>
+| “Rabbit — action shared by the 5 kinds: penguin, seal, piglet, squirrel”
+| <code>usagimove2/4/5/6/8</code>
+|-
+| 227, 339, 375, 421 / 230, 342, 378, 424
+| <code>;ジャンプで上がっている間。</code> / <code>;ジャンプで落ちている間。</code>
+| “While rising in the jump.” / “While falling in the jump.”
+| <code>patno</code> 1/0
+|-
+| 235, 352, 385, 406
+| <code>;ジャンプする。</code>
+| “Jump.”
+|
+|-
+| 243-244
+| <code>;ニワトリ</code> / <code>;フリッキー</code>
+| “Chicken” / “Flicky”
+| <code>usagimove3/7</code>
+|-
+| 245, 317, 392
+| <code>;自由落下をしない。</code>
+| “No free fall.”
+| <code>speedset2</code> (no gravity)
+|-
+| 246, 318, 393
+| <code>;ここでゆっくり自由落下をさせる。</code> / <code>;ゆっくり自由落下をさせる。</code>
+| “Make it free-fall slowly (here).”
+| <code>addi.w #$18,yspeed</code>
+|-
+| 258
+| <code>;方向変換</code>
+| “Change direction”
+|
+|-
+| 261, 321, 408
+| <code>;羽をパタパタ・パターンチェンジ。</code>
+| “Flap-flap the wings — frame change.”
+|
+|-
+| 273
+| <code>;	エンディング専用のフレームアウト確認。</code>
+| “Frame-out check used only in the ending.”
+| <code>ending_fout_chk</code>
+|-
+| 287
+| <code>;マシンから逃げ出すとき。</code>
+| “When escaping from the machine.”
+| <code>usagistay</code>
+|-
+| 288
+| <code>;表示範囲内に存在するか？</code>
+| “Is it inside the display area?”
+|
+|-
+| 293
+| <code>;通常の落下をさせる。</code>
+| “Make it fall normally.”
+|
+|-
+| 294
+| <code>;プライオリティーを上げる。</code>
+| “Raise the priority.”
+| <code>move.b #03,sprpri</code>
+|-
+| 299-300
+| <code>;$0a+00 通常のフリッキー</code> / <code>;…;こいつは、本当に普通のフリッキー。</code>
+| “Normal Flicky” / (commented out) “This guy really is a normal Flicky.”
+| §0 #20
+|-
+| 302, 308
+| <code>;$0a+01 行ったり来たりのフリッキー</code> / <code>;フリッキー</code>
+| “Back-and-forth Flicky”
+| ending subtypes
+|-
+| 312
+| <code>;$0a+02 垂直ジャンプ。フリッキー</code>
+| “Vertical jump. Flicky”
+|
+|-
+| 329, 337, 389
+| <code>;$0a+03 ２回ジャンプのウサギ</code>, <code>;$0a+10 ２回ジャンプのリス</code>, <code>;$0a+09 ２回ジャンプのニワトリ</code>
+| “Rabbit / squirrel / chicken that jumps twice [then turns]”
+|
+|-
+| 349, 383, 403, 438, 442
+| <code>;反対を向く。</code>
+| “Turn the other way.”
+| <code>bchg/bset/bclr #af_lrrev</code>
+|-
+| 357-359
+| <code>;$0a+04 垂直ジャンプのウサギ</code> <code>;$0a+06 …ペンギン</code> <code>;$0a+08 …アザラシ</code>
+| “Vertical-jump rabbit / penguin / seal”
+|
+|-
+| 370-371
+| <code>;$0a+05 行ったり来たりのペンギン</code> / <code>;$0a+07 行ったり来たりのブタ</code>
+| “Back-and-forth penguin / pig”
+|
+|-
+| 417
+| <code>;	垂直ジャンプの共通部分。</code>
+| “Shared part of the vertical jump.”
+|
+|-
+| 434
+| <code>;	ソニック・ザ・ヘッジホッグを見つめる。</code>
+| “Gaze at Sonic the Hedgehog.”
+| <code>look_sonic</code>
+|-
+| 447
+| <code>;	ソニック・ザ・ヘッジホッグの位置から移動開始を判断。</code>
+| “Decide from Sonic the Hedgehog’s position whether to start moving.”
+| <code>where_is_sonic</code> (English: “Carry Set Go / Carry Clear Wait”)
+|}
+
+=== IO.ASM (23) ===
+
+{| class="wikitable"
+! Line
+! Original
+! English
+! Annotates
+|-
+| 232-233
+| <code>*	　pause_flg ($fff003) に１をセットすると、ポーズがかかりま</code> / <code>*	す。８０ｈをセットすると再び曲が鳴り始めます。</code>
+| “Setting pause_flg ($fff003) to 1 pauses it. Setting 80h makes the music start playing again.”
+| <code>pause</code> = <code>PauseGame</code> (§0 #19)
+|-
+| 390-391
+| <code>;	ビットデーターからバイトテーブルを参照して</code> / <code>;	ＶＲＡＭにライトする。	(ＸＯＲモード対応版)</code>
+| “Write to VRAM from bit data by looking up a byte table (version supporting XOR mode).”
+| <code>bitdev</code> = <code>NemDec</code>
+|-
+| 398-399
+| <code>;	あらかじめアドレスをセットアップしておく</code> / <code>;	スクラッチラムとして＄２００必要</code>
+| “Set up the address beforehand. Needs $200 [bytes] of scratch RAM.”
+| <code><nowiki>[memo]</nowiki></code> block. The English register list follows (401-413).
+|-
+| 421-422
+| (same as 390) <code>…ＲＡＭにライトする。(ＸＯＲモード対応版)</code>
+| “…write to RAM… (XOR-mode version)”
+| <code>bitdevr</code> = <code>NemDecToRAM</code>
+|-
+| 597-598
+| <code>;	分割してデーターをＶＲＡＭにライトする。</code> / <code>;			セットプログラム</code>
+| “Write data to VRAM in pieces — set program”
+| <code>divdevset</code> = <code>AddPLC</code>
+|-
+| 628-629
+| (same) <code>セットプログラム（ワーククリア付き）</code>
+| “… set program (with work clear)”
+| <code>divdevset2</code> = <code>NewPLC</code>
+|-
+| 661-662
+| (same) <code>コントロールプログラム</code>
+| “… control program”
+| <code>divdevcnt</code> = <code>RunPLC</code>
+|-
+| 700-701
+| (same) <code>ライトプログラム（インターラプト用）</code>
+| “… write program (for the interrupt)”
+| <code>bitdevi2</code> / <code>bitdevi</code> = <code>ProcessDPLC_9Tiles</code> / <code>_3Tiles</code>
+|-
+| 707, 708
+| <code>;１回のコールでライトする、セル数</code>
+| “Number of cells written per call”
+| <code>bitdevsuu equ 3</code>, <code>bitdevsuu2 equ 09</code>
+|-
+| 766-767
+| <code>;	一気にデーターをＶＲＡＭにライトする。</code> / <code>;			ライトプログラム</code>
+| “Write data to VRAM all at once — write program”
+| <code>alldevset</code> = <code>QuickPLC</code>
+|-
+| 794
+| <code>;	マップのビットデーターをＲＡＭに展開（全ビット対応版）</code>
+| “Expand a map’s bit data into RAM (all-bits version)”
+| <code>mapdevr</code> = <code>EniDec</code>
+|-
+| 1020-1021
+| (see §0 #2)
+|
+| <code>unlze</code> = <code>KosDec</code>
+|}
+
+=== MAWARU.ASM (2) — <code>mawaru</code> (“rotate”) = <code>Junction</code> ===
+
+{| class="wikitable"
+! 66 / 70
+! <code>*左側</code> / <code>*右側</code>
+! “Left side” / “Right side”
+! <code>moveq #14,d1</code> / <code>moveq #7,d1</code>
+|}
+
+=== MDICE.ASM (1) ===
+
+{| class="wikitable"
+! 179
+! <code>;	キャラクター　テーブル</code>
+! “Character table”
+! <code>ascii</code> = <code>Art_Text</code> font-order string
+|}
+
+=== OCHI.ASM (1) — <code>ochi</code> = <code>GlassBlock</code> (MZ) ===
+
+{| class="wikitable"
+! 152
+! <code>*乗ったら少し降りる</code>
+! “Sinks a little when stood on”
+! <code>ochi_ud2</code>
+|}
+
+=== PLAYER.ASM (95) — Sonic ===
+
+Section headers (each on its own <code>*</code> line above the label):
+
+{| class="wikitable"
+! Line
+! Original
+! English
+! Label → disasm
+|-
+| 226
+| <code>*プレイヤーの歩き</code>
+| “Player walking”
+| <code>play00walk</code> → <code>Sonic_MdNormal</code>
+|-
+| 240
+| <code>*プレイヤーのジャンプ</code>
+| “Player jumping”
+| <code>play00jump</code> → <code>Sonic_MdJump</code>
+|-
+| 256
+| <code>*ボールのプレイヤーの歩き</code>
+| “Ball-form player walking”
+| <code>ball00walk</code> → <code>Sonic_MdRoll</code>
+|-
+| 268
+| <code>*ボールのプレイヤーのジャンプ</code>
+| “Ball-form player jumping”
+| <code>ball00jump</code> → <code>Sonic_MdJump2</code>
+|-
+| 283
+| <code>*プレイヤーが歩き状態のレバーのチェック</code>
+| “Lever (D-pad) check while the player is walking”
+| <code>levermove</code> → <code>Sonic_Move</code>
+|-
+| 527
+| <code>*ボールが歩き状態のレバーのチェック</code>
+| “Lever check while the ball is in walking state”
+| <code>balllmove</code> → <code>Sonic_RollSpeed</code>
+|-
+| 632
+| <code>*プレイヤーがジャンプ状態のレバーのチェック</code>
+| “Lever check while the player is jumping”
+| <code>jumpmove</code> → <code>Sonic_JumpDirection</code>
+|-
+| 692
+| <code>*プレイヤーの頭がつっかえるかどうかのチェック</code>
+| “Check whether the player’s head gets stuck”
+| <code>hedcolchk</code> → <code>Sonic_SquashUnused</code> (§0 #26)
+|-
+| 709
+| <code>*スクロールのリミットチェック</code>
+| “Scroll-limit check”
+| <code>limitchk</code> → <code>Sonic_LevelBound</code>
+|-
+| 753
+| <code>*ボールのチェック</code>
+| “Ball check”
+| <code>ballchk</code> → <code>Sonic_Roll</code>
+|-
+| 805
+| <code>*ジャンプのチェック</code>
+| “Jump check”
+| <code>jumpchk</code> → <code>Sonic_Jump</code>
+|-
+| 908
+| <code>*傾斜スピードのセット</code>
+| “Set slope speed”
+| <code>keispd</code> (傾斜 keisha) → <code>Sonic_SlopeResist</code>
+|-
+| 972
+| <code>*プレイヤーが落下するかのチェック</code>
+| “Check whether the player falls [off the wall/ceiling]”
+| <code>fallchk</code> → <code>Sonic_SlopeRepel</code>
+|-
+| 1005
+| <code>*ジャンプ中にディレクションを０に戻す</code>
+| “Return the direction (angle) to 0 during a jump”
+| <code>direcchg</code> → <code>Sonic_JumpAngle</code>
+|-
+| 1025
+| <code>*ジャンプ時の回転アタックチェック</code>
+| “Spin-attack check during a jump”
+| <code>rollatackchk</code>, '''dead''' (§0 #11)
+|-
+| 1045
+| <code>*ジャンプ時のコリジョンチェック</code>
+| “Collision check during a jump”
+| <code>jumpcolchk</code> → <code>Sonic_Floor</code>
+|-
+| 1491
+| <code>*プレイヤー方向スプライトのデータセット</code>
+| “Player-direction sprite data set”
+| <code>dirsprset</code>, '''dead''' (§0 #12)
+|-
+| 1679 / 1681
+| <code>*コリジョンチェンジ</code> / <code>*コリジョンテーブル</code>
+| “Collision change” / “Collision table”
+| commented-out <code>vs hs hs2</code> table: normal <code>18,09,10</code>, walk <code>18,09,18</code>, ball <code>14,07,10</code>
+|-
+| 1694
+| <code>*プレイヤーがループを通過出来るようにコリジョンをチェンジする</code>
+| “Change the collision so the player can get through loops”
+| <code>loopchk</code> → <code>Sonic_Loops</code>
+|-
+| 1817
+| <code>*プレイヤーパターンチェンジ</code>
+| “Player pattern change”
+| <code>playpatchg</code> → <code>Sonic_Animate</code>
+|-
+| 2218
+| <code>*パターンチェンジ</code>
+| “Pattern change”
+| old <code>playpatchg</code>, '''dead''' (<code>comment \</code> 2178-2440)
+|}
+
+Inline comments:
+
+{| class="wikitable"
+! Line
+! Original
+! English
+|-
+| 1833
+| <code>*走りパターン 高速走りパターン 回転パターン</code>
+| “running / fast-running / rolling pattern” (<code>bmi playrunchg</code>)
+|-
+| 1834-1835, 1883-1884, 1955-1956, 1974-1975 (+ dead 2223-2224, 2231-2232, 2242-2243)
+| <code>*現在のプレイヤーの方向は？</code> / <code>*　（右向きか左向きか）</code>
+| “Which way is the player facing now? (right or left)”
+|-
+| 1899
+| <code>* 0 = 0ﾟ 2 = 45ﾟ 4 = 90ﾟ 6 = 135ﾟ</code>
+| angle index → degrees (half-width ﾟ used as °)
+|-
+| 1900-1907
+| <code>*走りパターン UDLR 0ﾟ 06-11 ０</code> … <code>*高速走りパターン UDLR 0ﾟ 30-33 １</code> …
+| “Running pattern [anim 0]: 0° 06-11, 45° 12-17, 90° 18-23, 135° 24-29. Fast-running pattern [anim 1]: 0° 30-33, 45° 34-37, 90° 38-41, 135° 42-45.” UDLR = the four rotations.
+|-
+| 1912 / 1915
+| <code>*高速走りパターン</code> / <code>*走りパターン</code>
+| “fast-running pattern” / “running pattern”
+|-
+| 1937-1938
+| <code>*回転パターン LR 46 47 48 49 50 ２</code> / <code>*LR 46 47 50 48 49 50 ３</code>
+| “Rolling pattern [2]; [3]”
+|-
+| 1943 / 1946
+| <code>*高速回転パターン</code> / <code>*回転パターン</code>
+| “fast-rolling pattern” / “rolling pattern”
+|-
+| 1962
+| <code>*押し歩きパターン LR 69 70 71 72 ４</code>
+| “Pushing-walk pattern [4]”
+|-
+| 2221 (dead), 2238 (dead twice)
+| <code>*今はボールの状態？</code>
+| “Is it in ball state now?”
+|-
+| 2373-2397 (dead)
+| <code>plchg02: ;nomal 0ﾟ</code> … <code>plchg09: ;fast 135ﾟ</code>
+| old per-angle normal/fast table labels
+|}
+
+The animation table (<code>playchg</code> = <code>Ani_Sonic</code>), lines 1992-2115. The full-width number is the animation ID:
+
+{| class="wikitable"
+! ID
+! Line
+! Original name
+! English
+! Frames per comment
+! Frames in code
+! Disasm name
+|-
+| 0
+| 1992
+| 走りパターン
+| running
+| 06-11
+| 08,09,10,11,06,07
+| Walk
+|-
+| 1
+| 1996
+| 高速走りパターン
+| fast running
+| 30-33
+| same
+| Run
+|-
+| 2
+| 2000
+| 回転パターン
+| rolling
+| 46-50
+| same
+| Roll
+|-
+| 3
+| 2004
+| 高速回転パターン
+| fast rolling
+| 46 47 50 48 49 50
+| same
+| Roll2
+|-
+| 4
+| 2009
+| 押し歩きパターン
+| pushing walk
+| 69-72
+| same
+| Push
+|-
+| 5
+| 2014
+| 立ちパターン
+| standing
+| 01-04
+| 01×12, 03,02,02,02,03,04, loop
+| Wait
+|-
+| 6
+| 2019
+| バランスパターン
+| balance
+| 58 59
+| same
+| Balance
+|-
+| 7
+| 2023
+| 上向きパターン
+| facing up
+| 05
+| same
+| LookUp
+|-
+| 8
+| 2027
+| しゃがみパターン
+| crouching
+| 57
+| same
+| Duck
+|-
+| 9-12
+| 2032-2044
+| 回転バウンドパターン 0/45/90/135ﾟ
+| '''spinning-bounce''' pattern (4 angles)
+| 51-54
+| same
+| '''Warp1-4'''
+|-
+| 13
+| 2048
+| ストップパターン
+| stop (skid)
+| 55 56
+| same
+| Stop
+|-
+| 14
+| 2053
+| 空中落下パターン
+| mid-air fall
+| 60 63
+| same
+| Float1
+|-
+| 15
+| 2057
+| 空中落下パターン
+| mid-air fall
+| 60 61 83 62 84
+| same
+| Float2
+|-
+| 16
+| 2061
+| バネジャンプパターン
+| spring jump
+| 64
+| same
+| Spring
+|-
+| 17
+| 2066
+| つかみパターン
+| grabbing
+| 65 66
+| same
+| Hang
+|-
+| 18
+| 2070
+| アイテム取りパターン
+| '''item-get'''
+| 67 67+A 67+B
+| 67,67,67
+| '''Leap1'''
+|-
+| 19
+| 2074
+| ゾーンクリアパターン
+| '''zone clear'''
+| 67 68
+| same
+| '''Leap2'''
+|-
+| 20
+| 2078
+| スケボーパターン
+| '''skateboard'''
+| 73
+| same
+| '''Surf'''
+|-
+| 21
+| 2082
+| 息を吸うパターン
+| breathing in
+| 74
+| '''86,86,10,11'''
+| GetAir
+|-
+| 22
+| 2088
+| 炎のダメージパターン
+| fire damage
+| 75 78-82
+| '''75'''
+| Burnt
+|-
+| 23
+| 2092
+| 水中のダメージパターン
+| underwater damage
+| 76 78-82
+| '''76'''
+| Drown
+|-
+| 24
+| 2096
+| 通常のダメージパターン
+| '''normal damage'''
+| 77 78-82
+| '''77'''
+| '''Death'''
+|-
+| 25
+| 2100
+| 死にパターン
+| '''death'''
+| 78-82
+| 78-82,00,loop
+| '''Shrink'''
+|-
+| 26
+| 2104
+| ダメージパターン
+| damage
+| 85
+| same
+| Hurt
+|-
+| 27
+| 2108
+| すべるパターン
+| sliding
+| 85 87
+| same
+| WaterSlide
+|-
+| 29
+| 2115
+| 空中落下パターン
+| mid-air fall
+| 60 61 83 62 84
+| same (faster timer)
+| Float3
+|}
+
+IDs 28 (<code>;kieru</code> “vanish”) and 30 (<code>;continue</code>) have English/romaji comments only. Their disasm names are Null and Float4. Several disasm names don’t match the originals: “Warp” was a spinning bounce, “Leap1/2” were item-get / zone-clear poses, “Surf” was a skateboard, “Death” was “normal damage” and “Shrink” was “death”.
+
+=== RIDECHK.ASM (1) ===
+
+{| class="wikitable"
+! 248
+! <code>*乗った</code>
+! “Got on [landed on top]”
+! after the disabled <code>*	bcc.w atari_x</code> in <code>atari_y</code>
+|}
+
+=== SCRCHK.ASM (12) — <code>scrchk</code> = <code>DynamicLevelEvents</code> ===
+
+{| class="wikitable"
+! Line
+! Original
+! English
+! Annotates
+|-
+| 206
+| <code>;…move.w #$1e24,xposi(a1) ;boss2.asmでセット。</code>
+| “Set in boss2.asm.” (the line itself is commented out)
+| <code>zone23chk</code> (LZ3) boss spawn (§0 #18)
+|-
+| 400
+| <code>;縦スクロールのリミット。</code>
+| “Vertical scroll limit.”
+| <code>zone43chk0</code> (SLZ3)
+|-
+| 408
+| <code>;ボスを出してもいいか？</code>
+| “OK to bring out the boss?”
+| <code>zone43chk1</code>
+|-
+| 525 / 530
+| <code>;Ｖスクロールを固定。</code>
+| “Fix the V scroll.”
+| <code>zone62chk_0</code> (SBZ2)
+|-
+| 526 / 541
+| <code>;崩れる床をセット。</code>
+| “Place the collapsing floor.”
+| <code>zone62chk_1</code> (<code>b6blk_act</code>)
+|-
+| 527 / 553
+| <code>;ボスをセット。</code>
+| “Place the boss.”
+| <code>zone62chk_2</code>
+|-
+| 528
+| <code>;Ｈスクロールを止める。</code>
+| “Stop the H scroll.”
+| jump-table entry for <code>zone62chk_3</code>
+|-
+| 567
+| <code>;スクロールのタガを外す。</code>
+| “Take the hoops off the scroll” (idiom: remove the restraint)
+| <code>zone62chk_3</code> label: the same routine described with the opposite idea from line 528. The code keeps locking the left edge until x ≥ $2050, then stops.
+|-
+| 588
+| <code>;戻れなくする。</code>
+| “Make it impossible to go back.”
+| <code>zone63chk_0</code> (FZ)
+|}
+
+=== SCROLL.ASM (20) ===
+
+{| class="wikitable"
+! Line
+! Original
+! English
+! Annotates
+|-
+| 357 / 362
+| <code>*山１</code> / <code>*山２</code>
+| “Mountains 1” / “Mountains 2”
+| BG layer calls in <code>zone1set</code> = <code>Deform_GHZ</code> (<code>scrollz_h</code>/<code>scrollc_h</code> = <code>BGScroll_Block3/2</code>)
+|-
+| 563 / 569 / 574
+| <code>*壁＆雲</code> / <code>*山</code> / <code>*森</code>
+| “Wall & clouds” / “Mountains” / “Forest”
+| <code>zone3set</code> = <code>Deform_MZ</code> (Block1/3/2)
+|-
+| 826 / 832 / 841
+| <code>*建物Ｃ</code> / <code>*建物Ａ</code> / <code>*建物Ｂ</code>
+| “Building C / A / B”
+| <code>zone6set</code> = <code>Deform_SBZ</code>
+|-
+| 1015
+| <code>*普通　$60 上　$08　下　$c8</code>
+| “Normal $60, up $08, down $c8”
+| <code>scroll_v</code>, see §0 #23
+|-
+| 1026
+| <code>*プレイヤー歩き</code>
+| “Player walking”
+| <code>sv_move_main</code> (<code>scra_vline == $60</code>)
+|-
+| 1040
+| <code>*上や下を見たとき</code>
+| “When looking up or down”
+| <code>sv_move_main1</code>
+|-
+| 1049
+| <code>*プレイヤージャンプ</code>
+| “Player jumping”
+| <code>sv_move_main2</code> (also used when <nowiki>|</nowiki>mspeed<nowiki>|</nowiki> ≥ $800)
+|-
+| 1443
+| <code>*ＺＯＮＥ４＆ＺＯＮＥ５</code>
+| “ZONE4 & ZONE5” (SLZ & SYZ)
+| live
+|-
+| 1467
+| <code>*ＺＯＮＥ３＆ＺＯＮＥ６</code>
+| “ZONE3 & ZONE6”
+| inside <code>comment @</code> 1466-1517 (dead)
+|-
+| 1528 / 1674
+| <code>*ＺＯＮＥ１　山２</code> / <code>*ＺＯＮＥ１　山１</code>
+| “ZONE1 mountains 2 / 1”
+| live redraw paths
+|-
+| 1551 / 1697
+| <code>*ＺＯＮＥ３　森</code> / <code>*ＺＯＮＥ３　山</code>
+| “ZONE3 forest / mountains”
+| headers of dead blocks 1552-1605 / 1698-1751
+|-
+| 1609 / 1755
+| <code>*ＺＯＮＥ６</code> / <code>*ＺＯＮＥ３</code>
+| “ZONE6” / “ZONE3”
+| <code>zone6wrttbl</code> / <code>zone3wrttbl</code> (live)
+|}
+
+=== SISOO.ASM (124) — <code>sisoo</code> (シーソー seesaw) = <code>Seesaw</code> ===
+
+{| class="wikitable"
+! Line
+! Original
+! English
+|-
+| 14-15
+| <code>;1:左下０，水平１，右下２</code> / <code>;　パターンナンバーとイコールになる。</code>
+| “1 byte: left-down 0, level 1, right-down 2 — equal to the pattern number.” (<code>sisoo_flag equ $3a</code>)
+|-
+| 28
+| <code>;横位置からフレームアウトを判断。</code>
+| “Decide frame-out from the horizontal position.”
+|-
+| 38-44
+| <code>; 0 シーソーイニシアル。</code> <code>; 1 通常動作。</code> <code>; 2 ソニック搭載時の動作。</code> <code>; 3 スパイクイニシアル。</code> <code>; 4 止まっているとき。</code> <code>; 5 飛んでいるとき。</code>
+| “0 seesaw init. 1 normal behaviour. 2 behaviour with Sonic aboard. 3 spike[ball] init. 4 while stationary. 5 while flying.”
+|-
+| 46, 160, 210
+| <code>;アクションを進める。</code>
+| “Advance the action.”
+|-
+| 47 / 161
+| <code>;パターンベースアドレス。</code> / <code>;マップアドレス。</code>
+| “Pattern base address” / “Map address”
+|-
+| 48 / 162
+| <code>;スプライトオフセット。</code> / <code>;オフセットデータ。</code>
+| “Sprite offset” / “Offset data”
+|-
+| 49, 163
+| <code>;スクロールに乗る。</code>
+| “Rides the scroll.”
+|-
+| 50 / 164
+| <code>;プライオリティをセット。</code> / <code>;内部的なプライオリティ。</code>
+| “Set priority” / “Internal priority”
+|-
+| 51 / 166
+| <code>;横サイズ。</code> / <code>;横の大きさ。</code>
+| “Horizontal size”
+|-
+| 52 / 167
+| <code>;基本位置。</code> / <code>;中心ポジションを保持。</code>
+| “Base position” / “Keep the centre position”
+|-
+| 54-55
+| <code>;ボス４用の物か？</code> / <code>;そうだ。</code>
+| “Is this one for Boss 4?” / “Yes, it is.” (SLZ boss seesaws, no ball)
+|-
+| 57
+| <code>;鉄球を産む。</code>
+| “Give birth to the iron ball.” (spawn)
+|-
+| 59
+| <code>;鉄球のステータス。</code>
+| “Iron ball’s status.”
+|-
+| 64
+| <code>;シーソーのアドレスを鉄球に記録。</code>
+| “Record the seesaw’s address in the iron ball.”
+|-
+| 66
+| <code>;向きを設定する。</code>
+| “Set the orientation.”
+|-
+| 70, 171
+| <code>;パターンナンバーをセット。</code>
+| “Set the pattern number.”
+|-
+| 74
+| <code>;	シーソーの動き。</code>
+| “Seesaw movement.”
+|-
+| 78
+| <code>;傾いている方向を取り出す。</code>
+| “Fetch the tilt direction.”
+|-
+| 80-81
+| <code>;コリジョンテーブルのアドレス。</code> / <code>;　但し、横２ドットおき。</code>
+| “Address of the collision table — at 2-pixel horizontal steps, though.”
+|-
+| 83, 101
+| <code>;水平の場合のコリジョンテーブル。</code> / <code>;水平の場合のコリジョン。</code>
+| “Collision (table) for the level case.”
+|-
+| 86
+| <code>;プレイヤーのスピードをコピー。</code>
+| “Copy the player’s speed.”
+|-
+| 87
+| <code>;コリジョンをとる横幅の大きさ。</code>
+| “Width over which collision is taken.”
+|-
+| 93
+| <code>;	シーソーにプレイヤーが乗った。</code>
+| “The player has got on the seesaw.”
+|-
+| 98
+| <code>;コリジョンテーブル。</code>
+| “Collision table.”
+|-
+| 99
+| <code>;傾いているのか？</code>
+| “Is it tilted?”
+|-
+| 104
+| <code>;のってるか～い。</code>
+| “Ya ridin’~?” (§0 #15)
+|-
+| 112-113
+| <code>;	シーソー共通部分。①</code> / <code>; sisooride だけからコールされるのでプレイヤーは乗っている。</code>
+| “Seesaw shared part ①. Called only from sisooride, so the player is on it.” (verified: only call is line 97)
+|-
+| 116-117
+| <code>;デフォルトのsisoo_flag(右に傾いている)</code> / <code>;　　 ・・・・・</code>
+| “Default sisoo_flag (tilted right)”. The dots on 117 are emphasis marks (傍点) placed under 右に傾いて.
+|-
+| 118
+| <code>;プレイヤーと横位置の差の大きさをとる。</code>
+| “Take the magnitude of the horizontal offset to the player.”
+|-
+| 124-125
+| <code>;シーソーの中心から、プレイヤーまでの距離が</code> / <code>;８を越えなければ、d1=01</code>
+| “If the distance from the seesaw’s centre to the player doesn’t exceed 8, d1 = 01.”
+|-
+| 127-128
+| <code>;ここまでに、ソニックが乗っている場合の傾きが</code> / <code>;決まる。</code>
+| “By here, the tilt for when Sonic is on board has been decided.”
+|-
+| 131
+| <code>;	シーソー共通部分。②</code>
+| “Seesaw shared part ②.”
+|-
+| 133-134
+| <code>;sisoo_flag は、鉄球に操作される。・・・①</code> / <code>;sisoo_flag は、patno と比較され、それより優先される。</code>
+| “sisoo_flag is manipulated by the iron ball … (see ①). sisoo_flag is compared with patno and takes precedence over it.”
+|-
+| 138-139
+| <code>;sisoo_flag と patno を比較する。</code> / <code>;同じならば問題ない。</code>
+| “Compare sisoo_flag and patno. If equal, no problem.”
+|-
+| 141
+| <code>;ここを通ると、0 か 1 になる。</code>
+| “Coming through here it becomes 0 or 1.”
+|-
+| 143
+| <code>;新しい傾きを計算する。</code>
+| “Compute the new tilt.”
+|-
+| 145
+| <code>;sisoo_flag は 記録しておく。</code>
+| “Keep a record of sisoo_flag.”
+|-
+| 146
+| <code>;patno から左右反転を判断する。</code>
+| “Decide the horizontal flip from patno.”
+|-
+| 147 / 149
+| <code>;左に傾いたのか？</code> / <code>;左に傾いた場合。</code>
+| “Did it tilt left?” / “If it tilted left.”
+|-
+| 156-157
+| <code>;	シーソーに付随する鉄球のアクション。</code> / <code>;	イニシャル。</code>
+| “Action of the iron ball that comes with the seesaw. Initial.”
+|-
+| 165
+| <code>;コリジョンのデータ。</code>
+| “Collision data.” (<code>colino #$8b</code>)
+|-
+| 172 / 174 / 175
+| <code>;左に傾いているのか。</code> / <code>;左に傾いている。</code> / <code>;フラグも再設定。</code>
+| “Is it tilted left?” / “Tilted left.” / “Reset the flag too.”
+|-
+| 180
+| <code>;	シーソーに乗っている。</code>
+| “Sitting on the seesaw.” (ball waiting)
+|-
+| 184
+| <code>;本体のワークアドレス。</code>
+| “Work address of the body (parent seesaw).”
+|-
+| 186-190
+| <code>;本体とシーソーフラグを比較して、</code> <code>;①水平→傾き</code> <code>;②傾き→反転</code> <code>;③変化せず ?jump4</code> <code>;を求める。</code>
+| “Compare the body’s seesaw flag with ours to find ① level→tilted, ② tilted→reversed, ③ unchanged (?jump4).”
+|-
+| 192-193
+| <code>;①水平→傾きの場合のＹスピード。</code> / <code>;　　　　〃　　　　　Ｘ</code>
+| “Y speed for case ① level→tilted; ditto for X.”
+|-
+| 196
+| <code>*a10	以下②傾き→反転の場合。</code>
+| “(old value a10) From here: case ② tilted→reversed.” (§0 #14)
+|-
+| 198
+| <code>;本体が持っているソニックのyspeed。</code>
+| “Sonic’s yspeed as stored by the body.”
+|-
+| 203
+| <code>;①②の共通部分。</code>
+| “Shared by ① and ②.”
+|-
+| 207-208
+| <code>;横の位置を中心と比べて、必要ならば</code> / <code>;横向きのスピードを符号反転する。</code>
+| “Compare horizontal position with the centre and, if needed, negate the horizontal speed.”
+|-
+| 213
+| <code>;本体と sisoo_flag が同じ場合。</code>
+| “When body and sisoo_flag agree.”
+|-
+| 216-217
+| <code>;　　 傾き： 左　平　右</code> / <code>;本体のpatno　0 , 1 & 2</code>
+| “Tilt: left, level, right = body’s patno 0, 1 & 2.”
+|-
+| 218
+| <code>;中心からの距離の大きさ。</code>
+| “Distance from the centre.”
+|-
+| 220 / 222
+| <code>;中心からみてどちら側にいるのか。</code> / <code>;左側の場合。</code>
+| “Which side of the centre is it on?” / “Left-side case.”
+|-
+| 226-228
+| <code>;中心位置。</code> / <code>;縦位置オフセット。</code> / <code>;新縦位置。</code>
+| “Centre position. / Vertical offset. / New vertical position.”
+|-
+| 231-232
+| <code>;小数点以下を切り捨てる。</code> / <code>;ずれるのは困る。</code>
+| “Truncate the fraction. — It’d be a pain if it drifted.”
+|-
+| 237
+| <code>;	飛び上がっている。</code>
+| “Flying up.”
+|-
+| 243 / 252
+| <code>;上昇</code> / <code>;降下</code>
+| “Ascent” / “Descent”
+|-
+| 247
+| <code>;もとの位置から$30以上あがったか？</code>
+| “Has it risen $30 or more above where it started?”
+|-
+| 249
+| <code>;まだ上がってないからもう一回移動。</code>
+| “Not up yet, so move once more.”
+|-
+| 253
+| <code>;移動。</code>
+| “Move.”
+|-
+| 254
+| <code>;シーソーのアドレス。</code>
+| “Seesaw’s address.”
+|-
+| 265
+| <code>;基本縦位置にオフセットを加える。</code>
+| “Add the offset to the base vertical position.”
+|-
+| 267
+| <code>;まだシーソーにとどかない。</code>
+| “Hasn’t reached the seesaw yet.”
+|-
+| 273
+| <code>;シーソーについた。</code>
+| “Reached the seesaw.”
+|-
+| 275-277
+| <code>;どちらを向いているのか。</code> <code>;左</code> <code>;右</code>
+| “Which way is it facing? Left / Right.”
+|-
+| 279
+| <code>;sisoo_fjagを統一する。</code>
+| “Unify sisoo_f[l]ag.” (typo)
+|-
+| 281-282
+| <code>;パターンナンバーと比較。</code> / <code>;同じならば問題はない。</code>
+| “Compare with the pattern number. If equal, no problem.”
+|-
+| 284-285
+| <code>;ソニックは乗っていたのか？？</code> / <code>;いなかった。</code>
+| “Was Sonic on it??” / “He wasn’t.”
+|-
+| 286
+| <code>;本体のアクションを操作。①</code>
+| “Manipulate the body’s action. ①”
+|-
+| 289-291
+| <code>;ソニックを打ち上げる。</code> / <code>;自分のＹスピードを反転して</code> / <code>;ソニックに入れてやる。</code>
+| “Launch Sonic: negate our Y speed and give it to Sonic.”
+|-
+| 292-294
+| <code>;ソニックはジャンプ中だ。</code> / <code>;ソニックは何にも乗っていない。</code> / <code>;jumpflagをクリア。</code>
+| “Sonic is jumping. / Sonic isn’t standing on anything. / Clear jumpflag.”
+|-
+| 295-297
+| <code>;ジャンプ時のmstno</code> / <code>;アクションのモードを変更。</code> / <code>;サウンド。</code>
+| “mstno for jumping. / Change the action mode. / Sound.”
+|-
+| 300 / 302
+| <code>;スピードを０クリア。</code> / <code>;ウエイトに変更。</code>
+| “Clear speed to 0.” / “Change to wait.”
+|}
+
+=== SPACT.ASM (4) — special-stage Sonic: headers copied from PLAYER.ASM ===
+
+{| class="wikitable"
+! 105 <code>*プレイヤーの歩き</code> “Player walking” (<code>play01walk</code>); 119 <code>*プレイヤーのジャンプ</code> “Player jumping” (<code>play01jump</code>); 153 <code>*プレイヤーが歩き状態のレバーのチェック</code> “Lever check while walking” (<code>splevermove</code>); 255 <code>*ジャンプのチェック</code> “Jump check” (<code>spjumpchk</code>).
+|}
+
+=== SWITCH2.ASM (1) ===
+
+{| class="wikitable"
+! 56
+! <code>*乗ったかどうかのチェック</code>
+! “Check whether something is standing on it”
+! <code>tst.b r_no1(a0)</code>
+|}
+
+=== TOGE.ASM (3) — <code>toge</code> = <code>Spikes</code> ===
+
+{| class="wikitable"
+! 60
+! <code>*横のとげ</code>
+! “Sideways spikes”
+|-
+| 72
+| <code>*縦のとげ</code>
+| “Upright spikes”
+|-
+| 85
+| <code>*プレイヤーダメージ</code>
+| “Player damage” (<code>tst.b plpower_m *player power muteki</code>)
+|}
+
+=== ZONE4ACT.LIB (3) / ZONE5ACT.LIB (1) / ZONESCD.LIB (1) ===
+
+{| class="wikitable"
+! ZONE4ACT.LIB:2007, 2011, 2015
+! <code>;sisoo	ボス用 1</code> / <code>2</code> / <code>3</code>
+! “seesaw for the boss 1 / 2 / 3” (SLZ3, flag <code>$ff</code>)
+|-
+| ZONE5ACT.LIB:1805
+| <code>;dai2_3	…	９１／５／１４　中</code>
+| “dai2 #3 — 91/5/14 — 中” (§0 #1)
+|-
+| ZONESCD.LIB:3
+| <code>;ブロックナンバーに対するｓｃｄナンバーテーブル</code>
+| “Table of scd numbers for each block number” (collision index; English line 5: <code>$300: block coltion</code>)
+|}
+
+=== Generic headers (5): ADVASP.ASM:239, BROBO.ASM:208, ENEMY.ASM:345, 573, UNI.ASM:203 ===
+
+<code>;	マップ　テーブル</code> = “Map table”. It’s always framed by bare <code>;</code> lines and immediately followed by size-lined frames. The full-width space and fixed form suggest the same converter output as §2. ''Inference.''
+
+----
+
+== 4. Japanese vs English commenting: per-file counts and style clusters ==
+
+Method: a comment is the text after <code>;</code>, or a line starting with <code>*</code>. “English comment lines” is a heuristic: comment text with ≥2 ASCII letters that doesn’t parse as an instruction (so commented-out code is excluded). In ZONEnACT.LIB the “English” lines are object-name tags (<code>;kani</code>, <code>;ring</code>), not prose.
+
+=== 4.1 Files with hand-written Japanese ===
+
+{| class="wikitable"
+! File
+! lines
+! JP hand-written
+! <code>;</code> / <code>*</code>
+! ending in 。
+! full-width digits
+! full-width Latin
+! half-width kana
+! JP tool size-lines
+! English comment lines (heuristic)
+|-
+| SISOO.ASM
+| 425
+| 124
+| 124 / 0
+| 98
+| 5
+| 3
+| 0
+| 5
+| 5
+|-
+| FRIEND.ASM
+| 610
+| 111
+| 111 / 0
+| 68
+| 5
+| 4
+| 0
+| 16
+| 42
+|-
+| PLAYER.ASM
+| 2508
+| 95
+| 10 / 85
+| 0
+| 35
+| 0
+| 25
+| 0
+| 92
+|-
+| FIRE.ASM
+| 565
+| 48
+| 48 / 0
+| 32
+| 3
+| 2
+| 0
+| 82
+| 10
+|-
+| IO.ASM
+| 1105
+| 23
+| 19 / 4
+| 8
+| 5
+| 9
+| 0
+| 0
+| 106
+|-
+| SCROLL.ASM
+| 2354
+| 20
+| 0 / 20
+| 0
+| 10
+| 11
+| 0
+| 0
+| 90
+|-
+| SCRCHK.ASM
+| 627
+| 12
+| 12 / 0
+| 11
+| 0
+| 3
+| 0
+| 0
+| 19
+|-
+| BREAK.ASM
+| 578
+| 6
+| 0 / 6
+| 0
+| 6
+| 6
+| 0
+| 12
+| 2
+|-
+| COLI.ASM
+| 350
+| 5
+| 0 / 5
+| 0
+| 0
+| 0
+| 0
+| 0
+| 20
+|-
+| SPACT.ASM
+| 833
+| 4
+| 0 / 4
+| 0
+| 0
+| 0
+| 0
+| 0
+| 10
+|-
+| ENDING.ASM
+| 607
+| 3
+| 0 / 3
+| 0
+| 1
+| 0
+| 0
+| 17
+| 14
+|-
+| FCOL.ASM
+| 774
+| 3
+| 1 / 2
+| 0
+| 2
+| 3
+| 0
+| 0
+| 55
+|-
+| TOGE.ASM
+| 229
+| 3
+| 0 / 3
+| 0
+| 0
+| 0
+| 0
+| 6
+| 0
+|-
+| ZONE4ACT.LIB
+| 2029
+| 3
+| 3 / 0
+| 0
+| 0
+| 0
+| 0
+| 0
+| (656 tags)
+|-
+| DEVTBL.ASM
+| 518
+| 2
+| 2 / 0
+| 0
+| 0
+| 0
+| 0
+| 0
+| 67
+|-
+| ENEMY.ASM
+| 599
+| 2
+| 2 / 0
+| 0
+| 0
+| 0
+| 0
+| 21
+| 8
+|-
+| MAWARU.ASM
+| 404
+| 2
+| 0 / 2
+| 0
+| 0
+| 0
+| 0
+| 18
+| 1
+|-
+| ADVASP.ASM
+| 422
+| 1
+| 1 / 0
+| 0
+| 0
+| 0
+| 0
+| 11
+| 2
+|-
+| BOX.ASM
+| 389
+| 1
+| 0 / 1
+| 0
+| 0
+| 0
+| 0
+| 2
+| 5
+|-
+| BROBO.ASM
+| 313
+| 1
+| 1 / 0
+| 0
+| 0
+| 0
+| 0
+| 26
+| 10
+|-
+| ETC.ASM
+| 382
+| 1
+| 1 / 0
+| 0
+| 1
+| 1
+| 0
+| 0
+| 6
+|-
+| MDICE.ASM
+| 295
+| 1
+| 1 / 0
+| 0
+| 0
+| 0
+| 0
+| 0
+| 7
+|-
+| OCHI.ASM
+| 269
+| 1
+| 0 / 1
+| 0
+| 0
+| 0
+| 0
+| 3
+| 3
+|-
+| RIDECHK.ASM
+| 296
+| 1
+| 0 / 1
+| 0
+| 0
+| 0
+| 0
+| 0
+| 6
+|-
+| SWITCH2.ASM
+| 187
+| 1
+| 0 / 1
+| 0
+| 0
+| 0
+| 0
+| 3
+| 1
+|-
+| UNI.ASM
+| 231
+| 1
+| 1 / 0
+| 0
+| 0
+| 0
+| 0
+| 4
+| 7
+|-
+| ZONE5ACT.LIB
+| 2079
+| 1
+| 1 / 0
+| 0
+| 1
+| 0
+| 0
+| 0
+| (678 tags)
+|-
+| ZONESCD.LIB
+| 304
+| 1
+| 1 / 0
+| 0
+| 0
+| 1
+| 0
+| 0
+| 0
+|-
+| AL.BAT
+| 242
+| 1 (<code>rem</code>)
+| —
+| 1
+| 0
+| 1
+| 0
+| 0
+| —
+|}
+
+=== 4.2 Files whose only Japanese is converter output (English otherwise) ===
+
+Format: file (tool lines / English comment lines). ACT (15/2), ARUMA (7/7), AWA (22/9), BALL (10/6), BAT (9/6), BELT (1/1), BGSPR (1/0), BOBIN (3/4), BRKABE (3/2), BRYUKA (2/1), BTEN (3/2), BURANKO (6/1), BUTA (17/8), CONT (18/4), DAI (6/0), DAI2 (8/4), DAI3 (4/3), DAI4 (3/5), DOOR (9/4), ELE (18/2), ELEV (1/1), ENDDEMO (27/23), ETCSPR (12/3), FBLOCK (1/0), FETAMA (3/0), FHOLE (2/0), FISH (6/4), FUN (3/0), GOLE (10/5), HACHI (18/7), HAGURUMA (1/1), HASHI (3/5), IMO (24/7), ITEM (12/22), JYAMA (2/0), KAGEB (4/0), KAMERE (14/11), KANI (7/12), KASSYA (5/2), KAZARI (3/2), LOGO (2/7), MIZU (12/1), MOGURA (7/10), MUSI (6/6), NOKO (5/0), PATA (8/5), PEDAL (2/1), PLAYSUB (21/27), RING (20/9), SAVE (6/2), SCORE (4/21), SHIMA (6/1), SIGNAL (6/0), SJUMP (6/2), SPRSCR (14/8), STAFF (22/0), STEP (1/2), SWITCH (1/0), TEKYU (4/2), THASHI (15/4), TURI (21/5), USA (2/1), YADO (12/4), YARI (6/4), YOGAN (28/14), YUKA (15/3), YUKAE (3/2), YUKAI (1/0), ZONE (180/29).
+
+=== 4.3 No Japanese at all ===
+
+ACTION (34), ACTSET (4), ADVA (17), BELTC (4), COLOR (40), DIRCOL (19), EDIT (1), EFECT (1), EQU.LIB (67), GAME (31), ICD_BLK4.PRG (36), INT (39), MACRO.LIB (3), MAIN (8), MAPTBL.LIB (9), PHOTO (10), ROT (1), SCDTBL.LIB (1), SHOOTER (2), SPGAME (49), SPRSCR.LIB (1), ZONE1/2/3/6ACT.LIB (tags only), and EFECTTBL/RINGCG/ACTEQU/ACTTBL/TBL and the other .BAT files (no comments to speak of).
+
+=== 4.4 Style clusters (observations; the authorship reading is inference) ===
+
+# '''Sentence-style <code>;</code> + 。 cluster: FIRE, FRIEND, SISOO, SCRCHK (the zone43/62/63 handlers).''' It has the most Japanese by far. Comments are full sentences ending in 。, column-aligned after the code. Some explanations run across several lines, each line finishing the previous one’s sentence (FIRE:32-33, 80-82, 94-97; SISOO:124-125). Circled numbers ①② and 〃 (ditto marks) appear, the voice is colloquial (のってるか～い, ずれるのは困る, シュボッ), and onomatopoeia shows up. The same stock phrases recur in all four files: <code>アクションを進める。</code>, <code>パターンベースアドレス。</code>, <code>スクロールに乗る。</code>, <code>ワークが空いているか？</code> with <code>?worknai</code> labels. Code layout: indented local labels (<code>\t?worknai:</code>, <code>\tzone62chk_0:</code>) and double-tab bodies in FRIEND’s ending code. The BOSS files (out of scope) share these phrases, e.g. <code>BOSS3.ASM:539 ;パターンベースアドレス	。</code>. ''Inference: one object/boss programmer.''
+# '''Terse <code>*</code> noun-phrase cluster: PLAYER, SPACT, COLI, SCROLL, TOGE, BOX, OCHI, RIDECHK, SWITCH2, MAWARU, ENDING, BREAK, FCOL (425/560).''' Headers sit on their own <code>*</code> line directly above a label, with no 。. <code>*</code> also opens '''end-of-line''' comments (<code>*左側</code>, <code>*しゃがみパターン</code>), which no other cluster does. Zone names are written in full-width Latin (<code>ＺＯＮＥ３</code>), and the PLAYER/SCROLL tables use full-width digits (<code>１０</code>, <code>２７</code>). PLAYER uses half-width katakana <code>ﾟ</code> as a degree sign, the only half-width kana in the scope. Next to them sit English/romaji label comments with idiosyncratic spelling (<code>nomal</code>, <code>barans</code>, <code>baund</code>, <code>sukebo</code>, <code>tukamu</code>). ''Inference: the engine/player programmer; same hand across player, scroll, collision and simple gimmicks.''
+# '''Library cluster: IO (bitdev/divdev/mapdevr), FCOL:690, ZONESCD, MDICE.''' Boxed <code>;----</code> headers carry a one- or two-line Japanese title with full-width Latin (<code>ＶＲＡＭ</code>, <code>ＲＡＭ</code>, <code>ＸＯＲ</code>, <code>＄２００</code>, <code>ｓｃｄ</code>), then an '''English''' <code>in / out / break</code> interface block. The Nemesis decoder’s register map (IO.ASM:401-413) is entirely English, in a different voice (“accumulate 8 color nibbles”). ''Inference: a Japanese title over an English-documented routine, possibly of outside origin.''
+# '''Imported/foreign blocks inside IO.ASM.''' <code>unlze</code> (<code>*****</code> banner, <code>*	XDEF</code>, label without colon, LZEXE/dellze note) and the pause note (polite です/ます, <code>80h</code> hex style, mid-word wrap) are written differently from everything else (§0 #2, #19).
+# '''Converter output''' (§2): 982 lines in 76 files, mechanically identical. It tells you who made the art pipeline, not who wrote the code.
+# '''One-offs:''' DEVTBL’s exclamations (<code>だ！！</code>, full-width <code>！</code>); ZONE5ACT’s dated note (full-width digits and slashes <code>９１／５／１４</code>); AL.BAT’s polite request (<code>ください</code>).
+
+'''Language split by area (observation):''' gameplay objects written by cluster 1 are Japanese-heavy. Core engine files (GAME, INT, ACTION, COLOR, DIRCOL, SPGAME, EQU.LIB) are English-only. PLAYER and SCROLL mix cluster-2 Japanese headers with English inline comments. Most simple object files have only English comments plus converter lines.
+
+----
+
+== 5. ICD_BLK4.PRG (not Japanese, but a dev note) ==
+
+It’s pure ASCII. Its header reads <code>MEGA DRIVE hard initial program</code> / <code>1990 6/6</code> / <code>R/D 5</code>, i.e. the standard Sega hardware-init block dated '''6 June 1990''' from “R/D 5” (''inference: Sega R&D department 5''). It has English cautions about the Z80 reset state when the program ends, and notes that <code>ICD_END</code> is the game program’s start address.

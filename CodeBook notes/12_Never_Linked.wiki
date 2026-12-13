@@ -1,0 +1,206 @@
+{{Sonic_Notes_AI_disclaimer}}
+
+''Chapter 11''<br>''Five files that missed the cartridge''
+
+<code>AL.LNK</code>, the linker’s response file, lists 112 modules. The tree holds 117 <code>.ASM</code> files. The five left over were never linked into any build we have. Nothing in them is in the ROM, and none of them defines a single symbol that appears in <code>AC.EVT</code>, the final program’s symbol file ([[The Sonic Code Book/Reading the Symbol Files|Chapter 19]]).
+
+Some of them still matter, though. Their ideas, names and even object IDs leaked into the code that did ship. The only direct traces in linked code are two stale <code>.extern rot,rotinit</code> lines ([[The Sonic Code Book/Module Map#row-GAME.ASM|<code id="ref-GAME.ASM">GAME.ASM:10</code>]], [[The Sonic Code Book/Module Map#row-ENDING.ASM|<code id="ref-ENDING.ASM">ENDING.ASM:10</code>]]) that nothing uses, plus a handful of reused object IDs. Everything else in this chapter comes from reading the five files themselves.
+
+{| class="wikitable"
+! File
+! Saved
+! What it is
+|-
+| <code>ROT.ASM</code>
+| 1990-04-19
+| a software rotate/zoom renderer, the oldest code file in the tree
+|-
+| <code>ENEMY.ASM</code>
+| 1990-10-19
+| early enemies and an early title-screen Sonic
+|-
+| <code>PHOTO.ASM</code>
+| 1990-11-15
+| a cut “photo” game mode for staging screenshots
+|-
+| <code>FHOLE.ASM</code>
+| 1990-11-30 00:41
+| a hole Sonic could stand inside
+|-
+| <code>ACT.ASM</code>
+| 1991-03-11
+| test objects <code>act01</code>–<code>act06</code>, plus scenery sprites
+|}
+
+== ROT.ASM: the special stage before the special stage ==
+
+The oldest code file in the tree predates <code>SONIC.DOC</code>’s plan by more than six months. <code>ROT.ASM</code> is a '''software rotate-and-zoom renderer''', headed <code>; 256 dot mode</code>. The 68000 walks a map of 16×16 blocks and plots it, rotated and scaled, pixel by pixel into VRAM that’s been laid out as a linear 256×224 framebuffer. There’s no help from the VDP at all: just the CPU, a sine table and a lot of <code>move.b</code>.
+
+It carries its own sine table, <code>sin</code>, in 2.14 fixed point, documented as <code>d0 = kakudo ($000~$fff)</code> (''kakudo'', 角度 = angle). The file has no <code>end</code> directive.
+
+Everything it draws is in the file: a 16×16 test map (<code>rotmap</code>) and one striped tile (<code>rottbl</code>). So it can still be run, as a model that follows its arithmetic instruction by instruction:
+
+[[File:Sonic_Source_Code_Notes_rot_frames.png|frame|center|alt=Four frames of ROT.ASM's test map, a diagonal of striped blocks crossing a horizontal bar, rotated by 0, 22.5, 45 and 67.5 degrees|'''ROT.ASM, running.''' Four calls of <code>mode256</code>, at <code>rotdir</code> <code>$0000</code>, <code>$1000</code>, <code>$2000</code> and <code>$3000</code> (0°, 22.5°, 45° and 67.5°, left to right and top to bottom). Each is the whole 256×224 screen, rendered by a Python model of <code>ROT.ASM:82-352</code>. The map, tile and sine table are read from the file. <code>ROT.ASM</code> sets no palette, so the sixteen colours are the book's.]]
+
+It can’t be assembled any more. Its work buffer, <code>rotbuf</code>, has been commented out of <code>EQU.LIB</code>. But it left a surprising amount behind in the shipped special stage:
+
+* '''[[The Sonic Code Book/The RAM Map#row-rotdir|<code id="ref-rotdir">rotdir</code>]] and [[The Sonic Code Book/The RAM Map#row-rotspd|<code id="ref-rotspd">rotspd</code>]]''' are the special stage’s angle and spin rate, the disassembly’s [[The Sonic Code Book/The RAM Map#row-rotdir|<code id="ref-v_ssangle">v_ssangle</code>]] and [[The Sonic Code Book/The RAM Map#row-rotspd|<code id="ref-v_ssrotate">v_ssrotate</code>]]. [[The Sonic Code Book/Module Map#row-SPACT.ASM|<code id="ref-SPACT.ASM">SPACT.ASM:145-147</code>]] integrates them with the same three lines <code>ROT.ASM</code> used.
+* '''[[The Sonic Code Book/The RAM Map#row-zoomsize|<code id="ref-zoomsize">zoomsize</code>]], [[The Sonic Code Book/The RAM Map#row-screenx|<code id="ref-screenx">screenx</code>]], [[The Sonic Code Book/The RAM Map#row-screeny|<code id="ref-screeny">screeny</code>]] and [[The Sonic Code Book/The RAM Map#row-rottimer|<code id="ref-rottimer">rottimer</code>]]''' are still defined in <code>EQU.LIB</code> at <code>$FFF784-$FFF78F</code>. That’s the twelve bytes the disassembly lists as <code>ds.b $C&#32;; unused</code>.
+* '''The special-stage layouts are still called [[The Sonic Code Book/The Table Image#row-rotmaptbl0|<code id="ref-rotmaptbl0">rotmaptbl0</code>]]–[[The Sonic Code Book/The Table Image#row-rotmaptbl5|<code id="ref-rotmaptbl5">rotmaptbl5</code>]].''' The disassembly knows them as [[The Sonic Code Book/The Table Image#row-SS_1|<code id="ref-SS_1">SS_1</code>]]–[[The Sonic Code Book/The Table Image#row-SS_6|<code id="ref-SS_6">SS_6</code>]].
+
+{| style="width:100%; margin:1.5em 0; border:3px solid #906cfc; border-radius:14px; border-collapse:separate; border-spacing:0; background:#f5f0ff; color:#1b1830; box-shadow:4px 4px 0 rgba(144,108,252,0.35);"
+! style="padding:.55em 1em; text-align:left; font-weight:700;" | <span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#906cfc; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Signpost</span> Where the special stage came from
+|-
+| style="padding:0 1.2em .4em;" |
+A rotating maze rendered in software, in April 1990, by code whose variable names survive in the rotating maze that shipped. The obvious reading is that <code>ROT.ASM</code> was the first experiment towards the special stage, replaced once the team switched to the sprite-based renderer in [[The Sonic Code Book/Module Map#row-SPRSCR.ASM|<code id="ref-SPRSCR.ASM">SPRSCR.ASM</code>]]. The file doesn’t say so in as many words.
+|}
+
+== ENEMY.ASM: early drafts, October 1990 ==
+
+<code>ENEMY.ASM</code> holds four things:
+
+* '''A hopping test enemy, <code>enemy00</code>.''' It lands using Sonic’s own [[The Sonic Code Book/Symbol Cross-Reference#row-fcol|<code id="ref-fcol">fcol</code>]] (the disassembly’s [[The Sonic Code Book/Symbol Cross-Reference#row-fcol|<code id="ref-Sonic_AnglePos">Sonic_AnglePos</code>]]) because there was no enemy floor routine yet. [[The Sonic Code Book/Symbol Cross-Reference#row-ObjFloorDist|<code id="ref-emycol_d">emycol_d</code>]], the disassembly’s [[The Sonic Code Book/Symbol Cross-Reference#row-ObjFloorDist|<code id="ref-ObjFloorDist">ObjFloorDist</code>]], came later.
+* '''A static enemy''', with no behaviour to speak of.
+* '''An early title-screen Sonic.''' He moved to [[The Sonic Code Book/Module Map#row-ADVASP.ASM|<code id="ref-ADVASP.ASM">ADVASP.ASM</code>]] and became Obj0E.
+* '''An early [[The Sonic Code Book/Symbol Cross-Reference#row-AnimateSprite|<code id="ref-patchg">patchg</code>]]''', the animation driver the disassembly calls [[The Sonic Code Book/Symbol Cross-Reference#row-AnimateSprite|<code id="ref-AnimateSprite">AnimateSprite</code>]].
+
+The title Sonic is the interesting one. His frames were first drawn as separate body and arm sprites and then merged. You can see the join: piece counts are written as sums (<code>dc.b $0a+$05</code>), and four orphan frames survive with their labels commented out (<code>*tit06 equ $</code> …). The same additive counts appear in the shipped [[The Sonic Code Book/Module Map#row-ADVASP.ASM|<code>ADVASP.ASM</code>]].
+
+The tree has no art for him, but he can still be drawn. <code>ENEMY.ASM</code>’s mappings cut the picture into different pieces from the shipped ones. Frame for frame, though, they cover the same 8×8 cells, all but one. So every tile he needs is a tile of the shipped art, and it’s the same one wherever he uses it. Rebuilt that way, all eight frames match the shipped title Sonic pixel for pixel. In October 1990 he was already the drawing that shipped.
+
+<gallery>
+File:Sonic_Source_Code_Notes_title_s07.png|alt=A white-gloved hand, pointing down|S07
+File:Sonic_Source_Code_Notes_title_s08.png|alt=A patch of Sonic's head: blue quills over one eye|S08
+File:Sonic_Source_Code_Notes_title_s09.png|alt=A gloved hand with the finger raised|S09
+File:Sonic_Source_Code_Notes_title_s10.png|alt=The raised hand, finger bent|S10
+</gallery>
+
+<gallery>
+File:Sonic_Source_Code_Notes_title_tit00.png|alt=Title Sonic, frame 0: looking ahead|tit00
+File:Sonic_Source_Code_Notes_title_tit01.png|alt=Frame 1: looking aside, hand down|tit01
+File:Sonic_Source_Code_Notes_title_tit02.png|alt=Frame 2: eyes shut, hand down|tit02
+File:Sonic_Source_Code_Notes_title_tit03.png|alt=Frame 3: hand to his brow|tit03
+File:Sonic_Source_Code_Notes_title_tit04.png|alt=Frame 4: laughing, finger up|tit04
+File:Sonic_Source_Code_Notes_title_tit05.png|alt=Frame 5: grinning, finger up|tit05
+File:Sonic_Source_Code_Notes_title_tit06.png|alt=Frame 6: the finger wag|tit06
+File:Sonic_Source_Code_Notes_title_tit07.png|alt=Frame 7: the finger wag|tit07
+</gallery>
+
+'''The early title Sonic, drawn from <code>ENEMY.ASM</code>'s mappings.''' Top: the four orphan frames, the separate pieces that were merged into the body (the size lines name them <code>S07</code>–<code>S10</code>). Bottom: <code>advasppat</code>'s eight frames. The tiles are rebuilt from the shipped art (<code>Nem_TitleSonic</code>), cell by cell. The rebuild fails if any tile would need two different shipped tiles, and it's then checked against the shipped frames. The one cell the shipped cut drops, in frame 4, is drawn blank. Palette: <code>sproffset $2100</code> is line 1, shown with the shipped title-screen colours.
+
+His object code differs from the shipped [[The Sonic Code Book/Symbol Cross-Reference#row-advasp0|<code id="ref-advasp0">advasp0</code>]] in two ways. He started further down, at <code>$0a0+12*8</code>, and rose 96 pixels instead of 72, to end 8 pixels further right and 10 lower. And the early [[The Sonic Code Book/Symbol Cross-Reference#row-advasp0|<code>advasp0</code>]] always ends in [[The Sonic Code Book/Symbol Cross-Reference#row-DisplaySprite|<code id="ref-actionsub">actionsub</code>]], so he was on screen for the whole half-second wait. The shipped one returns with a bare <code>rts</code> while it waits, and so he appears only as he rises.
+
+[[File:Sonic_Source_Code_Notes_title_sonic_rise.svg|frame|center|alt=Two title screens side by side. On the left Sonic waits at the bottom of the screen, then rises and wags his finger. On the right he appears higher up, rises, and does the same|'''Both title Sonics, running.''' Each is stepped frame by frame through its own object code: <code>ENEMY.ASM:134-179</code> on the left, <code>ADVASP.ASM:10-49</code> and <code>:82-86</code> on the right. Both wait 30 frames, rise 8 pixels a frame, then play frames 0–7 at 8 frames each and loop the wag (6, 7). The view is screen columns 64–255 and the full 224 lines. Nothing else of the early title screen survives, so the background is left empty.]]
+
+{| class="mw-collapsible mw-collapsed" style="width:100%; margin:1.5em 0; border:3px solid #2448d8; border-radius:14px; border-collapse:separate; border-spacing:0; background:#eef1ff; color:#1b1830; box-shadow:4px 4px 0 rgba(36,72,216,0.35);"
+! style="padding:.55em 1em; text-align:left; font-weight:700;" | <span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#2448d8; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Deep dive</span> The flip code that’s still commented out in AnimateSprite
+|-
+| style="padding:0 1.2em .4em;" |
+<code>ENEMY.ASM</code>’s [[The Sonic Code Book/Symbol Cross-Reference#row-AnimateSprite|<code>patchg</code>]] extracts the flip bits from an animation-script byte with <code>andi.b #1</code> / <code>lsr.b #5</code>. That’s the version that is still sitting, commented out, inside the shipped [[The Sonic Code Book/Symbol Cross-Reference#row-AnimateSprite|<code>patchg</code>]]. The early file also uses object fields called <code>sprvo</code> and <code>sprho</code> (vertical and horizontal offset) that no longer exist. [[The Sonic Code Book/Module Map#row-FCOL.ASM|<code id="ref-FCOL.ASM">FCOL.ASM:22-25</code>]] keeps them as commented-out EQUs at <code>$1C</code>/<code>$1D</code>, from the time before the object layout was rearranged ([[The Sonic Code Book/Foot Collision|Chapter 17]]).
+|}
+
+== PHOTO.ASM: a photo studio in a game mode ==
+
+<code>PHOTO.ASM</code> is a cut '''“photo” game mode''': a tool for staging screenshots, presumably for magazines and packaging. For each zone it:
+
+# loads test art (<code>z2tescg</code> and friends: “tes” = test);
+# draws canned plane A and plane B screens with <code>picset</code>;
+# poses Sonic at a fixed spot;
+# places water, fire and bomb objects for set dressing.
+
+Button '''A''' cycles through the stages, and '''Start''' exits to the title screen.
+
+The posable Sonic is [[The Sonic Code Book/Symbol Cross-Reference#row-play02|<code id="ref-play02">play02</code>]], which is '''object $10'''. In the retail game, Obj10 is a blank <code>rts</code> and the disassembly can only call it [[The Sonic Code Book/Symbol Cross-Reference#row-play02|<code id="ref-Obj10">Obj10</code>]]. Its poser code survives as a [[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-comment|<code id="ref-comment">comment</code>]] block in [[The Sonic Code Book/Module Map#row-SPACT.ASM|<code>SPACT.ASM</code>]]: the D-pad nudges Sonic one pixel, B cycles through the flip bits, and C steps his animation ([[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-mstno|<code id="ref-mstno">mstno</code>]]) from 0 to 24. The flag that would have switched the mode on, [[The Sonic Code Book/The RAM Map#row-photoflag|<code id="ref-photoflag">photoflag</code>]] (<code>$FFF7A2</code>), is still defined in <code>EQU.LIB</code>, and nothing uses it.
+
+=== Debugger dumps pasted into the source ===
+
+After <code>PHOTO.ASM</code>’s <code>end</code> sit five pasted debugger sessions, <code>ERX68K>d 0ffd000,-2</code>: hex dumps of Sonic’s object slot at <code>$FFD000</code> (<code>PHOTO.ASM:310-346</code>). Three of them match the Sonic coordinates in <code>picset5</code> exactly.
+
+So the workflow was: pose Sonic with the D-pad, read his position off the ICE, type it into <code>picset</code>. A photographer’s notebook, kept in the margin of the program.
+
+{| class="mw-collapsible mw-collapsed" style="width:100%; margin:1.5em 0; border:3px solid #2448d8; border-radius:14px; border-collapse:separate; border-spacing:0; background:#eef1ff; color:#1b1830; box-shadow:4px 4px 0 rgba(36,72,216,0.35);"
+! style="padding:.55em 1em; text-align:left; font-weight:700;" | <span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#2448d8; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Deep dive</span> The November 1990 object layout
+|-
+| style="padding:0 1.2em .4em;" |
+Those dumps are a snapshot of the '''object status table as it was in November 1990''', and it’s not the layout that shipped:
+
+{| class="wikitable"
+! Field
+! Nov 1990 (dump)
+! Final
+|-
+| screen X / Y
+| <code>$08</code> / <code>$0A</code> (separate words)
+| merged into <code>$08</code>/<code>$0C</code>
+|-
+| world X / Y
+| longwords at <code>$0C</code> / <code>$10</code>
+| <code>$08</code> / <code>$0C</code>
+|-
+| sizes
+| <code>$1E</code> / <code>$1F</code>
+| <code>$16</code> / <code>$17</code>
+|-
+| animation
+| <code>$22</code>
+| <code>$1C</code>
+|-
+| priority
+| <code>$2C</code>
+| <code>$18</code>
+|}
+
+The old screen-coordinate names [[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-hposi|<code id="ref-hposi">hposi</code>]]/[[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-vposi|<code id="ref-vposi">vposi</code>]] survive in <code>EQU.LIB</code> only as aliases. More dumps of the same kind sit in [[The Sonic Code Book/Module Map#row-SPRSCR.ASM|<code>SPRSCR.ASM</code>]] (<code>:962</code>, <code>:1100</code>).
+|}
+
+== FHOLE.ASM: the hole, and its twin ==
+
+<code>fhole</code> (from ''ana'', 穴 = hole) is a 64-pixel hole graphic that the player stands ''inside'': the solid surface is 20 pixels below the object’s origin. Nothing of it reached the final game. It did reach the prototype ROM, as object <code>$1B</code>, the ID the water surface took later ([[The Sonic Code Book/The Prototype#The objects|Chapter 8]]).
+
+[[File:Sonic_Source_Code_Notes_proto_fhole.png|frame|center|alt=The two fhole frames: a hole in Green Hill's checkered ground, open at the top, and a deeper version|'''The hole you stand in.''' <code>fhole</code>'s two frames, <code>ANA_A</code> and <code>ANA_B</code>, drawn from the prototype ROM with its Green Hill level art (PLC 4, <code>$30C80</code>) and palette. The prototype's mappings match <code>FHOLE.ASM</code>'s byte for byte.]]
+
+It’s worth a look for its timestamp. <code>FHOLE.ASM</code> was saved at 00:41 on 30 November 1990, three minutes after [[The Sonic Code Book/Module Map#row-SWITCH.ASM|<code id="ref-SWITCH.ASM">SWITCH.ASM</code>]] (00:38). The two files share a header, an art base and a frame-out check. [[The Sonic Code Book/Module Map#row-SWITCH.ASM|<code>SWITCH.ASM</code>]] was linked, and shipped as the unused '''Obj1D''', the disassembly’s [[The Sonic Code Book/Symbol Cross-Reference#row-switch|<code id="ref-MagicSwitch">MagicSwitch</code>]] ([[The Sonic Code Book/Cut Gameplay#The first switch and door|Chapter 12]]). One late-night session produced both, and only one made it into the link list.
+
+== ACT.ASM: the objects behind NullObject ==
+
+<code>ACT.ASM</code> (March 1991) holds '''<code>act01</code>–<code>act06</code>''', test objects for object IDs '''$02–$07'''. They exercise the sprite system: 32×256 columns, priority bits, 8×8 grids of hex digits.
+
+This file answers a disassembly puzzle. In the shipped [[The Sonic Code Book/Module Map#row-ACTION.ASM|<code id="ref-ACTION.ASM">ACTION.ASM:215-220</code>]], the six labels <code>act01</code> … <code>act06</code> sit '''empty''', one above the other, directly above [[The Sonic Code Book/Symbol Cross-Reference#row-ObjectFall|<code id="ref-speedset">speedset</code>]] ([[The Sonic Code Book/Symbol Cross-Reference#row-ObjectFall|<code id="ref-ObjectFall">ObjectFall</code>]]). Object IDs 02–07 therefore fall through into [[The Sonic Code Book/Symbol Cross-Reference#row-ObjectFall|<code>ObjectFall</code>]]. That fall-through is exactly what the disassembly calls '''[[The Sonic Code Book/Object IDs#row-NullObject|<code id="ref-NullObject">NullObject</code>]]'''. The <code>.extern</code> that once pulled in the real routines is commented out ([[The Sonic Code Book/Module Map#row-ACTION.ASM|<code>ACTION.ASM:9</code>]]). In the prototype ROM they’re still linked: its objects $02–$07 are these six routines, instruction for instruction ([[The Sonic Code Book/The Prototype#The objects|Chapter 8]]).
+
+{| class="mw-collapsible mw-collapsed" style="width:100%; margin:1.5em 0; border:3px solid #2448d8; border-radius:14px; border-collapse:separate; border-spacing:0; background:#eef1ff; color:#1b1830; box-shadow:4px 4px 0 rgba(36,72,216,0.35);"
+! style="padding:.55em 1em; text-align:left; font-weight:700;" | <span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#2448d8; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Deep dive</span> What a NullObject actually does
+|-
+| style="padding:0 1.2em .4em;" |
+<pre>act01:
+act02:
+act03:
+act04:
+act05:
+act06:
+speedset:                 &#32;; = ObjectFall</pre>
+
+Six labels, no code. Spawn object $02–$07 and it runs [[The Sonic Code Book/Symbol Cross-Reference#row-ObjectFall|<code>ObjectFall</code>]] with whatever is in its slot, which is why the disassembly treats them as harmless placeholders. They were placeholders, for objects that lived in a file that left the link.
+|}
+
+After the file’s first <code>end</code> there’s more:
+
+* '''Per-layer scenery sprites''': a 144×88 island (<code>B_SHIMA</code>), a palm tree (<code>YASHI</code>), a rock (<code>IWA</code>) and a cloud (<code>KUMO1</code>). A drifting-cloud object, <code>kumo</code>, moves them. In the shipped game, GHZ scenery became the single table-driven [[The Sonic Code Book/Symbol Cross-Reference#row-bgspr|<code id="ref-bgspr">bgspr</code>]], Obj1C.
+* '''An unexplained object, <code>de1991</code>''', whose mappings are called <code>td1991pat</code>. Its two frames are named <code>DE</code> and <code>SEKKIN</code>, 128×88 each (''sekkin'', 接近 = approach, perhaps).
+* '''PHOTO mode’s set-dressing objects''': <code>bomb</code>, [[The Sonic Code Book/Symbol Cross-Reference#row-water|<code id="ref-water">water</code>]] and [[The Sonic Code Book/Symbol Cross-Reference#row-fire|<code id="ref-fire">fire</code>]].
+
+{| style="width:100%; margin:1.5em 0; border:3px solid #906cfc; border-radius:14px; border-collapse:separate; border-spacing:0; background:#f5f0ff; color:#1b1830; box-shadow:4px 4px 0 rgba(144,108,252,0.35);"
+! style="padding:.55em 1em; text-align:left; font-weight:700;" | <span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#906cfc; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Signpost</span> What was “de1991”?
+|-
+| style="padding:0 1.2em .4em;" |
+The name and the frame titles are all there is. “1991” suggests a dated demo or test object, and <code>SEKKIN</code> reads naturally as 接近, “approach”. Neither is confirmed anywhere in the tree.
+|}
+
+{| style="width:100%; margin:1.5em 0; border:3px solid #904800; border-radius:14px; border-collapse:separate; border-spacing:0; background:#fff4e6; color:#1b1830; box-shadow:4px 4px 0 rgba(144,72,0,0.35);"
+! style="padding:.55em 1em; text-align:left; font-weight:700;" | <span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#904800; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Checkpoint</span>
+|-
+| style="padding:0 1.2em .4em;" |
+* The special stage’s angle variables, its unused twelve bytes at <code>$FFF784</code> and its layout names all come from <code>ROT.ASM</code>, an April 1990 software rotate-and-zoom renderer.
+* Obj10 was PHOTO mode’s posable Sonic, and photo mode staged screenshots from ICE dumps.
+* [[The Sonic Code Book/Object IDs#row-NullObject|<code>NullObject</code>]] is six empty labels: the stubs left when <code>ACT.ASM</code>’s test objects left the link.
+* The PHOTO dumps preserve the object layout of November 1990.
+|}

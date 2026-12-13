@@ -1,0 +1,2939 @@
+{{Sonic_Notes_AI_disclaimer}}
+
+''Appendix Q''<br>''Readers ask, the source answers''
+
+A reader sent a list of questions about the original tree. They’re answered here in the reader’s own numbering, grouped by subject. Where a chapter or appendix already tells the story, the answer is a short verdict and a SEE card; where nothing in the book covered it, the answer is given in full on this page.
+
+Disassembly paths and labels are from <code>s1disasm-AS_2026-02</code>. Some questions use labels from other revisions of the disassembly; where a label doesn’t exist in this one, the answer says what it is called here. “The prototype” is the prototype ROM, which was built from this tree in early 1991 ([[The Sonic Code Book/The Prototype|Chapter 8]]).
+
+{| class="wikitable"
+! Q
+! Subject
+! Q
+! Subject
+|-
+| [[#Q1 · A full symbol dump|1]]
+| A full symbol dump
+| [[#Q23 · SWITCH, SWITCH2 and FHOLE|23]]
+| <code>SWITCH</code>, <code>SWITCH2</code> and <code>FHOLE</code>
+|-
+| [[#Q2 · The macros|2]]
+| The macros
+| [[#Q24 · hedcolchk|24]]
+| <code>hedcolchk</code>
+|-
+| [[#Q3 · How binary data gets in|3]]
+| How binary data gets in
+| [[#Q25 · bitdev, bitdevr and “dev”|25]]
+| <code>bitdev</code>, <code>bitdevr</code>, “dev”
+|-
+| [[#Q4 · EQU.LIB’s ordering|4]]
+| <code>EQU.LIB</code>’s ordering
+| [[#Q26 · Linking the sound driver|26]]
+| Linking the sound driver
+|-
+| [[#Q5 · Named object slots|5]]
+| Named object slots
+| [[#Q27 · The roll-jump lock|27]]
+| The roll-jump lock
+|-
+| [[#Q6 · BUTA.ASM and bakuha|6]]
+| <code>BUTA.ASM</code> and <code>bakuha</code>
+| [[#Q28 · Object layouts|28]]
+| Object layouts
+|-
+| [[#Q7 · ENEMY.ASM’s header|7]]
+| <code>ENEMY.ASM</code>’s header
+| [[#Q29 · ROT.ASM and PHOTO.ASM|29]]
+| <code>ROT.ASM</code> and <code>PHOTO.ASM</code>
+|-
+| [[#Q8 · ADVASP.ASM|8]]
+| <code>ADVASP.ASM</code>
+| [[#Q30 · BALL.ASM|30]]
+| <code>BALL.ASM</code>
+|-
+| [[#Q9 · IDs 02–07 and other leftovers|9]]
+| IDs 02–07 and other leftovers
+| [[#Q31 · The 8-bit games|31]]
+| The 8-bit games
+|-
+| [[#Q10 · IDs 08, 0A, 0B, 0C|10]]
+| IDs 08, 0A, 0B, 0C
+| [[#Q32 · VBlank routines 6 and $E|32]]
+| VBlank routines 6 and $E
+|-
+| [[#Q11 · ID 1B|11]]
+| ID 1B
+| [[#Q33 · Sonic’s unused frames|33]]
+| Sonic’s unused frames
+|-
+| [[#Q12 · The title screen’s background|12]]
+| The title screen’s background
+| [[#Q34 · The nop in LZSlide Move|34]]
+| The <code>nop</code> in <code>LZSlide_Move</code>
+|-
+| [[#Q13 · BOSS7.ASM and “zone 7”|13]]
+| <code>BOSS7.ASM</code> and “zone 7”
+| [[#Q35 · The helix’s status byte|35]]
+| The helix’s status byte
+|-
+| [[#Q14 · The zone-7 chunk patch|14]]
+| The zone-7 chunk patch
+| [[#Q36 · The missile’s dissolve|36]]
+| The missile’s dissolve
+|-
+| [[#Q15 · The .BAT and .CMD files|15]]
+| The <code>.BAT</code> and <code>.CMD</code> files
+| [[#Q37 · The flashing button|37]]
+| The flashing button
+|-
+| [[#Q16 · MDICE.ASM|16]]
+| <code>MDICE.ASM</code>
+| [[#Q38 · The old star trail|38]]
+| The old star trail
+|-
+| [[#Q17 · The fourth power-up flag|17]]
+| The fourth power-up flag
+| [[#Q39 · The brick’s $5C0|39]]
+| The brick’s <code>$5C0</code>
+|-
+| [[#Q18 · Goggle leftovers|18]]
+| Goggle leftovers
+| [[#Q40 · Basaran’s dead code|40]]
+| Basaran’s dead code
+|-
+| [[#Q19 · The giant ring’s warp|19]]
+| The giant ring’s warp
+| [[#Q41 · The junction’s timer|41]]
+| The junction’s timer
+|-
+| [[#Q20 · Plane “z”|20]]
+| Plane “z”
+| [[#Q42 · Wall logic in FCOL|42]]
+| Wall logic in <code>FCOL</code>
+|-
+| [[#Q21 · Unused HBlank routines|21]]
+| Unused HBlank routines
+| [[#Q43 · The nops|43]]
+| The <code>nop</code>s
+|-
+| [[#Q22 · masincenter|22]]
+| <code>masincenter</code>
+| [[#Q44 · The Cutting Room Floor’s finds|44]]
+| The Cutting Room Floor’s finds
+|-
+|
+|
+| [[#Q45 · The Sonic Retro source thread|45]]
+| The Sonic Retro source thread
+|}
+
+== The tree, its tools and its data ==
+
+=== Q1 · A full symbol dump ===
+
+''Can every symbol be dumped, unused code included? How much of the commented-out code and the existing comments will be documented, and is there a description of each file?''
+
+'''Public names: all of them.''' Every address in <code>AC.EVT</code>, <code>TBL.EQU</code> and <code>ACTTBL.EQU</code> (820 of them, plus 20 exported constants) is matched to its disassembly label in [[The Sonic Code Book/Symbol Cross-Reference|Appendix B]]. Every <code>EQU.LIB</code> RAM variable is in [[The Sonic Code Book/The RAM Map|the RAM map]], the rest of <code>EQU.LIB</code> and all of <code>MACRO.LIB</code> in [[The Sonic Code Book/EQU.LIB and MACRO.LIB|Appendix C]], and all 140 object IDs in [[The Sonic Code Book/Object IDs|Appendix E]].
+
+'''Private names: not as a list.''' <code>AC.EVT</code> holds only <code>.public</code> names. A rough count of the linked modules’ live code finds about 2,250 global labels, about 2,060 <code>?local</code> labels and about 1,310 EQU lines. Only 623 program labels are public, so roughly 1,600 private labels and every local label appear only where a chapter or inventory row cites them. The same goes for the ~580 per-object field EQUs (<code>emytensuu equ $3e</code>, <code>runaway_tm equ $36</code>); the bosses’ are tabled in [[The Sonic Code Book/Unused Code: Objects, MAWARU to MASIN, and the Bosses#Boss RAM fields and tuning EQUs|Appendix K]].
+
+'''Unused code: all of it.''' Every commented-out line, <code>comment</code> block, post-<code>end</code> fragment and dead routine is inventoried file by file, in the five unused-code appendices that start at [[The Sonic Code Book/Unused Code: Engine Files|Appendix H]].
+
+'''Comments: the Japanese ones, in full.''' Every hand-written Japanese comment is translated in [[The Sonic Code Book/Source Comments, Translated|Appendix N]] and [[The Sonic Code Book/Boss Comments, Translated|Appendix O]]. English comments are quoted where they matter, but aren’t catalogued.
+
+'''Files: one line each.''' Every one of the 162 files, grouped by kind, with its date.
+
+<div class="mw-collapsible mw-collapsed">
+'''Told in Chapter 3: What's in the Box'''<br>'''Every file, one line'''
+<div class="mw-collapsible-content">
+All 162 files, grouped by what they are. “Saved” is the file’s timestamp: the last time anyone saved it. Disassembly names follow <code>=</code>. What the Japanese file names mean is in the name tables of [[The Sonic Code Book/Unused Code: Objects, HASHI to MIZU#Name table|Appendix J]] and [[The Sonic Code Book/Unused Code: Objects, MAWARU to MASIN, and the Bosses#Name table|Appendix K]].
+
+[[The Sonic Code Book/What's in the Box#Every file, one line|Go to Chapter 3: What's in the Box →]]
+</div>
+</div>
+
+=== Q2 · The macros ===
+
+''Which macros were made and used? Is Nick Arcade’s <code>dcblw</code> in <code>EDIT.ASM</code>? Which VDP and DMA macros are there? Is the off-screen despawn a macro?''
+
+'''<code>dcblw</code> is there''', at <code>EDIT.ASM:200-204</code>, and it builds every entry of the debug-mode object lists (<code>edittbl</code>). It’s one of eight macros defined inside individual modules, all of them data-table helpers. They’re tabled next to <code>MACRO.LIB</code>’s in [[The Sonic Code Book/EQU.LIB and MACRO.LIB#Macros outside MACRO.LIB|Appendix C]].
+
+'''VDP and DMA macros''' are all in <code>MACRO.LIB</code>: <code>ravdma</code>, <code>racdma</code>, <code>filldma</code> and <code>copydma</code> for DMA, <code>svram</code>, <code>svreg</code>, <code>scram</code> and <code>svsram</code> for addresses, <code>boxset</code> for tilemaps.
+
+'''The despawn check isn’t a macro.''' The routine is <code>frameoutchk</code> (<code>MUSI.ASM:57-67</code>, the disassembly’s <code>RememberState</code>), called from about 38 places. The same test is typed out by hand about 60 more times, in 55 linked modules, for example <code>TOGE.ASM:106-113</code>:
+
+<pre>	andi.w	#$ff80,d0
+	...
+	subi.w	#$0080,d1
+	...
+	cmpi.w	#$280,d0
+	bhi.w	frameout</pre>
+
+The disassembly’s <code>out_of_range</code> macro (<code>Macros.asm:261</code>) is its own tidy-up of that pattern.
+
+<div class="mw-collapsible mw-collapsed">
+'''Told in Appendix C: EQU.LIB and MACRO.LIB'''<br>'''MACRO.LIB'''
+<div class="mw-collapsible-content">
+<code>MACRO.LIB</code> is 268 lines.
+
+Chapter 18 tells where the names come from. The table adds the lines, arguments, use counts and disassembly equivalents.
+
+Every macro uses <code>loop defl $</code> to re-define a backward-branch target on each expansion (x68k has no macro-local labels). VDP addresses are encoded inline as:
+
+[[The Sonic Code Book/EQU.LIB and MACRO.LIB#MACRO.LIB|Go to Appendix C: EQU.LIB and MACRO.LIB →]]
+</div>
+</div>
+
+=== Q3 · How binary data gets in ===
+
+''How is binary data included, and can the references be used to list the missing files? What are the <code>.LIB</code> files?''
+
+'''No file uses <code>incbin</code> or anything like it.''' Data reaches the ROM four ways:
+
+# '''The data image, by name.''' Art, maps and layouts were a separate image, <code>data\data.s28</code>. The program <code>.extern</code>s their names, and <code>AC.EVT</code> lists 168 of them with addresses ([[The Sonic Code Book/Five Images, One Cartridge#The program knows the data by name|Chapter 6]]). So the names survive even though the files don’t: <code>logocg</code> = <code>Nem_SegaLogo</code>, <code>zone1map</code> = the GHZ chunks, and so on ([[The Sonic Code Book/Symbol Cross-Reference#Addresses|Appendix B]]).
+# '''The table images, by <code>include</code>.''' <code>TBL.ASM:3-8</code> includes <code>SCDTBL</code>, <code>ZONESCD</code>, <code>SPRSCR</code>, <code>EFECTTBL</code>, <code>MAPTBL</code> and <code>RINGCG.LIB</code>; <code>ACTTBL.ASM</code> includes <code>ACTEQU.LIB</code> and the six <code>ZONEnACT.LIB</code>. These <code>.LIB</code> files are data written as <code>dc.b</code>/<code>dc.w</code> source, and both images rebuild byte for byte ([[The Sonic Code Book/The Table Image|Appendix F]]).
+# '''The sound bank, by address''': three hard-coded EQUs ([[#Q26 · Linking the sound driver|Q26]]).
+# '''Sega’s boot code, as source''': <code>MAIN.ASM</code> includes <code>icd_blk4.prg</code> and <code>mdice.asm</code>.
+
+About 70 <code>.extern</code>ed names are defined nowhere and missing from <code>AC.EVT</code>. The data-like ones in linked modules are names the data image had dropped by 1991 ''(inference)'':
+
+<pre>akuacg backtocg diefirecg kemuricg flickycg kiraricg marucg mizuhanecg mogakicg endasccg2
+titlemap2 bird1map-bird3map fish1map-fish3map zone4sp zone7cg zone7blk zone7map usapat</pre>
+
+<div class="mw-collapsible mw-collapsed">
+'''Told in Chapter 3: What's in the Box'''<br>'''What’s missing'''
+<div class="mw-collapsible-content">
+The build scripts name files that aren’t in the folder. Each one is a door into a room we don’t have:
+
+{| class="wikitable"
+! Referenced as
+! By
+! What it was
+|-
+| <code>data\data.asm</code>, <code>data\data.s28</code>
+| <code>AL.BAT</code>, <code>Y.BAT</code>, <code>S.CMD</code>
+| art, maps, layouts, palettes: <code>$1E700-$628BF</code>
+|-
+| <code>data\data0…9.s28</code> / <code>.bin</code>
+| <code>P.BAT</code>, <code>YY.BAT</code>, <code>SS.CMD</code>
+| the same data as numbered pieces, before the merge ([[The Sonic Code Book/The Calendar|Chapter 7]])
+|-
+| <code>sound\hegbnk.s28</code>, <code>sound\sound.bin</code>
+| <code>S.CMD</code>, <code>P.BAT</code>, <code>SS.CMD</code>
+| the sound bank: SMPS driver, music and DAC samples (<code>$71990-$7FFFF</code>)
+|-
+| <code>obj\*.obj</code>
+| <code>AL.BAT</code>, <code>RC.BAT</code>
+| object-file backup of the RAM disk ([[The Sonic Code Book/The Workbench|Chapter 4]])
+|-
+| <code>ac.bin</code>, <code>tbl.bin</code>
+| <code>BB.CMD</code>, <code>SS.CMD</code>
+| the program and table images as raw binaries, in the 1990 scripts
+|-
+| <code>actset.lib</code>
+| [[The Sonic Code Book/Module Map#row-ACTSET.ASM|<code>ACTSET.ASM:245</code>]] (commented out)
+| an include for the placement loader
+|-
+| <code>c</code>
+| [[The Sonic Code Book/Module Map#row-PLAYER.ASM|<code>PLAYER.ASM:2181</code>]] (after <code>end</code>)
+| an include named just <code>c</code>
+|-
+| <code>c:apa0.mc2</code>
+| [[The Sonic Code Book/Module Map#row-LOGO.ASM|<code>LOGO.ASM:124</code>]] (commented out)
+| unknown: an art or map file on another drive
+|}
+
+[[The Sonic Code Book/What's in the Box#What’s missing|Go to Chapter 3: What's in the Box →]]
+</div>
+</div>
+
+The table of referenced-but-absent files.
+
+=== Q4 · <code>EQU.LIB</code>’s ordering ===
+
+''What’s in <code>EQU.LIB</code>? Are its RAM assignments out of order, the way Sonic CD’s <code>EQU.C</code> is?''
+
+'''Contents''', in file order: I/O ports (<code>:6</code>), Z80 (<code>:27</code>), game modes (<code>:35</code>), VBlank IDs (<code>:48</code>), VRAM layout (<code>:64</code>), the object fields and their bits (<code>:75</code>), object IDs (<code>:154</code>), sound-bank addresses (<code>:298-304</code>), then RAM (<code>:306-909</code>).
+
+'''Mostly tidy.''' Every live RAM EQU is written against a page base (<code>ramf7+$b0</code>, <code>actwk+$040</code>); none is defined relative to another variable, and inside a page the offsets nearly always climb. The Sonic CD pattern (<code>ramf6+2</code> before <code>ramf6+1</code>) doesn’t occur. The exceptions:
+
+{| class="wikitable"
+! Lines
+! What
+! Note
+|-
+| <code>:744-747</code>
+| <code>colorwk ramfb+$00</code>, <code>colorwk2 ramfb+$80</code>, <code>colorwk3 ramfa+$80</code>, <code>colorwk4 ramfa+$00</code>
+| The last two run downward, under a header that says <code>ramfb ~ ramfb</code>.
+|-
+| <code>:738</code>, <code>:747</code>
+| <code>sprbuf</code> (<code>$280</code> bytes from <code>$FFF800</code>) and <code>colorwk4</code> (<code>$FFFA00</code>)
+| They overlap by <code>$80</code> bytes.
+|-
+| <code>:739</code>
+| <code>sprbuf2 equ ramc0+$500</code>
+| A <code>ramc0</code> address in the <code>ramf8</code> block.
+|-
+| <code>:372-419</code>
+| page headers <code>rama0</code>…<code>ramac</code>, then <code>ramc4</code>, <code>ram80</code>, <code>ramb0</code>, <code>ramc8</code>
+| <code>ramc4</code> and <code>ram80</code> now hold only commented-out EQUs.
+|-
+| <code>:675</code>, <code>:682</code>, <code>:691</code>
+| <code>takicnt</code>, <code>yogancnt</code>, <code>bomcnt</code>
+| All <code>ramf7+$b0</code>: one byte shared by three zones.
+|-
+| <code>:713</code>, <code>:715</code>
+| <code>kassyaflag</code>, <code>beltcflag</code>
+| Both <code>ramf7+$c0</code>.
+|-
+| <code>:90-91</code>, <code>:100-101</code>
+| <code>xposi $08</code> after <code>vposi $0a</code>; <code>sprvsize $16</code> after <code>sprhsize $19</code>
+| Object-field aliases.
+|}
+
+<div class="mw-collapsible mw-collapsed">
+'''Told in Chapter 18: The Dictionary'''<br>'''EQU.LIB: the whole RAM map'''
+<div class="mw-collapsible-content">
+<code>EQU.LIB</code> is 910 lines: the RAM map, the object field (SST) layout, bit names, game modes and VBlank IDs. Its conventions make it easy to read once you know them.
+
+* '''Every variable is an offset from a named page.''' <code>ram00…ram70</code> cover <code>$FF0000…</code>, and <code>ramf0…ramff</code> are the 256-byte pages of <code>$FFF000-$FFFFFF</code>. So you write <code>ramf6+$4c</code>, not <code>$FFF64C</code>.
+* '''The comment starts with the size''': <code>;2:</code> for a word, <code>;$400:</code> for a buffer.
+* [[The Sonic Code Book/The RAM Map#row-ramfe|<code>ramfe</code>]] / [[The Sonic Code Book/The RAM Map#row-ramff|<code>ramff</code>]] are commented “'''just power_on clear'''”. They’re the disassembly’s <code>v_crossresetram</code>, the RAM that survives a soft reset.
+* ''gamen'' (画面, “screen”) is the word for a 256×256 chunk: “<code>82 gamen max</code>”.
+* <code>*_s</code> marks a lamppost-save copy, after [[The Sonic Code Book/Symbol Cross-Reference#row-save|<code>save</code>]], the lamppost object.
+* <code>scra/scrb/scrc/scrz</code> are FG, BG1, BG2 and BG3.
+* [[The Sonic Code Book/Symbol Cross-Reference#row-bitdev|<code>bitdev</code>]] (“bit development”) is the Nemesis decoder. Its [[The Sonic Code Book/The RAM Map#row-bitdev_a3|<code>bitdev_a3/d0/…</code>]] fields are the saved registers of an interrupted decode.
+* <code>divdev</code> (“division development”) is the PLC queue.
+* <code>kakure</code> (隠れ, “hidden”) is the cheat state: [[The Sonic Code Book/The RAM Map#row-kakureflag|<code>kakureflag</code>]], [[The Sonic Code Book/The RAM Map#row-kakurecnt|<code>kakurecnt</code>]].
+
+[[The Sonic Code Book/The Dictionary#EQU.LIB: the whole RAM map|Go to Chapter 18: The Dictionary →]]
+</div>
+</div>
+
+=== Q15 · The <code>.BAT</code> and <code>.CMD</code> files ===
+
+''What are the <code>.BAT</code> and <code>.CMD</code> files for?''
+
+The <code>.BAT</code> files are the DOS build scripts. <code>AL.BAT</code> assembles and links; <code>RC.BAT</code> saves the RAM disk; <code>P.BAT</code> prints the S-records; <code>Y</code>, <code>YY</code> and <code>YYY.BAT</code> copy a build to other drives; <code>A.BAT</code> tests a key-reading utility.
+
+The nine <code>.CMD</code> files are scripts for <code>erx68k</code>, the ZAX in-circuit emulator’s host program. They set up the emulation memory map, load the images and symbols, and set breakpoints. <code>AL.BAT</code> ends a build by running one (<code>erx68k sh</code>, <code>bh</code>, <code>bt</code>).
+
+<div class="mw-collapsible mw-collapsed">
+'''Told in Chapter 4: The Workbench'''<br>'''The programs'''
+<div class="mw-collapsible-content">
+{| class="wikitable"
+! Program
+! Used as
+! Role
+|-
+| <code>x68k</code>
+| <code>x68k -q main h:main</code>
+| 2500AD’s 68000 cross-assembler for MS-DOS. <code>-q</code> = quiet. Source from the current directory, object to <code>h:</code>
+|-
+| <code>l68</code>
+| <code>l68 al</code>, <code>l68 -q al</code>, <code>l68 -c tbl -s</code>
+| the matching linker. <code>al</code> is the response file <code>AL.LNK</code>. <code>-c … -s</code> links one module to an S-record plus a symbol file
+|-
+| <code>cf</code>
+| <code>cf -zb h:ac.sym h:ac.evt</code>, <code>cf -eb tbl.sym tbl.equ</code>
+| symbol-file converter. <code>-zb</code> writes the ICE’s symbol table (<code>.evt</code>). <code>-eb</code> writes an assembler <code>EQU</code> file
+|-
+| <code>erx68k</code>
+| <code>erx68k bh</code>
+| the ICE host program. Runs <code>&lt;name>.CMD</code> ([[The Sonic Code Book/The ICE Age|Chapter 5]])
+|-
+| <code>batkey</code>
+| <code>A.BAT</code>
+| keypress-to-ERRORLEVEL utility, used only in a test
+|}
+
+{| style="width:100%; margin:1.5em 0; border:3px solid #d80000; border-radius:14px; border-collapse:separate; border-spacing:0; background:#fff0ec; color:#1b1830; box-shadow:4px 4px 0 rgba(216,0,0,0.35);"
+! style="padding:.55em 1em; text-align:left; font-weight:700;" | <span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#d80000; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Spikes</span> Not that X68000
+|-
+| style="padding:0 1.2em .4em;" |
+<code>x68k</code> is 2500AD Software’s MS-DOS 68000 cross-assembler. It has nothing to do with Sharp’s X68000 computer, which is the easy misreading of the name. This matches Clownacy’s independent conclusion that the game was assembled with 2500AD tools.
+|}
+
+[[The Sonic Code Book/The Workbench#The programs|Go to Chapter 4: The Workbench →]]
+</div>
+</div>
+
+<div class="mw-collapsible mw-collapsed">
+'''Told in Chapter 5: The ICE Age'''<br>'''The scripts, in date order'''
+<div class="mw-collapsible-content">
+{| class="wikitable"
+! Script
+! Date
+! Loads
+! Map changes
+! Reading
+|-
+| <code>B.CMD</code>
+| 1990-09-11
+| <code>ld ac</code>, <code>l ac.evt</code>
+| —
+| the original: one S-record, symbols, a breakpoint on [[The Sonic Code Book/Symbol Cross-Reference#row-mdiceret|<code>mdiceret</code>]]
+|-
+| <code>BB.CMD</code>
+| 1990-09-11
+| <code>ldb -B000000 ac.bin</code>
+| —
+| the same, as a raw binary
+|-
+| <code>G.CMD</code>
+| 1990-10-01
+| nothing
+| <code>ma 0,0ffffff=us</code> (everything to the target)
+| runs the cartridge and console as they are, with no emulation memory at all
+|-
+| <code>SS.CMD</code>
+| 1990-10-25
+| <code>ac</code> + '''nine binaries at fixed addresses'''
+| —
+| the October 1990 ROM layout (below)
+|-
+| <code>C.CMD</code>
+| 1990-11-05
+| symbols only
+| —
+| attach to a running target
+|-
+| <code>BT.CMD</code>
+| 1990-12-13
+| <code>h:ac</code> + <code>tbl</code> + <code>acttbl</code>
+| '''<code>ma 0ff0000,0ff9fff=rw</code>'''
+| first use of the two table images. Maps the low 40 KB of work RAM to emulation memory
+|-
+| <code>S.CMD</code>
+| 1991-04-24
+| <code>h:ac</code>, <code>tbl</code>, <code>acttbl</code>, <code>data\data</code>, <code>sound\hegbnk</code>
+| —
+| the full five-piece image
+|-
+| <code>SH.CMD</code>
+| 1991-04-24
+| the same
+| —
+| plus <code>exec rc</code>: save the RAM disk afterwards
+|-
+| <code>BH.CMD</code>
+| 1991-04-29
+| <code>h:ac</code>
+| '''<code>ma 0080000,009ffff=rw</code>'''
+| program only, plus the demo-recorder buffer
+|}
+
+[[The Sonic Code Book/The ICE Age#The scripts, in date order|Go to Chapter 5: The ICE Age →]]
+</div>
+</div>
+
+<div class="mw-collapsible mw-collapsed">
+'''Told in Appendix M: The Paper Trail'''<br>'''A.BAT: press something'''
+<div class="mw-collapsible-content">
+<code>A.BAT</code> (1990-12-07) is the only other Japanese file that isn’t source code: a three-line test of the <code>batkey</code> utility, not development documentation.
+
+<pre>echo off
+batkey 2 何か押してみな          → "press something and see"
+if ERRORLEVEL 14 goto no
+:ok
+echo ｃｒを押したな              → "you pressed CR"
+goto end
+:no
+echo ｃｒ以外を押したな          → "you pressed something other than CR"
+:end
+echo ERRORLEVEL</pre>
+
+[[The Sonic Code Book/The Paper Trail#A.BAT: press something|Go to Appendix M: The Paper Trail →]]
+</div>
+</div>
+
+=== Q25 · <code>bitdev</code>, <code>bitdevr</code> and “dev” ===
+
+''Is <code>NemDec</code> called <code>bitdevr</code>? What about <code>NemDecToRAM</code>, and what does “dev” mean?''
+
+Off by one. <code>NemDec</code> is '''<code>bitdev</code>''' (<code>IO.ASM:415</code>), and <code>NemDecToRAM</code> is '''<code>bitdevr</code>''' (<code>:429</code>). <code>EniDec</code> is <code>mapdevr</code> (<code>:817</code>), and <code>KosDec</code> is <code>unlze</code> (<code>:1025</code>).
+
+'''The <code>r</code> is RAM, not “read”.''' The headers say so:
+
+{| class="wikitable"
+! Line
+! Routine
+! Header
+! Writes through
+|-
+| <code>:390-391</code>
+| <code>bitdev</code>
+| “…to VRAM”
+| <code>bitdevvdp</code>
+|-
+| <code>:420-421</code>
+| <code>bitdevr</code>
+| “…to RAM”
+| <code>bitdevram</code>
+|-
+| <code>:794</code>
+| <code>mapdevr</code>
+| <code>マップのビットデーターをＲＡＭに展開</code>, “expand the map’s bit data into RAM”
+|
+|}
+
+'''“dev” is “development”''', the source’s own English: <code>;division development set</code> (<code>:600</code>), <code>bit development counter</code> (<code>:672</code>). It’s the dictionary gloss of 展開 (''tenkai'', “expand, unpack”), the word the Japanese headers use for decompression ''(inference)''. So <code>divdev</code>, the PLC queue, is 分割展開, “split decompression”.
+
+<div class="mw-collapsible mw-collapsed">
+'''Told in Chapter 19: Reading the Symbol Files'''<br>'''Matching names to labels'''
+<div class="mw-collapsible-content">
+Every one of the 820 addresses matches a REV01 disassembly label at the same address, either exactly or as a short offset into one. That’s how [[The Sonic Code Book/Symbol Cross-Reference|Appendix B]] was made: the newer disassembly copy was built bit-perfect with an AS symbol map (<code>-g MAP</code>), and each original address was looked up in it. A few pairs, to get your ear in:
+
+{| class="wikitable"
+! Original
+! Disassembly
+! Original
+! Disassembly
+|-
+| [[The Sonic Code Book/Symbol Cross-Reference#row-EntryPoint|<code>start</code>]]
+| [[The Sonic Code Book/Symbol Cross-Reference#row-EntryPoint|<code>EntryPoint</code>]]
+| [[The Sonic Code Book/Symbol Cross-Reference#row-GM_Sega|<code>logo</code>]] / [[The Sonic Code Book/Symbol Cross-Reference#row-GM_Title|<code>adva</code>]] / [[The Sonic Code Book/Symbol Cross-Reference#row-GM_Level|<code>game</code>]] / [[The Sonic Code Book/Symbol Cross-Reference#row-GM_Special|<code>spgame</code>]]
+| [[The Sonic Code Book/Symbol Cross-Reference#row-GM_Sega|<code>GM_Sega</code>]] / [[The Sonic Code Book/Symbol Cross-Reference#row-GM_Title|<code>GM_Title</code>]] / [[The Sonic Code Book/Symbol Cross-Reference#row-GM_Level|<code>GM_Level</code>]] / [[The Sonic Code Book/Symbol Cross-Reference#row-GM_Special|<code>GM_Special</code>]]
+|-
+| [[The Sonic Code Book/Symbol Cross-Reference#row-v_int|<code>v_int</code>]] / [[The Sonic Code Book/Symbol Cross-Reference#row-h_int|<code>h_int</code>]]
+| [[The Sonic Code Book/Symbol Cross-Reference#row-v_int|<code>VBlank</code>]] / [[The Sonic Code Book/Symbol Cross-Reference#row-h_int|<code>HBlank</code>]]
+| [[The Sonic Code Book/Symbol Cross-Reference#row-swread|<code>swread</code>]]
+| [[The Sonic Code Book/Symbol Cross-Reference#row-swread|<code>ReadJoypads</code>]]
+|-
+| [[The Sonic Code Book/Symbol Cross-Reference#row-bitdev|<code>bitdev</code>]] / [[The Sonic Code Book/Symbol Cross-Reference#row-mapdevr|<code>mapdevr</code>]] / [[The Sonic Code Book/Symbol Cross-Reference#row-unlze|<code>unlze</code>]]
+| [[The Sonic Code Book/Symbol Cross-Reference#row-bitdev|<code>NemDec</code>]] / [[The Sonic Code Book/Symbol Cross-Reference#row-mapdevr|<code>EniDec</code>]] / [[The Sonic Code Book/Symbol Cross-Reference#row-unlze|<code>KosDec</code>]]
+| [[The Sonic Code Book/Symbol Cross-Reference#row-divdevset|<code>divdevset</code>]] / [[The Sonic Code Book/Symbol Cross-Reference#row-divdevcnt|<code>divdevcnt</code>]]
+| [[The Sonic Code Book/Symbol Cross-Reference#row-divdevset|<code>AddPLC</code>]] / [[The Sonic Code Book/Symbol Cross-Reference#row-divdevcnt|<code>RunPLC</code>]]
+|-
+| [[The Sonic Code Book/Symbol Cross-Reference#row-clchgctr|<code>clchgctr</code>]]
+| [[The Sonic Code Book/Symbol Cross-Reference#row-clchgctr|<code>PaletteCycle</code>]]
+| [[The Sonic Code Book/Symbol Cross-Reference#row-colorset2|<code>colorset2</code>]]
+| [[The Sonic Code Book/Symbol Cross-Reference#row-colorset2|<code>PalLoad</code>]]
+|-
+| [[The Sonic Code Book/Symbol Cross-Reference#row-sync|<code>sync</code>]] / [[The Sonic Code Book/Symbol Cross-Reference#row-random|<code>random</code>]] / [[The Sonic Code Book/Symbol Cross-Reference#row-sinset|<code>sinset</code>]] / [[The Sonic Code Book/Symbol Cross-Reference#row-atan|<code>atan</code>]]
+| [[The Sonic Code Book/Symbol Cross-Reference#row-sync|<code>WaitForVBla</code>]] / [[The Sonic Code Book/Symbol Cross-Reference#row-random|<code>RandomNumber</code>]] / [[The Sonic Code Book/Symbol Cross-Reference#row-sinset|<code>CalcSine</code>]] / [[The Sonic Code Book/Symbol Cross-Reference#row-atan|<code>CalcAngle</code>]]
+| [[The Sonic Code Book/Symbol Cross-Reference#row-swbufset|<code>swbufset</code>]] / [[The Sonic Code Book/Symbol Cross-Reference#row-MDemo_On|<code>replay</code>]]
+| [[The Sonic Code Book/Symbol Cross-Reference#row-swbufset|<code>MoveSonicInDemo</code>]] / [[The Sonic Code Book/Symbol Cross-Reference#row-MDemo_On|<code>MDemo_On</code>]]
+|-
+| [[The Sonic Code Book/Symbol Cross-Reference#row-action|<code>action</code>]] / [[The Sonic Code Book/Symbol Cross-Reference#row-DisplaySprite|<code>actionsub</code>]] / [[The Sonic Code Book/Symbol Cross-Reference#row-DeleteObject|<code>frameout</code>]]
+| [[The Sonic Code Book/Symbol Cross-Reference#row-action|<code>ExecuteObjects</code>]] / [[The Sonic Code Book/Symbol Cross-Reference#row-DisplaySprite|<code>DisplaySprite</code>]] / [[The Sonic Code Book/Symbol Cross-Reference#row-DeleteObject|<code>DeleteObject</code>]]
+| [[The Sonic Code Book/Symbol Cross-Reference#row-FindFreeObj|<code>actwkchk</code>]]
+| [[The Sonic Code Book/Symbol Cross-Reference#row-FindFreeObj|<code>FindFreeObj</code>]]
+|-
+| [[The Sonic Code Book/Symbol Cross-Reference#row-ObjectFall|<code>speedset</code>]] / [[The Sonic Code Book/Symbol Cross-Reference#row-SpeedToPos|<code>speedset2</code>]]
+| [[The Sonic Code Book/Symbol Cross-Reference#row-ObjectFall|<code>ObjectFall</code>]] / [[The Sonic Code Book/Symbol Cross-Reference#row-SpeedToPos|<code>SpeedToPos</code>]]
+| [[The Sonic Code Book/Symbol Cross-Reference#row-AnimateSprite|<code>patchg</code>]]
+| [[The Sonic Code Book/Symbol Cross-Reference#row-AnimateSprite|<code>AnimateSprite</code>]]
+|-
+| [[The Sonic Code Book/Symbol Cross-Reference#row-ridechk|<code>ridechk</code>]] / [[The Sonic Code Book/Symbol Cross-Reference#row-atariridechk|<code>atariridechk</code>]]
+| [[The Sonic Code Book/Symbol Cross-Reference#row-ridechk|<code>ExitPlatform</code>]] / [[The Sonic Code Book/Symbol Cross-Reference#row-atariridechk|<code>Solid_ChkEnter</code>]]
+| [[The Sonic Code Book/Symbol Cross-Reference#row-ObjFloorDist|<code>emycol_d</code>]]
+| [[The Sonic Code Book/Symbol Cross-Reference#row-ObjFloorDist|<code>ObjFloorDist</code>]]
+|-
+| [[The Sonic Code Book/Symbol Cross-Reference#row-fcol|<code>fcol</code>]] / [[The Sonic Code Book/Symbol Cross-Reference#row-FindFloor|<code>scdchk</code>]] / [[The Sonic Code Book/Symbol Cross-Reference#row-FindWall|<code>scdchk_r</code>]]
+| [[The Sonic Code Book/Symbol Cross-Reference#row-fcol|<code>Sonic_AnglePos</code>]] / [[The Sonic Code Book/Symbol Cross-Reference#row-FindFloor|<code>FindFloor</code>]] / [[The Sonic Code Book/Symbol Cross-Reference#row-FindWall|<code>FindWall</code>]]
+| [[The Sonic Code Book/Symbol Cross-Reference#row-DynamicLevelEvents|<code>scrchk</code>]]
+| [[The Sonic Code Book/Symbol Cross-Reference#row-DynamicLevelEvents|<code>DynamicLevelEvents</code>]]
+|-
+| [[The Sonic Code Book/Symbol Cross-Reference#row-AddPoints|<code>scoreup</code>]]
+| [[The Sonic Code Book/Symbol Cross-Reference#row-AddPoints|<code>AddPoints</code>]]
+| [[The Sonic Code Book/Symbol Cross-Reference#row-edit|<code>edit</code>]]
+| [[The Sonic Code Book/Symbol Cross-Reference#row-edit|<code>DebugMode</code>]]
+|-
+| [[The Sonic Code Book/The Table Image#row-zonemaptbl|<code>zonemaptbl</code>]]
+| [[The Sonic Code Book/The Table Image#row-Level_Index|<code>Level_Index</code>]]
+| [[The Sonic Code Book/Symbol Cross-Reference#row-ACTTBL.EQU|<code>asettbl</code>]]
+| [[The Sonic Code Book/Object Placement#row-ObjPos_Index|<code>ObjPos_Index</code>]]
+|-
+| [[The Sonic Code Book/The Table Image#row-scddirtbl|<code>scddirtbl</code>]] / [[The Sonic Code Book/The Table Image#row-scdtbl|<code>scdtbl</code>]]
+| [[The Sonic Code Book/The Table Image#row-AngleMap|<code>AngleMap</code>]] / [[The Sonic Code Book/The Table Image#row-CollArray1|<code>CollArray1</code>]]
+| <code>rotmaptbl0-5</code>
+| <code>SS_1-6</code>
+|}
+
+[[The Sonic Code Book/Reading the Symbol Files#Matching names to labels|Go to Chapter 19: Reading the Symbol Files →]]
+</div>
+</div>
+
+=== Q26 · Linking the sound driver ===
+
+''Do the batch or linker files show how the PCM driver was linked, given its forward reference to the SEGA chant sample?''
+
+'''Nothing in the tree links or patches it.''' The 68000 program knows the sound bank only as three hard-coded EQUs (<code>EQU.LIB:302-304</code>):
+
+<pre>sound	equ	0071b4ch
+pcm_end	equ	00745dch
+pcm_top	equ	0072e7ch</pre>
+
+<code>AL.LNK</code> has no sound object. The bank arrived finished: <code>S.CMD</code> and <code>SH.CMD</code> load it as <code>sound\hegbnk</code>, and <code>soundinit</code> just Kosinski-unpacks from <code>pcm_top</code> into Z80 RAM (<code>IO.ASM:158-160</code>).
+
+'''The forward reference lives inside that bank.''' In the disassembly, the Z80 driver reaches the chant through <code>zmake68kBank(SegaPCM)</code> and <code>zmake68kPtr(SegaPCM)</code> (<code>sound/z80.asm:51-55</code>, <code>:188-189</code>), and <code>SegaPCM</code> is the bank’s last item (<code>s1.sounddriver.asm:2896</code>). So whoever built <code>hegbnk</code> resolved it in that build, before packing ''(inference)''. No trace of that build survives.
+
+One earlier arrangement shows: <code>IO.ASM:13</code>, <code>*	.extern	pcm_dt,pcm_end,pcm_top</code>. The driver’s bounds were once imported from the linker, before the absolute EQUs replaced them ''(inference)''.
+
+<div class="mw-collapsible mw-collapsed">
+'''Told in Chapter 6: Five Images, One Cartridge'''<br>'''The program knows the data by name'''
+<div class="mw-collapsible-content">
+The data image isn’t in the tree, but the program was linked against it. <code>h:data</code> is in the link (<code>AL.LNK</code>), and <code>AC.EVT</code> lists '''168 data symbols''': <code>logocg $1E700</code> (= [[The Sonic Code Book/Symbol Cross-Reference#row-Nem_SegaLogo|<code>Nem_SegaLogo</code>]]), [[The Sonic Code Book/Symbol Cross-Reference#row-zone1map|<code>zone1map</code>]], [[The Sonic Code Book/Symbol Cross-Reference#row-playcg|<code>playcg</code>]] (Sonic’s art), and so on. Yet <code>AC.S28</code> stops at <code>$1E271</code>. The data bytes came from <code>data\data.s28</code>, loaded separately (<code>S.CMD</code>: <code>ld data\data</code>).
+
+Three sound-bank symbols are in <code>AC.EVT</code> too:
+
+{| class="wikitable"
+! Original
+! Address
+! Disassembly
+|-
+| [[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-sound|<code>sound</code>]]
+| <code>$71B4C</code>
+| [[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-sound|<code>UpdateMusic</code>]]
+|-
+| [[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-pcm_top|<code>pcm_top</code>]]
+| <code>$72E7C</code>
+| [[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-pcm_top|<code>DACDriver</code>]]
+|-
+| [[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-pcm_end|<code>pcm_end</code>]]
+| <code>$745DC</code>
+| —
+|}
+
+[[The Sonic Code Book/Five Images, One Cartridge#The program knows the data by name|Go to Chapter 6: Five Images, One Cartridge →]]
+</div>
+</div>
+
+=== Q28 · Object layouts ===
+
+''Are object layouts raw bytes, or macros?''
+
+Neither: hand-written directives with symbolic constants, one <code>;name</code> comment per entry (<code>ZONE1ACT.LIB</code>):
+
+<pre>;ring
+	dc.w	$0144,$0360+norv
+	dc.b	ring_act+sflag,ring_18_00+2</pre>
+
+The <code>*_act</code> IDs come from <code>ACTEQU.LIB</code>; <code>sflag</code>/<code>nflag</code> (the remember-state bit) and <code>norv</code>/<code>lrrv</code>/<code>udrv</code>/<code>alrv</code> (the flips) from <code>ACTTBL.ASM</code>, which includes all six <code>ZONEnACT.LIB</code>.
+
+<div class="mw-collapsible mw-collapsed">
+'''Told in Appendix G: Object Placement'''<br>'''The ZONE files'''
+<div class="mw-collapsible-content">
+Each entry is a <code>;name</code> comment line, then <code>dc.w x,y+flip</code> / <code>dc.b id+flag,sub</code>:
+
+<pre>;hashi pole
+	dc.w	$0430,$0378+lrrv
+	dc.b	bgspr_act+nflag,$03</pre>
+
+Each list ends with <code>;end mark & next start mark</code> / <code>dc.w $ffff,$0000</code> / <code>dc.b $00,$00</code>.
+
+[[The Sonic Code Book/Object Placement#The ZONE files|Go to Appendix G: Object Placement →]]
+</div>
+</div>
+
+== Object slots, IDs and files ==
+
+=== Q5 · Named object slots ===
+
+''<code>playerwk</code> is Sonic’s slot. What are the other reserved slots called?''
+
+'''Nothing: <code>playerwk</code> is the only one.''' <code>EQU.LIB</code> gives every slot a number, <code>actwk00 equ actwk+$000</code> to <code>actwk41 equ actwk+$1040</code> (<code>:433-498</code>), and then one alias, <code>playerwk equ actwk00</code> (<code>:500</code>). The disassembly’s <code>v_hud</code>, <code>v_titlecard</code>, <code>v_shieldobj</code> and the rest are its own names. The code uses the numbers, and which number does what is tabled in the RAM map.
+
+<div class="mw-collapsible mw-collapsed">
+'''Told in Appendix D: The RAM Map'''<br>'''Slot roles'''
+<div class="mw-collapsible-content">
+<code>playerwk</code> is the only slot with a name. Every other reserved slot is used by number, and the disassembly’s names for them (<code>v_hud</code>, <code>v_titlecard</code>, <code>v_shieldobj</code>…, <code>Variables.asm</code>) are its own. Which numbered slot does what, from the code that fills it:
+
+{| class="wikitable"
+! Slot
+! Address
+! Used for
+! Disassembly
+|-
+| <code>actwk00</code>
+| <code>$FFD000</code>
+| Sonic (<code>playerwk</code>)
+| <code>v_player</code>
+|-
+| <code>actwk01</code>
+| <code>$FFD040</code>
+| HUD (<code>GAME.ASM:158</code>), title Sonic (<code>ADVA.ASM:134</code>), continue text (<code>CONT.ASM:53</code>)
+| <code>v_hud</code>, <code>v_titlesonic</code>, <code>v_continuetext</code>
+|-
+| <code>actwk02</code>
+| <code>$FFD080</code>
+| title card (<code>GAME.ASM:125</code>), SONIC TEAM PRESENTS (<code>ADVA.ASM:57</code>), PRESS START (<code>:135</code>), GAME OVER (<code>PLAYER.ASM:1632</code>)
+| <code>v_titlecard</code>, <code>v_sonicteam</code>, <code>v_pressstart</code>, <code>v_gameovertext1</code>
+|-
+| <code>actwk03</code>
+| <code>$FFD0C0</code>
+| TM, non-Japanese consoles only (<code>ADVA.ASM:136-139</code>); GAME OVER’s second half (<code>PLAYER.ASM:1633</code>)
+| <code>v_titletm</code>, <code>v_gameovertext2</code>
+|-
+| <code>actwk04</code>
+| <code>$FFD100</code>
+| the title’s sprite mask (<code>ADVA.ASM:141-142</code>)
+| <code>v_ttlsonichide</code>
+|-
+| <code>actwk02</code>–<code>05</code>
+|
+| the title-card pieces, stepped together (<code>GAME.ASM:255-258</code>)
+| <code>v_ttlcard*</code>
+|-
+| <code>actwk06</code>
+| <code>$FFD180</code>
+| shield (<code>ITEM.ASM:243</code>)
+| <code>v_shieldobj</code>
+|-
+| <code>actwk08</code>–<code>0b</code>
+| <code>$FFD200</code>
+| invincibility stars, <code>baria_act</code> with <code>mstno</code> 1–4 (<code>ITEM.ASM:252-259</code>)
+| <code>v_starsobj1</code>–<code>4</code>
+|-
+| <code>actwk0c</code>
+| <code>$FFD300</code>
+| water splash (<code>PLAYER.ASM:206</code>, <code>:218</code>)
+| <code>v_splash</code>
+|-
+| <code>actwk0d</code>
+| <code>$FFD340</code>
+| drowning bubbles and countdown (<code>PLAYER.ASM:197</code>)
+| <code>v_sonicbubbles</code>
+|-
+| <code>actwk10</code>
+| <code>$FFD400</code>
+| ending objects (<code>ENDING.ASM:255</code>)
+| —
+|-
+| <code>actwk17</code>
+| <code>$FFD5C0</code>
+| level results (<code>GOLE.ASM:128</code>), special-stage results (<code>SPGAME.ASM:165</code>)
+| <code>v_endcard</code>, <code>v_ssrescard</code>
+|-
+| <code>actwk1e</code>, <code>1f</code>
+| <code>$FFD780</code>
+| LZ water surfaces (<code>GAME.ASM:173-176</code>)
+| <code>v_watersurface1</code>, <code>2</code>
+|-
+| <code>actwk20</code>
+| <code>$FFD800</code>
+| the first free slot: <code>actwkchk</code> searches 96 slots from here (<code>ACTSET.ASM:217-220</code>)
+| <code>v_lvlobjspace</code>
+|}
+
+[[The Sonic Code Book/The RAM Map#Slot roles|Go to Appendix D: The RAM Map →]]
+</div>
+</div>
+
+=== Q6 · <code>BUTA.ASM</code> and <code>bakuha</code> ===
+
+''What’s at the top of <code>BUTA.ASM</code>? Does it import <code>bakuha</code>, an old explosion?''
+
+It doesn’t import it: it '''defines and exports''' it. <code>BUTA.ASM:1-15</code>, with no Japanese:
+
+<pre>	.public	buta,bbomb,bakuha,yarare,butapat,yarare2
+	.extern	actionsub,frameout,speedset,speedset2,fcol,patchg,jumpcolchk
+	.extern	actwkchk,emycol_d,soundset,random,frameoutchk
+buta_time	equ	$30
+buta_flag	equ	$32
+bbomb_time	equ	$30
+emytensuu	equ	$3e</pre>
+
+<code>bakuha</code> is live code (<code>:145-174</code>), object <code>$24</code> (<code>bakuha_act</code>), the disassembly’s <code>MissileDissolve</code>. The guess about its past is right. The cannonball once turned into it (<code>move.b #bakuha_act,actno(a0)</code>, now a dead store at <code>:126</code>), the Buzz Bomber missile still branches to it ([[#Q36 · The missile’s dissolve|Q36]]), and the old Ball Hog PLC after <code>DEVTBL.ASM</code>’s <code>end</code> loads its art <code>bakuhacg</code> at the tile <code>bakuha</code> still uses. Nothing in the source places the Ball Hog in Green Hill: <code>buta_act</code> appears only in <code>ZONE6ACT.LIB</code>.
+
+<div class="mw-collapsible mw-collapsed">
+'''Told in Appendix J: Unused Code: Objects, HASHI to MIZU'''<br>'''BUTA.ASM: Ball Hog, cannonball, explosions'''
+<div class="mw-collapsible-content">
+The chapter tells the walking Ball Hog, the fixed fuse, <code>bakuha</code> and its art. Below: the lines.
+
+[[The Sonic Code Book/Unused Code: Objects, HASHI to MIZU#BUTA.ASM: Ball Hog, cannonball, explosions|Go to Appendix J: Unused Code: Objects, HASHI to MIZU →]]
+</div>
+</div>
+
+<div class="mw-collapsible mw-collapsed">
+'''Told in Chapter 12: Cut Gameplay'''<br>'''The Ball Hog walked'''
+<div class="mw-collapsible-content">
+After [[The Sonic Code Book/Module Map#row-BUTA.ASM|<code>BUTA.ASM</code>]]’s <code>end</code> (<code>:394-462</code>) is a Ball Hog that '''walked back and forth''', at <code>$40</code> per frame, dropping bombs while it paused. The shipped one stands and hops. Its timer field, <code>buta_time</code>, is still defined and unused.
+
+The cannonball changed too. Its fuse was once a fixed eight seconds (<code>*	move.w	#60*8,bbomb_time(a0)</code>, [[The Sonic Code Book/Module Map#row-BUTA.ASM|<code>BUTA.ASM:101</code>]]); now the subtype sets the seconds. And it used to explode into [[The Sonic Code Book/Symbol Cross-Reference#row-bakuha|<code>bakuha</code>]] (爆破, “blast”, object $24), not the shared bomb explosion.
+
+{| class="mw-collapsible mw-collapsed" style="width:100%; margin:1.5em 0; border:3px solid #2448d8; border-radius:14px; border-collapse:separate; border-spacing:0; background:#eef1ff; color:#1b1830; box-shadow:4px 4px 0 rgba(36,72,216,0.35);"
+! style="padding:.55em 1em; text-align:left; font-weight:700;" | <span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#2448d8; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Deep dive</span> A dead store and an unused art file
+|-
+| style="padding:0 1.2em .4em;" |
+<pre>	move.b	#bakuha_act,actno(a0)   &#32;; still assembled...
+*	move.b	#$00,r_no0(a0)
+*	bra.w	bakuha
+	move.b	#yarare2_act,actno(a0)  &#32;; ...and overwritten at once</pre>
+
+[[The Sonic Code Book/Module Map#row-BUTA.ASM|<code>BUTA.ASM:126</code>]] is assembled and immediately overwritten. [[The Sonic Code Book/Symbol Cross-Reference#row-bakuha|<code>bakuha</code>]]’s art, [[The Sonic Code Book/Symbol Cross-Reference#row-bakuhacg|<code>bakuhacg</code>]], is the disassembly’s '''“Unused - Explosion.nem”''' ([[The Sonic Code Book/Symbol Cross-Reference#row-bakuhacg|<code>Nem_UnkExplode</code>]], <code>$8024</code> = 36 tiles). The old Ball Hog PLC that loaded it (<code>*	dco	bakuhacg ,$41c*$20</code>, [[The Sonic Code Book/Module Map#row-DEVTBL.ASM|<code>DEVTBL.ASM:505-507</code>]]) sits after [[The Sonic Code Book/Module Map#row-DEVTBL.ASM|<code>DEVTBL.ASM</code>]]’s own <code>end</code> (<code>:499</code>), in the post-<code>end</code> scrap. Object $24 is still created by the Buzz Bomber missile’s unreachable [[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-cd_die|<code>cd_die</code>]] branch ([[The Sonic Code Book/Module Map#row-HACHI.ASM|<code>HACHI.ASM:171-174</code>]]), which the disassembly marks “unused?”.
+|}
+
+[[The Sonic Code Book/Cut Gameplay#The Ball Hog walked|Go to Chapter 12: Cut Gameplay →]]
+</div>
+</div>
+
+=== Q7 · <code>ENEMY.ASM</code>’s header ===
+
+''What’s at the top of <code>ENEMY.ASM</code>? Could it identify the unused objects?''
+
+No. The header is four lines and names only what the file holds:
+
+<pre>	.public	enemy00,enemy01	*,advasp0,patchg
+	.extern	actionsub,frameout,speedset,speedset2,fcol
+	.extern	sinset
+emymaxspd	equ	$0400</pre>
+
+<code>ENEMY.ASM</code> (1990-10-19) is an early, unlinked draft: two test enemies, an early title-screen Sonic, an early <code>patchg</code>. None has an ID. The object list is <code>ACTEQU.LIB</code>.
+
+<div class="mw-collapsible mw-collapsed">
+'''Told in Chapter 11: Never Linked'''<br>'''ENEMY.ASM: early drafts, October 1990'''
+<div class="mw-collapsible-content">
+<code>ENEMY.ASM</code> holds four things:
+
+* '''A hopping test enemy, <code>enemy00</code>.''' It lands using Sonic’s own [[The Sonic Code Book/Symbol Cross-Reference#row-fcol|<code>fcol</code>]] (the disassembly’s [[The Sonic Code Book/Symbol Cross-Reference#row-fcol|<code>Sonic_AnglePos</code>]]) because there was no enemy floor routine yet. [[The Sonic Code Book/Symbol Cross-Reference#row-ObjFloorDist|<code>emycol_d</code>]], the disassembly’s [[The Sonic Code Book/Symbol Cross-Reference#row-ObjFloorDist|<code>ObjFloorDist</code>]], came later.
+* '''A static enemy''', with no behaviour to speak of.
+* '''An early title-screen Sonic.''' He moved to [[The Sonic Code Book/Module Map#row-ADVASP.ASM|<code>ADVASP.ASM</code>]] and became Obj0E.
+* '''An early [[The Sonic Code Book/Symbol Cross-Reference#row-AnimateSprite|<code>patchg</code>]]''', the animation driver the disassembly calls [[The Sonic Code Book/Symbol Cross-Reference#row-AnimateSprite|<code>AnimateSprite</code>]].
+
+The title Sonic is the interesting one. His frames were first drawn as separate body and arm sprites and then merged. You can see the join: piece counts are written as sums (<code>dc.b $0a+$05</code>), and four orphan frames survive with their labels commented out (<code>*tit06 equ $</code> …). The same additive counts appear in the shipped [[The Sonic Code Book/Module Map#row-ADVASP.ASM|<code>ADVASP.ASM</code>]].
+
+[[The Sonic Code Book/Never Linked#ENEMY.ASM: early drafts, October 1990|Go to Chapter 11: Never Linked →]]
+</div>
+</div>
+
+=== Q8 · <code>ADVASP.ASM</code> ===
+
+''Does <code>ADVASP.ASM</code> hold the title-screen objects, and what’s its header?''
+
+Yes. Its header is two lines:
+
+<pre>	.public	advasp0,advasp1,patchg
+	.extern	actionsub,frameout</pre>
+
+{| class="wikitable"
+! Lines
+! Name
+! What
+|-
+| <code>:10-50</code>
+| <code>advasp0</code>
+| Title Sonic, object <code>$0E</code>
+|-
+| <code>:52-80</code>
+| <code>advasp1</code>
+| Object <code>$0F</code>: one object, four frames by <code>patno</code>
+|-
+| <code>:96-168</code>
+| <code>patchg</code>
+| The animation interpreter (<code>AnimateSprite</code>)
+|-
+| <code>:170-226</code>
+| <code>advasppat</code>
+| <code>advasp1</code>’s mappings
+|-
+| <code>:228-</code>
+| <code>sonicsppat</code>
+| Title Sonic’s mappings
+|}
+
+<code>advasp1</code>’s frames: 0 is blank (<code>advasp00</code> points at a zero piece count), 1 is <code>; PRESS</code>, 2 is the 30-piece sprite mask (the disassembly’s “sprite line limiter”), 3 is <code>; TM.DS</code>. <code>ADVA.ASM:134-142</code> puts Sonic in slot 1 and PRESS START in slot 2, the TM in slot 3 on non-Japanese consoles only, and the mask in slot 4. The emblem is a plane map, not an object, and “SONIC TEAM PRESENTS” is <code>staff_act</code> (<code>STAFF.ASM</code>).
+
+<div class="mw-collapsible mw-collapsed">
+'''Told in Appendix L: Unused Code: The Unlinked Files'''<br>'''advasp0&#32;: the early title-screen Sonic ( ENEMY.ASM:134-180 , :334-565 )'''
+<div class="mw-collapsible-content">
+The same object as ADVASP.ASM <code>advasp0</code> (act no. 14, disasm <code>TitleSonic</code> Obj0E). The differences:
+
+{| class="wikitable"
+!
+! ENEMY.ASM (1990-10)
+! ADVASP.ASM (shipped)
+|-
+| dispatch
+| <code>jsr</code> table then <code>bra.w actionsub</code>, so it displays every frame, including during the delay
+| <code>jmp</code> table; the delay routine displays only after the timer expires
+|-
+| start pos
+| <code>hposi $0f8</code>, <code>vposi $0a0+12*8</code>
+| <code>$0f0</code>, <code>$096+09*8</code> (disasm <code>$F0</code>, <code>$DE</code>)
+|-
+| final Y
+| <code>$0a0</code>
+| <code>$096</code>
+|-
+| art
+| <code>sproffset $2100</code>, priority 0
+| <code>$2300</code>, priority 1
+|-
+| mappings
+| <code>advasppat</code> = tit00–tit07
+| renamed <code>sonicsppat</code>; the name <code>advasppat</code> is reused for <code>advasp1</code> (PSB/TM)
+|-
+| anim
+| <code>advaspchg</code>
+| renamed <code>sonicspchg</code>, same data <code>07; 00..07,-2,2</code>
+|}
+
+'''An earlier cut of the same 8-frame mappings''', with different tiles:
+
+[[The Sonic Code Book/Unused Code: The Unlinked Files#advasp0: the early title-screen Sonic (ENEMY.ASM:134-180, :334-565)|Go to Appendix L: Unused Code: The Unlinked Files →]]
+</div>
+</div>
+
+=== Q9 · IDs 02–07 and other leftovers ===
+
+''IDs 02–07 point at null code in the final. What were they? Any other leftover objects?''
+
+They’re <code>act01</code>–<code>act06</code>, from the unlinked <code>ACT.ASM</code> (1991-03-11). In the final, <code>ACTION.ASM:215-220</code> is six empty labels that fall through into <code>speedset</code> (<code>ObjectFall</code>), not a bare <code>rts</code>. All six are sprite-system tests:
+
+{| class="wikitable"
+! ID
+! Name
+! What it does
+|-
+| 02
+| <code>act01</code>
+| Flips between two 32×32 high-priority frames every 17 frames.
+|-
+| 03
+| <code>act02</code>
+| A 32×256 column of eight pieces.
+|-
+| 04
+| <code>act03</code>
+| Cycles two frames every 21 frames.
+|-
+| 05
+| <code>act04</code>
+| 16 hex-digit frames; post-<code>end</code> <code>numactset</code> in <code>GAME.ASM</code> lays them out as a readout.
+|-
+| 06
+| <code>act05</code>
+| The same digits, other tiles.
+|-
+| 07
+| <code>act06</code>
+| Never displays; post-<code>end</code> <code>testactset</code> fills grids with it.
+|}
+
+'''The prototype’s 02–07 are these six''', instruction for instruction: object 02 sits at <code>$200,$60</code> with art <code>$64F0</code> and toggles its frame every 17 frames, exactly as <code>ACT.ASM:25-49</code> says. So the 02 and 03 seen in the prototype are <code>act01</code> and <code>act02</code>, sprite tests, not cut gameplay objects.
+
+The prototype runs several more of the tree’s leftovers: <code>play02</code> ($10), the boulder <code>ball</code> ($19), <code>fhole</code> ($1B), the first <code>switch</code> ($1D) and its door ($2A), the walking Ball Hog ($1E), Splats ($4F) and <code>backto</code> ($4A). Every one of its 94 objects has its routine in the tree.
+
+<div class="mw-collapsible mw-collapsed">
+'''Told in Chapter 8: The Prototype'''<br>'''The objects'''
+<div class="mw-collapsible-content">
+The prototype’s object table (<code>$008580</code>) has 94 entries, <code>$01</code>–<code>$5E</code>. Every one has its original routine in the tree, though some survive only in comments.
+
+[[File:Sonic_Source_Code_Notes_proto_objects.svg|frame|center|alt=A grid of object IDs $01 to $8C, coloured by how the prototype's object relates to the original source: identical, older, only in dead code, declared but empty, or absent|'''The prototype's objects, against the tree.''' Each prototype object was compared instruction by instruction with REV01 (which equals the live source) and with the tree's commented-out and post-<code>end</code> code. Orange marks objects the prototype runs from code the tree keeps only in comments, after <code>end</code>, or in an unlinked file. Everything from <code>$5F</code> <code>brobo</code> on came later. Names are <code>ACTEQU.LIB</code>'s, except at <code>$1B</code>, where the prototype has <code>fhole</code>.]]
+
+{| class="wikitable"
+! ID
+! Prototype
+! Original
+! What it says
+|-
+| <code>$02</code>–<code>$07</code>
+| sprite tests
+| <code>act01</code>–<code>act06</code>, <code>ACT.ASM</code>
+| The disassembly’s [[The Sonic Code Book/Object IDs#row-NullObject|<code>NullObject</code>]] IDs held these tests ([[The Sonic Code Book/Never Linked#ACT.ASM: the objects behind NullObject|Chapter 11]]).
+|-
+| <code>$08</code>, <code>$0A</code>–<code>$0C</code>, <code>$16</code>
+| [[The Sonic Code Book/Symbol Cross-Reference#row-ObjectFall|<code>speedset</code>]]
+| empty labels, like [[The Sonic Code Book/Module Map#row-ACTION.ASM|<code>ACTION.ASM:215-220</code>]]
+| Declared but unwritten: the LZ objects didn’t exist yet.
+|-
+| <code>$10</code>
+| the posable Sonic
+| [[The Sonic Code Book/Symbol Cross-Reference#row-play02|<code>play02</code>]], the [[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-comment|<code>comment</code>]] block at [[The Sonic Code Book/Module Map#row-SPACT.ASM|<code>SPACT.ASM:751-830</code>]]
+|
+|-
+| <code>$19</code>
+| the rolling boulder
+| [[The Sonic Code Book/Symbol Cross-Reference#row-ball|<code>ball</code>]], Version C ([[The Sonic Code Book/Module Map#row-BALL.ASM|<code>BALL.ASM:18-219</code>]], [[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-comment|<code>comment</code>]] block)
+| [[The Sonic Code Book/Unused Code: Objects, HASHI to MIZU#BALL.ASM: the GHZ giant ball|Appendix J]]
+|-
+| <code>$1B</code>
+| a hole to stand in
+| <code>fhole</code>, <code>FHOLE.ASM</code>, never linked in the final
+| Not water: the water surface took <code>$1B</code> later.
+|-
+| <code>$1D</code>
+| the first switch
+| [[The Sonic Code Book/Symbol Cross-Reference#row-switch|<code>switch</code>]], [[The Sonic Code Book/Module Map#row-SWITCH.ASM|<code>SWITCH.ASM</code>]]
+| Identical, mappings included.
+|-
+| <code>$1E</code>
+| the Ball Hog
+| the '''walking''' [[The Sonic Code Book/Symbol Cross-Reference#row-buta|<code>buta</code>]], after [[The Sonic Code Book/Module Map#row-BUTA.ASM|<code>BUTA.ASM</code>]]’s <code>end</code> (<code>:394-461</code>)
+| [[The Sonic Code Book/Cut Gameplay#The Ball Hog walked|The Ball Hog walked]]
+|-
+| <code>$20</code>
+| its cannonball
+| [[The Sonic Code Book/Symbol Cross-Reference#row-bbomb|<code>bbomb</code>]], which turns into [[The Sonic Code Book/Symbol Cross-Reference#row-bakuha|<code>bakuha</code>]] (<code>:126-128</code>)
+|
+|-
+| <code>$2A</code>
+| a GHZ-style door
+| the door after [[The Sonic Code Book/Module Map#row-DOOR.ASM|<code>DOOR.ASM</code>]]’s <code>end</code> (<code>:273-321</code>)
+| The partner of <code>$1D</code>.
+|-
+| <code>$4A</code>
+| the warp
+| [[The Sonic Code Book/Symbol Cross-Reference#row-backto|<code>backto</code>]], [[The Sonic Code Book/Module Map#row-PLAYSUB.ASM|<code>PLAYSUB.ASM:514-557</code>]]
+| Spawned by the giant ring (below).
+|-
+| <code>$4F</code>
+| Splats
+| [[The Sonic Code Book/Symbol Cross-Reference#row-usa|<code>usa</code>]], the [[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-comment|<code>comment</code>]] block at [[The Sonic Code Book/Module Map#row-USA.ASM|<code>USA.ASM:16-89</code>]]
+| In Marble Zone: its PLC and debug list, at tile <code>$4E4</code> ([[The Sonic Code Book/Cut Gameplay#Splats, the rabbit|Splats, the rabbit]]).
+|-
+| <code>$54</code>
+| the lava tag
+| [[The Sonic Code Book/Symbol Cross-Reference#row-yoganc|<code>yoganc</code>]], matching the commented [[The Sonic Code Book/Module Map#row-YOGAN.ASM|<code>YOGAN.ASM:376-385</code>]]
+|
+|}
+
+[[The Sonic Code Book/The Prototype#The objects|Go to Chapter 8: The Prototype →]]
+</div>
+</div>
+
+<div class="mw-collapsible mw-collapsed">
+'''Told in Chapter 11: Never Linked'''<br>'''ACT.ASM: the objects behind NullObject'''
+<div class="mw-collapsible-content">
+<code>ACT.ASM</code> (March 1991) holds '''<code>act01</code>–<code>act06</code>''', test objects for object IDs '''$02–$07'''. They exercise the sprite system: 32×256 columns, priority bits, 8×8 grids of hex digits.
+
+This file answers a disassembly puzzle. In the shipped [[The Sonic Code Book/Module Map#row-ACTION.ASM|<code>ACTION.ASM:215-220</code>]], the six labels <code>act01</code> … <code>act06</code> sit '''empty''', one above the other, directly above [[The Sonic Code Book/Symbol Cross-Reference#row-ObjectFall|<code>speedset</code>]] ([[The Sonic Code Book/Symbol Cross-Reference#row-ObjectFall|<code>ObjectFall</code>]]). Object IDs 02–07 therefore fall through into [[The Sonic Code Book/Symbol Cross-Reference#row-ObjectFall|<code>ObjectFall</code>]]. That fall-through is exactly what the disassembly calls '''[[The Sonic Code Book/Object IDs#row-NullObject|<code>NullObject</code>]]'''. The <code>.extern</code> that once pulled in the real routines is commented out ([[The Sonic Code Book/Module Map#row-ACTION.ASM|<code>ACTION.ASM:9</code>]]). In the prototype ROM they’re still linked: its objects $02–$07 are these six routines, instruction for instruction ([[The Sonic Code Book/The Prototype#The objects|Chapter 8]]).
+
+{| class="mw-collapsible mw-collapsed" style="width:100%; margin:1.5em 0; border:3px solid #2448d8; border-radius:14px; border-collapse:separate; border-spacing:0; background:#eef1ff; color:#1b1830; box-shadow:4px 4px 0 rgba(36,72,216,0.35);"
+! style="padding:.55em 1em; text-align:left; font-weight:700;" | <span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#2448d8; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Deep dive</span> What a NullObject actually does
+|-
+| style="padding:0 1.2em .4em;" |
+<pre>act01:
+act02:
+act03:
+act04:
+act05:
+act06:
+speedset:                 &#32;; = ObjectFall</pre>
+
+Six labels, no code. Spawn object $02–$07 and it runs [[The Sonic Code Book/Symbol Cross-Reference#row-ObjectFall|<code>ObjectFall</code>]] with whatever is in its slot, which is why the disassembly treats them as harmless placeholders. They were placeholders, for objects that lived in a file that left the link.
+|}
+
+[[The Sonic Code Book/Never Linked#ACT.ASM: the objects behind NullObject|Go to Chapter 11: Never Linked →]]
+</div>
+</div>
+
+<div class="mw-collapsible mw-collapsed">
+'''Told in Chapter 14: Mysteries Solved'''<br>'''Case 9: the blank objects'''
+<div class="mw-collapsible-content">
+{| class="wikitable"
+! Disassembly
+! Original
+! What it was
+|-
+| [[The Sonic Code Book/Symbol Cross-Reference#row-play02|<code>Obj10</code>]]
+| [[The Sonic Code Book/Symbol Cross-Reference#row-play02|<code>play02</code>]]
+| PHOTO mode’s posable Sonic ([[The Sonic Code Book/Never Linked#PHOTO.ASM: a photo studio in a game mode|Chapter 11]])
+|-
+| [[The Sonic Code Book/Symbol Cross-Reference#row-ball|<code>Obj19</code>]]
+| [[The Sonic Code Book/Symbol Cross-Reference#row-ball|<code>ball</code>]]
+| the GHZ rolling boulder ([[The Sonic Code Book/Cut Gameplay#The GHZ rolling boulder|Chapter 12]])
+|-
+| [[The Sonic Code Book/Symbol Cross-Reference#row-usa|<code>Obj4F</code>]]
+| [[The Sonic Code Book/Symbol Cross-Reference#row-usa|<code>usa</code>]]
+| Splats ([[The Sonic Code Book/Cut Gameplay#Splats, the rabbit|Chapter 12]])
+|}
+
+[[The Sonic Code Book/Mysteries Solved#Case 9: the blank objects|Go to Chapter 14: Mysteries Solved →]]
+</div>
+</div>
+
+=== Q10 · IDs 08, 0A, 0B, 0C ===
+
+''These are LZ objects in the final but empty in the prototype. Did they once hold something else?''
+
+The tree keeps no history for them. <code>ACTEQU.LIB</code> has no commented-out lines at all, and it matches <code>EQU.LIB</code>’s ID list exactly. No file writes a numeric object ID that could betray an older assignment. The current owners are <code>mizuhane</code> ($08, splash) and <code>plawa</code> ($0A, drowning bubbles) in <code>PLAYSUB.ASM</code>, and <code>bou</code> ($0B, pole) and <code>ben</code> ($0C, flap) in <code>ETCSPR.ASM</code>.
+
+The prototype settles it. Its table points 08, 0A, 0B, 0C (and 16, the final’s <code>yari</code>) at <code>speedset</code>, the same routine the final’s empty <code>act01</code>–<code>act06</code> labels fall into. They’re slots that were declared before their objects were written, not slots that once held something else. The Labyrinth objects that fill them came after the prototype, which has no water system at all.
+
+<div class="mw-collapsible mw-collapsed">
+'''Told in Chapter 8: The Prototype'''<br>'''The objects'''
+<div class="mw-collapsible-content">
+The prototype’s object table (<code>$008580</code>) has 94 entries, <code>$01</code>–<code>$5E</code>. Every one has its original routine in the tree, though some survive only in comments.
+
+[[File:Sonic_Source_Code_Notes_proto_objects.svg|frame|center|alt=A grid of object IDs $01 to $8C, coloured by how the prototype's object relates to the original source: identical, older, only in dead code, declared but empty, or absent|'''The prototype's objects, against the tree.''' Each prototype object was compared instruction by instruction with REV01 (which equals the live source) and with the tree's commented-out and post-<code>end</code> code. Orange marks objects the prototype runs from code the tree keeps only in comments, after <code>end</code>, or in an unlinked file. Everything from <code>$5F</code> <code>brobo</code> on came later. Names are <code>ACTEQU.LIB</code>'s, except at <code>$1B</code>, where the prototype has <code>fhole</code>.]]
+
+{| class="wikitable"
+! ID
+! Prototype
+! Original
+! What it says
+|-
+| <code>$02</code>–<code>$07</code>
+| sprite tests
+| <code>act01</code>–<code>act06</code>, <code>ACT.ASM</code>
+| The disassembly’s [[The Sonic Code Book/Object IDs#row-NullObject|<code>NullObject</code>]] IDs held these tests ([[The Sonic Code Book/Never Linked#ACT.ASM: the objects behind NullObject|Chapter 11]]).
+|-
+| <code>$08</code>, <code>$0A</code>–<code>$0C</code>, <code>$16</code>
+| [[The Sonic Code Book/Symbol Cross-Reference#row-ObjectFall|<code>speedset</code>]]
+| empty labels, like [[The Sonic Code Book/Module Map#row-ACTION.ASM|<code>ACTION.ASM:215-220</code>]]
+| Declared but unwritten: the LZ objects didn’t exist yet.
+|-
+| <code>$10</code>
+| the posable Sonic
+| [[The Sonic Code Book/Symbol Cross-Reference#row-play02|<code>play02</code>]], the [[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-comment|<code>comment</code>]] block at [[The Sonic Code Book/Module Map#row-SPACT.ASM|<code>SPACT.ASM:751-830</code>]]
+|
+|-
+| <code>$19</code>
+| the rolling boulder
+| [[The Sonic Code Book/Symbol Cross-Reference#row-ball|<code>ball</code>]], Version C ([[The Sonic Code Book/Module Map#row-BALL.ASM|<code>BALL.ASM:18-219</code>]], [[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-comment|<code>comment</code>]] block)
+| [[The Sonic Code Book/Unused Code: Objects, HASHI to MIZU#BALL.ASM: the GHZ giant ball|Appendix J]]
+|-
+| <code>$1B</code>
+| a hole to stand in
+| <code>fhole</code>, <code>FHOLE.ASM</code>, never linked in the final
+| Not water: the water surface took <code>$1B</code> later.
+|-
+| <code>$1D</code>
+| the first switch
+| [[The Sonic Code Book/Symbol Cross-Reference#row-switch|<code>switch</code>]], [[The Sonic Code Book/Module Map#row-SWITCH.ASM|<code>SWITCH.ASM</code>]]
+| Identical, mappings included.
+|-
+| <code>$1E</code>
+| the Ball Hog
+| the '''walking''' [[The Sonic Code Book/Symbol Cross-Reference#row-buta|<code>buta</code>]], after [[The Sonic Code Book/Module Map#row-BUTA.ASM|<code>BUTA.ASM</code>]]’s <code>end</code> (<code>:394-461</code>)
+| [[The Sonic Code Book/Cut Gameplay#The Ball Hog walked|The Ball Hog walked]]
+|-
+| <code>$20</code>
+| its cannonball
+| [[The Sonic Code Book/Symbol Cross-Reference#row-bbomb|<code>bbomb</code>]], which turns into [[The Sonic Code Book/Symbol Cross-Reference#row-bakuha|<code>bakuha</code>]] (<code>:126-128</code>)
+|
+|-
+| <code>$2A</code>
+| a GHZ-style door
+| the door after [[The Sonic Code Book/Module Map#row-DOOR.ASM|<code>DOOR.ASM</code>]]’s <code>end</code> (<code>:273-321</code>)
+| The partner of <code>$1D</code>.
+|-
+| <code>$4A</code>
+| the warp
+| [[The Sonic Code Book/Symbol Cross-Reference#row-backto|<code>backto</code>]], [[The Sonic Code Book/Module Map#row-PLAYSUB.ASM|<code>PLAYSUB.ASM:514-557</code>]]
+| Spawned by the giant ring (below).
+|-
+| <code>$4F</code>
+| Splats
+| [[The Sonic Code Book/Symbol Cross-Reference#row-usa|<code>usa</code>]], the [[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-comment|<code>comment</code>]] block at [[The Sonic Code Book/Module Map#row-USA.ASM|<code>USA.ASM:16-89</code>]]
+| In Marble Zone: its PLC and debug list, at tile <code>$4E4</code> ([[The Sonic Code Book/Cut Gameplay#Splats, the rabbit|Splats, the rabbit]]).
+|-
+| <code>$54</code>
+| the lava tag
+| [[The Sonic Code Book/Symbol Cross-Reference#row-yoganc|<code>yoganc</code>]], matching the commented [[The Sonic Code Book/Module Map#row-YOGAN.ASM|<code>YOGAN.ASM:376-385</code>]]
+|
+|}
+
+[[The Sonic Code Book/The Prototype#The objects|Go to Chapter 8: The Prototype →]]
+</div>
+</div>
+
+<div class="mw-collapsible mw-collapsed">
+'''Told in Appendix E: Object IDs'''<br>'''$01–$0F: players, placeholders, title screen'''
+<div class="mw-collapsible-content">
+{| class="wikitable"
+! Line
+! ID
+! Original
+! Disassembly
+! Meaning
+! Placed
+|-
+| <code>:5</code>
+| <code>$01</code>
+| <code>play00_act</code>
+| <code>id_SonicPlayer</code>
+| player 00 (Sonic)
+|
+|-
+| <code>:6</code>
+| <code>$02</code>
+| <code>act01_act</code><sup>[[The Sonic Code Book/Press Start#ref-NullObject|1]]</sup><sup>[[The Sonic Code Book/The Prototype#ref-NullObject|8]]</sup><sup>[[The Sonic Code Book/Never Linked#ref-NullObject|11]]</sup><sup>[[The Sonic Code Book/Mysteries Solved#ref-NullObject|14]]</sup>
+| <code>id_Obj02</code> (<code>NullObject</code>)
+| placeholder
+|
+|-
+| <code>:7</code>
+| <code>$03</code>
+| <code>act02_act</code><sup>[[The Sonic Code Book/Press Start#ref-NullObject|1]]</sup><sup>[[The Sonic Code Book/The Prototype#ref-NullObject|8]]</sup><sup>[[The Sonic Code Book/Never Linked#ref-NullObject|11]]</sup><sup>[[The Sonic Code Book/Mysteries Solved#ref-NullObject|14]]</sup>
+| <code>id_Obj03</code> (<code>NullObject</code>)
+| placeholder
+|
+|-
+| <code>:8</code>
+| <code>$04</code>
+| <code>act03_act</code><sup>[[The Sonic Code Book/Press Start#ref-NullObject|1]]</sup><sup>[[The Sonic Code Book/The Prototype#ref-NullObject|8]]</sup><sup>[[The Sonic Code Book/Never Linked#ref-NullObject|11]]</sup><sup>[[The Sonic Code Book/Mysteries Solved#ref-NullObject|14]]</sup>
+| <code>id_Obj04</code> (<code>NullObject</code>)
+| placeholder
+|
+|-
+| <code>:9</code>
+| <code>$05</code>
+| <code>act04_act</code><sup>[[The Sonic Code Book/Press Start#ref-NullObject|1]]</sup><sup>[[The Sonic Code Book/The Prototype#ref-NullObject|8]]</sup><sup>[[The Sonic Code Book/Never Linked#ref-NullObject|11]]</sup><sup>[[The Sonic Code Book/Mysteries Solved#ref-NullObject|14]]</sup>
+| <code>id_Obj05</code> (<code>NullObject</code>)
+| placeholder
+|
+|-
+| <code>:10</code>
+| <code>$06</code>
+| <code>act05_act</code><sup>[[The Sonic Code Book/Press Start#ref-NullObject|1]]</sup><sup>[[The Sonic Code Book/The Prototype#ref-NullObject|8]]</sup><sup>[[The Sonic Code Book/Never Linked#ref-NullObject|11]]</sup><sup>[[The Sonic Code Book/Mysteries Solved#ref-NullObject|14]]</sup>
+| <code>id_Obj06</code> (<code>NullObject</code>)
+| placeholder
+|
+|-
+| <code>:11</code>
+| <code>$07</code>
+| <code>act06_act</code><sup>[[The Sonic Code Book/Press Start#ref-NullObject|1]]</sup><sup>[[The Sonic Code Book/The Prototype#ref-NullObject|8]]</sup><sup>[[The Sonic Code Book/Never Linked#ref-NullObject|11]]</sup><sup>[[The Sonic Code Book/Mysteries Solved#ref-NullObject|14]]</sup>
+| <code>id_Obj07</code> (<code>NullObject</code>)
+| placeholder
+|
+|-
+| <code>:12</code>
+| <code>$08</code>
+| <code>mizuhane_act</code>
+| <code>id_Splash</code>
+| mizu-hane = water splash
+|
+|-
+| <code>:13</code>
+| <code>$09</code>
+| <code>play01_act</code>
+| <code>id_SonicSpecial</code>
+| player 01 (Special Stage Sonic)
+|
+|-
+| <code>:14</code>
+| <code>$0A</code>
+| <code>plawa_act</code>
+| <code>id_DrownCount</code>
+| player awa = player bubbles (drown countdown)
+|
+|-
+| <code>:15</code>
+| <code>$0B</code>
+| <code>bou_act</code>
+| <code>id_Pole</code>
+| bou = pole/rod
+| 5
+|-
+| <code>:16</code>
+| <code>$0C</code>
+| <code>ben_act</code>
+| <code>id_FlapDoor</code>
+| ben = valve/flap
+| 3
+|-
+| <code>:17</code>
+| <code>$0D</code>
+| <code>gole_act</code>
+| <code>id_Signpost</code>
+| goal (signpost)
+| 13
+|-
+| <code>:18</code>
+| <code>$0E</code>
+| <code>advasp0_act</code>
+| <code>id_TitleSonic</code>
+| adva(rtise) sprite 0 (title screen)
+|
+|-
+| <code>:19</code>
+| <code>$0F</code>
+| <code>advasp1_act</code>
+| <code>id_PSBTM</code>
+| adva sprite 1 (title screen)
+|
+|}
+
+[[The Sonic Code Book/Object IDs#$01–$0F: players, placeholders, title screen|Go to Appendix E: Object IDs →]]
+</div>
+</div>
+
+=== Q11 · ID 1B ===
+
+''<code>$1B</code> is the water surface, but a platform in the prototype. Any trace?''
+
+The platform is in the tree: it’s '''<code>fhole</code>''', from the never-linked <code>FHOLE.ASM</code> (1990-11-30), “a hole you can stand in”. The prototype’s object <code>$1B</code> matches it instruction for instruction: the five-routine table, <code>#$4000</code> art, a <code>$40/2</code> ride width and a surface <code>$14</code> pixels below the origin (<code>FHOLE.ASM:13-40</code>).
+
+In the final, <code>$1B</code> is <code>water_act</code>, the water surface in <code>ETCSPR.ASM</code> (frames <code>SUIMEN1-3</code>, 水面 “water surface”). The <code>water_act</code> name is older than the prototype (<code>PHOTO.ASM:191-199</code> spawns it in November 1990), but no water object is linked into the prototype at all. <code>$1B</code> passed to the water surface after it.
+
+<div class="mw-collapsible mw-collapsed">
+'''Told in Chapter 11: Never Linked'''<br>'''FHOLE.ASM: the hole, and its twin'''
+<div class="mw-collapsible-content">
+<code>fhole</code> (from ''ana'', 穴 = hole) is a 64-pixel hole graphic that the player stands ''inside'': the solid surface is 20 pixels below the object’s origin. Nothing of it reached the final game. It did reach the prototype ROM, as object <code>$1B</code>, the ID the water surface took later ([[The Sonic Code Book/The Prototype#The objects|Chapter 8]]).
+
+[[File:Sonic_Source_Code_Notes_proto_fhole.png|frame|center|alt=The two fhole frames: a hole in Green Hill's checkered ground, open at the top, and a deeper version|'''The hole you stand in.''' <code>fhole</code>'s two frames, <code>ANA_A</code> and <code>ANA_B</code>, drawn from the prototype ROM with its Green Hill level art (PLC 4, <code>$30C80</code>) and palette. The prototype's mappings match <code>FHOLE.ASM</code>'s byte for byte.]]
+
+It’s worth a look for its timestamp. <code>FHOLE.ASM</code> was saved at 00:41 on 30 November 1990, three minutes after [[The Sonic Code Book/Module Map#row-SWITCH.ASM|<code>SWITCH.ASM</code>]] (00:38). The two files share a header, an art base and a frame-out check. [[The Sonic Code Book/Module Map#row-SWITCH.ASM|<code>SWITCH.ASM</code>]] was linked, and shipped as the unused '''Obj1D''', the disassembly’s [[The Sonic Code Book/Symbol Cross-Reference#row-switch|<code>MagicSwitch</code>]] ([[The Sonic Code Book/Cut Gameplay#The first switch and door|Chapter 12]]). One late-night session produced both, and only one made it into the link list.
+
+[[The Sonic Code Book/Never Linked#FHOLE.ASM: the hole, and its twin|Go to Chapter 11: Never Linked →]]
+</div>
+</div>
+
+<div class="mw-collapsible mw-collapsed">
+'''Told in Appendix L: Unused Code: The Unlinked Files'''<br>'''After end (K3, ACT.ASM:291-784 )'''
+<div class="mw-collapsible-content">
+; <code>ACT.ASM:292-380</code> · <code>bgspra</code> / <code>bgsprb</code> / <code>bgsprz</code>
+: One background-sprite object per scroll layer (<code>af_scra</code>/<code>af_scrb</code>/<code>af_scrz</code>), priorities 3/7/0, <code>sproffset $0000</code>/<code>$0000</code>/<code>$8000</code>.
+: <code>bgspra</code> has the standard frame-out check. <code>bgsprb</code>/<code>bgsprz</code> have theirs commented out (<code>*	sub.w	scrb_h_posit,d0</code>, <code>:344-347</code>, <code>:372-375</code>).
+; <code>ACT.ASM:572-659</code> · the shared <code>bgsprpat</code>
+: <code>; B_SHIMA Ｈサイズ 144 Ｖサイズ 088</code>: a 48-piece 144×88 island (''shima'' 島).
+: <code>SAKAI1</code> 8×32 / <code>SAKAI2</code> 16×64, plus flipped copies (''sakai'' 境, “boundary/border”: probably the island’s edge pieces, by inference).
+; <code>ACT.ASM:663-747</code> · K2 inside K3
+: A further <code>comment @…@</code> block inside this already-dead region: <code>KUMO1</code> 88×48 (cloud), <code>TREE</code> 64×48, <code>BOO</code> 16×32 ×4 (''bō'' 棒 “pole”, by inference), <code>YASHI</code> 80×80 (palm tree) + <code>yashi2</code>, and <code>IWA</code> 80×64 (rock).
+; Shipped counterpart
+: BGSPR.ASM <code>bgspr</code> (1991-03-22, act 28, disasm <code>Scenery</code> Obj1C): one generic object driven by a <code>userflag</code>-indexed table (<code>hassya kou</code> = 発射口 “launch port”, <code>hashi pole</code>).
+: It keeps a commented copy of the old per-object init (<code>*	move.l	#bgsprpat,patbase(a0)</code> …, BGSPR.ASM:47-52). The GHZ scenery-as-sprites (island, palms, rocks, clouds on separate scroll layers) did not ship.
+; <code>ACT.ASM:382-413</code> · <code>kumo</code>
+: A cloud on scroll Z: <code>xspeed = userflag</code>, <code>speedset2</code>, and it wraps <code>+$200</code> when it leaves the left edge. Drifting cloud sprites, cut.
+; <code>ACT.ASM:415-474</code> · <code>de1991</code>
+: Mappings <code>td1991pat</code> (<code>:749-782</code>): <code>; DE</code> 128×88 and <code>; SEKKIN</code> 128×88 (''sekkin'' 接近, “approach”).
+: It clamps <code>hposi</code> to <code>$e0-$20</code> or <code>$168-$20</code> depending on the frame, then advances the routine. Nothing sets a speed, so something external must move it.
+: Dead code: <code>bra.w ?jump</code> makes <code>:437-441</code> unreachable. <code>:462-471</code> sit after <code>de1991die</code>’s <code>rts</code> (a timer <code>4*60</code>, then a jump to <code>$120-$80+scra_h_posit</code>).
+: The X offsets carry old values as trailing comments (<code>$00	*$e0+$20</code>, <code>:759-761</code>, <code>:774-776</code>).
+: Purpose unknown. “1991” plus a two-frame 128×88 graphic suggests a dated demo/show sprite, but that’s speculation.
+; <code>ACT.ASM:476-570</code> · <code>bomb</code>, <code>water</code>, <code>fire</code>
+: The objects PHOTO.ASM spawns. Their <code>patbase</code> lines are commented out (<code>*	move.l	#bombpat…</code>, <code>#waterpat</code>, <code>#firepat</code>), so the mappings already lived elsewhere.
+: <code>bomb</code>: 7 frames at 14-frame steps, then a 70-frame hold, <code>$6000</code>.
+: <code>water</code>: <code>$44e0</code>. It '''flickers by toggling H-flip every frame''' (<code>bchg.b #af_lrrev,actflg(a0)</code>, <code>:531</code>). The shipped ETCSPR.ASM <code>water</code> (disasm <code>WaterSurface</code> Obj1B) flickers by shifting X by 32 px on alternate frames (<code>btst.b #0,gametimer+1 … addi.w #32,d1</code>).
+: <code>fire</code>: a 4-frame loop every 8 frames, <code>$4380</code>. The shipped FIRE.ASM <code>fire</code> is the disasm’s <code>LavaBall</code> Obj14.
+: The commented <code>.public</code> on line 8 (<code>kumo,de1991,bomb,water,fire</code>) shows these used to be exported from here. ACTION.ASM now externs <code>water</code>/<code>fire</code>/<code>bgspr</code> from ETCSPR/FIRE/BGSPR.
+
+[[The Sonic Code Book/Unused Code: The Unlinked Files#After end (K3, ACT.ASM:291-784)|Go to Appendix L: Unused Code: The Unlinked Files →]]
+</div>
+</div>
+
+=== Q13 · <code>BOSS7.ASM</code> and “zone 7” ===
+
+''What do <code>BOSS7.ASM</code> and <code>B7ETC.ASM</code> hold? Is there a zone 7? Is the SBZ2 cutscene a boss file?''
+
+'''<code>BOSS7.ASM</code>''' is the Final Zone boss (<code>boss7</code>, Obj85). '''<code>B7ETC.ASM</code>''' holds its props: <code>piston</code> (Obj84), <code>lamp</code> and <code>onibi</code> (Obj86, the plasma launcher and its balls; ''onibi'' is a will-o’-the-wisp). '''The SBZ2 cutscene is <code>BOSS6.ASM</code>''', which calls itself “boss 1 action for ZONE 6 (Scrap Brain)” (<code>:33</code>).
+
+'''No zone 7 here.''' Final Zone is stage <code>$0502</code>, zone 6 act 3. The boss files follow zone order through BOSS6; BOSS7 is just the next number. Where “zone 7” does appear (<code>zone7chk</code>, <code>zone7cg</code>, <code>zone7demo</code>, the <code>MAPTBL</code> entries), it means stage index 6, the test stage that became the ending.
+
+One new find: <code>COLOR.ASM:809</code> and <code>:948</code> define <code>zone7color</code> with the comment <code>;zone 6-3 color</code>. It’s palette 12, loaded for stage <code>$103</code> (<code>SCROLL.ASM:2226-2228</code>), and byte for byte the disassembly’s <code>palette/SBZ Act 3.bin</code>.
+
+<div class="mw-collapsible mw-collapsed">
+'''Told in Chapter 10: Who Wrote What'''<br>'''Bosses by zone number, not by play order'''
+<div class="mw-collapsible-content">
+Boss files are numbered by '''internal zone ID + 1''', not by the order you meet them. BOSS7 is the exception: Final Zone is zone ID 5 (stage <code>$0502</code>, Scrap Brain act 3), the same as BOSS6, so it simply takes the next number.
+
+{| class="wikitable"
+! File
+! Zone
+! Disassembly object
+|-
+| BOSS1
+| Green Hill
+| Obj3D, Obj48 (the ball)
+|-
+| BOSS2
+| Labyrinth
+| Obj77
+|-
+| BOSS3
+| Marble
+| Obj73, Obj74 (fire)
+|-
+| BOSS4
+| Star Light
+| Obj7A, Obj7B (spikeball)
+|-
+| BOSS5
+| Spring Yard
+| Obj75, Obj76 (blocks)
+|-
+| BOSS6
+| Scrap Brain 2 Eggman
+| Obj82, Obj83 (crumbling floor)
+|-
+| BOSS7 + B7ETC
+| Final Zone
+| Obj85; Obj84 (pistons), Obj86 (lamp and plasma)
+|}
+
+BOSS6 even calls itself “boss 1 of ZONE 6”, and BOSS7 opens with <code>最後の大ボスだーっ！！</code>, “It’s the last big boss!!”. The same 1-based zone numbering runs through <code>SONIC.DOC</code> ([[The Sonic Code Book/The Paper Trail|Appendix M]]) and the <code>ZONE1ACT.LIB</code>…<code>ZONE6ACT.LIB</code> file names.
+
+[[The Sonic Code Book/Who Wrote What#Bosses by zone number, not by play order|Go to Chapter 10: Who Wrote What →]]
+</div>
+</div>
+
+<div class="mw-collapsible mw-collapsed">
+'''Told in Chapter 13: Cut Engine Features'''<br>'''The test stage'''
+<div class="mw-collapsible-content">
+Stage index 6, the slot the Ending uses, was once a '''“TEST STAGE”'''. It’s labelled that way all over the tree:
+
+{| class="wikitable"
+! Where
+! What
+|-
+| [[The Sonic Code Book/Module Map#row-ADVA.ASM|<code>ADVA.ASM:575</code>]]
+| a commented level-select row <code>* dc.b tt,ee,ss,tt,sc,ss,tt,aa,gg,ee,…</code>: TEST STAGE
+|-
+| [[The Sonic Code Book/Module Map#row-COLOR.ASM|<code>COLOR.ASM:233</code>]]
+| <code>;test stage color change</code>, a palette-cycle stub, now sharing GHZ’s
+|-
+| [[The Sonic Code Book/Module Map#row-SCROLL.ASM|<code>SCROLL.ASM:105</code>]]
+| scroll limits marked <code>; test zone</code> (the disassembly’s last “Ending” rows)
+|-
+| [[The Sonic Code Book/Module Map#row-SCROLL.ASM|<code>SCROLL.ASM:180</code>]]
+| start positions marked <code>;test stage</code>
+|-
+| [[The Sonic Code Book/Module Map#row-GAME.ASM|<code>GAME.ASM:1355-1393</code>]]
+| <code>testmapset</code>, after <code>end</code>: if [[The Sonic Code Book/The RAM Map#row-stageno|<code>stageno</code>]] is 6, '''build chunks in RAM''' and set the top-solid bit on a 4×3 patch
+|-
+| [[The Sonic Code Book/Module Map#row-DEVTBL.ASM|<code>DEVTBL.ASM:10</code>]]
+| <code>.extern zone7cg,zone7map,zone7blk</code>: its own art, blocks and chunks, declared and defined nowhere
+|-
+| [[The Sonic Code Book/Module Map#row-GAME.ASM|<code>GAME.ASM:18</code>]]
+| <code>zone7demo</code> in a commented-out extern line: it even had a demo
+|}
+
+[[The Sonic Code Book/Cut Engine Features#The test stage|Go to Chapter 13: Cut Engine Features →]]
+</div>
+</div>
+
+=== Q23 · <code>SWITCH</code>, <code>SWITCH2</code> and <code>FHOLE</code> ===
+
+''Is <code>SWITCH.ASM</code> the unused <code>MagicSwitch</code> that opened GHZ doors? Is <code>FHOLE.ASM</code> related?''
+
+Yes: <code>switch_act equ 29</code> ($1D) is <code>SWITCH.ASM</code>, and <code>switch2_act equ 50</code> ($32) is the shipped button. <code>SWITCH.ASM</code> sinks 2 pixels and writes 1 to the word <code>switchflag</code>. Its only reader is the old door after <code>DOOR.ASM</code>’s <code>end</code>, which rises <code>$20</code> pixels while the flag is set. Nothing in the source names Green Hill; that part is inference from the art offsets and the date.
+
+<code>FHOLE.ASM</code> isn’t part of the mechanism (it never reads <code>switchflag</code>), but it’s a sibling. It was saved three minutes after <code>SWITCH.ASM</code> on 1990-11-30, and it shares SWITCH’s template line for line: the same <code>.extern actionsub,actwkchk,rideonchk_h,ridechk,rideplayset2</code> (<code>:8</code> in <code>SWITCH.ASM</code>, <code>FHOLE.ASM</code> and <code>DOOR.ASM</code>), and the post-<code>end</code> door opens with SWITCH’s <code>yposi_m equ $30</code> / <code>* globals on</code>. So the door was probably written in the same session and pasted into <code>DOOR.ASM</code> later ''(inference)''.
+
+<div class="mw-collapsible mw-collapsed">
+'''Told in Chapter 12: Cut Gameplay'''<br>'''The first switch and door'''
+<div class="mw-collapsible-content">
+The unused switch, Obj1D ([[The Sonic Code Book/Module Map#row-SWITCH.ASM|<code>SWITCH.ASM</code>]], the disassembly’s [[The Sonic Code Book/Symbol Cross-Reference#row-switch|<code>MagicSwitch</code>]]), writes a single '''word''', [[The Sonic Code Book/The RAM Map#row-switchflag|<code>switchflag</code>]]. Its partner door is after [[The Sonic Code Book/Module Map#row-DOOR.ASM|<code>DOOR.ASM</code>]]’s <code>end</code> (<code>:269-321</code>): it rises up to <code>$20</code> pixels while [[The Sonic Code Book/The RAM Map#row-switchflag|<code>switchflag</code>]] is non-zero. Later switches use sixteen per-switch flag bytes instead. [[The Sonic Code Book/Module Map#row-TURI.ASM|<code>TURI.ASM:181</code>]] shows the transition, keeping <code>*	tst.w	switchflag</code> as the old line above the indexed byte test.
+
+The old solid-wall routine in [[The Sonic Code Book/Module Map#row-DOOR.ASM|<code>DOOR.ASM</code>]] ([[The Sonic Code Book/Symbol Cross-Reference#row-atarichksub|<code>atarichksub</code>]], the disassembly’s [[The Sonic Code Book/Symbol Cross-Reference#row-atarichksub|<code>Obj44_SolidWall</code>]]) also '''crush-killed Sonic''': pushed more than 22 pixels inside a wall, or pinned vertically with zero Y speed, he went to [[The Sonic Code Book/Symbol Cross-Reference#row-KillSonic|<code>playdieset</code>]] ([[The Sonic Code Book/Symbol Cross-Reference#row-KillSonic|<code>KillSonic</code>]]). Those lines are commented out ([[The Sonic Code Book/Module Map#row-DOOR.ASM|<code>DOOR.ASM:156-159</code>]], <code>:195</code>, <code>:204-209</code>).
+
+[[The Sonic Code Book/Cut Gameplay#The first switch and door|Go to Chapter 12: Cut Gameplay →]]
+</div>
+</div>
+
+<div class="mw-collapsible mw-collapsed">
+'''Told in Appendix L: Unused Code: The Unlinked Files'''<br>'''FHOLE.ASM (1990-11-30): fhole , a hole you can stand in'''
+<div class="mw-collapsible-content">
+'''The twin.''' <code>.public fhole</code>. The <code>.extern</code> lines 7-8 are '''identical to SWITCH.ASM:7-8'''.
+
+* Both files have <code>sproffset $4000</code> (palette line 2, level-art tiles), <code>sprpri 5</code>, and the same frame-out check (<code>andi.w #$ff80 … cmpi.w #$280</code>).
+* FHOLE.ASM’s timestamp is 00:41, three minutes after SWITCH.ASM (00:38) on the same night.
+* SWITCH shipped (unused) as the disasm’s <code>MagicSwitch</code> (Obj1D, <code>_incObj/1D Unused Switch.asm</code>). FHOLE was never linked, and has no <code>_act</code> number in EQU.LIB/ACTEQU.LIB.
+
+[[The Sonic Code Book/Unused Code: The Unlinked Files#FHOLE.ASM (1990-11-30): fhole, a hole you can stand in|Go to Appendix L: Unused Code: The Unlinked Files →]]
+</div>
+</div>
+
+== The engine and the display ==
+
+=== Q12 · The title screen’s background ===
+
+''Does the title screen have commented-out tilemap loads for the background?''
+
+No. The title’s background isn’t a tilemap: it’s drawn from Green Hill’s level data, all of it live. <code>ADVA.ASM</code> unpacks the GHZ blocks and chunks (<code>:86-102</code>), then draws plane B with <code>move.w #$6000,d2&#32;; scroll b vram address set</code> and <code>bsr.w mapwrt2</code> (<code>:111-112</code>), the disassembly’s <code>DrawChunks</code>. The art is <code>enkeicg</code> (遠景 ''enkei'', “distant view”), the disassembly’s <code>Nem_GHZ_1st</code>. The only two tilemaps it loads, the “SONIC TEAM PRESENTS” card and the emblem (<code>titlemap</code>), both go to plane A.
+
+The commented lines in that stretch are older block and chunk loaders (<code>:91-100</code>). The prototype runs the older one: it copies the GHZ blocks raw (<code>lea zone1blk</code> / <code>move.l (a0)+,(a4)+</code>, <code>:91-96</code>) where the final Enigma-decodes them. It loads no background tilemap either; its emblem map is stored raw and copied to plane A with the same <code>boxset</code>.
+
+One more detail: the emblem’s position is in the source, <code>boxset workram,scrabase+04*64*2+03*2,34,22</code> (<code>:117</code>). The off-centre placement that the disassembly’s <code>FixBugs</code> option corrects was written that way by Sonic Team.
+
+<div class="mw-collapsible mw-collapsed">
+'''Told in Appendix H: Unused Code: Engine Files'''<br>'''ADVA.ASM'''
+<div class="mw-collapsible-content">
+The title screen and level select: disassembly <code>GM_Title</code>.
+
+{| class="wikitable"
+! Location
+! Kind
+! Fragment
+! What it is
+|-
+| <code>:36</code>, <code>:52-53</code>, <code>:61-62</code>
+| K1
+| <code>*	tv_off</code>, <code>*	move.w	#1*60,waittimer</code>, <code>*	move.b	#logoint_fl,int_flg</code> / <code>*	bsr.w	sync</code>
+| Earlier timing of the “SONIC TEAM PRESENTS” card.
+|-
+| <code>:81</code>
+| K1
+| <code>*	move.w	#1,demoflag</code>
+| The title once started in demo mode.
+|-
+| <code>:91-100</code>
+| K1
+| <code>*	lea	zone1blk,a0</code> / <code>*	lea	blockwk,a4</code> / <code>*	move.w	#$300*8/4-1,d0</code> / copy loop / <code>*	bsr.w	bitdevr</code>
+| GHZ’s 16×16 blocks were once uncompressed (a raw copy of <code>$300</code> blocks) and its 256×256 chunks Nemesis (<code>bitdevr</code>).
+|-
+| <code>:162-163</code>
+| K1
+| <code>*	bsr.w	clchgctr</code>
+| The title once used the per-zone cycler. Now <code>clchgadva</code> (<code>PalCycle_Title</code>).
+|-
+| <code>:316-320</code>
+| K1
+| <code>*	lea	$80000,a1</code> … <code>*	clr.w	(a1)+</code>
+| Clears <code>$1000</code> bytes at <code>$80000</code>, which is <code>swbuffer</code> (<code>GAME.ASM:721</code>): demo-recorder material.
+|-
+| <code>:333</code>
+| K1
+| <code>*	dc.b	$01,$01,$02,$02,$04,$08,$04,$08,$00,$ff</code>
+| An earlier Japanese level-select code: Up, Up, Down, Down, Left, Right, Left, Right.
+|-
+| <code>:343-345</code>
+| K1
+| <code>*	bsr.w	action</code> / <code>*	bsr.w	patset</code>
+| Title objects were frozen during the 0.5 s before a demo.
+|-
+| <code>:560</code>, <code>:570</code>
+| K1
+| <code>* dc.b	ss,pp,aa,rr,kk,ll,ii,nn,gg,sc,zz,oo,nn,ee,…</code>&#32;; <code>* dc.b	cc,ll,oo,cc,kk,sc,ww,oo,rr,kk,sc,zz,oo,nn,ee,…</code>
+| Level-select rows “SPARKLING ZONE STAGE 1” (SYZ slot) and “CLOCK WORK ZONE STAGE 1” (SBZ slot).
+|-
+| <code>:575</code>
+| K1
+| <code>* dc.b	tt,ee,ss,tt,sc,ss,tt,aa,gg,ee,…</code>
+| The row “TEST STAGE”, in the slot now “SPECIAL STAGE” (entry <code>$0700</code> in <code>opselecttbl</code>).
+|-
+| <code>:579</code>
+| K3
+| <code>	end</code>
+|
+|-
+| <code>:581-603</code>
+| K3
+| (below)
+| A plain-text draft of the menu, in REV00 order.
+|}
+
+[[The Sonic Code Book/Unused Code: Engine Files#ADVA.ASM|Go to Appendix H: Unused Code: Engine Files →]]
+</div>
+</div>
+
+=== Q14 · The zone-7 chunk patch ===
+
+''The prototype patches chunk data for zone 7, ORing block IDs with <code>$2000</code>. Is that in the source?''
+
+Yes, after <code>GAME.ASM</code>’s <code>end</code> and inside a <code>comment</code> block as well: <code>testmapset</code> (<code>:1355-1393</code>), called from nowhere. It checks <code>cmpi.b #6,stageno</code>, stage index 6, the test stage that became the ending. Then it copies two rows of 16 block words into chunk RAM (<code>$FF0900</code> and <code>$FF3380</code>), and ORs <code>$2000</code> into a 4×3 patch of block words that straddles two chunks.
+
+<code>$2000</code> in a block word is the '''top-solid''' bit (<code>FCOL.ASM:15-18</code>), not solidity in general. So the patch made a few blocks jump-through, ledges you can land on from below ''(inference)''. The disassembly has no counterpart.
+
+'''The prototype’s routine is this one''', byte for byte, tables included (<code>$314C</code>, with the <code>ori.w</code> at <code>$318A</code>). It’s just as orphaned there: nothing in the prototype calls it either. What the prototype does call is its sibling <code>changeblockset</code>, the commented <code>*bsr.w changeblockset</code> of <code>GAME.ASM:149</code>, in a shorter version with no zone-7 case.
+
+<div class="mw-collapsible mw-collapsed">
+'''Told in Chapter 13: Cut Engine Features'''<br>'''The test stage'''
+<div class="mw-collapsible-content">
+Stage index 6, the slot the Ending uses, was once a '''“TEST STAGE”'''. It’s labelled that way all over the tree:
+
+{| class="wikitable"
+! Where
+! What
+|-
+| [[The Sonic Code Book/Module Map#row-ADVA.ASM|<code>ADVA.ASM:575</code>]]
+| a commented level-select row <code>* dc.b tt,ee,ss,tt,sc,ss,tt,aa,gg,ee,…</code>: TEST STAGE
+|-
+| [[The Sonic Code Book/Module Map#row-COLOR.ASM|<code>COLOR.ASM:233</code>]]
+| <code>;test stage color change</code>, a palette-cycle stub, now sharing GHZ’s
+|-
+| [[The Sonic Code Book/Module Map#row-SCROLL.ASM|<code>SCROLL.ASM:105</code>]]
+| scroll limits marked <code>; test zone</code> (the disassembly’s last “Ending” rows)
+|-
+| [[The Sonic Code Book/Module Map#row-SCROLL.ASM|<code>SCROLL.ASM:180</code>]]
+| start positions marked <code>;test stage</code>
+|-
+| [[The Sonic Code Book/Module Map#row-GAME.ASM|<code>GAME.ASM:1355-1393</code>]]
+| <code>testmapset</code>, after <code>end</code>: if [[The Sonic Code Book/The RAM Map#row-stageno|<code>stageno</code>]] is 6, '''build chunks in RAM''' and set the top-solid bit on a 4×3 patch
+|-
+| [[The Sonic Code Book/Module Map#row-DEVTBL.ASM|<code>DEVTBL.ASM:10</code>]]
+| <code>.extern zone7cg,zone7map,zone7blk</code>: its own art, blocks and chunks, declared and defined nowhere
+|-
+| [[The Sonic Code Book/Module Map#row-GAME.ASM|<code>GAME.ASM:18</code>]]
+| <code>zone7demo</code> in a commented-out extern line: it even had a demo
+|}
+
+[[The Sonic Code Book/Cut Engine Features#The test stage|Go to Chapter 13: Cut Engine Features →]]
+</div>
+</div>
+
+<div class="mw-collapsible mw-collapsed">
+'''Told in Chapter 17: Foot Collision'''<br>'''The block word’s bits'''
+<div class="mw-collapsible-content">
+The 16×16 block word in a chunk has its bits named at [[The Sonic Code Book/Module Map#row-FCOL.ASM|<code>FCOL.ASM:15-18</code>]]:
+
+{| class="wikitable"
+! Bit
+! Original
+! Disassembly meaning
+|-
+| 11
+| <code>lrrevers</code> “block left&right revers”
+| x-flip
+|-
+| 12
+| <code>udrevers</code> “block up&down revers”
+| y-flip
+|-
+| 13
+| <code>rideonflag</code> “ride on flag”
+| top-solid
+|-
+| 14
+| <code>hitcolflag</code> “hit colition flag”
+| left/right/bottom-solid (defined, never used in this file)
+|}
+
+[[The Sonic Code Book/Foot Collision#The block word’s bits|Go to Chapter 17: Foot Collision →]]
+</div>
+</div>
+
+=== Q16 · <code>MDICE.ASM</code> ===
+
+''<code>MDICE.ASM</code> is ZAX ICE-related, but what does it do?''
+
+It’s the game’s '''exception handler''', the disassembly’s <code>BusError</code>…<code>ErrorWaitForC</code>. The 68000 vectors point at it (<code>MAIN.ASM:20-22</code>). For each exception it:
+
+# stores a message number and, for illegal, line-A and line-F instructions, steps the return address past the bad opcode (<code>MDICE.ASM:28-84</code>);
+# saves every register to <code>ice_reg</code>, and for bus and address errors the fault address too;
+# copies its own font into VRAM over the sprite table and prints the message, the PC and the fault address on plane A;
+# at <code>mdiceret</code>, waits for '''C''', restores the registers, and returns (<code>:106-110</code>, <code>:172-176</code>).
+
+The ICE part is the name (“Mega Drive Ice”), the RAM note “ice use”, and the breakpoint that the program-loading <code>.CMD</code> scripts set on <code>mdiceret</code>. The handler itself does no ICE I/O, so it works on a console too, which is why it’s still in the retail ROM.
+
+<div class="mw-collapsible mw-collapsed">
+'''Told in Chapter 5: The ICE Age'''<br>'''On the target: ICD_BLK4.PRG and MDICE.ASM'''
+<div class="mw-collapsible-content">
+'''<code>ICD_BLK4.PRG</code>''' is the disassembly’s [[The Sonic Code Book/Symbol Cross-Reference#row-EntryPoint|<code>EntryPoint</code>]]…<code>GameProgram</code> preamble, byte for byte. It’s <code>include</code>d at [[The Sonic Code Book/Module Map#row-MAIN.ASM|<code>MAIN.ASM:51</code>]], directly under <code>start:</code>, so it’s boot code assembled into the ROM, not a host-side file. It’s Sega’s shared hardware-init file (“MEGA DRIVE hard initial program / 1990 6/6 / R/D 5”), written in a different dialect (<code>db/dw/dl</code>, <code>.s</code> branches, <code>move</code> without a size) from the rest of the tree. Its header states the contract:
+
+<pre>ICD_END is GAME_PROGRAM start_address
+ICD_END = START+$100
+this program size is just 256 byte</pre>
+
+Its labels are the real names behind the disassembly’s sequence of <code>PortA_Ok</code>, <code>SkipSecurity</code>, <code>VDPInitLoop</code>, <code>WaitForZ80</code> and <code>Z80InitLoop</code>: <code>cold_start</code>, <code>security</code>, <code>japan</code>, <code>reg_ini</code>, <code>dma_fill</code>, <code>z80_clr</code>, <code>clr_wk</code>, <code>clr_col</code>, <code>clr_vsc</code>, <code>clr_psg</code> and <code>hot_start</code>. <code>security</code> is the TMSS write (<code>move.l #"SEGA",$2f00(a1)</code>, annotated “security part move ‘SEGA’”), skipped on version-0 hardware (<code>beq.s japan</code>). It ends with notes on the Z80’s reset state. And it contains one typo: <code>;wrok ram clear</code>.
+
+[[The Sonic Code Book/The ICE Age#On the target: ICD BLK4.PRG and MDICE.ASM|Go to Chapter 5: The ICE Age →]]
+</div>
+</div>
+
+<div class="mw-collapsible mw-collapsed">
+'''Told in Appendix H: Unused Code: Engine Files'''<br>'''MDICE.ASM'''
+<div class="mw-collapsible-content">
+“Mega Drive Ice”, the exception handler: disassembly <code>sonic.asm:440-646</code>.
+
+{| class="wikitable"
+! Location
+! Kind
+! Fragment
+! What it is
+|-
+| <code>:1-4</code>, <code>:6</code>, <code>:10-18</code>
+| K1
+| <code>*	include	equ.lib</code>, <code>*	.extern	bitdev,asciicg</code>, <code>*	dc.l	buserr_pro,…</code>, <code>*sprbbase	equ	$f800</code>
+| MDICE was once a standalone module, with its own includes, vector table and VDP equates.
+|-
+| <code>:115</code>
+| K1
+| <code>*	bsr.w	bitdev</code>
+| The font was once Nemesis-compressed and decoded (<code>bitdev</code> = <code>NemDec</code>).
+|-
+| <code>:146</code>
+| live
+| <code>epmsg4:		dc.b	'@ERO DIVIDE        '	*ZERO DIVIDE</code>
+| The comment gives the intended text.
+|-
+| <code>:215-217</code> vs <code>:268-271</code>
+| K1
+| <code>*	dc.w	…	; 29 (y)</code>, <code>*	dc.w	…	; 2a (z)</code>
+| Y and Z were at slots <code>$29/$2A</code>, after X, and were re-added as <code>$0F/$10</code>.
+|-
+| <code>:274-293</code>
+| K3
+| <code>*sample error</code> … (below)
+| Test cases that trigger each exception: a dev test harness for the handler.
+|}
+
+[[The Sonic Code Book/Unused Code: Engine Files#MDICE.ASM|Go to Appendix H: Unused Code: Engine Files →]]
+</div>
+</div>
+
+=== Q20 · Plane “z” ===
+
+''What’s left of layer “z”: <code>mapwkz</code>, the <code>scrz</code> variables, the <code>aset…z</code> lists? Could it be a Tokyo Toy Show leftover?''
+
+A lot is left: layouts, object lists, a render mode, an HBlank split and a test tool. Chapter 13 tells it. Two details pin down where it went on screen:
+
+* '''Plane B, at <code>$A000</code>.''' <code>mapwrt4</code> drew layer z with <code>move.w #$6000,d2&#32;; scroll z vram address set</code> (<code>SCROLL.ASM:2155</code>), which <code>blockwrt</code> turns into a VRAM write at <code>$A000</code>. That’s the same name table <code>h_int2</code> switches plane B to.
+* '''From line 176 down.''' <code>mapwrt4</code> draws three block rows from Y <code>$B0</code> (<code>:2158-2159</code>), and <code>PHOTO.ASM:84</code> (November 1990) sets the HBlank line to <code>$B0-1</code>, with the enable commented out beside it. <code>SPGAME.ASM:28</code> keeps the same value, and it survives in the ROM as the special stage’s otherwise pointless <code>move.w #$8A00+175,(v_hbla_hreg).w</code> (<code>sonic.asm:3394</code>).
+
+So layer z was most likely a 48-pixel band across the bottom of the screen (lines 176–223), shown through plane B below a raster split ''(inference)''. That fits “the bottom of the screen”. It’s plane B, though, so it sat behind plane A unless its tiles had priority, and the drifting clouds (<code>kumo</code>) also ride it.
+
+'''In the prototype it’s half wired.''' The <code>scrz</code> positions scroll, <code>zscrtestmv</code> moves them with the D-pad every frame, and level start sets the split line to 176 (<code>hintposi = $8AAF</code>). But <code>mapwrt4</code>, <code>actsetz</code> and <code>h_int2</code> are compiled and never called, and HBlank interrupts are never enabled ([[The Sonic Code Book/The Prototype#Plane z, half wired|Chapter 8]]).
+
+'''The Tokyo Toy Show.''' The machinery existed by November 1990 (PHOTO still clears <code>scrz</code>), and nothing in the tree dates it earlier. A link to the August 1990 show can’t be tested from the source.
+
+<div class="mw-collapsible mw-collapsed">
+'''Told in Chapter 13: Cut Engine Features'''<br>'''Plane “z”: a third scroll layer'''
+<div class="mw-collapsible-content">
+The Mega Drive has two scroll planes. Sonic Team planned for a third.
+
+In the original, scroll positions come in four sets: <code>scra</code>, <code>scrb</code>, <code>scrc</code> and '''<code>scrz</code>''', for the foreground, BG1, BG2 and '''BG3'''. <code>scrz</code> is the disassembly’s <code>bg3</code>. Layer z had its own everything:
+
+* '''Its own layouts.''' <code>MAPTBL.LIB</code> defines every act’s layout as a triple, <code>zoneN_Ma</code>, <code>zoneN_Mb</code>, <code>zoneN_Mz</code>. A third layout buffer, [[The Sonic Code Book/The RAM Map#row--mapwkz|<code>*mapwkz equ rama0+$800 ;128*8 gamen</code>]], is commented out of <code>EQU.LIB:381</code>, and [[The Sonic Code Book/Module Map#row-SCROLL.ASM|<code>SCROLL.ASM:2324-2326</code>]] keeps the commented-out code that loaded it.
+* '''Its own object lists.''' <code>ACTTBL.ASM</code> pairs every act’s list <code>asettblNM</code> with an <code>asettblNz</code>. The loader for them, <code>actsetz</code> ([[The Sonic Code Book/Module Map#row-ACTSET.ASM|<code>ACTSET.ASM:169-182</code>]], in a [[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-comment|<code>comment</code>]] block), spawns objects from layer z’s scroll position (<code>scrz_h_posit + $200</code>) rather than the camera’s.
+* '''Its own render mode.''' An object’s “scroll ride mode” (render-flag bits 2–3) can be screen, FG, BG, or [[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-af_scrz|<code>af_scrz equ 12 ;3_scrollz</code>]] (<code>EQU.LIB:147</code>): an object that scrolls with plane z.
+* '''Its own raster split.''' After [[The Sonic Code Book/Module Map#row-INT.ASM|<code>INT.ASM</code>]]’s first <code>end</code> is <code>h_int2</code> (<code>:422-443</code>), an HBlank handler that '''moves plane B to <code>$A000</code> and swaps the sprite table at a chosen scan line'''. Above the line you see one background; below it, another, with its own sprites.
+* '''A test tool.''' <code>zscrtestmv</code> (“z-scroll test move”, [[The Sonic Code Book/Module Map#row-GAME.ASM|<code>GAME.ASM:1156</code>]]) moves the split line up and down with the D-pad.
+
+[[The Sonic Code Book/Cut Engine Features#Plane “z”: a third scroll layer|Go to Chapter 13: Cut Engine Features →]]
+</div>
+</div>
+
+=== Q21 · Unused HBlank routines ===
+
+''Are there unused HBlank routines in <code>INT.ASM</code>? What do they do, and do they match the prototype?''
+
+One live handler, <code>h_int</code> (<code>INT.ASM:294-360</code>), the disassembly’s <code>HBlank</code>: the water palette swap. <code>MAIN.ASM:24</code> vectors HBlank only to it. Everything else is unreachable:
+
+{| class="wikitable"
+! Lines
+! Kind
+! What it does
+|-
+| <code>:299-311</code>
+| commented, inside <code>h_int</code>
+| A delay loop, and picking the palette by <code>waterflag</code>.
+|-
+| <code>:365-406</code>
+| after the first <code>end</code>, in <code>comment</code>
+| An older copy of the same palette transfer.
+|-
+| <code>:407-417</code>
+| after the first <code>end</code>, mostly commented
+| Writes <code>vscroll3stk</code> to plane B’s vertical scroll, waits, moves plane B to <code>$A000</code>.
+|-
+| <code>:422-443</code>
+| after the first <code>end</code>
+| <code>h_int2</code>: plane B to <code>$A000</code>, sprite table to <code>$F800</code>, a CPU copy of the sprite table. Plane z’s split ([[#Q20 · Plane “z”|Q20]]).
+|-
+| <code>:447-454</code>
+| after the second <code>end</code>
+| A per-line handler that feeds window-plane positions from <code>windowwk</code>: the two-player wavy window.
+|}
+
+'''The prototype''' never turns HBlank interrupts on: no code writes <code>$8014</code> to VDP register 0. Its vector points at a handler the tree doesn’t keep, a DMA palette transfer whose shape (work first, then <code>move.w #0,hintflag</code>) matches the tail of the <code>:407-417</code> fragment. <code>h_int2</code> is assembled there, identical to <code>:422-443</code>, and uncalled. The window handler (<code>:447-454</code>) and the CPU palette copy aren’t in it at all.
+
+<div class="mw-collapsible mw-collapsed">
+'''Told in Appendix H: Unused Code: Engine Files'''<br>'''INT.ASM'''
+<div class="mw-collapsible-content">
+VBlank and HBlank: disassembly <code>sonic.asm:672-1105</code>.
+
+{| class="wikitable"
+! Location
+! Kind
+! Fragment
+! What it is
+|-
+| <code>:10</code>
+| K1 (partial)
+| <code>.extern	…,spbgcnt	*,sound</code>
+| <code>sound</code> dropped from the extern list, though <code>jsr sound</code> (<code>:50</code>) remains. Trivial.
+|-
+| <code>:23</code>, <code>:47</code>
+| K1
+| <code>*	tv_off</code> … <code>*	tv_on</code>
+| The display was blanked around the VBlank handler: ''(inference)'' a debug or timing aid.
+|-
+| <code>:27-33</code>
+| K1
+| <code>*	svram	hscrbase</code> / <code>*	move.l	hscroll,d0</code> / <code>neg.w</code> / <code>swap</code> … <code>*	move.l	d0,vdp_data</code>
+| The old full-screen H-scroll write in VBlank, replaced by the per-line DMA <code>ravdma hscrollbuff,…</code> in each <code>*int</code> routine.
+|-
+| <code>:103</code>
+| K1
+| <code>*	rts</code>
+| A leftover after <code>bra.w inte2</code>.
+|-
+| <code>:106-109</code>
+| K1
+| <code>*	bsr.w	swread</code> / <code>*	racdma colorwk…</code> / <code>*	ravdma sprbuf…</code> / <code>*	ravdma hscrollbuff…</code>
+| <code>logoint</code> once did its DMAs inline; now <code>bsr.w swcolsprset</code>.
+|-
+| <code>:118-119</code>
+| K1
+| <code>*	copydma	$200*$20+1,$200*$20,$200*$20,1</code>
+| A VRAM-to-VRAM copy DMA in the title VBlank (<code>advaint</code>); unused.
+|-
+| <code>:239-240</code>
+| K1
+| <code>*	bsr.w	action</code> / <code>*	bsr.w	patset</code>
+| <code>gameint4</code> (the disassembly’s <code>VBla_0E</code>) once ran the object system inside VBlank.
+|-
+| <code>:264-265</code>
+| K1
+| <code>*	lea	vdp_data,a6</code> / <code>*	jsr	scoreset</code>
+| The continue-screen VBlank once updated the HUD.
+|-
+| <code>:299-303</code>, <code>:307-311</code>
+| K1
+| <code>*	move.w	#$25,d0</code> / <code>*?loop: dbra</code>&#32;; <code>*	tst.b	waterflag</code> / <code>*	lea	colorwk,a0</code>
+| <code>h_int</code> (<code>HBlank</code>) once had a delay loop and chose the palette by <code>waterflag</code>. Now it’s always <code>colorwk3</code>, the underwater palette.
+|-
+| <code>:363</code>
+| K3
+| <code>	end</code>
+| Everything below is not assembled.
+|-
+| <code>:365-406</code>
+| K3 (+K2)
+| <code>comment @</code> … 32 × <code>move.l	(a0)+,(a1)</code>
+| An older copy of the HBlank palette transfer.
+|-
+| <code>:407-420</code>
+| K3 (K1)
+| <code>*	svsram	$0002</code> … (below)
+| A split-screen remnant: at the H-int line, set plane B’s VSRAM to the “scroll 3” value and move plane B to <code>$A000</code>.
+|-
+| <code>:422-443</code>
+| K3
+| <code>h_int2:</code> … <code>;scroll_b address = $a000</code> / <code>;sprite atri. address = $f800</code> / CPU copy of <code>sprbuf</code> to <code>$F800</code>
+| The mid-screen raster split: the lower screen uses plane B at <code>$A000</code> (<code>windbase</code>) and a second sprite table.
+|-
+| <code>:445</code>
+| K3
+| <code>	end</code>
+| The second <code>end</code>.
+|-
+| <code>:447-454</code>
+| K3
+| <code>move.w	#windowwk.and.$ffff,windowad</code> … (below)
+| A per-scanline HBlank that writes a VDP register word from a RAM table on every line.
+|-
+| <code>:457-510</code>
+| K3
+| old <code>gameint1:</code> … (below)
+| An earlier <code>gameint1</code> (the disassembly’s <code>VBla_08</code>) for the split and dual mode.
+|-
+| <code>:491-498</code>
+| K3
+| <code>move.b	intcnt,d0</code> … (below)
+| The CPU-load meter: the peak count of VBlanks per game frame.
+|-
+| <code>:500-505</code>
+| K3 (K1)
+| <code>*	tst.w	debugflag</code> … (below)
+| Displayed the counter as a tile on plane A in debug mode.
+|}
+
+[[The Sonic Code Book/Unused Code: Engine Files#INT.ASM|Go to Appendix H: Unused Code: Engine Files →]]
+</div>
+</div>
+
+<div class="mw-collapsible mw-collapsed">
+'''Told in Chapter 13: Cut Engine Features'''<br>'''Two players and a window plane'''
+<div class="mw-collapsible-content">
+[[The Sonic Code Book/Module Map#row-SCROLL.ASM|<code>SCROLL.ASM:2260-2309</code>]] is a [[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-comment|<code>comment</code>]] block that draws '''lives for “player-1 & player-2”''' on the VDP’s '''window plane''' (<code>windbase $A000</code>), up to four icons each. It’s keyed on a variable whose comment asks the question directly:
+
+<pre>	tst.b	play_status			;1P or 2P &#32;?</pre>
+
+Level init once opened that window and cleared a '''dual mode''': <code>* move.w #0,dualmode</code> and <code>* move.w #$92*256+$02,(a6) ;window set</code> ([[The Sonic Code Book/Module Map#row-GAME.ASM|<code>GAME.ASM:73-75</code>]], and again at [[The Sonic Code Book/Module Map#row-ENDING.ASM|<code>ENDING.ASM:43</code>]]). In dual mode, the old VBlank DMAs a '''second sprite table''', [[The Sonic Code Book/The RAM Map#row-sprbuf2|<code>sprbuf2</code>]], to <code>$F000</code>.
+
+[[The Sonic Code Book/Cut Engine Features#Two players and a window plane|Go to Chapter 13: Cut Engine Features →]]
+</div>
+</div>
+
+=== Q29 · <code>ROT.ASM</code> and <code>PHOTO.ASM</code> ===
+
+''How much of <code>ROT.ASM</code> and <code>PHOTO.ASM</code> does the book show? Any reimplementation?''
+
+Both are walked through in [[The Sonic Code Book/Never Linked|Chapter 11]] and line by line in [[The Sonic Code Book/Unused Code: The Unlinked Files#ROT.ASM (1990-04-19): a software rotating bitmap|Appendix L]]: setup, main loop, tables and dead code, with short fragments quoted. The listings aren’t reproduced whole. <code>ROT.ASM</code> is 480 lines (the last 66 are sine data); <code>PHOTO.ASM</code> is 346.
+
+There’s no reimplementation. <code>ROT.ASM</code> is self-contained (its stripe table and test map are in the file), so a rebuild would be feasible ''(inference)''. <code>PHOTO.ASM</code>’s art (<code>photocg</code> and the rest) is defined nowhere, so its scenes can’t be shown.
+
+<div class="mw-collapsible mw-collapsed">
+'''Told in Chapter 11: Never Linked'''<br>'''ROT.ASM: the special stage before the special stage'''
+<div class="mw-collapsible-content">
+The oldest code file in the tree predates <code>SONIC.DOC</code>’s plan by more than six months. <code>ROT.ASM</code> is a '''software rotate-and-zoom renderer''', headed <code>; 256 dot mode</code>. The 68000 walks a map of 16×16 blocks and plots it, rotated and scaled, pixel by pixel into VRAM that’s been laid out as a linear 256×224 framebuffer. There’s no help from the VDP at all: just the CPU, a sine table and a lot of <code>move.b</code>.
+
+It carries its own sine table, <code>sin</code>, in 2.14 fixed point, documented as <code>d0 = kakudo ($000~$fff)</code> (''kakudo'', 角度 = angle). The file has no <code>end</code> directive.
+
+Everything it draws is in the file: a 16×16 test map (<code>rotmap</code>) and one striped tile (<code>rottbl</code>). So it can still be run, as a model that follows its arithmetic instruction by instruction:
+
+[[The Sonic Code Book/Never Linked#ROT.ASM: the special stage before the special stage|Go to Chapter 11: Never Linked →]]
+</div>
+</div>
+
+<div class="mw-collapsible mw-collapsed">
+'''Told in Chapter 11: Never Linked'''<br>'''PHOTO.ASM: a photo studio in a game mode'''
+<div class="mw-collapsible-content">
+<code>PHOTO.ASM</code> is a cut '''“photo” game mode''': a tool for staging screenshots, presumably for magazines and packaging. For each zone it:
+
+# loads test art (<code>z2tescg</code> and friends: “tes” = test);
+# draws canned plane A and plane B screens with <code>picset</code>;
+# poses Sonic at a fixed spot;
+# places water, fire and bomb objects for set dressing.
+
+Button '''A''' cycles through the stages, and '''Start''' exits to the title screen.
+
+[[The Sonic Code Book/Never Linked#PHOTO.ASM: a photo studio in a game mode|Go to Chapter 11: Never Linked →]]
+</div>
+</div>
+
+=== Q31 · The 8-bit games ===
+
+''Is there anything related to the Master System or Game Gear game?''
+
+Nothing. No file mentions the Master System, the Game Gear, Mark III, マスター or ゲームギア. The art isn’t in the tree either, so unused tiles inside GHZ’s tilesets can’t be traced from it. What the tree does name are the disassembly’s unused GHZ art files: <code>togehcg</code> (the spike bridge, “Unused - GHZ Log”) and <code>movecg</code> (“Unused - GHZ Block”, declared under <code>;zone 1</code>, <code>DEVTBL.ASM:24</code>). The unused grass, <code>kusacg</code>, is declared with Marble Zone’s art (<code>:30-31</code>).
+
+<div class="mw-collapsible mw-collapsed">
+'''Told in Chapter 14: Mysteries Solved'''<br>'''Case 11: the unused art files'''
+<div class="mw-collapsible-content">
+{| class="wikitable"
+! Disassembly
+! Original
+! What it was for
+|-
+| [[The Sonic Code Book/Symbol Cross-Reference#row-usacg|<code>Nem_Splats</code>]]
+| [[The Sonic Code Book/Symbol Cross-Reference#row-usacg|<code>usacg</code>]]
+| Splats (still at <code>$389B8</code>, 29 tiles; no PLC loads it, though the prototype’s Marble Zone PLC does)
+|-
+| “Unused - GHZ Log”
+| [[The Sonic Code Book/Symbol Cross-Reference#row-togehcg|<code>togehcg</code>]]
+| the '''spike bridge''', the helix’s first art (44 tiles)
+|-
+| “Unused - Explosion”
+| [[The Sonic Code Book/Symbol Cross-Reference#row-bakuhacg|<code>bakuhacg</code>]]
+| [[The Sonic Code Book/Symbol Cross-Reference#row-bakuha|<code>bakuha</code>]], the Ball Hog cannonball’s blast
+|-
+| “Unused - Goggles” (<code>Nem_Goggle</code>, REV00 only)
+| <code>akuacg</code>
+| the '''aqualung''': matched through a Nemesis header in [[The Sonic Code Book/Module Map#row-GAME.ASM|<code>GAME.ASM</code>]]’s scrap ([[The Sonic Code Book/Cut Gameplay#The aqualung|Chapter 12]])
+|-
+| “Unused - LZ Sonic”, “SStage Flash”, “Smoke”, “SYZ Sparkles”, “Fireball” (REV00 only)
+| <code>mogakicg</code>, <code>backtocg</code>, <code>kemuricg</code>, <code>kiraricg</code>, <code>diefirecg</code>
+| the same stand-in list names them all
+|}
+
+[[The Sonic Code Book/Mysteries Solved#Case 11: the unused art files|Go to Chapter 14: Mysteries Solved →]]
+</div>
+</div>
+
+=== Q32 · VBlank routines 6 and $E ===
+
+''VBlank routines 6 and <code>$E</code> are unused, and <code>$E</code> bumps a counter. What were they for?''
+
+'''Routine 6''' is <code>demoint</code> (<code>INT.ASM:127-129</code>), the VBlank routine of a separate demo game mode, <code>demomd</code> (<code>EQU.LIB:40</code>). That mode’s entry is commented out of the mode table (<code>*bra.w demo</code>, <code>MAIN.ASM:105</code>), leaving <code>demo: rts</code>. The demo now runs through the game mode.
+
+'''Routine <code>$E</code>''' is <code>gameint4</code> (<code>INT.ASM:237-243</code>): <code>swcolsprset</code>, <code>addq.b #1,intcnt</code>, then it re-arms itself. Commented <code>*bsr.w action</code> and <code>*bsr.w patset</code> show it once ran the objects inside VBlank. The counter is <code>intcnt equ ramf6+$28 ;2: int counter</code> (<code>EQU.LIB:534</code>). Its reader, after <code>INT.ASM</code>’s second <code>end</code>, keeps the peak in <code>intcnt+1</code>, clears the count, and in debug mode drew it on plane A: a CPU-load meter.
+
+'''The prototype''' has the commented lines live: its routine <code>$E</code> runs <code>swcolsprset</code>, <code>action</code> and <code>patset</code>, then counts. Its level VBlank is the old <code>gameint1</code> from after the second <code>end</code>, peak logic included. But nothing there arms <code>$E</code> either, so the peak stays 0, and the on-screen display is absent in both.
+
+How it was meant to be armed is inference. <code>sync</code> waits for the routine flag to clear, and <code>gameint4</code> never clears it. So a main loop would arm it before a long stretch of work: VBlank kept the objects moving and counted the frames that work took.
+
+<div class="mw-collapsible mw-collapsed">
+'''Told in Chapter 14: Mysteries Solved'''<br>'''Case 30: v_vbla_0e_counter , “unused besides this one write”'''
+<div class="mw-collapsible-content">
+'''The original:''' [[The Sonic Code Book/The RAM Map#row-intcnt|<code>intcnt</code>]], a '''CPU-load meter'''. <code>gameint4</code> adds one to it every VBlank it runs, and re-arms itself; that it was armed while a frame’s work ran, so the count was the lag, is inference, since no setter survives. The reader, after [[The Sonic Code Book/Module Map#row-INT.ASM|<code>INT.ASM</code>]]’s second <code>end</code> (<code>:491-505</code>), keeps the peak in <code>intcnt+1</code> and shows it as a tile on plane A in debug mode. Only the counting survived. In the prototype the reader is live, and <code>gameint4</code> still runs the objects too, but nothing arms it there either ([[The Sonic Code Book/The Prototype#The comments were live code|Chapter 8]]).
+
+[[The Sonic Code Book/Mysteries Solved#Case 30: v vbla 0e counter, “unused besides this one write”|Go to Chapter 14: Mysteries Solved →]]
+</div>
+</div>
+
+<div class="mw-collapsible mw-collapsed">
+'''Told in Chapter 14: Mysteries Solved'''<br>'''Case 32: VBla_06 “(unused)”'''
+<div class="mw-collapsible-content">
+'''The original:''' [[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-demoint_fl|<code>demoint_fl</code>]], the '''demo mode’s''' VBlank routine.
+
+[[The Sonic Code Book/Mysteries Solved#Case 32: VBla 06 “(unused)”|Go to Chapter 14: Mysteries Solved →]]
+</div>
+</div>
+
+== Sonic ==
+
+=== Q17 · The fourth power-up flag ===
+
+''Level start clears a fourth <code>plpower_</code> flag. What is it, and is it the goggles?''
+
+<code>plpower_a equ ramfe+$2f ;1: player power akuarangu</code> (<code>EQU.LIB:792</code>): the '''aqualung'''. It’s cleared at level start (<code>GAME.ASM:194</code>, <code>ENDING.ASM:97</code>) and never set or tested. The “goggles” is the same item: monitor type 8 is <code>*akuarangu</code> (<code>ITEM.ASM:368</code>), and its icon frame is <code>; MIZU</code>, “water”.
+
+<div class="mw-collapsible mw-collapsed">
+'''Told in Chapter 12: Cut Gameplay'''<br>'''The aqualung'''
+<div class="mw-collapsible-content">
+<code>SONIC.DOC</code> (November 1990) lists four power-ups to implement: invincibility, barrier, speed-up and '''aqualung''' ([[The Sonic Code Book/The Paper Trail|Appendix M]]). The code got as far as:
+
+* a flag, <code>plpower_a ;1: player power akuarangu</code> (<code>EQU.LIB:792</code>; commented out in [[The Sonic Code Book/Module Map#row-PLAYER.ASM|<code>PLAYER.ASM:127</code>]]);
+* a monitor type, <code>itemchg8 *akuarangu</code> ([[The Sonic Code Book/Module Map#row-ITEM.ASM|<code>ITEM.ASM:394</code>]]), with a sprite frame labelled <code>MIZU</code>, “water” (<code>:485</code>);
+* a power-up routine that is a bare <code>rts</code> ([[The Sonic Code Book/Module Map#row-ITEM.ASM|<code>ITEM.ASM:295</code>]]).
+
+The flag is the disassembly’s '''[[The Sonic Code Book/The RAM Map#row-v_unused1|<code>v_unused1</code>]] “(Goggles?)”''' at <code>$FE2F</code>. It’s cleared at level start ([[The Sonic Code Book/Module Map#row-GAME.ASM|<code>GAME.ASM:194</code>]], [[The Sonic Code Book/Module Map#row-ENDING.ASM|<code>ENDING.ASM:97</code>]]) and never set or tested. The guess was close: the monitor’s icon is the goggles, and the item was an aqualung.
+
+[[The Sonic Code Book/Cut Gameplay#The aqualung|Go to Chapter 12: Cut Gameplay →]]
+</div>
+</div>
+
+=== Q18 · Goggle leftovers ===
+
+''Anything for the goggles beyond the graphics?''
+
+The flag, the monitor slot and its icon, and a line in the to-do list (<code>SONIC.DOC:9</code>, アクアラングの処理, “aqualung handling”). There’s no effect code anywhere, live or commented: the monitor’s case is the shared <code>rts</code> (<code>ITEM.ASM:295-296</code>), and the air countdown in <code>PLAYSUB.ASM</code> never tests <code>plpower_a</code>. The <code>Pow_ChkGoggles</code> lines in the disassembly’s monitor file, with their “uncomment these lines” note, are the disassembly’s suggestion, not original code.
+
+<div class="mw-collapsible mw-collapsed">
+'''Told in Chapter 12: Cut Gameplay'''<br>'''The aqualung'''
+<div class="mw-collapsible-content">
+<code>SONIC.DOC</code> (November 1990) lists four power-ups to implement: invincibility, barrier, speed-up and '''aqualung''' ([[The Sonic Code Book/The Paper Trail|Appendix M]]). The code got as far as:
+
+* a flag, <code>plpower_a ;1: player power akuarangu</code> (<code>EQU.LIB:792</code>; commented out in [[The Sonic Code Book/Module Map#row-PLAYER.ASM|<code>PLAYER.ASM:127</code>]]);
+* a monitor type, <code>itemchg8 *akuarangu</code> ([[The Sonic Code Book/Module Map#row-ITEM.ASM|<code>ITEM.ASM:394</code>]]), with a sprite frame labelled <code>MIZU</code>, “water” (<code>:485</code>);
+* a power-up routine that is a bare <code>rts</code> ([[The Sonic Code Book/Module Map#row-ITEM.ASM|<code>ITEM.ASM:295</code>]]).
+
+The flag is the disassembly’s '''[[The Sonic Code Book/The RAM Map#row-v_unused1|<code>v_unused1</code>]] “(Goggles?)”''' at <code>$FE2F</code>. It’s cleared at level start ([[The Sonic Code Book/Module Map#row-GAME.ASM|<code>GAME.ASM:194</code>]], [[The Sonic Code Book/Module Map#row-ENDING.ASM|<code>ENDING.ASM:97</code>]]) and never set or tested. The guess was close: the monitor’s icon is the goggles, and the item was an aqualung.
+
+[[The Sonic Code Book/Cut Gameplay#The aqualung|Go to Chapter 12: Cut Gameplay →]]
+</div>
+</div>
+
+=== Q19 · The giant ring’s warp ===
+
+''In the prototype the giant ring plays a warp animation. Was that an early special-stage entry?''
+
+No. The prototype’s warp is '''<code>backto</code>''' (<code>PLAYSUB.ASM:514-557</code>), object <code>$4A</code>. On touch, the prototype’s ring writes <code>$4A</code> into object slot 7, loads <code>backtocg</code> (the PLC that is commented out at <code>DEVTBL.ASM:361-364</code>), and deletes itself. <code>backto</code> sits on Sonic and plays its own animation. On its second frame it removes Sonic and plays <code>$A8</code>; 120 frames later it puts him back where he was. No special stage, and the ring returns because it cleared its own respawn bit.
+
+So the warp is <code>backto</code>’s animation, not one of Sonic’s. The disassembly’s “Warp” animations (9–12) are <code>回転バウンド</code> “rolling bounce”, and no ring code sets them ([[#Q24 · hedcolchk|Q24]] has the one routine that does). In the final, the ring sets Sonic’s animation 28, <code>plchg28 ;kieru</code> (“vanish”), and <code>specflag</code> instead. In between, a version that re-created the ring after 120 frames survives commented out in <code>RING.ASM</code>. That’s the same two seconds.
+
+<div class="mw-collapsible mw-collapsed">
+'''Told in Chapter 8: The Prototype'''<br>'''The giant ring warp'''
+<div class="mw-collapsible-content">
+The prototype’s giant ring makes Sonic vanish and reappear, and fans have long wondered whether that was an early special-stage entry. It isn’t. On touch, the ring (<code>$7F3C</code>) does this:
+
+<pre>	move.b	#1,$19(a0)		; sprpri: the commented RING.ASM:326
+	move.b	#$4A,$D1C0.w		; object $4A into slot 7
+	moveq	#$13,d0
+	bsr.w	divdevset		; PLC $13: backtocg
+	bra.w	frameout</pre>
+
+Object <code>$4A</code> is [[The Sonic Code Book/Symbol Cross-Reference#row-backto|<code>backto</code>]], identical to [[The Sonic Code Book/Module Map#row-PLAYSUB.ASM|<code>PLAYSUB.ASM:514-557</code>]]. It sits on Sonic and plays its own animation (<code>backtochg0</code>, <code>:696-698</code>). On its second frame it deletes Sonic and plays sound <code>$A8</code>. 120 frames later it puts him back where he was. The ring cleared its own respawn bit when it loaded, so it’s there again next time. No special stage, no [[The Sonic Code Book/The RAM Map#row-specflag|<code>specflag</code>]].
+
+[[The Sonic Code Book/The Prototype#The giant ring warp|Go to Chapter 8: The Prototype →]]
+</div>
+</div>
+
+<div class="mw-collapsible mw-collapsed">
+'''Told in Chapter 12: Cut Gameplay'''<br>'''The giant ring came back'''
+<div class="mw-collapsible-content">
+When you touched a giant ring, the flash object once waited 120 frames and then '''re-created the giant ring''' at the same spot ([[The Sonic Code Book/Module Map#row-RING.ASM|<code>RING.ASM:394</code>]], <code>:400-412</code>). The shipped flash just deletes itself.
+
+Before both, the prototype’s ring spawned [[The Sonic Code Book/Symbol Cross-Reference#row-backto|<code>backto</code>]]: Sonic vanished and came back two seconds later.
+
+[[The Sonic Code Book/Cut Gameplay#The giant ring came back|Go to Chapter 12: Cut Gameplay →]]
+</div>
+</div>
+
+=== Q24 · <code>hedcolchk</code> ===
+
+''<code>hedcolchk</code> checks for a ceiling just above Sonic’s head, but nothing calls it. Any context?''
+
+Its header says what it was for (<code>PLAYER.ASM:692</code>): “check whether the player’s head is blocked”. It was called from the walk routine between <code>limitchk</code> and <code>speedset2</code>, until the call was commented out (<code>:233</code>). On ground within 45° of flat it probes the ceiling; on a hit it zeroes all three speeds and sets animation 11.
+
+Two details. Animation 11 in the shipped table is <code>;ball baund</code> at 90° (frame 53), which is why the disassembly’s version says “use warping animation”. In the old table after <code>end</code>, the head-bump pose <code>;hed col stop</code> is ID 16, not 11, so the routine either was written for the new numbering or kept a stale ID ''(inference)''. And <code>SONIC.DOC:11-12</code> lists “player hitting a narrow space” and “not returning to normal in a narrow space” as work to do. <code>hedcolchk</code> and the 6-pixel headroom checks in <code>jumpchk</code> fit that description ''(inference)''.
+
+<div class="mw-collapsible mw-collapsed">
+'''Told in Chapter 12: Cut Gameplay'''<br>'''The head-bump that the disassembly calls a squash'''
+<div class="mw-collapsible-content">
+The disassembly has an uncalled routine it names '''[[The Sonic Code Book/Symbol Cross-Reference#row-Sonic_SquashUnused|<code>Sonic_SquashUnused</code>]]'''. Its real name is [[The Sonic Code Book/Symbol Cross-Reference#row-Sonic_SquashUnused|<code>hedcolchk</code>]], and its header ([[The Sonic Code Book/Module Map#row-PLAYER.ASM|<code>PLAYER.ASM:692</code>]]) says what it was for:
+
+{| style="width:100%; margin:1.5em 0; border:3px solid #006c00; border-radius:14px; border-collapse:separate; border-spacing:0; background:#effae6; color:#1b1830; box-shadow:4px 4px 0 rgba(0,108,0,0.35);"
+! style="padding:.55em 1em; text-align:left; font-weight:700;" | <span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#006c00; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">In the original</span> PLAYER.ASM:692
+|-
+| style="padding:0 1.2em .4em;" |
+<code>プレイヤーの頭がつっかえるかどうかのチェック</code>: “check whether the player’s head is blocked”.
+|}
+
+It was called from [[The Sonic Code Book/Symbol Cross-Reference#row-play00walk|<code>play00walk</code>]] until the call was commented out (<code>*	bsr.w	hedcolchk</code>, [[The Sonic Code Book/Module Map#row-PLAYER.ASM|<code>PLAYER.ASM:233</code>]]). On a hit it stops Sonic dead and sets animation 11, which in the shipped table is the 90° “rolling bounce” (<code>plchg11 ;ball baund</code>). The old animation table after <code>end</code> has a <code>;hed col stop</code> pose, but as ID 16 (<code>:2430</code>), not 11. The routine itself is still assembled, which is why the disassembly found it.
+
+[[The Sonic Code Book/Cut Gameplay#The head-bump that the disassembly calls a squash|Go to Chapter 12: Cut Gameplay →]]
+</div>
+</div>
+
+=== Q27 · The roll-jump lock ===
+
+''Jumping from a roll locks horizontal control (<code>cd_ballj</code>). Is that to dodge the air speed cap? What did the <code>nop</code>s in <code>jumpcolsub</code> replace?''
+
+'''The <code>nop</code>s''' replaced two commented lines, <code>*	move.w	#0,xspeed(a0)</code> and <code>*	asr.w	xspeed(a0)</code> (<code>PLAYER.ASM:1254-1258</code>): landing from a roll-jump once '''stopped''' Sonic, and at another time '''halved''' his speed.
+
+'''Every use of the flag.''' <code>cd_ballj equ 4</code>, commented <code>ball jump</code> (<code>EQU.LIB:127</code>), is the only comment on it.
+
+{| class="wikitable"
+! Lines
+! What
+|-
+| <code>PLAYER.ASM:879</code>
+| Set by <code>jumpchk</code>, only if Sonic is already rolling.
+|-
+| <code>:638</code>
+| <code>jumpmove</code> skips all left/right input while it’s set. Air drag still runs.
+|-
+| <code>:1252</code>
+| <code>jumpcolsub</code> tests it on landing (the <code>nop</code>s).
+|-
+| <code>:1262</code>, <code>AWA.ASM:110</code>, <code>BOBIN.ASM:49</code>
+| Cleared on landing, by an air bubble and by a bumper.
+|-
+| <code>:757-758</code>, <code>:853-861</code>, <code>:1030</code>
+| Commented out: no rolling while set; an older jump that set it while ''un''-curling Sonic.
+|}
+
+'''The theory fits, but isn’t the whole story.''' <code>jumpmove</code> clamps to <code>plmaxspdwk</code> whenever a direction is held (<code>:655-657</code>), while a roll allows up to <code>$1000</code> (<code>:588-594</code>). Without the lock, holding forward in a fast roll-jump would snap the speed back to <code>$600</code>. No comment gives the reason, though, and three things suggest a deliberately committed roll-jump that also happens to dodge the cap ''(inference)''. Ordinary jumps faster than <code>$600</code> get no lock. The flag was first set on a jump that uncurled Sonic. And the old landing penalty makes no sense if the only goal was to keep roll momentum.
+
+<div class="mw-collapsible mw-collapsed">
+'''Told in Chapter 14: Mysteries Solved'''<br>'''Case 1: three nop s in Sonic_ResetOnFloor'''
+<div class="mw-collapsible-content">
+'''The disassembly:''' three <code>nop</code>s, commented “Unknown removed code”.
+
+'''The original''' ([[The Sonic Code Book/Module Map#row-PLAYER.ASM|<code>PLAYER.ASM:1254-1258</code>]]):
+
+<pre>	btst.b	#cd_ballj,cddat(a0)
+	beq.b	?jump0
+	nop
+	nop
+	nop
+*	move.w	#0,xspeed(a0)
+*	asr.w	xspeed(a0)
+?jump0:</pre>
+
+[[The Sonic Code Book/Mysteries Solved#Case 1: three nops in Sonic ResetOnFloor|Go to Chapter 14: Mysteries Solved →]]
+</div>
+</div>
+
+<div class="mw-collapsible mw-collapsed">
+'''Told in Chapter 12: Cut Gameplay'''<br>'''He used to curl up at the top of the jump'''
+<div class="mw-collapsible-content">
+In the shipped game, pressing jump turns Sonic into a ball straight away ([[The Sonic Code Book/Symbol Cross-Reference#row-Sonic_Jump|<code>Sonic_Jump</code>]]). The original once worked differently. [[The Sonic Code Book/Symbol Cross-Reference#row-play00jump|<code>play00jump</code>]] called a routine named <code>rollatackchk</code> (<code>*	bsr.w	rollatackchk</code>, [[The Sonic Code Book/Module Map#row-PLAYER.ASM|<code>PLAYER.ASM:252</code>]]), now inside a [[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-comment|<code>comment</code>]] block at [[The Sonic Code Book/Module Map#row-PLAYER.ASM|<code>PLAYER.ASM:1025-1043</code>]]:
+
+{| style="width:100%; margin:1.5em 0; border:3px solid #006c00; border-radius:14px; border-collapse:separate; border-spacing:0; background:#effae6; color:#1b1830; box-shadow:4px 4px 0 rgba(0,108,0,0.35);"
+! style="padding:.55em 1em; text-align:left; font-weight:700;" | <span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#006c00; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">In the original</span> PLAYER.ASM:1025
+|-
+| style="padding:0 1.2em .4em;" |
+<code>ジャンプ時の回転アタックチェック</code>: “rolling-attack check during a jump”.
+|}
+
+Sonic took off upright, and '''curled into the spin attack only near the apex''', once his rising speed had decayed past <code>-$400</code>. Two more clues back this up. The old animation table after <code>end</code> has a <code>;stand jump</code> animation (frames 08,10,10,10,10). And jumping ''out of'' a roll used to '''un-curl''' him: the commented-out block at [[The Sonic Code Book/Module Map#row-PLAYER.ASM|<code>PLAYER.ASM:853-861</code>]] cleared [[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-cd_ball|<code>cd_ball</code>]], set the roll-jump flag, restored standing size and set animation 0.
+
+[[The Sonic Code Book/Cut Gameplay#He used to curl up at the top of the jump|Go to Chapter 12: Cut Gameplay →]]
+</div>
+</div>
+
+=== Q33 · Sonic’s unused frames ===
+
+''Any clues for the unused frames: the “surfing” pose, the black-and-white death, the squashed balls, the breath-holding sprites?''
+
+The animation table names them all (<code>PLAYER.ASM:1982-2121</code>):
+
+{| class="wikitable"
+! Disassembly
+! Original
+! Frames
+! Meaning
+|-
+| <code>SonAni_Surf</code>
+| <code>plchg20 ;sukebo</code>
+| 73
+| '''skateboard''' (スケボー)
+|-
+| <code>SonAni_Burnt</code>
+| <code>plchg22 ;fire damage</code>
+| 75
+| fire damage: the charred pose
+|-
+| <code>SonAni_Warp1</code>–<code>4</code>
+| <code>plchg09</code>–<code>12 ;ball baund</code>
+| 51–54
+| “rolling bounce”, 0°/45°/90°/135°
+|-
+| (<code>fr_BubStand</code>)
+| commented <code>74,-1</code> in <code>GetAir</code>
+| 74
+| the old “breathing in” pose
+|}
+
+<code>PLAY.TST</code>, the October 1990 spec, lists the fire damage as frame 75 followed by the death fall, 78–82. No code, live or commented, ever sets animation 20 or 22.
+
+'''The breath-holding art''' (<code>mogakicg</code>, もがき “struggling”) had a display path that can be pieced together. Its PLC loaded it at VRAM <code>$440</code> (commented out, <code>DEVTBL.ASM:210</code>); the air-countdown object uses <code>plawapat</code> with <code>sproffset #$0440</code> (<code>PLAYSUB.ASM:49-51</code>); <code>plawapat</code> is one 32×24 piece just above the object’s origin (<code>:421-427</code>); and commented code at <code>PLAYSUB.ASM:329-338</code> put that object on Sonic and showed it while <code>pl_air</code> was below 30. <code>pl_air</code> starts at 30 (<code>GAME.ASM:94</code>), counts down once a second underwater (<code>PLAYSUB.ASM:212</code>) and is reset to 30 on a breath (<code>:361</code>). So the overlay showed on Sonic’s upper body from his first second underwater until he got air ''(inference about the art’s exact use)''.
+
+<div class="mw-collapsible mw-collapsed">
+'''Told in Chapter 14: Mysteries Solved'''<br>'''Case 4: the other guessed animation names'''
+<div class="mw-collapsible-content">
+{| class="wikitable"
+! Disassembly
+! Original label comment
+! Meaning
+|-
+| [[The Sonic Code Book/Symbol Cross-Reference#row-SonAni_Leap1|<code>SonAni_Leap1</code>]]
+| item get
+| collecting an item
+|-
+| [[The Sonic Code Book/Symbol Cross-Reference#row-SonAni_Leap2|<code>SonAni_Leap2</code>]]
+| zone clear
+| the cut victory jump
+|-
+| [[The Sonic Code Book/Symbol Cross-Reference#row-SonAni_Surf|<code>SonAni_Surf</code>]]
+| <code>sukebo</code>
+| '''skateboard''' (スケボー)
+|-
+| [[The Sonic Code Book/Symbol Cross-Reference#row-SonAni_Death|<code>SonAni_Death</code>]]
+| normal damage
+| the hurt pose
+|-
+| [[The Sonic Code Book/Symbol Cross-Reference#row-SonAni_Shrink|<code>SonAni_Shrink</code>]]
+| the death animation
+| frames 78–82
+|}
+
+<code>PLAY.TST</code>, October 1990, already lists a one-frame skateboard animation, ID 20, frame 73 ([[The Sonic Code Book/The Paper Trail|Appendix M]]).
+
+<gallery>
+File:Sonic_Source_Code_Notes_sonic_leap1.png|alt=Sonic, item get pose|Leap1 · item get
+File:Sonic_Source_Code_Notes_sonic_leap2.png|alt=Sonic, zone clear pose|Leap2 · zone clear
+File:Sonic_Source_Code_Notes_sonic_surf.png|alt=Sonic, skateboard pose|Surf · sukebo
+</gallery>
+
+'''The three poses, by their original names.''' "Surf" is a skateboarding stance. The board itself isn't in the frame. Drawn from the disassembly's <code>Map_Sonic</code> and <code>SonicDynPLC</code> (the original keeps both in the absent data image) over <code>Art_Sonic</code>.
+
+[[The Sonic Code Book/Mysteries Solved#Case 4: the other guessed animation names|Go to Chapter 14: Mysteries Solved →]]
+</div>
+</div>
+
+<div class="mw-collapsible mw-collapsed">
+'''Told in Appendix I: Unused Code: Player, Rings and Monitors'''<br>'''Animation names ( playchg , :1982-2121 )'''
+<div class="mw-collapsible-content">
+{| class="wikitable"
+! #
+! Original label and comment
+! Disassembly
+! Translation / note
+|-
+| 0
+| <code>;nomal</code> 走りパターン
+| Walk
+| “running pattern”
+|-
+| 1
+| <code>;fast</code> 高速走り
+| Run
+| “high-speed run”
+|-
+| 2/3
+| <code>;ball nomal</code> / <code>;ball fast</code> 回転
+| Roll/Roll2
+| “rotation”
+|-
+| 4
+| <code>;push walk</code> 押し歩き
+| Push
+|
+|-
+| 5
+| <code>;stop</code> 立ち
+| Wait
+| “standing”
+|-
+| 6
+| <code>;barans</code>
+| Balance
+|
+|-
+| 7
+| <code>;look up</code> 上向き
+| LookUp
+|
+|-
+| 8
+| <code>;sit down</code> しゃがみ
+| Duck
+| “crouch”
+|-
+| 9–12
+| <code>;ball baund</code> 回転バウンド 0°/45°/90°/135°
+| '''Warp1–4'''
+| “rolling bounce” (<code>plchg09</code>–<code>plchg12</code>, <code>:2032-2047</code>)
+|-
+| 13
+| <code>;move stop</code> ストップ
+| Stop
+| skid
+|-
+| 14/15/29
+| <code>;fly fall</code> 空中落下
+| Float1/2/3
+| “falling in midair”
+|-
+| 16
+| <code>;spring jump</code> バネジャンプ
+| Spring
+|
+|-
+| 17
+| <code>;tukamu</code> つかみ
+| Hang
+| “grab”
+|-
+| 18
+| <code>;item get</code> アイテム取り
+| Leap1
+| the “item collected” pose
+|-
+| 19
+| <code>;zone clear</code> ゾーンクリア
+| Leap2
+| the victory pose (<code>plchg19</code>)
+|-
+| 20
+| <code>;sukebo</code> スケボー
+| Surf
+| '''“skateboard”''' (''sukebō'')
+|-
+| 21
+| <code>;iki wo suu</code> 息を吸う
+| GetAir
+| “breathing in”. The old version is commented out at <code>:2086-2087</code>
+|-
+| 22
+| <code>;fire damage</code> 炎のダメージ
+| Burnt
+|
+|-
+| 23
+| <code>;water damage</code> 水中のダメージ
+| Drown
+|
+|-
+| 24
+| <code>;nomal damage</code> 通常のダメージ
+| Death
+|
+|-
+| 25
+| <code>;damage</code> 死にパターン
+| Shrink
+| “death pattern”: the old death animation, used by the post-<code>end</code> <code>play00die</code> (<code>:2473</code>)
+|-
+| 26
+| <code>;damage</code> ダメージ
+| Hurt
+|
+|-
+| 27
+| <code>;suberu</code> すべる
+| WaterSlide
+| “slide”
+|-
+| 28
+| <code>;kieru</code>
+| Null
+| “vanish”
+|-
+| 30
+| <code>;continue</code>
+| Float4
+|
+|}
+
+[[The Sonic Code Book/Unused Code: Player, Rings and Monitors#Animation names (playchg, :1982-2121)|Go to Appendix I: Unused Code: Player, Rings and Monitors →]]
+</div>
+</div>
+
+=== Q42 · Wall logic in <code>FCOL</code> ===
+
+''<code>Sonic_AnglePos</code> has leftover wall logic under <code>Sonic_BelowFloor</code> and <code>Sonic_InsideWall</code>. What is it?''
+
+In this disassembly those exits are <code>locret_146E6</code> and <code>locret_1470A</code> (<code>Sonic AnglePos.asm:110</code>, <code>:129</code>). In the original they’re <code>nomoveh</code> and <code>nomovev</code>, a '''disabled push-back''': a step of more than 14 pixels (<code>updotmax equ -14</code>, <code>FCOL.ASM:11</code>) once undid the frame’s horizontal (or, on walls, vertical) movement. Each was switched off by an <code>rts</code> inserted as its first line (<code>:123</code>, <code>:138</code>, <code>:149</code>), leaving the body assembled behind it.
+
+The third one, <code>nomove</code>, has no live caller. It was the cut ball-bounce’s “undo this frame’s move”: the commented bounce block calls it three times (<code>PLAYER.ASM:1287</code>, <code>:1376</code>, <code>:1386</code>).
+
+<div class="mw-collapsible mw-collapsed">
+'''Told in Chapter 17: Foot Collision'''<br>'''1. The “dead code” is a disabled push-back'''
+<div class="mw-collapsible-content">
+After [[The Sonic Code Book/Symbol Cross-Reference#row-fcol|<code>Sonic_AnglePos</code>]]’s <code>rts</code>s the disassembly shows three unlabelled blocks (in <code>Sonic AnglePos.asm</code>, after <code>locret_146E6</code> and <code>locret_1470A</code>). In the original they’re named routines, and the branches that reach them are live.
+
+<code>nomoveh</code> (“no move, horizontal”, used by the floor and ceiling quadrants) undoes the frame’s X movement when Sonic runs into a step more than 14 px high. <code>nomovev</code> (the wall quadrants) undoes the Y movement and subtracts <code>$38</code>, the gravity constant, from [[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-yspeed|<code>yspeed</code>]]. <code>nomove</code> undoes both, and carries a commented-out <code>* add.w #$0038,d0</code>. No live code branches to <code>nomove</code>: it’s the stray second <code>rts</code> at <code>$14E90</code> that the disassembly shows as <code>rts / rts</code>. Its callers were the cut ball bounce’s, which used it to undo a frame’s move ([[The Sonic Code Book/Module Map#row-PLAYER.ASM|<code>PLAYER.ASM:1287</code>]], <code>:1376</code>, <code>:1386</code>, all in the [[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-comment|<code>comment</code>]] block).
+
+[[The Sonic Code Book/Foot Collision#1. The “dead code” is a disabled push-back|Go to Chapter 17: Foot Collision →]]
+</div>
+</div>
+
+=== Q43 · The <code>nop</code>s ===
+
+''Several routines start with a <code>nop</code>, or have <code>nop</code>s inside a check, as if swapped for debug builds. What are they?''
+
+'''There are no build flags.''' The only conditional assembly in the tree is <code>ifntrue (nn=2)</code> inside eight DMA macros in <code>MACRO.LIB</code>. Variants were made by hand, by commenting lines and by swapping a two-byte <code>rts</code> for a two-byte <code>nop</code> in place. Two places show the swap: <code>IO.ASM:151-153</code> and <code>:234-236</code> are <code>;	rts</code> over <code>nop</code>.
+
+Every live <code>nop</code> the disassembly shows, with what the source has:
+
+{| class="wikitable"
+! Disassembly
+! Original
+! What the source shows
+|-
+| <code>ReactToItem</code>
+| <code>pcol</code>, <code>COLI.ASM:17</code>
+| A first-line <code>nop</code>. No comment, no commented alternative.
+|-
+| <code>ReactToItem</code> <code>.notinvincible</code>
+| <code>pcole</code>, <code>COLI.ASM:230</code>
+| The same. <code>pcole</code> is public; <code>BALL.ASM:99</code> has <code>*bsr.w pcole</code>.
+|-
+| <code>Sonic_SlopeRepel</code>
+| <code>fallchk</code>, <code>PLAYER.ASM:974</code>
+| The same.
+|-
+| <code>LZSlide_Move</code>
+| <code>mizucoli</code>, <code>GAME.ASM:692</code>
+| <code>cmpi.w #3,d1</code> / <code>bcc</code> over a <code>nop</code> ([[#Q34 · The nop in LZSlide Move|Q34]]).
+|-
+| <code>Sonic_ResetOnFloor</code>
+| <code>jumpcolsub</code>, <code>PLAYER.ASM:1254-1256</code>
+| Three <code>nop</code>s over two commented lines ([[#Q27 · The roll-jump lock|Q27]]).
+|-
+| Obj09
+| <code>SPACT.ASM:227</code>, <code>:248</code>
+| Under commented <code>move.w #∓plstaspd,d0</code>.
+|-
+| <code>Pow_ChkS</code>
+| <code>ITEM.ASM:293</code>
+| Under <code>*super</code>: an empty monitor case.
+|-
+| <code>DACDriverLoad</code>
+| <code>IO.ASM:153</code>
+| <code>;	rts</code> over <code>nop</code>: the swap, visible.
+|-
+| <code>PauseGame</code>
+| <code>IO.ASM:236</code>
+| <code>;	rts</code> over <code>nop</code>.
+|-
+| <code>PauseGame</code> (debug exit)
+| <code>IO.ASM:257</code>
+| After <code>move.b #advamd,gmmode</code> in the debug block. No alternative.
+|-
+| <code>ErrorTrap</code>
+| <code>MAIN.ASM:46-47</code>
+| <code>error:</code> / <code>nop</code> / <code>nop</code> / <code>bra error</code>.
+|}
+
+The <code>pcol</code>, <code>pcole</code> and <code>fallchk</code> <code>nop</code>s fit the same convention, though no commented <code>rts</code> survives at any of them.
+
+<div class="mw-collapsible mw-collapsed">
+'''Told in Chapter 14: Mysteries Solved'''<br>'''Case 42: the leading nop s in ReactToItem and Sonic_SlopeRepel'''
+<div class="mw-collapsible-content">
+'''The disassembly:''' three routines start with a <code>nop</code>, and nobody knows why.
+
+'''The original''' shows the same, with no comment and no commented alternative:
+
+{| class="wikitable"
+! Disassembly
+! Original
+! Turned into an <code>rts</code>, it would switch off
+|-
+| [[The Sonic Code Book/Symbol Cross-Reference#row-ReactToItem|<code>ReactToItem</code>]]
+| [[The Sonic Code Book/Symbol Cross-Reference#row-ReactToItem|<code>pcol</code>]], [[The Sonic Code Book/Module Map#row-COLI.ASM|<code>COLI.ASM:17</code>]]
+| touching objects
+|-
+| [[The Sonic Code Book/Symbol Cross-Reference#row-ReactToItem|<code>ReactToItem</code>]] <code>.notinvincible</code>
+| [[The Sonic Code Book/Symbol Cross-Reference#row-pcole|<code>pcole</code>]], [[The Sonic Code Book/Module Map#row-COLI.ASM|<code>COLI.ASM:230</code>]]
+| getting hurt ([[The Sonic Code Book/Symbol Cross-Reference#row-pcole|<code>pcole</code>]] is public; [[The Sonic Code Book/Module Map#row-BALL.ASM|<code>BALL.ASM:99</code>]] has <code>*bsr.w pcole</code>)
+|-
+| [[The Sonic Code Book/Symbol Cross-Reference#row-Sonic_SlopeRepel|<code>Sonic_SlopeRepel</code>]]
+| [[The Sonic Code Book/Symbol Cross-Reference#row-Sonic_SlopeRepel|<code>fallchk</code>]], [[The Sonic Code Book/Module Map#row-PLAYER.ASM|<code>PLAYER.ASM:974</code>]]
+| slipping off steep slopes
+|}
+
+[[The Sonic Code Book/Mysteries Solved#Case 42: the leading nops in ReactToItem and Sonic SlopeRepel|Go to Chapter 14: Mysteries Solved →]]
+</div>
+</div>
+
+<div class="mw-collapsible mw-collapsed">
+'''Told in Chapter 14: Mysteries Solved'''<br>'''Case 36: the leading nop in DACDriverLoad and PauseGame'''
+<div class="mw-collapsible-content">
+'''The original''' ([[The Sonic Code Book/Module Map#row-IO.ASM|<code>IO.ASM:151-153</code>]], <code>:234-236</code>): both routines were once stubbed out with an <code>rts</code> on their first line. When they were switched back on, the <code>rts</code> became a <code>nop</code> instead of being deleted, so nothing below it moved:
+
+<pre>;	rts
+	nop</pre>
+
+[[The Sonic Code Book/Mysteries Solved#Case 36: the leading nop in DACDriverLoad and PauseGame|Go to Chapter 14: Mysteries Solved →]]
+</div>
+</div>
+
+<div class="mw-collapsible mw-collapsed">
+'''Told in Chapter 15: Fossils'''<br>'''Debug and test hooks'''
+<div class="mw-collapsible-content">
+The tree is full of switches the developers flipped while they worked. All of these are commented out or after an <code>end</code>:
+
+* '''Pad 2 moves the LZ water level''': Left and Right on controller 2 lower and raise it ([[The Sonic Code Book/Module Map#row-GAME.ASM|<code>GAME.ASM:401-412</code>]]).
+* '''Ten seconds of invulnerability''' after a hit, marked <code>;*** no dummy ***</code> ([[The Sonic Code Book/Module Map#row-COLI.ASM|<code>COLI.ASM:269</code>]]). It shipped as two.
+* '''Infinite invincibility''' (<code>*	bra.b	?end</code> skipping the countdown, [[The Sonic Code Book/Module Map#row-PLAYER.ASM|<code>PLAYER.ASM:141</code>]]), and a '''shield at level start''' ([[The Sonic Code Book/Module Map#row-GAME.ASM|<code>GAME.ASM:160</code>]], <code>*	move.b	#baria_act,actwk06</code>).
+* '''Hold A to switch off slope physics''' ([[The Sonic Code Book/Module Map#row-PLAYER.ASM|<code>PLAYER.ASM:910</code>]]).
+* '''Revive after death''': B or C revives Sonic, A goes back to the title ([[The Sonic Code Book/Module Map#row-PLAYER.ASM|<code>PLAYER.ASM:1654-1668</code>]]).
+* '''Special-stage rotation on A/B, stopped by Start''' ([[The Sonic Code Book/Module Map#row-SPACT.ASM|<code>SPACT.ASM:130-144</code>]]).
+* '''A pause-mode background stepper''': while paused, Up/Down moves a background layer by one pixel and advances a single frame ([[The Sonic Code Book/Module Map#row-IO.ASM|<code>IO.ASM:267-282</code>]]).
+* '''On-screen hex readouts''' of X, Y, speeds, angle and status, built from <code>act04</code> digit sprites, including a scrolling history ([[The Sonic Code Book/Module Map#row-PLAYER.ASM|<code>PLAYER.ASM:1489-1571</code>]], [[The Sonic Code Book/Module Map#row-GAME.ASM|<code>GAME.ASM:1173-1265</code>]], <code>:1395-1426</code>).
+* '''Alternative debug-HUD sources''' for <code>HudDebug</code>: Sonic’s speeds, the BG scroll, the boundaries and the free [[The Sonic Code Book/The RAM Map#row-debugwork|<code>debugwork</code>]] long ([[The Sonic Code Book/Module Map#row-SCORE.ASM|<code>SCORE.ASM:307-320</code>]]).
+* '''A frame viewer''': an animation that steps through all 82 of Sonic’s frames, listed <code>01</code> to <code>82</code> ([[The Sonic Code Book/Module Map#row-PLAYER.ASM|<code>PLAYER.ASM:2123-2128</code>]]). [[The Sonic Code Book/Symbol Cross-Reference#row-play02|<code>play02</code>]] (Obj10) is a free-moving pose tool on top ([[The Sonic Code Book/Never Linked#PHOTO.ASM: a photo studio in a game mode|Chapter 11]]).
+* '''Object-capacity tests''' that fill 40–80 slots with <code>act06</code> in grids and rings ([[The Sonic Code Book/Module Map#row-GAME.ASM|<code>GAME.ASM:1266-1330</code>]]), and the CPU-load meter ([[The Sonic Code Book/Mysteries Solved|Chapter 14]]).
+* '''Exception test cases''' that trigger every 68000 exception, after <code>MDICE.ASM</code>’s <code>end</code> (<code>:274-293</code>).
+* '''One still assembled''': [[The Sonic Code Book/Module Map#row-GOLE.ASM|<code>GOLE.ASM:126</code>]] clears invincibility at the goal with <code>clr.b plpower_m ************TEST</code>, and the tag shipped with it.
+
+[[The Sonic Code Book/Fossils#Debug and test hooks|Go to Chapter 15: Fossils →]]
+</div>
+</div>
+
+== Object oddities ==
+
+=== Q22 · <code>masincenter</code> ===
+
+''The capsule has <code>masincenter</code> and <code>masincenter2</code> labels with nothing behind them. What were they?''
+
+Not erased: moved. The live labels (<code>MASIN.ASM:112-113</code>) are bare aliases that fall through to <code>masinbomb</code>, and the bodies sit after the file’s <code>end</code> (<code>:283-320</code>). <code>masincenter</code> was a '''hittable centre part''': it rose a pixel per hit as <code>colicnt</code> counted down from 8, played <code>$AC</code>, and when the hits ran out (<code>COLI.ASM:179-182</code> sets <code>cd_die</code>) it unlocked the right edge of the screen and set <code>bossflag</code>. <code>masincenter2</code> played animation 1 while <code>bossflag</code> was clear. The live jump-table comments still read “the following three are identical” and “make the machine explode”.
+
+The move is older than the prototype. Its capsule already points table entries 3, 4 and 5 at <code>masinbomb</code>, with no hittable centre.
+
+<div class="mw-collapsible mw-collapsed">
+'''Told in Chapter 12: Cut Gameplay'''<br>'''The prison capsule was a boss'''
+<div class="mw-collapsible-content">
+After [[The Sonic Code Book/Module Map#row-MASIN.ASM|<code>MASIN.ASM</code>]]’s <code>end</code> (<code>:283-312</code>) is <code>masincenter</code>, a '''hittable centre part''' for the prison capsule. Its height tracked its hit counter (<code>colicnt − 8</code> added to its base Y, so it shifted a pixel per hit), and being hit played <code>$AC</code>, the boss-hit sound. On the eighth hit it unlocked the right edge of the screen (<code>scralim_right = $1FBF</code>) and set [[The Sonic Code Book/The RAM Map#row-bossflag|<code>bossflag</code>]].
+
+In the shipped code, <code>masincenter</code> is just an alias of <code>masinbomb</code>. But the init code still gives subtype 2 a collision type and eight hit points:
+
+<pre>	cmpi.w	#2*4,d0			;userflagが２か？？   is userflag 2??
+	bne.b	?end
+	move.b	#$6,colino(a0)		;userflagが２の場合。 when userflag is 2
+	move.b	#8,colicnt(a0)</pre>
+
+[[The Sonic Code Book/Cut Gameplay#The prison capsule was a boss|Go to Chapter 12: Cut Gameplay →]]
+</div>
+</div>
+
+<div class="mw-collapsible mw-collapsed">
+'''Told in Appendix K: Unused Code: Objects, MAWARU to MASIN, and the Bosses'''<br>'''MASIN.ASM'''
+<div class="mw-collapsible-content">
+The hittable centre, and why <code>Pri_Main</code> sets a collision type (also [[The Sonic Code Book/Mysteries Solved#Case 12: Pri Main’s collision setup on subtype 2|Case 12]]).
+
+Obj3E, the prison capsule.
+
+; <code>:283-320</code> · K3 · <code>masincenter</code>, <code>masincenter2</code>
+: <code>masincenter</code> (<code>MASIN.ASM:283-312</code>) is a hittable centre part. Its Y is <code>yposi_m + colicnt - 8</code>, and <code>colicnt</code> counts down from 8, so it rises a pixel per hit. It plays <code>$ac</code> (the boss-hit sound), and on death sets <code>scralim_right</code> to <code>$1fbf</code> and <code>bossflag</code>.
+: <code>masincenter2</code> (<code>:313-320</code>) played the switch animation while <code>bossflag</code> was clear.
+; <code>MASIN.ASM:112-115</code> · the aliased labels
+: In the shipped code, <code>masincenter</code> and <code>masincenter2</code> are bare labels (<code>:112-113</code>) aliased to <code>masinbomb</code>.
+; <code>MASIN.ASM:60-63</code> · K4
+: Init still gives subtype 2 <code>colino $6</code> and <code>colicnt 8</code>: the leftover HP and collision.
+: The disasm has that collision setup with no explanation (<code>3E Prison Capsule.asm</code>, <code>Pri_Main</code> <code>.not02</code>, and three identical <code>Pri_Explosion</code> index entries).
+
+[[The Sonic Code Book/Unused Code: Objects, MAWARU to MASIN, and the Bosses#MASIN.ASM|Go to Appendix K: Unused Code: Objects, MAWARU to MASIN, and the Bosses →]]
+</div>
+</div>
+
+=== Q30 · <code>BALL.ASM</code> ===
+
+''The GHZ ball is still in <code>BALL.ASM</code>. What was it for, and is there code the prototype lacks?''
+
+A rolling boulder: Sonic could push it or stand on it, and it rolled down slopes. <code>BALL.ASM</code> keeps three versions of it, one commented out and two after <code>end</code>, while the live object is a bare <code>rts</code>. <code>SONIC.DOC</code> lists “ball movement” under zone 1 as unfinished work.
+
+'''The prototype’s ball is Version C''', the latest one, from the <code>comment</code> block at <code>BALL.ASM:18-219</code>, instruction for instruction. It has the same five routines, solidity through <code>atariridesub</code>, and the hurt collision already commented out. Its mappings are byte-identical to the final’s <code>Map_GBall</code>. So the prototype has no extra ball code: the tree has everything it runs, and two older versions besides.
+
+<div class="mw-collapsible mw-collapsed">
+'''Told in Chapter 12: Cut Gameplay'''<br>'''The GHZ rolling boulder'''
+<div class="mw-collapsible-content">
+Obj19 is a blank <code>rts</code> in the disassembly, and its mappings are known only as the GHZ boss’s swinging ball. [[The Sonic Code Book/Module Map#row-BALL.ASM|<code>BALL.ASM</code>]] keeps '''three successive versions''' of what it really was: a rolling boulder for Green Hill.
+
+{| class="wikitable"
+! Version
+! Where
+! Behaviour
+|-
+| A, simplest (oldest, by inference)
+| post-<code>end</code>, <code>:438-532</code>
+| waits until Sonic has just passed it, then chases him at <code>$400</code>, following the floor with [[The Sonic Code Book/Symbol Cross-Reference#row-ObjFloorDist|<code>emycol_d</code>]] and jumping off ledges. Its own 4-frame, 90-tile art. Collision commented out
+|-
+| B, physics
+| post-<code>end</code>, <code>:295-432</code>
+| a 40×40 hazard (<code>colino 1</code>, <code>;1: ball</code>) that runs '''Sonic’s own terrain code''': <code>jsr fcol</code> ([[The Sonic Code Book/Symbol Cross-Reference#row-fcol|<code>Sonic_AnglePos</code>]]) to follow slopes, <code>jsr jumpcolchk</code> ([[The Sonic Code Book/Symbol Cross-Reference#row-Sonic_Floor|<code>Sonic_Floor</code>]]) in the air, slope acceleration <code>muls #$002a</code> × sin(angle)
+|-
+| C, latest
+| <code>comment @</code>, <code>:18-219</code>
+| adds a <code>ballwait</code> state in which the ball is a '''solid object''' ([[The Sonic Code Book/Symbol Cross-Reference#row-SolidObject|<code>atariridesub</code>]] = [[The Sonic Code Book/Symbol Cross-Reference#row-SolidObject|<code>SolidObject</code>]]). Sonic can '''stand on it and push it'''. It starts rolling when pushed, or once Sonic is to its right. Its hurt collision is commented out
+|}
+
+[[The Sonic Code Book/Cut Gameplay#The GHZ rolling boulder|Go to Chapter 12: Cut Gameplay →]]
+</div>
+</div>
+
+<div class="mw-collapsible mw-collapsed">
+'''Told in Appendix J: Unused Code: Objects, HASHI to MIZU'''<br>'''BALL.ASM: the GHZ giant ball'''
+<div class="mw-collapsible-content">
+The chapter compares the three versions. This section keeps their line-level detail.
+
+Obj $19. The disasm knows it only as “blank”, and its mappings as the “swinging ball from GHZ boss”. The original adds three versions.
+
+; <code>:15-16</code>, <code>:244-288</code> · assembled
+: <code>ball: rts</code>, plus the mapping <code>ballpat</code> (frames “Q0”+“TERI”, Q1–Q3), the disasm’s <code>Map_GBall</code>. TERI = 照り, “shine” (the highlight pieces).
+: <code>ballpat</code> is still used by the giant-ball swing subtype (BURANKO.ASM:119-123) and the GHZ boss ball. Obj $19 is still in the GHZ debug list (EDIT.ASM:227 <code>dcblw ball_act,ballpat,$43aa,0,$00 ;13:</code>).
+
+[[The Sonic Code Book/Unused Code: Objects, HASHI to MIZU#BALL.ASM: the GHZ giant ball|Go to Appendix J: Unused Code: Objects, HASHI to MIZU →]]
+</div>
+</div>
+
+=== Q34 · The <code>nop</code> in <code>LZSlide_Move</code> ===
+
+''<code>LZSlide_Move</code> has a pointless check over a <code>nop</code>. Any hint?''
+
+No comment survives. The original, <code>mizucoli</code>, keeps older slide-chunk tables commented out beneath it, and the <code>nop</code> is most likely a swapped-out <code>rts</code> that once kept the table’s first three chunks from steering Sonic ''(inference)''.
+
+<div class="mw-collapsible mw-collapsed">
+'''Told in Chapter 14: Mysteries Solved'''<br>'''Case 41: the nop in LZSlide_Move'''
+<div class="mw-collapsible-content">
+'''The disassembly:''' <code>cmpi.w #3,d1</code> / <code>bhs.s</code> jumps over a lone <code>nop</code>, a check that does nothing.
+
+'''The original''' is [[The Sonic Code Book/Symbol Cross-Reference#row-mizucoli|<code>mizucoli</code>]] ([[The Sonic Code Book/Module Map#row-GAME.ASM|<code>GAME.ASM:664-709</code>]]), with no comment:
+
+<pre>?jump:
+	cmpi.w	#3,d1
+	bcc.b	?jump2
+	nop
+?jump2:</pre>
+
+[[The Sonic Code Book/Mysteries Solved#Case 41: the nop in LZSlide Move|Go to Chapter 14: Mysteries Solved →]]
+</div>
+</div>
+
+=== Q35 · The helix’s status byte ===
+
+''The spiked helix sets <code>obStatus</code> for no reason. Is there one?''
+
+There is, and it’s a slip. The original is <code>move.b #cd_die,cddat(a0)</code> (<code>THASHI.ASM:36</code>): the bit ''number'' 7 written as a value, where <code>bset</code> was meant. Bit 7 would have kept Sonic from teetering on the narrow helix back when it was rideable.
+
+<div class="mw-collapsible mw-collapsed">
+'''Told in Chapter 14: Mysteries Solved'''<br>'''Case 17: the helix’s move.b #7,obStatus(a0)'''
+<div class="mw-collapsible-content">
+'''The disassembly:''' <code>Hel_Main</code> writes 7 to the spiked helix’s status byte, which nothing reads.
+
+'''The original''' ([[The Sonic Code Book/Module Map#row-THASHI.ASM|<code>THASHI.ASM:36</code>]]):
+
+<pre>	move.b	#cd_die,cddat(a0)</pre>
+
+[[The Sonic Code Book/Mysteries Solved#Case 17: the helix’s move.b #7,obStatus(a0)|Go to Chapter 14: Mysteries Solved →]]
+</div>
+</div>
+
+=== Q36 · The missile’s dissolve ===
+
+''Buzz Bomber missiles have a dissolve effect behind bit 7 of <code>obStatus</code>, which nothing sets. Why?''
+
+Bit 7 is <code>cd_die</code>, and the dissolve is <code>bakuha</code> ([[#Q6 · BUTA.ASM and bakuha|Q6]]). The missile’s “hurts Sonic” collision type never reaches any code that sets <code>cd_die</code>, in the final or in the prototype. The branch is a leftover from a time when the missile could be shot down ''(inference)''.
+
+<div class="mw-collapsible mw-collapsed">
+'''Told in Chapter 14: Mysteries Solved'''<br>'''Case 18: Msl_FromBuzz ’s btst #7,obStatus(a0)'''
+<div class="mw-collapsible-content">
+'''The disassembly:''' the Buzz Bomber’s missile turns into [[The Sonic Code Book/Symbol Cross-Reference#row-bakuha|<code>MissileDissolve</code>]] if bit 7 of its status is set, and nothing sets it.
+
+'''The original:''' bit 7 is [[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-cd_die|<code>cd_die</code>]]. The missile ([[The Sonic Code Book/Symbol Cross-Reference#row-htama|<code>htama</code>]], [[The Sonic Code Book/Module Map#row-HACHI.ASM|<code>HACHI.ASM:157-174</code>]]) tests it and branches to [[The Sonic Code Book/Symbol Cross-Reference#row-bakuha|<code>bakuha</code>]]. [[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-cd_die|<code>cd_die</code>]] is set only when an object runs out of hit points ([[The Sonic Code Book/Module Map#row-COLI.ASM|<code>COLI.ASM:182</code>]]), when an enemy is destroyed (<code>:186</code>, which also replaces the object), on the Caterkiller’s special path (<code>:222</code>, [[The Sonic Code Book/Module Map#row-IMO.ASM|<code>IMO.ASM:333</code>]]) and on the SLZ boss ([[The Sonic Code Book/Module Map#row-BOSS4.ASM|<code>BOSS4.ASM:752</code>]]). The missile’s collision type <code>$87</code> is plain “hurts Sonic”, which goes through none of them.
+
+“An object watches its own [[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-cd_die|<code>cd_die</code>]] and explodes” is still live in the bosses ([[The Sonic Code Book/Module Map#row-BOSS1.ASM|<code>BOSS1.ASM:495-498</code>]], “if dead, explode”) and in the capsule’s old centre. So the missile was once shootable ''(inference)''. The prototype doesn’t show it working: its missile is identical, and just as unreachable ([[The Sonic Code Book/The Prototype#The objects|Chapter 8]]).
+
+[[The Sonic Code Book/Mysteries Solved#Case 18: Msl FromBuzz’s btst #7,obStatus(a0)|Go to Chapter 14: Mysteries Solved →]]
+</div>
+</div>
+
+=== Q37 · The flashing button ===
+
+''Bit 5 of a button’s subtype makes it flash red and grey. Was it ever used?''
+
+Never. No placement sets bit 5: the subtypes in every <code>ZONEnACT.LIB</code> are <code>$00</code>–<code>$0F</code>, <code>$80</code> and <code>$85</code>, and the debug lists use <code>$00</code>. The blink stops once the button is pressed, so it reads as a “press me” signal ''(inference)''. Its frame would draw correctly in SYZ and SBZ, but not in LZ.
+
+<div class="mw-collapsible mw-collapsed">
+'''Told in Chapter 14: Mysteries Solved'''<br>'''Case 19: the button’s subtype bit 5'''
+<div class="mw-collapsible-content">
+'''The disassembly:''' set bit 5 of a button’s subtype and it flashes, but no button has it.
+
+'''The original''' ([[The Sonic Code Book/Module Map#row-SWITCH2.ASM|<code>SWITCH2.ASM:69-74</code>]]) toggles bit 1 of the frame every 8 frames. With the frame table <code>sp0, sp1, sp2, sp1</code>, an unpressed button blinks between frames 0 and 2, and a pressed one stays on frame 1: it stops blinking once pressed. A “press me” blink is the natural reading ''(inference)''. No comment explains it.
+
+Frame 2 uses tiles 4 below the button’s base. That’s why LZ, SYZ and SBZ load the 12-tile [[The Sonic Code Book/Symbol Cross-Reference#row-switchcg|<code>switchcg</code>]] four tiles early, at <code>$50F</code> ([[The Sonic Code Book/Module Map#row-DEVTBL.ASM|<code>DEVTBL.ASM:215</code>]], <code>:292</code>, <code>:331</code>). The frame would draw correctly in SYZ and SBZ. In LZ, the cork’s art (<code>ukuishicg ,$500&#32;;$10</code>, <code>:216</code>) is loaded after it and overwrites tile <code>$50F</code>, and MZ’s own [[The Sonic Code Book/Symbol Cross-Reference#row-swichcg|<code>swichcg</code>]] (<code>:241</code>) has no flash tiles. No placement in any <code>ZONEnACT.LIB</code>, and no debug-list entry, sets bit 5.
+
+[[The Sonic Code Book/Mysteries Solved#Case 19: the button’s subtype bit 5|Go to Chapter 14: Mysteries Solved →]]
+</div>
+</div>
+
+=== Q38 · The old star trail ===
+
+''The invincibility stars have an unused trail routine. Was it replaced?''
+
+Yes, and it was never removed: it’s still assembled, skipped by one <code>bra</code> (<code>PLAYSUB.ASM:476</code>). The old trail was shorter, two-thirds the length of the new one.
+
+<div class="mw-collapsible mw-collapsed">
+'''Told in Chapter 14: Mysteries Solved'''<br>'''Case 7: .trail_unused , “unused older trailing code”'''
+<div class="mw-collapsible-content">
+'''The disassembly:''' a block in the invincibility stars marked “unused older trailing code that makes a much shorter trail”.
+
+'''The original''' (<code>mutekimove</code>, [[The Sonic Code Book/Module Map#row-PLAYSUB.ASM|<code>PLAYSUB.ASM:470-512</code>]]): right, and it was never deleted. It’s still assembled, skipped by one <code>bra.b ?jump0</code> (<code>:476</code>):
+
+{| class="wikitable"
+! Lines
+! Version
+! The trailing stars lag Sonic by about
+|-
+| <code>:478-486</code>
+| old: <code>lsl.b #4,d1</code> … <code>andi.b #4*4-1,d1</code>
+| 4, 8 and 12 frames
+|-
+| <code>:487-501</code>
+| new: ×24 … <code>cmpi.b #6*4,d1</code>
+| 6, 12 and 18 frames
+|}
+
+[[The Sonic Code Book/Mysteries Solved#Case 7: .trail unused, “unused older trailing code”|Go to Chapter 14: Mysteries Solved →]]
+</div>
+</div>
+
+=== Q39 · The brick’s <code>$5C0</code> ===
+
+''<code>Brick_Main</code> stores <code>$5C0</code> in <code>objoff_32</code>. Why?''
+
+The field is <code>yposi_mm</code>, a lowest Y. A commented-out clamp in the falling routine once stopped the brick at Y <code>$5C0</code>; the shipped brick stops on lava blocks instead.
+
+<div class="mw-collapsible mw-collapsed">
+'''Told in Chapter 14: Mysteries Solved'''<br>'''Case 20: Brick_Main ’s $5C0'''
+<div class="mw-collapsible-content">
+'''The disassembly:''' <code>move.w #$5C0,objoff_32(a0)</code>, never read.
+
+'''The original''' names the field <code>yposi_mm</code> ([[The Sonic Code Book/Module Map#row-FBLOCK.ASM|<code>FBLOCK.ASM:12</code>]]), a lowest Y. Its only reader is commented out, in the falling routine (<code>:114-118</code>): after landing, the brick was clamped to no lower than Y <code>$5C0</code>. The shipped brick stops on lava blocks instead (<code>:120-122</code>). MZ1’s falling bricks start at Y <code>$530</code>, so <code>$5C0</code> was 144 pixels below them, plausibly their room’s floor before the block test replaced the fixed height ''(inference)''.
+
+[[The Sonic Code Book/Mysteries Solved#Case 20: Brick Main’s $5C0|Go to Chapter 14: Mysteries Solved →]]
+</div>
+</div>
+
+=== Q40 · Basaran’s dead code ===
+
+''<code>Bas_CheckDistanceAndFaceSonic</code> is followed by unreachable code. What is it?''
+
+In this disassembly it’s the block marked <code>; unused crap</code> after <code>.chkdistance</code>. In the original it’s <code>batdie</code>, the bat’s old “fly off and delete” routine, dropped from its jump table.
+
+<div class="mw-collapsible mw-collapsed">
+'''Told in Chapter 14: Mysteries Solved'''<br>'''Case 21: Basaran’s “unused crap”'''
+<div class="mw-collapsible-content">
+'''The disassembly:''' after <code>.chkdistance</code>, a block marked <code>; unused crap</code> (<code>55 Basaran.asm:164</code>) that moves, displays and deletes off-screen.
+
+'''The original:''' <code>batdie</code> ([[The Sonic Code Book/Module Map#row-BAT.ASM|<code>BAT.ASM:140-145</code>]]). In this tree a <code>*die</code> routine is an object’s “leave and delete” state (<code>hachidie</code>, <code>switchdie</code>, <code>balldie</code>). The Buzz Bomber’s table still lists its <code>hachidie</code>; the bat’s table (<code>:22-24</code>) has lost <code>batdie</code>. So it was the bat’s old last routine, probably dropped when flying back to the ceiling was added ''(inference)''.
+
+[[The Sonic Code Book/Mysteries Solved#Case 21: Basaran’s “unused crap”|Go to Chapter 14: Mysteries Solved →]]
+</div>
+</div>
+
+=== Q41 · The junction’s timer ===
+
+''<code>Jun_Main</code> sets a timer to 60 that nothing reads. Any clue?''
+
+It’s <code>mawaru_timer</code>, set to one second and never read, with no comment. The original field names do correct one disassembly name: <code>jun_frame</code> is really the rotation direction.
+
+<div class="mw-collapsible mw-collapsed">
+'''Told in Chapter 14: Mysteries Solved'''<br>'''Case 22: the junction’s objoff_30'''
+<div class="mw-collapsible-content">
+'''The disassembly:''' <code>Jun_Main</code> sets <code>objoff_30</code> to <code>$3C</code> (60), and nothing reads it.
+
+'''The original:''' <code>mawaru_timer</code> ([[The Sonic Code Book/Module Map#row-MAWARU.ASM|<code>MAWARU.ASM:9</code>]]), set to <code>1*60</code> at <code>:50</code> and never read. A grab cooldown or timed release is a guess ''(inference)''. The original field names correct one disassembly name:
+
+{| class="wikitable"
+! Offset
+! Original
+! Disassembly
+! Use
+|-
+| <code>$30</code>
+| <code>mawaru_timer</code>
+| <code>objoff_30</code>
+| the dead timer
+|-
+| <code>$32</code>
+| <code>mawaru_patno</code>
+| <code>objoff_32</code>
+| the frame Sonic was grabbed at
+|-
+| <code>$34</code>
+| <code>mawaru_direc</code>
+| <code>jun_frame</code>
+| the rotation '''direction''', ±1, not the current frame
+|-
+| <code>$36</code>
+| <code>mawaru_flag</code>
+| <code>jun_reverse</code>
+|
+|-
+| <code>$38</code>
+| <code>switchno</code>
+| <code>jun_switch</code>
+|
+|}
+
+[[The Sonic Code Book/Mysteries Solved#Case 22: the junction’s objoff 30|Go to Chapter 14: Mysteries Solved →]]
+</div>
+</div>
+
+== Other people’s findings ==
+
+=== Q44 · The Cutting Room Floor’s finds ===
+
+''For everything on The Cutting Room Floor’s pages for the final game and the prototype, does the source have leftovers or context?''
+
+The prototype’s own TCRF page is answered by [[The Sonic Code Book/The Prototype|Chapter 8]]. For the final game’s page, much of it is answered elsewhere in this book: the unused objects, the demo, the exception handler, the monitors and Sonic’s frames, [[#Q9 · IDs 02–07 and other leftovers|Q9]] to [[#Q43 · The nops|Q43]]. The table below has what the source adds beyond those. Art and music with no name or ID in the tree (the totem faces, the SLZ lights, the unused music sequences) have nothing to add, because the tree has no art or sound.
+
+{| class="wikitable"
+! TCRF
+! What the source adds
+|-
+| Header space
+| The name is typed as two 16-byte rows, <code>'SONIC THE       '</code> and <code>'        HEDGEHOG'</code>, each commented with its header offset (<code>MAIN.ASM:30-34</code>). The break is the layout, not a typo.
+|-
+| Level select and debug codes
+| One routine reads them all (<code>ADVA.ASM:174-215</code>). The number of C presses before the code picks which <code>kakureflag</code> byte to set: 0 = level select, 2 = pause options, 4 = debug, 6 = the credits flag. Overseas consoles force debug and the pause options together, so the credits flag can’t be set outside Japan.
+|-
+| Entering codes twice
+| A wrong press resets the code unless the counter is 9 (<code>:207</code>), the completion index of the old eight-press code. The live codes are shorter, so the guard never fires and a code can be entered again.
+|-
+| Invisible credits
+| <code>STAFF.ASM:30-40</code>: with the credits flag set, holding exactly Down+A+B+C (<code>$72</code>) as the title is set up makes the “SONIC TEAM PRESENTS” object write white (<code>$EEE</code>) and <code>$880</code> into the fade target’s backdrop colours, then delete itself.
+|-
+| PRESS START never appears
+| <code>ADVA.ASM:133</code> clears only 32 bytes of slot 2 before reusing it, and the routine counter at <code>$24</code> survives from SONIC TEAM PRESENTS. So PRESS START skips its init. After the hidden credits, that object has already deleted itself, which is why PRESS START then works.
+|-
+| “Invincibility” in debug
+| A hit with no rings turns into an ordinary hurt when <code>debugflag</code> is set (<code>COLI.ASM:282-284</code>). The sprite counter is <code>linkdata</code>.
+|-
+| The skateboard (“sliding”) pose
+| Frame 73 is <code>;sukebo</code>, skateboard ([[#Q33 · Sonic’s unused frames|Q33]]).
+|-
+| The “squash on wall” frames
+| They’re the “rolling bounce” frames, and the only code that sets one is a ceiling check ([[#Q24 · hedcolchk|Q24]]).
+|-
+| Holding breath
+| The overlay showed from the first second underwater, not “when air ran low” ([[#Q33 · Sonic’s unused frames|Q33]]).
+|-
+| Alternate tunnel frame
+| Frame 63 is used only by animation 14, <code>;fly fall</code>, which nothing sets (<code>PLAYER.ASM:2053-2056</code>).
+|-
+| The sideways chandelier
+| <code>yturi</code> is in the object table but in no placement list and no debug list. Its four parts are commented <code>hontai</code> (body), <code>toge</code> (spikes), <code>bou</code> (pole) and <code>tukene</code> (base) (<code>TURI.ASM:298-302</code>).
+|-
+| Unknown grass
+| <code>kusacg</code> is declared with Marble Zone’s art, as TCRF says (<code>DEVTBL.ASM:30-31</code>).
+|-
+| Burrobot’s lying frame
+| Frame <code>S06</code>, 40×24, belongs to no live animation; two animation entries were commented out of its table (<code>MOGURA.ASM:156</code>).
+|-
+| Special stage ZONE blocks
+| IDs 52–57 share three VRAM slots, and the special stage’s PLC counter (<code>17-1</code>, <code>DEVTBL.ASM:370</code>) stops after zone 3, so blocks 4–6 never load. Nothing handles touching them.
+|-
+| W block, 1-UP block
+| The W block’s art and mapping are <code>warpcg</code>/<code>warppat</code>, ID 38, with no handler at all. The 1-UP block (<code>pl1up_no equ 40</code>) is fully coded (<code>SPACT.ASM:521-534</code>).
+|-
+| Alternate ending Eggman
+| <code>lbosscg</code> (“last boss”) is commented out of the ending’s PLC (<code>DEVTBL.ASM:464</code>). It was loaded for the ending, not for a Final Zone branch.
+|-
+| Smoke, sparkles, fireball
+| <code>kemuricg</code>, <code>kiraricg</code> and <code>diefirecg</code> are declared with the player’s power-up art (<code>DEVTBL.ASM:16-18</code>), not with SYZ. The smoke’s commented PLC line sits in the lamppost’s slot at <code>$7A0</code>.
+|-
+| Roller overwritten by Caterkiller
+| The Roller’s 80 tiles from <code>$4B8</code> run past <code>$4FF</code>, where the Caterkiller is loaded afterwards (<code>DEVTBL.ASM:281</code>, <code>:291</code>).
+|-
+| The flashing button
+| It works in SYZ and SBZ; in LZ the cork’s art overwrites one of its tiles ([[#Q37 · The flashing button|Q37]]).
+|-
+| 100,000 points
+| Frame 6 of the points object is a “1000” piece plus a “00” piece; nothing selects it (<code>FRIEND.ASM:602-605</code>).
+|-
+| SBZ2’s invalid monitors
+| They’re typed symbolically, <code>item_act+sflag,$15</code>, so no renumbering of IDs could have caused them: they’re an editing slip.
+|-
+| Act 4 leftovers
+| The GHZ rows of the level-size table are labelled <code>; zone 4 stage 1..4</code>, and older GHZ rows are commented beside them (<code>SCROLL.ASM:69-76</code>).
+|-
+| Zone 6’s leftovers
+| Stage <code>$502</code> is forced to music slot 6, which zone index 6 reaches naturally, so it plays the Final Zone music (<code>GAME.ASM:29-30</code>, <code>:118-121</code>). Its title card is row 6 with the name frame for “ZONE” (<code>ZONE.ASM:41-45</code>).
+|-
+| Unused sound <code>$A5</code>
+| Played only by <code>bakuha</code>, the dissolve that nothing reaches ([[#Q6 · BUTA.ASM and bakuha|Q6]], [[#Q36 · The missile’s dissolve|Q36]]). <code>$A2</code>, <code>$AB</code> and <code>$B8</code> appear nowhere in the tree.
+|-
+| A third music queue
+| <code>soundset2</code> (<code>IO.ASM:225</code>) is exported and never called.
+|-
+| Unused special-stage palettes
+| <code>spbgcolortbl2</code> holds five sets, chosen by <code>spbgcol</code> (<code>SPGAME.ASM:362-368</code>), which nothing writes.
+|}
+
+=== Q45 · The Sonic Retro source thread ===
+
+''Anything in the “Everything That I Know About Sonic the Hedgehog’s Source Code” thread worth extra context?''
+
+The thread (2022–2026) reconstructs Sonic Team’s names from other evidence: Sonic 2’s Nick Arcade prototype, the Sonic CD ELFs in Sonic Gems Collection, Sonic Jam, the J2ME port and a 1990 photo of Yuji Naka’s screen. The tree confirms most of it. Where it settles an open point or corrects one, here’s what it says.
+
+{| class="wikitable"
+! The thread
+! The tree
+|-
+| Nick Arcade’s <code>EDIT.ASM</code>, its <code>dcblw</code> macro and its post-<code>end</code> debug lists
+| Sonic 1 has the original. Nick Arcade’s is a port: same labels and comments, <code>.local</code> for <code>?local</code>, and lists that match Sonic 1’s apart from two art bases ([[#Q2 · The macros|Q2]]).
+|-
+| The 1990 photo’s <code>FCOL3.ASM</code>
+| It’s the ancestor of <code>FCOL.ASM</code>. The commented <code>sprvo</code>…<code>sprhs</code> lines survive word for word (<code>FCOL.ASM:22-25</code>). The step limits grew from 4 to 14 (<code>:11-13</code>). The footage’s <code>cd_*</code> equates (<code>0*2</code>…<code>3*2</code>) became bit numbers.
+|-
+| The photo’s file list (<code>ML.EVT</code>, <code>ML.S28</code>, <code>OBJ\</code>, <code>SOUND\</code>)
+| <code>ML</code> became <code>AC</code> by September 1990 (<code>B.CMD</code>). <code>OBJ\</code> and <code>SOUND\</code> are the tree’s own folders.
+|-
+| <code>cd</code> as “collision detection”, <code>actno</code> as “action number”
+| <code>cddat</code> is “condition data” and <code>cdsts</code> “condition status”; <code>actno</code> is “action jump number” (<code>EQU.LIB:84</code>, <code>:110-111</code>).
+|-
+| The <code>cddat</code> bit names
+| Bit 0 is <code>cd_right</code>/<code>cd_left</code> (0 = right), bit 1 <code>cd_walk</code>/<code>cd_jump</code> and <code>cd_up</code>/<code>cd_down</code>, 3 <code>cd_rideon</code>, 4 <code>cd_ballj</code>, 5 <code>cd_push</code>, 6 <code>cd_water</code>, 7 <code>cd_die</code> (<code>EQU.LIB:121-133</code>). The code uses the pairs as readable verbs: <code>bset #cd_left</code> to face left, <code>bclr #cd_right</code> to face right.
+|-
+| <code>mspeed</code> as “master” or “move speed”
+| <code>;2: my_speed</code> (<code>EQU.LIB:95</code>).
+|-
+| SolidObject as <code>hitchk</code>
+| Not in Sonic 1: it’s <code>atariridesub</code> (<code>RIDECHK.ASM:13</code>). The platform helpers are <code>rideplayset2</code>/<code>rideplayset</code> (MvSonicOnPtfm/2), <code>rideonchk</code> (PlatformObject), <code>rideonchk_t</code> (SlopeObject) and <code>ridechk</code> (ExitPlatform).
+|-
+| <code>dmactrset</code>, <code>frameoutchkd</code>, <code>scdtbl1/2</code>
+| Not in Sonic 1. The collision arrays are <code>scdtblwk</code> and <code>scdtblwk2</code> (<code>TBL.EQU</code>).
+|-
+| <code>zone1cg</code> as <code>Nem_GHZ_1st</code>
+| Swapped: <code>enkeicg</code> (“distant view”) is <code>Nem_GHZ_1st</code>, <code>zone1cg</code> is <code>_2nd</code> (<code>AC.EVT</code>).
+|-
+| 16×16 as <code>map</code>, 256×256 as <code>blk</code>
+| The other way round: <code>zone1blk</code> is the 16×16 blocks, <code>zone1map</code> the 256×256 chunks.
+|-
+| What “dev” means
+| “Development”: decompression ([[#Q25 · bitdev, bitdevr and “dev”|Q25]]).
+|-
+| Object guesses
+| <code>$08</code> is <code>mizuhane</code>, not <code>exit2</code>; <code>$4A</code> is <code>backto</code>, not <code>warp</code>; <code>$81</code>/<code>$87</code> are <code>contplay</code>/<code>endpl</code>. Confirmed: <code>btama</code>, <code>ebigring</code>, <code>zone</code>, <code>usa</code> = Splats, <code>tekyu</code>/<code>fetama</code>.
+|-
+| The special-stage labels
+| <code>scrpattbl</code> (<code>SPRSCR.ASM:557-640</code>) confirms the whole mapping: <code>metpat</code> is the walls (<code>met</code> = metal, art <code>metalcg</code>), <code>warppat</code> the W block. Several labels are stacked private aliases at <code>:640-645</code>.
+|-
+| A Sonic 1 lag counter
+| <code>intcnt</code> at <code>$F628</code>, with the peak kept in <code>$F629</code>, was a CPU-load meter ([[#Q32 · VBlank routines 6 and $E|Q32]]).
+|-
+| The SH-2 port’s named constants
+| Confirmed by <code>bitdevsuu equ 3</code> / <code>bitdevsuu2 equ 09</code>, the PLC decode rates (<code>IO.ASM:707-708</code>).
+|-
+| Joypad names
+| <code>ioinit</code>, <code>swread</code>/<code>swreadsub</code>, <code>port_a</code>…<code>c</code>, <code>cont_a</code>…<code>c</code>; <code>swdata1+1</code> is the edge byte, “(+1 edge)” (<code>IO.ASM:33</code>).
+|-
+| RAM addresses
+| <code>mizuflag</code> is <code>$F7CA</code> and <code>plautoflag</code> <code>$F7CC</code>; <code>flagwork</code> is <code>$FC02</code>; <code>swbufcnt</code> is <code>$F790</code>; <code>sysdirec1</code> is <code>$FE64</code>. All are in [[The Sonic Code Book/The RAM Map|the RAM map]].
+|-
+| The Jam image names <code>AC</code>, <code>DATA</code>, <code>TBL</code>, <code>ACTTBL</code>
+| They’re the tree’s own images, and the gaps between them are fixed origins, not alignment ([[The Sonic Code Book/Five Images, One Cartridge|Chapter 6]]).
+|-
+| <code>addi</code> becoming <code>addq</code> in the ROM
+| The assembler does it: the source writes <code>addi.w #8,d0</code> (<code>SCRCHK.ASM:49</code>), and the ROM has <code>addq</code>.
+|-
+| The prototype’s objects 02 and 03
+| <code>ACT.ASM</code>’s <code>act01</code> and <code>act02</code> ([[#Q9 · IDs 02–07 and other leftovers|Q9]]).
+|}
+
+Two thread questions the tree can’t settle: the meaning of <code>adva</code> (the title mode; “advertise” is likely, but nothing in the tree says so) and anything about the sound driver’s source, which isn’t in the tree.

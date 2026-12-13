@@ -1,0 +1,870 @@
+{{Sonic_Notes_AI_disclaimer}}
+
+''Chapter 3''<br>''Inventory''
+
+Open the directory and you get 162 files, 2.5 MB, all in one flat folder. No subdirectories, no art, no music.
+
+== A DOS machine’s fingerprints ==
+
+Before reading a line of code, the files tell you where they came from:
+
+* '''Shift-JIS (CP932)''' text throughout, with Japanese comments in full-width and half-width forms.
+* '''CRLF''' line ends, and every text file finishes with a DOS end-of-file byte, <code>$1A</code>.
+* '''Every timestamp has an even number of seconds.''' FAT stores times at 2-second resolution, so that fits an MS-DOS origin.
+
+To read anything, decode it first:
+
+<pre>iconv -f CP932 -t UTF-8 GAME.ASM | tr -d '\r\032'</pre>
+
+Four boss files won’t go through a strict decoder because of a handful of PC-98-only characters. That turns out to be a clue to the machine itself ([[The Sonic Code Book/The Workbench#The development machine|Chapter 4]]).
+
+== What kinds of file ==
+
+{| class="wikitable"
+! Kind
+! Files
+! Lines
+! Notes
+|-
+| Program modules (<code>.ASM</code>, linked)
+| 112
+| ~50,000
+| link order in <code>AL.LNK</code> ([[The Sonic Code Book/Module Map|Appendix A]])
+|-
+| Program modules (<code>.ASM</code>, not linked)
+| 5
+| —
+| <code>ACT</code>, <code>ENEMY</code>, <code>FHOLE</code>, <code>PHOTO</code>, <code>ROT</code> ([[The Sonic Code Book/Never Linked|Chapter 11]])
+|-
+| Separately built images
+| <code>TBL.ASM</code>, <code>ACTTBL.ASM</code>
+| —
+| <code>org $62900</code> / <code>$6B000</code> ([[The Sonic Code Book/Five Images, One Cartridge|Chapter 6]])
+|-
+| Included module
+| <code>MDICE.ASM</code>
+| —
+| the exception handler, <code>include</code>d by [[The Sonic Code Book/Module Map#row-MAIN.ASM|<code id="ref-MAIN.ASM">MAIN.ASM:128</code>]] ([[The Sonic Code Book/The ICE Age|Chapter 5]])
+|-
+| Includes (<code>.LIB</code>, <code>.PRG</code>)
+| 16
+| ~18,000
+| <code>EQU.LIB</code>, <code>MACRO.LIB</code>, <code>ACTEQU.LIB</code>, data tables, <code>ICD_BLK4.PRG</code>
+|-
+| Build outputs
+| <code>AC.S28</code>, <code>AC.EVT</code>, <code>TBL.S28</code>, [[The Sonic Code Book/Symbol Cross-Reference#row-TBL.EQU|<code id="ref-TBL.EQU">TBL.EQU</code>]], <code>ACTTBL.S28</code>, [[The Sonic Code Book/Symbol Cross-Reference#row-ACTTBL.EQU|<code id="ref-ACTTBL.EQU">ACTTBL.EQU</code>]]
+|
+| [[The Sonic Code Book/Byte for Byte|Chapter 2]], [[The Sonic Code Book/Reading the Symbol Files|Chapter 19]]
+|-
+| ICE scripts (<code>.CMD</code>)
+| 9
+|
+| [[The Sonic Code Book/The ICE Age|Chapter 5]]
+|-
+| Batch files (<code>.BAT</code>) and link file (<code>.LNK</code>)
+| 7 + 1
+|
+| [[The Sonic Code Book/The Workbench|Chapter 4]]
+|-
+| Documents
+| <code>SONIC.DOC</code>, <code>PLAY.TST</code>, <code>68K.LIB</code>
+|
+| [[The Sonic Code Book/The Paper Trail|Appendix M]]
+|}
+
+That adds up to 162: 120 <code>.ASM</code> files, 16 includes, 6 build outputs, 9 scripts, 8 batch and link files and 3 documents. (<code>68K.LIB</code> has a library’s extension, but it’s a crib sheet that nothing includes, so it counts as a document.) In short there are three families: the program the team was writing, the tools that built and ran it, and a few pages of notes.
+
+== Every file, one line ==
+
+All 162 files, grouped by what they are. “Saved” is the file’s timestamp: the last time anyone saved it. Disassembly names follow <code>=</code>. What the Japanese file names mean is in the name tables of [[The Sonic Code Book/Unused Code: Objects, HASHI to MIZU#Name table|Appendix J]] and [[The Sonic Code Book/Unused Code: Objects, MAWARU to MASIN, and the Bosses#Name table|Appendix K]].
+
+=== The system and the game modes ===
+
+{| class="wikitable"
+! File
+! Saved
+! What it holds
+|-
+| [[The Sonic Code Book/Module Map#row-MAIN.ASM|<code>MAIN.ASM</code>]]
+| 1991-05-15
+| Vectors, ROM header, boot, and the game-mode table. Includes <code>ICD_BLK4.PRG</code> and <code>MDICE.ASM</code>.
+|-
+| <code>ICD_BLK4.PRG</code>
+| 1991-03-19
+| Sega’s standard console init and security code, shared between projects.
+|-
+| <code>MDICE.ASM</code>
+| 1990-11-20
+| The exception handler: prints the error and waits for C (= <code>BusError</code>…<code>ErrorWaitForC</code>).
+|-
+| [[The Sonic Code Book/Module Map#row-INT.ASM|<code id="ref-INT.ASM">INT.ASM</code>]]
+| 1991-04-29
+| VBlank and HBlank handlers. Older handlers after two <code>end</code>s.
+|-
+| [[The Sonic Code Book/Module Map#row-IO.ASM|<code id="ref-IO.ASM">IO.ASM</code>]]
+| 1991-05-10
+| VDP setup, joypads, sound requests, pause, the PLC queue, and the Nemesis, Enigma and Kosinski decoders.
+|-
+| [[The Sonic Code Book/Module Map#row-ETC.ASM|<code id="ref-ETC.ASM">ETC.ASM</code>]]
+| 1991-05-10
+| [[The Sonic Code Book/Symbol Cross-Reference#row-sync|<code id="ref-sync">sync</code>]], [[The Sonic Code Book/Symbol Cross-Reference#row-random|<code id="ref-random">random</code>]], sine and [[The Sonic Code Book/Symbol Cross-Reference#row-atan|<code id="ref-atan">atan</code>]].
+|-
+| [[The Sonic Code Book/Module Map#row-COLOR.ASM|<code id="ref-COLOR.ASM">COLOR.ASM</code>]]
+| 1991-04-28
+| Palettes, fades and palette cycles.
+|-
+| [[The Sonic Code Book/Module Map#row-LOGO.ASM|<code id="ref-LOGO.ASM">LOGO.ASM</code>]]
+| 1991-05-14
+| The SEGA screen (= [[The Sonic Code Book/Symbol Cross-Reference#row-GM_Sega|<code id="ref-GM_Sega">GM_Sega</code>]]).
+|-
+| [[The Sonic Code Book/Module Map#row-ADVA.ASM|<code id="ref-ADVA.ASM">ADVA.ASM</code>]]
+| 1991-05-15
+| The title screen, level select and cheat codes (= [[The Sonic Code Book/Symbol Cross-Reference#row-GM_Title|<code id="ref-GM_Title">GM_Title</code>]]).
+|-
+| [[The Sonic Code Book/Module Map#row-GAME.ASM|<code id="ref-GAME.ASM">GAME.ASM</code>]]
+| 1991-05-15
+| The level game mode (= [[The Sonic Code Book/Symbol Cross-Reference#row-GM_Level|<code id="ref-GM_Level">GM_Level</code>]]), LZ water, the demo recorder. 500 lines of scrap after <code>end</code>.
+|-
+| [[The Sonic Code Book/Module Map#row-SPGAME.ASM|<code id="ref-SPGAME.ASM">SPGAME.ASM</code>]]
+| 1991-05-15
+| The special-stage game mode (= [[The Sonic Code Book/Symbol Cross-Reference#row-GM_Special|<code id="ref-GM_Special">GM_Special</code>]]).
+|-
+| [[The Sonic Code Book/Module Map#row-CONT.ASM|<code id="ref-CONT.ASM">CONT.ASM</code>]]
+| 1991-04-26
+| The continue screen and its objects.
+|-
+| [[The Sonic Code Book/Module Map#row-ENDING.ASM|<code id="ref-ENDING.ASM">ENDING.ASM</code>]]
+| 1991-05-14
+| The ending sequence (= [[The Sonic Code Book/Symbol Cross-Reference#row-GM_Ending|<code id="ref-GM_Ending">GM_Ending</code>]]).
+|-
+| [[The Sonic Code Book/Module Map#row-ENDDEMO.ASM|<code id="ref-ENDDEMO.ASM">ENDDEMO.ASM</code>]]
+| 1991-04-30
+| The credits, their demos, and TRY AGAIN / END (= [[The Sonic Code Book/Symbol Cross-Reference#row-GM_Credits|<code id="ref-GM_Credits">GM_Credits</code>]]).
+|}
+
+=== The engine ===
+
+{| class="wikitable"
+! File
+! Saved
+! What it holds
+|-
+| [[The Sonic Code Book/Module Map#row-ACTION.ASM|<code id="ref-ACTION.ASM">ACTION.ASM</code>]]
+| 1991-04-29
+| The object table and loop, [[The Sonic Code Book/Symbol Cross-Reference#row-BuildSprites|<code id="ref-BuildSprites">BuildSprites</code>]], [[The Sonic Code Book/Symbol Cross-Reference#row-DisplaySprite|<code id="ref-DisplaySprite">DisplaySprite</code>]], [[The Sonic Code Book/Symbol Cross-Reference#row-DeleteObject|<code id="ref-DeleteObject">DeleteObject</code>]], [[The Sonic Code Book/Symbol Cross-Reference#row-ObjectFall|<code id="ref-ObjectFall">ObjectFall</code>]], [[The Sonic Code Book/Symbol Cross-Reference#row-SpeedToPos|<code id="ref-SpeedToPos">SpeedToPos</code>]].
+|-
+| [[The Sonic Code Book/Module Map#row-ACTSET.ASM|<code id="ref-ACTSET.ASM">ACTSET.ASM</code>]]
+| 1991-04-29
+| The object-placement loader and the free-slot search (= [[The Sonic Code Book/Symbol Cross-Reference#row-ObjPosLoad|<code id="ref-ObjPosLoad">ObjPosLoad</code>]], [[The Sonic Code Book/Symbol Cross-Reference#row-FindFreeObj|<code id="ref-FindFreeObj">FindFreeObj</code>]]).
+|-
+| [[The Sonic Code Book/Module Map#row-SCROLL.ASM|<code id="ref-SCROLL.ASM">SCROLL.ASM</code>]]
+| 1991-05-15
+| The camera, background deformation, level drawing, level sizes and start positions.
+|-
+| [[The Sonic Code Book/Module Map#row-SCRCHK.ASM|<code id="ref-SCRCHK.ASM">SCRCHK.ASM</code>]]
+| 1991-05-15
+| Dynamic level events (= [[The Sonic Code Book/Symbol Cross-Reference#row-DynamicLevelEvents|<code id="ref-DynamicLevelEvents">DynamicLevelEvents</code>]]).
+|-
+| [[The Sonic Code Book/Module Map#row-FCOL.ASM|<code id="ref-FCOL.ASM">FCOL.ASM</code>]]
+| 1991-04-14
+| Sonic’s terrain collision, [[The Sonic Code Book/Symbol Cross-Reference#row-FindFloor|<code id="ref-FindFloor">FindFloor</code>]]/[[The Sonic Code Book/Symbol Cross-Reference#row-FindWall|<code id="ref-FindWall">FindWall</code>]], and the collision-array converter ([[The Sonic Code Book/Foot Collision|Chapter 17]]).
+|-
+| [[The Sonic Code Book/Module Map#row-DIRCOL.ASM|<code id="ref-DIRCOL.ASM">DIRCOL.ASM</code>]]
+| 1991-04-27
+| Wall, ceiling and floor probes for Sonic and objects (= [[The Sonic Code Book/Symbol Cross-Reference#row-ObjFloorDist|<code id="ref-ObjFloorDist">ObjFloorDist</code>]] and friends).
+|-
+| [[The Sonic Code Book/Module Map#row-RIDECHK.ASM|<code id="ref-RIDECHK.ASM">RIDECHK.ASM</code>]]
+| 1991-05-14
+| Solid objects (= [[The Sonic Code Book/Symbol Cross-Reference#row-SolidObject|<code id="ref-SolidObject">SolidObject</code>]]).
+|-
+| [[The Sonic Code Book/Module Map#row-COLI.ASM|<code id="ref-COLI.ASM">COLI.ASM</code>]]
+| 1991-04-27
+| Sonic touching objects: rings, enemies, hurt and death (= [[The Sonic Code Book/Symbol Cross-Reference#row-ReactToItem|<code id="ref-ReactToItem">ReactToItem</code>]]).
+|-
+| [[The Sonic Code Book/Module Map#row-ZONE.ASM|<code id="ref-ZONE.ASM">ZONE.ASM</code>]]
+| 1991-05-09
+| Title cards, game over, level results and special-stage results.
+|-
+| [[The Sonic Code Book/Module Map#row-SCORE.ASM|<code id="ref-SCORE.ASM">SCORE.ASM</code>]]
+| 1991-05-15
+| The HUD, points and lives.
+|-
+| [[The Sonic Code Book/Module Map#row-EFECT.ASM|<code id="ref-EFECT.ASM">EFECT.ASM</code>]]
+| 1991-04-26
+| Animated level art (= [[The Sonic Code Book/Symbol Cross-Reference#row-AnimateLevelGfx|<code id="ref-AnimateLevelGfx">AnimateLevelGfx</code>]]).
+|-
+| [[The Sonic Code Book/Module Map#row-SPRSCR.ASM|<code id="ref-SPRSCR.ASM">SPRSCR.ASM</code>]]
+| 1991-04-23
+| The special stage’s rotating maze and its items.
+|-
+| [[The Sonic Code Book/Module Map#row-EDIT.ASM|<code id="ref-EDIT.ASM">EDIT.ASM</code>]]
+| 1991-05-15
+| Debug mode and its object lists, built with the <code>dcblw</code> macro.
+|-
+| [[The Sonic Code Book/Module Map#row-DEVTBL.ASM|<code id="ref-DEVTBL.ASM">DEVTBL.ASM</code>]]
+| 1991-05-14
+| Pattern load cues and level headers.
+|}
+
+=== Sonic ===
+
+{| class="wikitable"
+! File
+! Saved
+! What it holds
+|-
+| [[The Sonic Code Book/Module Map#row-PLAYER.ASM|<code id="ref-PLAYER.ASM">PLAYER.ASM</code>]]
+| 1991-05-01
+| Sonic (= Obj01) and his animation table. The largest module, with a cut ball-bounce block.
+|-
+| [[The Sonic Code Book/Module Map#row-PLAYSUB.ASM|<code id="ref-PLAYSUB.ASM">PLAYSUB.ASM</code>]]
+| 1991-05-15
+| The drowning countdown, shield and stars, splash, and the unused [[The Sonic Code Book/Symbol Cross-Reference#row-backto|<code id="ref-backto">backto</code>]] warp.
+|-
+| [[The Sonic Code Book/Module Map#row-SPACT.ASM|<code id="ref-SPACT.ASM">SPACT.ASM</code>]]
+| 1991-04-29
+| Special-stage Sonic (= Obj09), and PHOTO’s posable Sonic in a [[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-comment|<code id="ref-comment">comment</code>]] block (= Obj10).
+|-
+| [[The Sonic Code Book/Module Map#row-ITEM.ASM|<code id="ref-ITEM.ASM">ITEM.ASM</code>]]
+| 1991-05-15
+| Monitors and what’s inside them.
+|-
+| [[The Sonic Code Book/Module Map#row-RING.ASM|<code id="ref-RING.ASM">RING.ASM</code>]]
+| 1991-05-15
+| Rings, scattered rings, the giant ring and its flash.
+|-
+| [[The Sonic Code Book/Module Map#row-SAVE.ASM|<code id="ref-SAVE.ASM">SAVE.ASM</code>]]
+| 1991-04-28
+| Lampposts, and saving and restoring the player’s state.
+|-
+| [[The Sonic Code Book/Module Map#row-GOLE.ASM|<code id="ref-GOLE.ASM">GOLE.ASM</code>]]
+| 1991-04-28
+| The signpost, and the end-of-act sequence.
+|}
+
+=== Objects ===
+
+{| class="wikitable"
+! File
+! Saved
+! What it holds
+|-
+| [[The Sonic Code Book/Module Map#row-ADVASP.ASM|<code id="ref-ADVASP.ASM">ADVASP.ASM</code>]]
+| 1991-04-28
+| Title Sonic and PRESS START (= Obj0E, 0F), and [[The Sonic Code Book/Symbol Cross-Reference#row-AnimateSprite|<code id="ref-AnimateSprite">AnimateSprite</code>]].
+|-
+| [[The Sonic Code Book/Module Map#row-ARUMA.ASM|<code id="ref-ARUMA.ASM">ARUMA.ASM</code>]]
+| 1991-03-22
+| Roller (Obj43).
+|-
+| [[The Sonic Code Book/Module Map#row-AWA.ASM|<code id="ref-AWA.ASM">AWA.ASM</code>]]
+| 1991-04-16
+| LZ air bubbles (Obj64).
+|-
+| [[The Sonic Code Book/Module Map#row-BALL.ASM|<code id="ref-BALL.ASM">BALL.ASM</code>]]
+| 1991-04-24
+| The GHZ rolling boulder, three versions, none live (Obj19).
+|-
+| [[The Sonic Code Book/Module Map#row-BAT.ASM|<code id="ref-BAT.ASM">BAT.ASM</code>]]
+| 1991-04-19
+| Basaran (Obj55).
+|-
+| [[The Sonic Code Book/Module Map#row-BELT.ASM|<code id="ref-BELT.ASM">BELT.ASM</code>]]
+| 1991-04-14
+| The invisible conveyor belt (Obj68).
+|-
+| [[The Sonic Code Book/Module Map#row-BELTC.ASM|<code id="ref-BELTC.ASM">BELTC.ASM</code>]]
+| 1991-04-28
+| SBZ’s spinning-platform conveyor (Obj6F).
+|-
+| [[The Sonic Code Book/Module Map#row-BGSPR.ASM|<code id="ref-BGSPR.ASM">BGSPR.ASM</code>]]
+| 1991-03-22
+| GHZ scenery (Obj1C).
+|-
+| [[The Sonic Code Book/Module Map#row-BOBIN.ASM|<code id="ref-BOBIN.ASM">BOBIN.ASM</code>]]
+| 1991-04-17
+| SYZ bumpers (Obj47).
+|-
+| [[The Sonic Code Book/Module Map#row-BOX.ASM|<code id="ref-BOX.ASM">BOX.ASM</code>]]
+| 1991-04-26
+| Pushable blocks (Obj33).
+|-
+| [[The Sonic Code Book/Module Map#row-BREAK.ASM|<code id="ref-BREAK.ASM">BREAK.ASM</code>]]
+| 1991-04-07
+| Collapsing ledges and floors (Obj1A, 53).
+|-
+| [[The Sonic Code Book/Module Map#row-BRKABE.ASM|<code id="ref-BRKABE.ASM">BRKABE.ASM</code>]]
+| 1991-02-21
+| Smashable walls (Obj3C) and the shared smash routine.
+|-
+| [[The Sonic Code Book/Module Map#row-BROBO.ASM|<code id="ref-BROBO.ASM">BROBO.ASM</code>]]
+| 1991-03-16
+| The SBZ bomb badnik (Obj5F).
+|-
+| [[The Sonic Code Book/Module Map#row-BRYUKA.ASM|<code id="ref-BRYUKA.ASM">BRYUKA.ASM</code>]]
+| 1991-04-17
+| SYZ smashable blocks (Obj51).
+|-
+| [[The Sonic Code Book/Module Map#row-BTEN.ASM|<code id="ref-BTEN.ASM">BTEN.ASM</code>]]
+| 1991-04-21
+| Hidden bonus points (Obj7D).
+|-
+| [[The Sonic Code Book/Module Map#row-BURANKO.ASM|<code id="ref-BURANKO.ASM">BURANKO.ASM</code>]]
+| 1991-04-16
+| Swinging platforms (Obj15) and the ride helpers.
+|-
+| [[The Sonic Code Book/Module Map#row-BUTA.ASM|<code id="ref-BUTA.ASM">BUTA.ASM</code>]]
+| 1991-04-27
+| Ball Hog, its cannonball, and the explosions (Obj1E, 20, 24, 27, 3F).
+|-
+| [[The Sonic Code Book/Module Map#row-DAI.ASM|<code id="ref-DAI.ASM">DAI.ASM</code>]]
+| 1991-04-25
+| Moving blocks (Obj52).
+|-
+| [[The Sonic Code Book/Module Map#row-DAI2.ASM|<code id="ref-DAI2.ASM">DAI2.ASM</code>]]
+| 1991-05-14
+| Floating blocks and doors (Obj56).
+|-
+| [[The Sonic Code Book/Module Map#row-DAI3.ASM|<code id="ref-DAI3.ASM">DAI3.ASM</code>]]
+| 1991-03-30
+| LZ blocks (Obj61).
+|-
+| [[The Sonic Code Book/Module Map#row-DAI4.ASM|<code id="ref-DAI4.ASM">DAI4.ASM</code>]]
+| 1991-04-24
+| SBZ stompers and doors (Obj6B).
+|-
+| [[The Sonic Code Book/Module Map#row-DOOR.ASM|<code id="ref-DOOR.ASM">DOOR.ASM</code>]]
+| 1991-04-16
+| The SBZ small door (Obj2A), with the first switch’s partner door after <code>end</code>.
+|-
+| [[The Sonic Code Book/Module Map#row-ELE.ASM|<code id="ref-ELE.ASM">ELE.ASM</code>]]
+| 1991-04-29
+| SBZ electrocuters (Obj6E).
+|-
+| [[The Sonic Code Book/Module Map#row-ELEV.ASM|<code id="ref-ELEV.ASM">ELEV.ASM</code>]]
+| 1991-03-11
+| SLZ elevators (Obj59).
+|-
+| [[The Sonic Code Book/Module Map#row-ETCSPR.ASM|<code id="ref-ETCSPR.ASM">ETCSPR.ASM</code>]]
+| 1991-04-16
+| Odds and ends: pylon, water surface, pole, flapping door, invisible barrier (Obj5C, 1B, 0B, 0C, 71).
+|-
+| [[The Sonic Code Book/Module Map#row-FBLOCK.ASM|<code id="ref-FBLOCK.ASM">FBLOCK.ASM</code>]]
+| 1991-05-13
+| MZ falling bricks (Obj46).
+|-
+| [[The Sonic Code Book/Module Map#row-FETAMA.ASM|<code id="ref-FETAMA.ASM">FETAMA.ASM</code>]]
+| 1991-04-04
+| SYZ’s big spiked ball (Obj58).
+|-
+| [[The Sonic Code Book/Module Map#row-FIRE.ASM|<code id="ref-FIRE.ASM">FIRE.ASM</code>]]
+| 1991-04-13
+| Lava-ball maker, lava balls, flamethrower (Obj13, 14, 6D).
+|-
+| [[The Sonic Code Book/Module Map#row-FISH.ASM|<code id="ref-FISH.ASM">FISH.ASM</code>]]
+| 1991-03-29
+| Chopper and Jaws (Obj2B, 2C).
+|-
+| [[The Sonic Code Book/Module Map#row-FRIEND.ASM|<code id="ref-FRIEND.ASM">FRIEND.ASM</code>]]
+| 1991-04-29
+| Animals and points (Obj28, 29).
+|-
+| [[The Sonic Code Book/Module Map#row-FUN.ASM|<code id="ref-FUN.ASM">FUN.ASM</code>]]
+| 1991-03-14
+| SLZ fans (Obj5D).
+|-
+| [[The Sonic Code Book/Module Map#row-HACHI.ASM|<code id="ref-HACHI.ASM">HACHI.ASM</code>]]
+| 1991-04-19
+| Buzz Bomber and its missile (Obj22, 23).
+|-
+| [[The Sonic Code Book/Module Map#row-HAGURUMA.ASM|<code id="ref-HAGURUMA.ASM">HAGURUMA.ASM</code>]]
+| 1991-04-06
+| SBZ running disc (Obj67).
+|-
+| [[The Sonic Code Book/Module Map#row-HASHI.ASM|<code id="ref-HASHI.ASM">HASHI.ASM</code>]]
+| 1991-04-24
+| The GHZ bridge (Obj11) and the platform helpers.
+|-
+| [[The Sonic Code Book/Module Map#row-IMO.ASM|<code id="ref-IMO.ASM">IMO.ASM</code>]]
+| 1991-05-14
+| Caterkiller (Obj78).
+|-
+| [[The Sonic Code Book/Module Map#row-JYAMA.ASM|<code id="ref-JYAMA.ASM">JYAMA.ASM</code>]]
+| 1991-01-19
+| Purple rock and waterfall sound (Obj3B, 49).
+|-
+| [[The Sonic Code Book/Module Map#row-KAGEB.ASM|<code id="ref-KAGEB.ASM">KAGEB.ASM</code>]]
+| 1990-12-27
+| GHZ edge walls (Obj44).
+|-
+| [[The Sonic Code Book/Module Map#row-KAMERE.ASM|<code id="ref-KAMERE.ASM">KAMERE.ASM</code>]]
+| 1991-03-22
+| Newtron (Obj42).
+|-
+| [[The Sonic Code Book/Module Map#row-KANI.ASM|<code id="ref-KANI.ASM">KANI.ASM</code>]]
+| 1991-02-21
+| Crabmeat (Obj1F).
+|-
+| [[The Sonic Code Book/Module Map#row-KASSYA.ASM|<code id="ref-KASSYA.ASM">KASSYA.ASM</code>]]
+| 1991-04-28
+| LZ’s conveyor platforms (Obj63).
+|-
+| [[The Sonic Code Book/Module Map#row-KAZARI.ASM|<code id="ref-KAZARI.ASM">KAZARI.ASM</code>]]
+| 1991-04-12
+| LZ gargoyles (Obj62).
+|-
+| [[The Sonic Code Book/Module Map#row-MAWARU.ASM|<code id="ref-MAWARU.ASM">MAWARU.ASM</code>]]
+| 1991-04-07
+| SBZ rotating junction (Obj66).
+|-
+| [[The Sonic Code Book/Module Map#row-MIZU.ASM|<code id="ref-MIZU.ASM">MIZU.ASM</code>]]
+| 1991-04-03
+| LZ waterfalls (Obj65).
+|-
+| [[The Sonic Code Book/Module Map#row-MOGURA.ASM|<code id="ref-MOGURA.ASM">MOGURA.ASM</code>]]
+| 1991-04-02
+| Burrobot (Obj2D).
+|-
+| [[The Sonic Code Book/Module Map#row-MUSI.ASM|<code id="ref-MUSI.ASM">MUSI.ASM</code>]]
+| 1991-04-10
+| Moto Bug (Obj40) and [[The Sonic Code Book/Symbol Cross-Reference#row-RememberState|<code id="ref-RememberState">RememberState</code>]].
+|-
+| [[The Sonic Code Book/Module Map#row-NOKO.ASM|<code id="ref-NOKO.ASM">NOKO.ASM</code>]]
+| 1991-04-29
+| Saws and pizza cutters (Obj6A).
+|-
+| [[The Sonic Code Book/Module Map#row-OCHI.ASM|<code id="ref-OCHI.ASM">OCHI.ASM</code>]]
+| 1991-04-25
+| MZ green glass blocks (Obj30).
+|-
+| [[The Sonic Code Book/Module Map#row-PATA.ASM|<code id="ref-PATA.ASM">PATA.ASM</code>]]
+| 1991-04-24
+| SBZ trapdoors and spinning platforms (Obj69).
+|-
+| [[The Sonic Code Book/Module Map#row-PEDAL.ASM|<code id="ref-PEDAL.ASM">PEDAL.ASM</code>]]
+| 1991-03-11
+| SLZ circling platforms (Obj5A).
+|-
+| [[The Sonic Code Book/Module Map#row-SHIMA.ASM|<code id="ref-SHIMA.ASM">SHIMA.ASM</code>]]
+| 1991-03-11
+| Platforms (Obj18).
+|-
+| [[The Sonic Code Book/Module Map#row-SHOOTER.ASM|<code id="ref-SHOOTER.ASM">SHOOTER.ASM</code>]]
+| 1991-04-25
+| SBZ teleporters (Obj72).
+|-
+| [[The Sonic Code Book/Module Map#row-SIGNAL.ASM|<code id="ref-SIGNAL.ASM">SIGNAL.ASM</code>]]
+| 1991-03-13
+| SYZ spinning lights (Obj12).
+|-
+| [[The Sonic Code Book/Module Map#row-SISOO.ASM|<code id="ref-SISOO.ASM">SISOO.ASM</code>]]
+| 1991-04-15
+| SLZ seesaws and their spiked balls (Obj5E).
+|-
+| [[The Sonic Code Book/Module Map#row-SJUMP.ASM|<code id="ref-SJUMP.ASM">SJUMP.ASM</code>]]
+| 1991-02-28
+| Springs (Obj41).
+|-
+| [[The Sonic Code Book/Module Map#row-STAFF.ASM|<code id="ref-STAFF.ASM">STAFF.ASM</code>]]
+| 1991-05-01
+| The credits text and “SONIC TEAM PRESENTS” (Obj8A).
+|-
+| [[The Sonic Code Book/Module Map#row-STEP.ASM|<code id="ref-STEP.ASM">STEP.ASM</code>]]
+| 1991-03-11
+| SLZ staircases (Obj5B).
+|-
+| [[The Sonic Code Book/Module Map#row-SWITCH.ASM|<code id="ref-SWITCH.ASM">SWITCH.ASM</code>]]
+| 1990-11-30
+| The first switch, linked but never placed (Obj1D).
+|-
+| [[The Sonic Code Book/Module Map#row-SWITCH2.ASM|<code id="ref-SWITCH2.ASM">SWITCH2.ASM</code>]]
+| 1991-04-05
+| Buttons (Obj32).
+|-
+| [[The Sonic Code Book/Module Map#row-TEKYU.ASM|<code id="ref-TEKYU.ASM">TEKYU.ASM</code>]]
+| 1991-03-21
+| Spiked ball on a chain (Obj57).
+|-
+| [[The Sonic Code Book/Module Map#row-THASHI.ASM|<code id="ref-THASHI.ASM">THASHI.ASM</code>]]
+| 1991-02-14
+| GHZ’s spiked helix (Obj17).
+|-
+| [[The Sonic Code Book/Module Map#row-TOGE.ASM|<code id="ref-TOGE.ASM">TOGE.ASM</code>]]
+| 1991-04-28
+| Spikes (Obj36).
+|-
+| [[The Sonic Code Book/Module Map#row-TURI.ASM|<code id="ref-TURI.ASM">TURI.ASM</code>]]
+| 1991-04-17
+| MZ chained and sideways stompers (Obj31, 45).
+|-
+| [[The Sonic Code Book/Module Map#row-UNI.ASM|<code id="ref-UNI.ASM">UNI.ASM</code>]]
+| 1991-03-28
+| Orbinaut (Obj60).
+|-
+| [[The Sonic Code Book/Module Map#row-USA.ASM|<code id="ref-USA.ASM">USA.ASM</code>]]
+| 1991-04-24
+| Splats, in a [[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-comment|<code>comment</code>]] block (Obj4F), and Yadrin’s wall check.
+|-
+| [[The Sonic Code Book/Module Map#row-YADO.ASM|<code id="ref-YADO.ASM">YADO.ASM</code>]]
+| 1991-02-21
+| Yadrin (Obj50).
+|-
+| [[The Sonic Code Book/Module Map#row-YARI.ASM|<code id="ref-YARI.ASM">YARI.ASM</code>]]
+| 1991-03-28
+| LZ harpoons (Obj16).
+|-
+| [[The Sonic Code Book/Module Map#row-YOGAN.ASM|<code id="ref-YOGAN.ASM">YOGAN.ASM</code>]]
+| 1991-04-28
+| MZ lava geysers, lava wall and lava tag (Obj4C, 4D, 4E, 54).
+|-
+| [[The Sonic Code Book/Module Map#row-YUKA.ASM|<code id="ref-YUKA.ASM">YUKA.ASM</code>]]
+| 1991-02-14
+| MZ grassy platforms and burning grass (Obj2F, 35).
+|-
+| [[The Sonic Code Book/Module Map#row-YUKAE.ASM|<code id="ref-YUKAE.ASM">YUKAE.ASM</code>]]
+| 1991-04-09
+| SBZ vanishing platforms (Obj6C).
+|-
+| [[The Sonic Code Book/Module Map#row-YUKAI.ASM|<code id="ref-YUKAI.ASM">YUKAI.ASM</code>]]
+| 1991-04-10
+| SBZ girder blocks (Obj70).
+|}
+
+=== Bosses ===
+
+{| class="wikitable"
+! File
+! Saved
+! What it holds
+|-
+| [[The Sonic Code Book/Module Map#row-BOSS1.ASM|<code id="ref-BOSS1.ASM">BOSS1.ASM</code>]]
+| 1991-04-29
+| The GHZ boss and its wrecking ball (Obj3D, 48), and the shared Eggman art.
+|-
+| [[The Sonic Code Book/Module Map#row-BOSS2.ASM|<code id="ref-BOSS2.ASM">BOSS2.ASM</code>]]
+| 1991-05-15
+| The LZ boss (Obj77).
+|-
+| [[The Sonic Code Book/Module Map#row-BOSS3.ASM|<code id="ref-BOSS3.ASM">BOSS3.ASM</code>]]
+| 1991-04-29
+| The MZ boss and its fire (Obj73, 74).
+|-
+| [[The Sonic Code Book/Module Map#row-BOSS4.ASM|<code id="ref-BOSS4.ASM">BOSS4.ASM</code>]]
+| 1991-04-29
+| The SLZ boss and its spikeballs (Obj7A, 7B).
+|-
+| [[The Sonic Code Book/Module Map#row-BOSS5.ASM|<code id="ref-BOSS5.ASM">BOSS5.ASM</code>]]
+| 1991-04-29
+| The SYZ boss and its blocks (Obj75, 76).
+|-
+| [[The Sonic Code Book/Module Map#row-BOSS6.ASM|<code id="ref-BOSS6.ASM">BOSS6.ASM</code>]]
+| 1991-04-29
+| The SBZ2 Eggman and the crumbling floor (Obj82, 83).
+|-
+| [[The Sonic Code Book/Module Map#row-BOSS7.ASM|<code id="ref-BOSS7.ASM">BOSS7.ASM</code>]]
+| 1991-05-15
+| The Final Zone boss (Obj85).
+|-
+| [[The Sonic Code Book/Module Map#row-B7ETC.ASM|<code id="ref-B7ETC.ASM">B7ETC.ASM</code>]]
+| 1991-04-29
+| Final Zone’s pistons and plasma launcher (Obj84, 86).
+|-
+| [[The Sonic Code Book/Module Map#row-MASIN.ASM|<code id="ref-MASIN.ASM">MASIN.ASM</code>]]
+| 1991-04-21
+| The prison capsule (Obj3E).
+|}
+
+=== Never linked ===
+
+{| class="wikitable"
+! File
+! Saved
+! What it holds
+|-
+| <code>ROT.ASM</code>
+| 1990-04-19
+| A software rotating-bitmap renderer, the oldest file ([[The Sonic Code Book/Never Linked|Chapter 11]]).
+|-
+| <code>ENEMY.ASM</code>
+| 1990-10-19
+| Two test enemies, an early title Sonic and an early [[The Sonic Code Book/Symbol Cross-Reference#row-AnimateSprite|<code id="ref-patchg">patchg</code>]].
+|-
+| <code>PHOTO.ASM</code>
+| 1990-11-15
+| A “photo” game mode that posed objects in scenes, with debugger dumps pasted in.
+|-
+| <code>FHOLE.ASM</code>
+| 1990-11-30
+| A hole you can stand in. Object <code>$1B</code> in the prototype ([[The Sonic Code Book/The Prototype|Chapter 8]]).
+|-
+| <code>ACT.ASM</code>
+| 1991-03-11
+| Sprite-test objects 02–07, plus scenery and PHOTO’s objects after <code>end</code>.
+|}
+
+=== Includes, tables and placement ===
+
+{| class="wikitable"
+! File
+! Saved
+! What it holds
+|-
+| <code>EQU.LIB</code>
+| 1991-05-15
+| Every shared constant and the whole RAM map ([[The Sonic Code Book/EQU.LIB and MACRO.LIB|Appendix C]]).
+|-
+| <code>MACRO.LIB</code>
+| 1990-11-30
+| Interrupt, VDP and DMA macros.
+|-
+| <code>ACTEQU.LIB</code>
+| 1991-04-29
+| The 140 object IDs ([[The Sonic Code Book/Object IDs|Appendix E]]).
+|-
+| <code>TBL.ASM</code>
+| 1991-04-29
+| The table image at <code>$62900</code>: nine lines that include six <code>.LIB</code> files ([[The Sonic Code Book/The Table Image|Appendix F]]).
+|-
+| <code>SCDTBL.LIB</code>
+| 1991-03-13
+| The angle map, both collision height arrays, and the commented-out bitmap they came from.
+|-
+| <code>ZONESCD.LIB</code>
+| 1991-04-26
+| Each zone’s block → collision-index table.
+|-
+| <code>SPRSCR.LIB</code>
+| 1991-05-14
+| The six special-stage layouts, and the cut ones.
+|-
+| <code>EFECTTBL.LIB</code>
+| 1991-04-20
+| Animated level art as data.
+|-
+| <code>MAPTBL.LIB</code>
+| 1991-05-08
+| Every act’s level layout.
+|-
+| <code>RINGCG.LIB</code>
+| 1991-04-20
+| The giant ring’s art.
+|-
+| <code>ACTTBL.ASM</code>
+| 1991-04-29
+| The object-placement image at <code>$6B000</code>, including the six zone files ([[The Sonic Code Book/Object Placement|Appendix G]]).
+|-
+| <code>ZONE1ACT.LIB</code>…<code>ZONE6ACT.LIB</code>
+| 1991-04-28 to 05-15
+| Every act’s object placement, hand-written, one entry per object.
+|}
+
+=== Build outputs ===
+
+{| class="wikitable"
+! File
+! Saved
+! What it holds
+|-
+| <code>AC.S28</code>
+| 1991-05-15
+| The program image, as S-records: REV01 byte for byte ([[The Sonic Code Book/Byte for Byte|Chapter 2]]).
+|-
+| <code>AC.EVT</code>
+| 1991-05-15
+| The program’s symbol file for the in-circuit emulator ([[The Sonic Code Book/Reading the Symbol Files|Chapter 19]]).
+|-
+| <code>TBL.S28</code>
+| 1991-05-14
+| The table image.
+|-
+| [[The Sonic Code Book/Symbol Cross-Reference#row-TBL.EQU|<code>TBL.EQU</code>]]
+| 1991-05-14
+| The table image’s 25 exported symbols.
+|-
+| <code>ACTTBL.S28</code>
+| 1991-05-15
+| The placement image.
+|-
+| [[The Sonic Code Book/Symbol Cross-Reference#row-ACTTBL.EQU|<code>ACTTBL.EQU</code>]]
+| 1991-05-15
+| Its one exported symbol, [[The Sonic Code Book/Symbol Cross-Reference#row-ACTTBL.EQU|<code id="ref-asettbl">asettbl</code>]].
+|}
+
+=== Build scripts ===
+
+{| class="wikitable"
+! File
+! Saved
+! What it holds
+|-
+| <code>AL.BAT</code>
+| 1991-04-29
+| Assemble and link: the build driver ([[The Sonic Code Book/The Workbench|Chapter 4]]).
+|-
+| <code>AL.LNK</code>
+| 1991-04-29
+| The linker’s response file: the 112 modules in link order.
+|-
+| <code>RC.BAT</code>
+| 1990-10-16
+| Save the RAM disk <code>h:</code> to the hard disk.
+|-
+| <code>P.BAT</code>
+| 1991-01-06
+| Send every S-record to the printer port.
+|-
+| <code>YY.BAT</code>
+| 1991-04-22
+| Copy a build to other drives, with the data in seven pieces.
+|-
+| <code>Y.BAT</code>
+| 1991-04-25
+| The same, after the data was merged into one file.
+|-
+| <code>YYY.BAT</code>
+| 1991-04-29
+| Copy only the program and the placement.
+|-
+| <code>A.BAT</code>
+| 1990-12-07
+| A test of a key-reading utility ([[The Sonic Code Book/The Paper Trail#A.BAT: press something|Appendix M]]).
+|}
+
+=== Debugger scripts ===
+
+Each is a script for <code>erx68k</code>, the in-circuit emulator’s host program ([[The Sonic Code Book/The ICE Age|Chapter 5]]).
+
+{| class="wikitable"
+! File
+! Saved
+! What it holds
+|-
+| <code>B.CMD</code>
+| 1990-09-11
+| The first: load the program and symbols, break on [[The Sonic Code Book/Symbol Cross-Reference#row-mdiceret|<code id="ref-mdiceret">mdiceret</code>]].
+|-
+| <code>BB.CMD</code>
+| 1990-09-11
+| The same, loading a raw binary.
+|-
+| <code>G.CMD</code>
+| 1990-10-01
+| Run the cartridge as it is, with no emulation memory.
+|-
+| <code>SS.CMD</code>
+| 1990-10-25
+| The October 1990 layout: the program and nine binaries.
+|-
+| <code>C.CMD</code>
+| 1990-11-05
+| Symbols only, to attach to a running target.
+|-
+| <code>BT.CMD</code>
+| 1990-12-13
+| The first use of the separate table images.
+|-
+| <code>S.CMD</code>
+| 1991-04-24
+| The full five-image ROM.
+|-
+| <code>SH.CMD</code>
+| 1991-04-24
+| The same, then save the RAM disk.
+|-
+| <code>BH.CMD</code>
+| 1991-04-29
+| The program alone, with the demo recorder’s buffer mapped.
+|}
+
+=== Documents ===
+
+{| class="wikitable"
+! File
+! Saved
+! What it holds
+|-
+| <code>SONIC.DOC</code>
+| 1990-11-07
+| The to-do list and the week-by-week schedule ([[The Sonic Code Book/The Paper Trail#SONIC.DOC: remaining work and schedule|Appendix M]]).
+|-
+| <code>PLAY.TST</code>
+| 1990-10-10
+| Sonic’s animation spec.
+|-
+| <code>68K.LIB</code>
+| 1990-08-21
+| A crib sheet of 68000 branch conditions.
+|}
+
+== What’s missing ==
+
+The build scripts name files that aren’t in the folder. Each one is a door into a room we don’t have:
+
+{| class="wikitable"
+! Referenced as
+! By
+! What it was
+|-
+| <code>data\data.asm</code>, <code>data\data.s28</code>
+| <code>AL.BAT</code>, <code>Y.BAT</code>, <code>S.CMD</code>
+| art, maps, layouts, palettes: <code>$1E700-$628BF</code>
+|-
+| <code>data\data0…9.s28</code> / <code>.bin</code>
+| <code>P.BAT</code>, <code>YY.BAT</code>, <code>SS.CMD</code>
+| the same data as numbered pieces, before the merge ([[The Sonic Code Book/The Calendar|Chapter 7]])
+|-
+| <code>sound\hegbnk.s28</code>, <code>sound\sound.bin</code>
+| <code>S.CMD</code>, <code>P.BAT</code>, <code>SS.CMD</code>
+| the sound bank: SMPS driver, music and DAC samples (<code>$71990-$7FFFF</code>)
+|-
+| <code>obj\*.obj</code>
+| <code>AL.BAT</code>, <code>RC.BAT</code>
+| object-file backup of the RAM disk ([[The Sonic Code Book/The Workbench|Chapter 4]])
+|-
+| <code>ac.bin</code>, <code>tbl.bin</code>
+| <code>BB.CMD</code>, <code>SS.CMD</code>
+| the program and table images as raw binaries, in the 1990 scripts
+|-
+| <code>actset.lib</code>
+| [[The Sonic Code Book/Module Map#row-ACTSET.ASM|<code>ACTSET.ASM:245</code>]] (commented out)
+| an include for the placement loader
+|-
+| <code>c</code>
+| [[The Sonic Code Book/Module Map#row-PLAYER.ASM|<code>PLAYER.ASM:2181</code>]] (after <code>end</code>)
+| an include named just <code>c</code>
+|-
+| <code>c:apa0.mc2</code>
+| [[The Sonic Code Book/Module Map#row-LOGO.ASM|<code>LOGO.ASM:124</code>]] (commented out)
+| unknown: an art or map file on another drive
+|}
+
+{| style="width:100%; margin:1.5em 0; border:3px solid #fc9000; border-radius:14px; border-collapse:separate; border-spacing:0; background:#fffbe0; color:#1b1830; box-shadow:4px 4px 0 rgba(252,144,0,0.35);"
+! style="padding:.55em 1em; text-align:left; font-weight:700;" | <span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#fc9000; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Ring bonus</span> Hedgehog bank
+|-
+| style="padding:0 1.2em .4em;" |
+The sound bank’s file name is <code>hegbnk</code>. That’s presumably “hedgehog bank”. It was evidently built somewhere else and delivered as a finished S-record, because nothing in this tree assembles it.
+|}
+
+== Which half of the game is here ==
+
+Everything with game '''logic''' is here. Every object, every game mode, the engine, the decompressors and the debug mode: all 112 linked modules.
+
+Of the game’s '''data''', the tree has whatever lives in the two table images:
+
+* collision: the angle map, both height arrays and the per-zone indexes;
+* the six special-stage layouts;
+* the animated level art (GHZ waterfall and flowers, MZ lava and torch, SBZ smoke);
+* the level-layout index and every act’s layout;
+* the giant-ring art;
+* all object placement.
+
+What’s missing is the big <code>data</code> image: the compressed art, the 16×16 and 256×256 mappings, the other graphics, and the palettes. The sound bank is missing too.
+
+{| style="width:100%; margin:1.5em 0; border:3px solid #904800; border-radius:14px; border-collapse:separate; border-spacing:0; background:#fff4e6; color:#1b1830; box-shadow:4px 4px 0 rgba(144,72,0,0.35);"
+! style="padding:.55em 1em; text-align:left; font-weight:700;" | <span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#904800; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Checkpoint</span>
+|-
+| style="padding:0 1.2em .4em;" |
+* 162 files from an MS-DOS machine: Shift-JIS, CRLF, <code>$1A</code> at the end, even-second timestamps.
+* All the program logic is here, plus the table and object-placement data.
+* The art/mapping image and the sound bank were built elsewhere and aren’t in the tree.
+|}

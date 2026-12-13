@@ -1,0 +1,346 @@
+{{Sonic_Notes_AI_disclaimer}}
+
+''Chapter 7''<br>''Timeline''
+
+A source tree is a snapshot: every file shows the moment work on it ''stopped''. Lay 162 of those moments on a calendar, add the dates people typed into comments, and a schedule appears. It includes a plan that slipped by three months and a final week of saves at three in the morning.
+
+[[File:Sonic_Source_Code_Notes_timeline.svg|frame|center|alt=Timeline from April 1990 to August 1991 on three tracks: the SONIC.DOC milestones and a dashed arrow from the planned master to May 1991; events from the tree's file dates, with the prototype's build window and the REV01 week shaded and the two releases marked separately; and monthly counts of files by last save|'''The plan against what happened.''' Top: <code>SONIC.DOC</code>'s milestones, and the slip from the planned master (18 February) to REV00's (about 8 May, below). Middle: events read off file dates and dated notes, with the two releases, which are outside the tree, as hollow markers. Violet is the window in which the prototype ROM was built, 21 February to 11 March 1991 ([Chapter 8](the_prototype.md#dating)). Red is the REV01 week, 9–15 May 1991. Bottom: the tree's files by the month they were last saved, computed from the files themselves.]]
+
+== Dated evidence ==
+
+Two kinds of date go into this table. A source with a line number (<code>AL.BAT:3</code>) is a date someone typed into the file. A bare file name is the file’s timestamp, the moment it was last saved.
+
+{| class="wikitable"
+! Date
+! Source
+! Event
+|-
+| 1989-07-14
+| <code>AL.BAT:3</code>
+| “Assemble-link batch program Ver1.0”, inherited from an earlier project
+|-
+| 1990-04-19
+| <code>ROT.ASM</code>
+| the '''oldest file''' in the tree: a software rotate/zoom renderer ([[The Sonic Code Book/Never Linked|Chapter 11]])
+|-
+| 1990-06-06
+| <code>ICD_BLK4.PRG:5</code>
+| Sega’s standard init, “R/D 5”
+|-
+| 1990-08-21
+| <code>68K.LIB</code>
+| the condition-code crib sheet: the working directory is being set up
+|-
+| 1990-09-11
+| <code>B.CMD</code>, <code>BB.CMD</code>
+| the first ICE scripts
+|-
+| 1990-10-10
+| <code>PLAY.TST</code>
+| Sonic’s animation spec
+|-
+| 1990-10-19
+| <code>ENEMY.ASM</code>
+| early enemy code, never linked ([[The Sonic Code Book/Never Linked|Chapter 11]])
+|-
+| 1990-10-25
+| <code>SS.CMD</code>
+| ROM split into program + <code>tbl</code> + <code>data0-9</code> + [[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-sound|<code id="ref-sound">sound</code>]]
+|-
+| 1990-11-07
+| <code>SONIC.DOC</code>
+| the plan: master on 1991-02-18
+|-
+| 1990-11-20
+| <code>MDICE.ASM</code>
+| exception handler
+|-
+| 1990-12-13
+| <code>BT.CMD</code>
+| separate <code>tbl</code>/<code>acttbl</code> images in use
+|-
+| 1991-01-06
+| <code>P.BAT</code>
+| every S-record to <code>prn</code>, 4 days before the January CES (a “CES ROM” was scheduled for 12/24)
+|-
+| late Feb – early Mar 1991
+| the prototype ROM
+| built before the 3/11 and 3/12 edits below (inference; [[The Sonic Code Book/The Prototype#When it was built|Chapter 8]])
+|-
+| 1991-03-11 10:52–10:57
+| <code>STEP</code>, <code>SHIMA</code>, <code>ELEV</code>, [[The Sonic Code Book/Module Map#row-PEDAL.ASM|<code id="ref-PEDAL.ASM">PEDAL.ASM</code>]]
+| platform art moved from <code>#$4480</code> to <code>#$4000</code>
+|-
+| 1991-03-12
+| [[The Sonic Code Book/Module Map#row-PLAYER.ASM|<code id="ref-PLAYER.ASM">PLAYER.ASM:995</code>]], <code>:1271</code>
+| <code>*3/12 naka</code>: Yuji Naka’s initials on two physics edits
+|-
+| 1991-04-14
+| [[The Sonic Code Book/Module Map#row-FCOL.ASM|<code id="ref-FCOL.ASM">FCOL.ASM</code>]]
+| collision module final
+|-
+| 1991-04-18
+| [[The Sonic Code Book/Module Map#row-RIDECHK.ASM|<code id="ref-RIDECHK.ASM">RIDECHK.ASM:238</code>]]
+| <code>*4/18 naka</code>: platform ride-on width tweak
+|-
+| 1991-04-22 → 25
+| <code>YY.BAT</code> → <code>Y.BAT</code>, <code>S.CMD</code>
+| the numbered data pieces merged into one <code>data\data.s28</code>
+|-
+| 1991-04-28 (?)
+| [[The Sonic Code Book/Module Map#row-DIRCOL.ASM|<code id="ref-DIRCOL.ASM">DIRCOL.ASM:174</code>]]
+| <code>*n4/28</code>: a terrain-collision edit, dated a day ''after'' the file’s last save ([[The Sonic Code Book/Signed, Dated, and Slightly Sleep-Deprived#The 4/28 edit: two sensors, two answers|Chapter 9]])
+|-
+| 1991-04-29
+| <code>BH.CMD</code>, <code>AL.BAT</code>, <code>AL.LNK</code>
+| link list final, demo-recorder buffer mapped. Six boss files saved the same day ([[The Sonic Code Book/Who Wrote What|Chapter 10]])
+|-
+| 1991-05-01 (Wed)
+| [[The Sonic Code Book/Module Map#row-BOSS7.ASM|<code id="ref-BOSS7.ASM">BOSS7.ASM:345-462</code>]]
+| seven lines signed <code>;5/1 wed</code> (1 May 1991 was a Wednesday)
+|-
+| 1991-05-09 → 15
+| 30 files
+| '''the REV01 changes''' (below)
+|-
+| 1991-05-14
+| <code>ZONE5ACT.LIB:1805</code>
+| <code>９１／５／１４　中</code>: a dated REV01 object-placement fix
+|-
+| 1991-05-15
+| [[The Sonic Code Book/Module Map#row-PLAYSUB.ASM|<code id="ref-PLAYSUB.ASM">PLAYSUB.ASM:165</code>]]
+| <code>*91/05/15 y.naka</code>: the drowning-bubble table fix, a known REV01 difference
+|-
+| 1991-05-15 14:45
+| [[The Sonic Code Book/Module Map#row-MAIN.ASM|<code id="ref-MAIN.ASM">MAIN.ASM</code>]]
+| REV01 header and checksum ([[The Sonic Code Book/Byte for Byte|Chapter 2]])
+|-
+| 1991-05-15 14:50
+| <code>AC.S28</code>, <code>AC.EVT</code>
+| '''the final link'''
+|}
+
+Outside the tree: Sonic 1 shipped in North America on 23 June 1991 (REV00) and in Japan on 26 July 1991 (REV01).
+
+The signed notes themselves, and who “naka” is, are in [[The Sonic Code Book/Signed, Dated, and Slightly Sleep-Deprived|Chapter 9]].
+
+== The plan ==
+
+<code>SONIC.DOC</code>, dated 7 November 1990, is a to-do list and a week-by-week schedule. Condensed:
+
+{| class="wikitable"
+! Week of
+! Planned
+|-
+| 11/05
+| ring and item handling
+|-
+| 11/12 – 11/26
+| ZONE 3, ZONE 3, ZONE 2
+|-
+| 12/03
+| ZONE 5 & '''sample ROM''' (2 zones’ worth)
+|-
+| 12/10 – 12/17
+| ZONE 5, ZONE 2
+|-
+| 12/24
+| ZONE 6 & '''CES ROM''' (4 zones’ worth)
+|-
+| 12/31
+| holiday
+|-
+| 01/07
+| ZONE 6 & main boss enemies
+|-
+| 01/14 – 01/21
+| ZONE 4, ZONE 4
+|-
+| 01/28
+| Special Stage & '''alpha ROM'''
+|-
+| 02/04
+| Ending & '''beta ROM'''
+|-
+| 02/11
+| testing
+|-
+| 02/18
+| '''master release''' (to R&D 3)
+|-
+| 02/23
+| to procurement
+|}
+
+The zone numbers are internal IDs plus one, not play order: ZONE 2 is Labyrinth, ZONE 3 Marble, ZONE 4 Star Light, ZONE 5 Spring Yard, ZONE 6 Scrap Brain. The full translation, including the to-do list (with its '''aqualung''' power-up and a separate “Challenging Stage”), is in [[The Sonic Code Book/The Paper Trail#SONIC.DOC: remaining work and schedule|Appendix M]].
+
+{| style="width:100%; margin:1.5em 0; border:3px solid #d80000; border-radius:14px; border-collapse:separate; border-spacing:0; background:#fff0ec; color:#1b1830; box-shadow:4px 4px 0 rgba(216,0,0,0.35);"
+! style="padding:.55em 1em; text-align:left; font-weight:700;" | <span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#d80000; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Spikes</span> The plan did not hold
+|-
+| style="padding:0 1.2em .4em;" |
+Master was due on 18 February 1991. The last source file was saved on 15 May, and REV00 must have been mastered in early May (below). That’s about a three-month slip. <code>P.BAT</code>, which pushed every S-record to the printer port four days before CES, suggests the CES ROM milestone at least happened roughly on time.
+|}
+
+The prototype ROM shows where the game stood when the master was due. It was built in the three weeks after 18 February, and it has a special stage but no continue screen, no ending and no credits. Labyrinth has no water system yet ([[The Sonic Code Book/The Prototype#When it was built|Chapter 8]]). Against the plan, the special stage (week of 28 January) was in, but the ending (4 February) wasn’t, and Labyrinth, ZONE 2, was scheduled for November and December.
+
+== Dating REV01 to the week ==
+
+The disassembly marks every REV00/REV01 difference with <code>if Revision=0</code> / <code>Revision&lt;>0</code>. Map each one to its REV01 address, find the original module that owns that address ([[The Sonic Code Book/Module Map|Appendix A]]), and look at that file’s timestamp. The result is a clean split. '''Every difference is in a file last saved between 9 and 15 May 1991:'''
+
+{| class="wikitable"
+! Original file
+! Saved
+! Disassembly REV00/REV01 differences in it
+|-
+| [[The Sonic Code Book/Module Map#row-MAIN.ASM|<code>MAIN.ASM</code>]]
+| 05-15 14:45
+| header product code and checksum
+|-
+| [[The Sonic Code Book/Module Map#row-IO.ASM|<code id="ref-IO.ASM">IO.ASM</code>]]
+| 05-10 02:57
+| [[The Sonic Code Book/Symbol Cross-Reference#row-ClearScreen|<code id="ref-ClearScreen">ClearScreen</code>]]
+|-
+| [[The Sonic Code Book/Module Map#row-LOGO.ASM|<code id="ref-LOGO.ASM">LOGO.ASM</code>]]
+| 05-14 06:28
+| [[The Sonic Code Book/Symbol Cross-Reference#row-GM_Sega|<code id="ref-GM_Sega">GM_Sega</code>]]
+|-
+| [[The Sonic Code Book/Module Map#row-ADVA.ASM|<code id="ref-ADVA.ASM">ADVA.ASM</code>]]
+| 05-15 06:43
+| title text, level select (<code>LevSel_*</code>, <code>LevelMenuText</code>), <code>Demo_Level</code>
+|-
+| [[The Sonic Code Book/Module Map#row-GAME.ASM|<code id="ref-GAME.ASM">GAME.ASM</code>]]
+| 05-15 14:28
+| [[The Sonic Code Book/Symbol Cross-Reference#row-Level_MainLoop|<code id="ref-Level_MainLoop">Level_MainLoop</code>]], [[The Sonic Code Book/Symbol Cross-Reference#row-LZWaterFeatures|<code id="ref-LZWaterFeatures">LZWaterFeatures</code>]], [[The Sonic Code Book/Symbol Cross-Reference#row-MDemo_On|<code id="ref-MDemo_On">MDemo_On</code>]] (the <code>(old)</code> line, [[The Sonic Code Book/The Demo Recorder|Chapter 16]])
+|-
+| [[The Sonic Code Book/Module Map#row-SPGAME.ASM|<code id="ref-SPGAME.ASM">SPGAME.ASM</code>]]
+| 05-15 03:27
+| <code>SS_ChkEnd</code>, [[The Sonic Code Book/Symbol Cross-Reference#row-SS_ToSegaScreen|<code id="ref-SS_ToSegaScreen">SS_ToSegaScreen</code>]]
+|-
+| [[The Sonic Code Book/Module Map#row-ENDING.ASM|<code id="ref-ENDING.ASM">ENDING.ASM</code>]]
+| 05-14 22:16
+| [[The Sonic Code Book/Symbol Cross-Reference#row-EndSTH|<code id="ref-EndSTH">EndSTH</code>]]
+|-
+| [[The Sonic Code Book/Module Map#row-SCROLL.ASM|<code id="ref-SCROLL.ASM">SCROLL.ASM</code>]]
+| 05-15 11:44
+| the <code>(JP1)</code> deform, draw and size files
+|-
+| [[The Sonic Code Book/Module Map#row-SCRCHK.ASM|<code id="ref-SCRCHK.ASM">SCRCHK.ASM</code>]]
+| 05-15 08:02
+| [[The Sonic Code Book/Symbol Cross-Reference#row-DynamicLevelEvents|<code id="ref-DynamicLevelEvents">DynamicLevelEvents</code>]]
+|-
+| [[The Sonic Code Book/Module Map#row-ITEM.ASM|<code id="ref-ITEM.ASM">ITEM.ASM</code>]]
+| 05-15 13:38
+| <code>Pow_ChkInvinc</code>
+|-
+| [[The Sonic Code Book/Module Map#row-ZONE.ASM|<code id="ref-ZONE.ASM">ZONE.ASM</code>]]
+| 05-09 08:57
+| <code>Over_ResetLvl</code>, [[The Sonic Code Book/Symbol Cross-Reference#row-Map_Ring|<code id="ref-Map_Ring">Map_Ring</code>]]
+|-
+| [[The Sonic Code Book/Module Map#row-FBLOCK.ASM|<code id="ref-FBLOCK.ASM">FBLOCK.ASM</code>]]
+| 05-13 02:10
+| <code>Brick_Action</code>, <code>Brick_Type03</code>
+|-
+| [[The Sonic Code Book/Module Map#row-RIDECHK.ASM|<code>RIDECHK.ASM</code>]]
+| 05-14 06:13
+| [[The Sonic Code Book/Symbol Cross-Reference#row-SolidObject|<code id="ref-SolidObject">SolidObject</code>]]
+|-
+| [[The Sonic Code Book/Module Map#row-DAI2.ASM|<code id="ref-DAI2.ASM">DAI2.ASM</code>]]
+| 05-14 08:05
+| <code>FBlock_Main</code>, <code>FBlock_Action</code>
+|-
+| [[The Sonic Code Book/Module Map#row-PLAYSUB.ASM|<code>PLAYSUB.ASM</code>]]
+| 05-15 13:55
+| [[The Sonic Code Book/Symbol Cross-Reference#row-Drown_WobbleData|<code id="ref-Drown_WobbleData">Drown_WobbleData</code>]] (signed <code>91/05/15 y.naka</code>), [[The Sonic Code Book/Symbol Cross-Reference#row-ResumeMusic|<code id="ref-ResumeMusic">ResumeMusic</code>]]
+|-
+| [[The Sonic Code Book/Module Map#row-IMO.ASM|<code id="ref-IMO.ASM">IMO.ASM</code>]]
+| 05-14 20:03
+| Caterkiller (6 sites)
+|-
+| [[The Sonic Code Book/Module Map#row-BOSS2.ASM|<code id="ref-BOSS2.ASM">BOSS2.ASM</code>]]
+| 05-15 14:04
+| Labyrinth boss
+|-
+| [[The Sonic Code Book/Module Map#row-BOSS7.ASM|<code>BOSS7.ASM</code>]]
+| 05-15 00:35
+| Final boss
+|-
+| [[The Sonic Code Book/Module Map#row-SCORE.ASM|<code id="ref-SCORE.ASM">SCORE.ASM</code>]]
+| 05-15 08:34
+| [[The Sonic Code Book/Symbol Cross-Reference#row-AddPoints|<code id="ref-AddPoints">AddPoints</code>]]
+|-
+| [[The Sonic Code Book/Module Map#row-EDIT.ASM|<code id="ref-EDIT.ASM">EDIT.ASM</code>]]
+| 05-15 08:39
+| <code>DebugList</code>
+|-
+| [[The Sonic Code Book/Module Map#row-DEVTBL.ASM|<code id="ref-DEVTBL.ASM">DEVTBL.ASM</code>]]
+| 05-14 20:15
+| PLCs
+|-
+| <code>ZONE1/2/5ACT.LIB</code>, <code>SPRSCR.LIB</code>, <code>TBL.S28</code>, <code>ACTTBL.S28</code>
+| 05-14 / 05-15
+| object placement, SS layouts, <code>Level_SYZbg</code>
+|}
+
+No file saved before 9 May contains a revision difference. ([[The Sonic Code Book/Module Map#row-TOGE.ASM|<code id="ref-TOGE.ASM">TOGE.ASM</code>]] holds only the <code>Revision&lt;>2</code> spike fix, which belongs to REVXB, a later Mega Collection build.) [[The Sonic Code Book/Module Map#row-PLAYER.ASM|<code>PLAYER.ASM</code>]], the biggest module, was last saved on 1 May and has no REV01 changes.
+
+The files saved just before that window give the other bound. Four were saved between 1 and 8 May ([[The Sonic Code Book/Module Map#row-PLAYER.ASM|<code>PLAYER.ASM</code>]] and [[The Sonic Code Book/Module Map#row-STAFF.ASM|<code id="ref-STAFF.ASM">STAFF.ASM</code>]] on 1 May, <code>ZONE3ACT.LIB</code> and <code>MAPTBL.LIB</code> on 8 May), and none of them differs between the revisions. So REV00 already had their final versions, and REV00’s own master falls on about '''8 or 9 May 1991'''. The REV01 work was one week-long pass after it.
+
+{| style="width:100%; margin:1.5em 0; border:3px solid #906cfc; border-radius:14px; border-collapse:separate; border-spacing:0; background:#f5f0ff; color:#1b1830; box-shadow:4px 4px 0 rgba(144,108,252,0.35);"
+! style="padding:.55em 1em; text-align:left; font-weight:700;" | <span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#906cfc; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Signpost</span> What a timestamp can and can’t say
+|-
+| style="padding:0 1.2em .4em;" |
+A file’s timestamp is the ''last'' save. A file saved on 14 May could have had its REV01 edit on 10 May. The upper bound is firm: a file last saved before 9 May can’t contain REV01 work, and none does. The lower bound is weaker, because a save doesn’t have to change anything: if the 8 May saves were idle, REV00 could be a few days older.
+|}
+
+== When people worked ==
+
+File timestamps by month, as the PC’s clock recorded them:
+
+{| class="wikitable"
+! 1990
+! Apr
+! May–Jul
+! Aug
+! Sep
+! Oct
+! Nov
+! Dec
+|-
+| files
+| 1
+| 0
+| 1
+| 2
+| 5
+| 7
+| 3
+|}
+
+{| class="wikitable"
+! 1991
+! Jan
+! Feb
+! Mar
+! '''Apr'''
+! '''May'''
+|-
+| files
+| 2
+| 6
+| 18
+| '''78'''
+| '''39'''
+|}
+
+The tree shows the last state of every file, so this is when work ''stopped'' on each one, not how much was done. Still, nearly three-quarters of the files closed in April–May 1991, against a plan that had the master due in February.
+
+By hour: 57 of 162 saves fall between midnight and 08:00. The final REV01 week has saves at 00:35, 02:10, 02:57, 03:27, 03:44 and 04:43.
+
+{| style="width:100%; margin:1.5em 0; border:3px solid #904800; border-radius:14px; border-collapse:separate; border-spacing:0; background:#fff4e6; color:#1b1830; box-shadow:4px 4px 0 rgba(144,72,0,0.35);"
+! style="padding:.55em 1em; text-align:left; font-weight:700;" | <span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#904800; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Checkpoint</span>
+|-
+| style="padding:0 1.2em .4em;" |
+* The tree spans April 1990 (<code>ROT.ASM</code>) to 15 May 1991 (the final link).
+* The November 1990 plan targeted a February master. The prototype, built just after it, still lacked the ending. Most files closed in April and May.
+* Every REV00→REV01 change sits in a file saved 9–15 May 1991, so REV00 was mastered around 8 or 9 May and REV01 took one more week.
+|}

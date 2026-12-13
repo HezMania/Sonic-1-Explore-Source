@@ -1,0 +1,89 @@
+{{Sonic_Notes_AI_disclaimer}}
+
+''How to read this book''
+
+Between the spring of 1990 and May 1991, a small team at Sega worked on a 68000 program that would become ''Sonic the Hedgehog''. Its source tree survives: 162 files of Shift-JIS assembly, batch files, debugger scripts and notes. The oldest is dated April 1990, and the newest was saved on the afternoon of 15 May 1991.
+
+For thirty years the community has known the game through the '''Sonic Retro disassembly'''. That’s a careful reconstruction, and its labels, comments and guesses are how most of us learned the engine. This book sets the two side by side and asks one question over and over: ''what does the original tell us that the disassembly can’t?''
+
+Quite a lot, it turns out. Real names for nearly every routine. Cut badniks with their full code still attached. A third scroll plane. A rolling boulder. The answer to “why are there three <code>nop</code>s here?” And a programmer leaving <code>EEEEEE</code> in the final boss so they could find the ending with a text search.
+
+== The codebases ==
+
+{| class="wikitable"
+! Name in this book
+! What it is
+|-
+| '''the original''' (or “the tree”)
+| Sonic Team’s source, Apr 1990 – May 1991
+|-
+| '''the disassembly''' (or “the disasm”)
+| Sonic Retro’s AS disassembly, February 2026 snapshot (<code>s1disasm-AS_2026-02</code>)
+|-
+| '''REV00 / REV01'''
+| the two retail ROMs (US June 1991 / Japan July 1991)
+|-
+| '''the prototype'''
+| a prototype ROM built from the same tree in early 1991 ([[The Sonic Code Book/The Prototype|Chapter 8]])
+|}
+
+== Conventions ==
+
+* <code>FILE.ASM:123</code> is line 123 of a file in the original tree. Those files are Shift-JIS with CRLF line ends, so read them with <code>iconv -f CP932</code>. Four boss files trip a strict decoder: see [[The Sonic Code Book/The Workbench#The development machine|Chapter 4]].
+* Disassembly paths are relative to <code>s1disasm-AS_2026-02\</code>. Every '''address''' comes from a bit-perfect REV01 build of it, with an AS symbol map. An original symbol and a disassembly label are only called “the same” when they sit at the same REV01 address.
+* Original symbols are lower case, as written (<code>fcol</code>, <code>scdchk</code>, <code>swbufset</code>). Disassembly labels keep their own case (<code>Sonic_AnglePos</code>, <code>FindFloor</code>, <code>MoveSonicInDemo</code>).
+* The original’s assembler treats <code>*</code> in column 1 as a comment. When you see <code>*	move.w	#0,xspeed(a0)</code>, that’s a line someone switched off.
+
+== Reading the call-outs ==
+
+The main text tells the story. Anything that’s denser than the story needs goes in a box.
+
+{| style="width:100%; margin:1.5em 0; border:3px solid #fc9000; border-radius:14px; border-collapse:separate; border-spacing:0; background:#fffbe0; color:#1b1830; box-shadow:4px 4px 0 rgba(252,144,0,0.35);"
+! style="padding:.55em 1em; text-align:left; font-weight:700;" | <span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#fc9000; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Ring bonus</span>
+|-
+| style="padding:0 1.2em .4em;" |
+A side fact worth picking up on the way past.
+|}
+
+{| class="mw-collapsible mw-collapsed" style="width:100%; margin:1.5em 0; border:3px solid #2448d8; border-radius:14px; border-collapse:separate; border-spacing:0; background:#eef1ff; color:#1b1830; box-shadow:4px 4px 0 rgba(36,72,216,0.35);"
+! style="padding:.55em 1em; text-align:left; font-weight:700;" | <span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#2448d8; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Deep dive</span>
+|-
+| style="padding:0 1.2em .4em;" |
+68000-level detail, folded away by default. Open it when you want the registers, the bytes and the line numbers.
+|}
+
+{| style="width:100%; margin:1.5em 0; border:3px solid #d80000; border-radius:14px; border-collapse:separate; border-spacing:0; background:#fff0ec; color:#1b1830; box-shadow:4px 4px 0 rgba(216,0,0,0.35);"
+! style="padding:.55em 1em; text-align:left; font-weight:700;" | <span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#d80000; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Spikes</span>
+|-
+| style="padding:0 1.2em .4em;" |
+A bug, a trap, or a comment that says one thing while the code does another.
+|}
+
+{| style="width:100%; margin:1.5em 0; border:3px solid #906cfc; border-radius:14px; border-collapse:separate; border-spacing:0; background:#f5f0ff; color:#1b1830; box-shadow:4px 4px 0 rgba(144,108,252,0.35);"
+! style="padding:.55em 1em; text-align:left; font-weight:700;" | <span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#906cfc; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Signpost</span>
+|-
+| style="padding:0 1.2em .4em;" |
+Inference. Everything outside these boxes was read straight off the source, the disassembly or the ROM. Anything inside is our best reading of the evidence.
+|}
+
+{| style="width:100%; margin:1.5em 0; border:3px solid #006c00; border-radius:14px; border-collapse:separate; border-spacing:0; background:#effae6; color:#1b1830; box-shadow:4px 4px 0 rgba(0,108,0,0.35);"
+! style="padding:.55em 1em; text-align:left; font-weight:700;" | <span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#006c00; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">In the original</span>
+|-
+| style="padding:0 1.2em .4em;" |
+Japanese text from the tree, with a translation.
+|}
+
+{| style="width:100%; margin:1.5em 0; border:3px solid #904800; border-radius:14px; border-collapse:separate; border-spacing:0; background:#fff4e6; color:#1b1830; box-shadow:4px 4px 0 rgba(144,72,0,0.35);"
+! style="padding:.55em 1em; text-align:left; font-weight:700;" | <span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#904800; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Checkpoint</span>
+|-
+| style="padding:0 1.2em .4em;" |
+Each chapter ends with one of these: what you now know that the disassembly couldn’t tell you.
+|}
+
+== How we know ==
+
+The method, in one paragraph. The newer disassembly was built bit-perfect to REV01 with a symbol map. Every public symbol in the original’s own symbol file (<code>AC.EVT</code>) was matched to a disassembly label by address. The tree’s own build outputs were compared byte for byte with both retail ROMs ([[The Sonic Code Book/Byte for Byte|Chapter 2]]). The two table images were re-assembled from source with a small throwaway assembler, and they match too. Every commented-out line, <code>comment</code> block and post-<code>end</code> fragment in all 120 modules was inventoried ([[The Sonic Code Book/Unused Code: Engine Files|the unused-code inventory]]). The Japanese was translated in full ([[The Sonic Code Book/Source Comments, Translated|Appendix N]], [[The Sonic Code Book/Boss Comments, Translated|Appendix O]]).
+
+The investigation ran in two passes: the demo recorder on 2026-09-20, and the whole tree on 2026-11-20. This book reorganises both, and the claims were re-checked against the source while it was written.
+
+Ready? Press Start.

@@ -1,0 +1,58 @@
+{{Sonic_Notes_AI_disclaimer}}
+
+''Chapter 1''<br>''The highlight reel''
+
+If you read only one chapter, read this one. It’s the attract-mode demo of the whole book: every headline find, one line each, with a link to where it’s taken apart properly.
+
+== The tree is the game ==
+
+'''This is REV01’s source, byte for byte.''' The tree keeps its own build outputs, and loaded into a ROM image they match the Japanese retail release over every byte they cover. The last link ran at '''14:50 on 15 May 1991''', four minutes after someone typed the new checksum into [[The Sonic Code Book/Module Map#row-MAIN.ASM|<code id="ref-MAIN.ASM">MAIN.ASM</code>]] by hand. → [[The Sonic Code Book/Byte for Byte|Chapter 2]]
+
+'''REV01 can be dated to the week.''' Every difference the disassembly marks <code>if Revision=0</code> falls in a file last saved between 9 and 15 May 1991. Two of those edits carry dated notes signed by Yuji Naka. → [[The Sonic Code Book/The Calendar|Chapter 7]]
+
+'''The ROM is five separate images glued together.''' The program, the art, the tables, the object placement and the sound bank were each built on their own at a fixed address. The disassembly’s “padding that serves no purpose” is the empty space between them. → [[The Sonic Code Book/Five Images, One Cartridge|Chapter 6]]
+
+'''The prototype ROM is this tree, ten weeks earlier.''' It predates Naka’s 3/12 edits, and it runs code that the tree keeps only in comments. Its mystery objects are all files in the tree: IDs 02–07 are <code>ACT.ASM</code>’s sprite tests, <code>$1B</code> is <code>FHOLE.ASM</code>, and the giant ring’s “warp” is [[The Sonic Code Book/Symbol Cross-Reference#row-backto|<code id="ref-backto">backto</code>]]. → [[The Sonic Code Book/The Prototype|Chapter 8]]
+
+== The workshop ==
+
+'''A PC-98, a RAM disk and an in-circuit emulator.''' The assembler was 2500AD’s <code>x68k</code>. Builds went to a RAM disk called <code>h:</code>. A ZAX ICE driven by <code>erx68k</code> ran the code. Box-drawing characters that only exist on NEC’s PC-98 give the machine away. → [[The Sonic Code Book/The Workbench|Chapter 4]], [[The Sonic Code Book/The ICE Age|Chapter 5]]
+
+'''Every debug session flipped the console into development-cartridge mode''' with a write to <code>$A11000</code>, a register the game itself never touches. → [[The Sonic Code Book/The ICE Age|Chapter 5]]
+
+'''“Kosinski” is LZEXE.''' A comment above the decompressor says the data was packed with LZEXE, the MS-DOS executable packer, and had its EXE wrapper stripped by a tool called <code>dellze</code>. → [[The Sonic Code Book/Signed, Dated, and Slightly Sleep-Deprived#Provenance notes|Chapter 9]]
+
+== Names and voices ==
+
+'''Spring Yard was “SPARKLING” and Scrap Brain was “CLOCK WORK”.''' Both survive as commented-out level-select rows and complete title-card mappings. “CLOCK WORK” has a gap where the W should be, because the title-card font has no W. → [[The Sonic Code Book/Signed, Dated, and Slightly Sleep-Deprived#Cut names in the source|Chapter 9]]
+
+'''The comments have personalities.''' There’s a terse <code>*</code> style in the player and collision code, and a chatty sentence style in the bosses (“ya ridin’?”, “fwoosh”, “seriously no good”). Eggman is “the old man” in labels, and “Robotnik” appears nowhere. → [[The Sonic Code Book/Who Wrote What|Chapter 10]]
+
+== The cutting room floor ==
+
+'''Whole badniks and gadgets survive in comments.''' Splats with full code and mappings. A rolling, rideable GHZ boulder that used Sonic’s own terrain routines. A rideable spike bridge. A walking Ball Hog. The prison capsule as an eight-hit boss. → [[The Sonic Code Book/Cut Gameplay|Chapter 12]]
+
+'''Sonic once curled up only at the top of a jump''', bounced off walls with half his speed, got an extra life at 50 rings, and could find an '''aqualung''' in a monitor. → [[The Sonic Code Book/Cut Gameplay|Chapter 12]]
+
+'''The engine planned a third scroll plane, “z”''', with its own layouts, its own object lists and a mid-screen raster split, plus a 2-player window-plane HUD. Their empty sockets are still in every level header. → [[The Sonic Code Book/Cut Engine Features|Chapter 13]]
+
+'''Five source files never reached the link:''' a software rotate-and-zoom renderer older than the rest of the game, a “photo mode” for staging screenshots, and the test objects whose deletion ''is'' the disassembly’s [[The Sonic Code Book/Object IDs#row-NullObject|<code id="ref-NullObject">NullObject</code>]]. → [[The Sonic Code Book/Never Linked|Chapter 11]]
+
+== Mysteries solved ==
+
+'''About 25 disassembly puzzles get answers.''' [[The Sonic Code Book/Symbol Cross-Reference#row-Sonic_ResetOnFloor|<code id="ref-Sonic_ResetOnFloor">Sonic_ResetOnFloor</code>]]’s three <code>nop</code>s, the <code>SonAni_Warp</code> animations, [[The Sonic Code Book/The RAM Map#row-v_unused1|<code id="ref-v_unused1">v_unused1</code>]] (“Goggles?”), the lone <code>rts</code> after the game-mode table, <code>@ERO DIVIDE</code>, the “nonsensical” <code>moveq #63-1</code>, and more. → [[The Sonic Code Book/Mysteries Solved|Chapter 14]]
+
+'''A retail bug caused by a typo.''' One object-placement line reads <code>$0296=norv</code> instead of <code>$0296+norv</code>. The assembler evaluates <code>=</code> as a comparison, so a GHZ3 Buzz Bomber sits at Y = 0 in both retail ROMs. → [[The Sonic Code Book/The Dictionary#TBL and ACTTBL: two images that rebuild byte for byte|Chapter 18]]
+
+== Deep dives ==
+
+'''The demo recorder is still in the game, switched off by one <code>rts</code>''', and the debugger script that mapped its buffer at <code>$80000</code> is in the tree. The shipped demos carry the recorder’s fingerprint. → [[The Sonic Code Book/The Demo Recorder|Chapter 16]]
+
+'''The collision height arrays were generated from 1-bit pixel masks''', and those masks are still in the source, commented out. Run them through the stubbed-out converter and you get both shipped arrays, byte for byte. → [[The Sonic Code Book/Foot Collision|Chapter 17]]
+
+{| style="width:100%; margin:1.5em 0; border:3px solid #904800; border-radius:14px; border-collapse:separate; border-spacing:0; background:#fff4e6; color:#1b1830; box-shadow:4px 4px 0 rgba(144,72,0,0.35);"
+! style="padding:.55em 1em; text-align:left; font-weight:700;" | <span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#904800; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Checkpoint</span>
+|-
+| style="padding:0 1.2em .4em;" |
+That’s the lap. The rest of the book takes each item in turn, starting with the most basic question: is this really the source of the game we know?
+|}

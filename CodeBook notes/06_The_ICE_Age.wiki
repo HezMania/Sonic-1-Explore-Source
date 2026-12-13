@@ -1,0 +1,259 @@
+{{Sonic_Notes_AI_disclaimer}}
+
+''Chapter 5''<br>''Development hardware''
+
+Sonic wasn’t developed on a cartridge. It ran from an '''in-circuit emulator''' (ICE): a probe that takes the place of the Mega Drive’s 68000 and serves the program from the emulator’s own memory, with breakpoints, single-stepping and memory dumps. The tree contains the scripts that drove it, nine <code>.CMD</code> files for a host program called <code>erx68k</code>, and they turn guesses about Sega’s dev kit into primary evidence.
+
+== The rig ==
+
+The pieces, as far as the tree and outside sources show them:
+
+* '''The probe:''' a ZAX in-circuit emulator, the ERX 318P family. Sega commissioned it and supplied it with Mega Drive SDKs.
+* '''The host:''' a NEC PC-98 ([[The Sonic Code Book/The Workbench#The development machine|Chapter 4]]), running <code>x68k</code> to assemble and '''<code>erx68k</code>''' to drive the ICE. <code>AL.BAT</code> calls <code>erx68k sh</code>, <code>erx68k bt</code> and so on, which runs the matching <code>.CMD</code> script.
+* '''On the target:''' <code>MDICE.ASM</code>, an exception handler assembled into the game, and <code>ICD_BLK4.PRG</code>, Sega’s standard boot code. Both are covered below.
+* '''The symbols:''' <code>AC.EVT</code>, loaded with <code>l ac.evt</code> ([[The Sonic Code Book/Reading the Symbol Files|Chapter 19]]).
+
+The <code>ICD_</code> prefix on Sega’s boot file is the dev environment’s name for the ZAX ICD series. This is the one place that name appears as a file.
+
+[[File:Sonic_Source_Code_Notes_ice_rig.svg|frame|center|alt=PC-98 host linked to a ZAX in-circuit emulator, whose probe sits in a Mega Drive; below, the memory map the scripts set, with the recorder buffer at $80000 mapped to ICE memory|'''The rig, and the memory map every script sets.''' The script lines are <code>BH.CMD</code>'s. The strip is the <code>ma</code> block, not to scale. The red cell is the one range <code>BH.CMD</code> moves from the cartridge into ICE memory, just past the ROM's declared end: the demo recorder's buffer. How the PC connects to the ICE isn't recorded in the tree.]]
+
+{| style="width:100%; margin:1.5em 0; border:3px solid #fc9000; border-radius:14px; border-collapse:separate; border-spacing:0; background:#fffbe0; color:#1b1830; box-shadow:4px 4px 0 rgba(252,144,0,0.35);"
+! style="padding:.55em 1em; text-align:left; font-weight:700;" | <span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#fc9000; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Ring bonus</span> Not the only kit in town
+|-
+| style="padding:0 1.2em .4em;" |
+Other period hardware put writable RAM into cartridge space: Western Technologies’ SEGADEV 2 MB SRAM cart, Cross Products’ SNASM, SN Systems’ Psy-Q and EA’s SPROBE. They’re useful context, but this tree used none of them.
+|}
+
+== Sega’s emulation memory map, line for line ==
+
+Every <code>.CMD</code> file opens with the same <code>ma</code> (memory attribute) block. It’s a transcription of the page '''“Memory Mapping for Emulation”''' in Sega’s ''Genesis Software Manual'' (Rev. 02/20/92, p. 85):
+
+{| class="wikitable"
+! <code>.CMD</code> line
+! Manual text
+|-
+| <code>ma 0000000,0ffffff=no</code>
+| “All address should be disabled initially: 0 to 0FFFFFF”
+|-
+| <code>ma 0000000,007ffff=us</code>
+| “Program and Data are in 0 to 007FFFF”
+|-
+| <code>ma 0a00000,0a01fff=us</code>
+| “S-RAM is for Z80 in 0A00000 to 0A01FFF”
+|-
+| <code>ma 0a04000,0a04fff=us</code>
+| “FM sound chip interface is in 0A04000 to 0A04FFF”
+|-
+| <code>ma 0a10000,0a11fff=us</code>
+| “I/O and Z80 control port are in 0A10000 to 0A11FFF”
+|-
+| <code>ma 0c00000,0c00fff=us</code>
+| “VDP and sound control port are in 0C00000 to 0C00FFF”
+|-
+| <code>ma 0ff0000,0ffffff=us</code>
+| “Scratch RAM is in 0FF0000 to 0FFFFFF”
+|}
+
+<code>us</code> maps a range to the target (the console). <code>no</code> means no access, so the ICE traps it. <code>rw</code> is the ICE’s own emulation memory, read/write. Program space is exactly 512 KB (<code>$7FFFF</code>), the same range the ROM header declares ([[The Sonic Code Book/Module Map#row-MAIN.ASM|<code id="ref-MAIN.ASM">MAIN.ASM:39</code>]]).
+
+== Two writes before every run ==
+
+<pre>e/n 0a11100=100
+e/n 0a11000=100</pre>
+
+<code>$A11100 = $100</code> is the Z80 bus request: the 68000 takes the Z80’s bus. The second write is the interesting one. <code>$A11000</code> is the '''memory-mode register''', and the same manual (p. 75) says:
+
+<blockquote>
+“The Mega Drive is able to generate internally the Refresh signal for the D-RAM development cartridge. When using the development cartridge, set to D-RAM mode.”
+</blockquote>
+
+<code>D8 = 1</code> selects D-RAM mode. So every script switches the console into '''development-cartridge mode''' before loading anything. Nothing in the game writes <code>$A11000</code>, so this dev-only setting lives in the ICE scripts and never reached the ROM.
+
+<code>ems a=di</code>, <code>b=di</code>, <code>d=di</code>, <code>f=en</code>, <code>g=en</code> enable or disable the ICE’s emulation-memory banks by letter. The tree doesn’t record which bank is which.
+
+== The scripts, in date order ==
+
+{| class="wikitable"
+! Script
+! Date
+! Loads
+! Map changes
+! Reading
+|-
+| <code>B.CMD</code>
+| 1990-09-11
+| <code>ld ac</code>, <code>l ac.evt</code>
+| —
+| the original: one S-record, symbols, a breakpoint on [[The Sonic Code Book/Symbol Cross-Reference#row-mdiceret|<code id="ref-mdiceret">mdiceret</code>]]
+|-
+| <code>BB.CMD</code>
+| 1990-09-11
+| <code>ldb -B000000 ac.bin</code>
+| —
+| the same, as a raw binary
+|-
+| <code>G.CMD</code>
+| 1990-10-01
+| nothing
+| <code>ma 0,0ffffff=us</code> (everything to the target)
+| runs the cartridge and console as they are, with no emulation memory at all
+|-
+| <code>SS.CMD</code>
+| 1990-10-25
+| <code>ac</code> + '''nine binaries at fixed addresses'''
+| —
+| the October 1990 ROM layout (below)
+|-
+| <code>C.CMD</code>
+| 1990-11-05
+| symbols only
+| —
+| attach to a running target
+|-
+| <code>BT.CMD</code>
+| 1990-12-13
+| <code>h:ac</code> + <code>tbl</code> + <code>acttbl</code>
+| '''<code>ma 0ff0000,0ff9fff=rw</code>'''
+| first use of the two table images. Maps the low 40 KB of work RAM to emulation memory
+|-
+| <code>S.CMD</code>
+| 1991-04-24
+| <code>h:ac</code>, <code>tbl</code>, <code>acttbl</code>, <code>data\data</code>, <code>sound\hegbnk</code>
+| —
+| the full five-piece image
+|-
+| <code>SH.CMD</code>
+| 1991-04-24
+| the same
+| —
+| plus <code>exec rc</code>: save the RAM disk afterwards
+|-
+| <code>BH.CMD</code>
+| 1991-04-29
+| <code>h:ac</code>
+| '''<code>ma 0080000,009ffff=rw</code>'''
+| program only, plus the demo-recorder buffer
+|}
+
+{| style="width:100%; margin:1.5em 0; border:3px solid #906cfc; border-radius:14px; border-collapse:separate; border-spacing:0; background:#f5f0ff; color:#1b1830; box-shadow:4px 4px 0 rgba(144,108,252,0.35);"
+! style="padding:.55em 1em; text-align:left; font-weight:700;" | <span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#906cfc; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Signpost</span> Why BT.CMD maps work RAM
+|-
+| style="padding:0 1.2em .4em;" |
+<code>BT.CMD</code>’s extra <code>rw</code> range covers <code>$FF8000</code>, where the collision converter once wrote its output ([[The Sonic Code Book/Foot Collision|Chapter 17]]). Mapping it to ICE memory would make it easy to dump. The script doesn’t say why it’s there.
+|}
+
+All of them bind the function keys the same way (<code>BH.CMD</code> shown):
+
+{| class="wikitable"
+! Key
+! Binding
+! Does
+|-
+| 1
+| <code>r res</code>
+| reset
+|-
+| 2
+| <code>ed *.*</code>
+| (meaning not recorded)
+|-
+| 3
+| <code>l h:ac.evt</code>
+| reload symbols
+|-
+| 4
+| <code>h/d 100</code>
+| (meaning not recorded)
+|-
+| 5
+| <code>step 300</code>
+| step
+|-
+| 6
+| <code>intdi</code>
+| disable interrupts
+|-
+| 7
+| <code>b *=off</code>
+| clear all breakpoints
+|-
+| 8
+| <code>d 0ff</code>
+| start a memory dump in work RAM. No <code>\n</code>, so you type the rest of the address
+|-
+| 9
+| <code>g</code>
+| go
+|-
+| 10
+| <code>stop</code>
+| stop
+|}
+
+Each script then loads the program and symbols, sets <code>b mdiceret</code>, resets and runs (<code>r res</code>, <code>g</code>). The last line is always a placeholder, <code>b 0XXXXX,mw</code>: break on a memory write at an address to be filled in. That’s the standard way to catch a wild write.
+
+{| style="width:100%; margin:1.5em 0; border:3px solid #fc9000; border-radius:14px; border-collapse:separate; border-spacing:0; background:#fffbe0; color:#1b1830; box-shadow:4px 4px 0 rgba(252,144,0,0.35);"
+! style="padding:.55em 1em; text-align:left; font-weight:700;" | <span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#fc9000; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Ring bonus</span> Key 8 is the ICE dump habit
+|-
+| style="padding:0 1.2em .4em;" |
+<code>d 0ff</code> waits for you to finish typing a work-RAM address. The tree is full of the results: pasted <code>ERX68K>d 0ffd000,-2</code> dumps of Sonic’s object slot in <code>PHOTO.ASM</code>, and of <code>$FF8000</code> after [[The Sonic Code Book/Module Map#row-SPRSCR.ASM|<code id="ref-SPRSCR.ASM">SPRSCR.ASM</code>]]’s <code>end</code> ([[The Sonic Code Book/Never Linked|Chapter 11]], [[The Sonic Code Book/Foot Collision|Chapter 17]]).
+|}
+
+== BH.CMD and the recorder’s buffer ==
+
+<code>BH.CMD:4</code> is the only script that maps '''cartridge space''' read/write:
+
+<pre>ma 0080000,009ffff=rw</pre>
+
+That’s 128 KB of emulator memory based exactly at <code>$80000</code>, which is the demo recorder’s [[The Sonic Code Book/Symbol Cross-Reference#row-swbuffer|<code id="ref-swbuffer">swbuffer equ $80000</code>]]. It’s also the first byte after the ROM’s declared end (<code>$7FFFF</code>): the recorder writes to the first address the cartridge tells the console it doesn’t occupy. A recorded run lands in ICE memory, ready to be dumped and pasted into the source as <code>dc.b</code> lines. [[The Sonic Code Book/The Demo Recorder|Chapter 16]] has the whole story.
+
+== The October 1990 ROM map ==
+
+<code>SS.CMD</code> loads nine binaries at fixed addresses. It’s the earliest ROM layout in the tree:
+
+{| class="wikitable"
+! Address
+! File
+|-
+| <code>$000000</code>
+| <code>ac</code> (program, under 64 KB)
+|-
+| <code>$010000</code>
+| <code>tbl.bin</code>
+|-
+| <code>$018000</code> / <code>$01C000</code> / <code>$027000</code> / <code>$029000</code> / <code>$038000</code>
+| <code>data\data0-4.bin</code>
+|-
+| <code>$048000</code>
+| <code>data\data8.bin</code>
+|-
+| <code>$060000</code>
+| <code>data\data9.bin</code>
+|-
+| <code>$074000</code>
+| <code>sound\sound.bin</code>
+|}
+
+In seven months the program grew from under <code>$10000</code> bytes to <code>$1E272</code>, the tables moved from <code>$10000</code> to <code>$62900</code>, and the numbered data pieces were merged into one ([[The Sonic Code Book/Five Images, One Cartridge|Chapter 6]], [[The Sonic Code Book/The Calendar|Chapter 7]]).
+
+== On the target: ICD_BLK4.PRG and MDICE.ASM ==
+
+'''<code>ICD_BLK4.PRG</code>''' is the disassembly’s [[The Sonic Code Book/Symbol Cross-Reference#row-EntryPoint|<code id="ref-EntryPoint">EntryPoint</code>]]…<code>GameProgram</code> preamble, byte for byte. It’s <code>include</code>d at [[The Sonic Code Book/Module Map#row-MAIN.ASM|<code>MAIN.ASM:51</code>]], directly under <code>start:</code>, so it’s boot code assembled into the ROM, not a host-side file. It’s Sega’s shared hardware-init file (“MEGA DRIVE hard initial program / 1990 6/6 / R/D 5”), written in a different dialect (<code>db/dw/dl</code>, <code>.s</code> branches, <code>move</code> without a size) from the rest of the tree. Its header states the contract:
+
+<pre>ICD_END is GAME_PROGRAM start_address
+ICD_END = START+$100
+this program size is just 256 byte</pre>
+
+Its labels are the real names behind the disassembly’s sequence of <code>PortA_Ok</code>, <code>SkipSecurity</code>, <code>VDPInitLoop</code>, <code>WaitForZ80</code> and <code>Z80InitLoop</code>: <code>cold_start</code>, <code>security</code>, <code>japan</code>, <code>reg_ini</code>, <code>dma_fill</code>, <code>z80_clr</code>, <code>clr_wk</code>, <code>clr_col</code>, <code>clr_vsc</code>, <code>clr_psg</code> and <code>hot_start</code>. <code>security</code> is the TMSS write (<code>move.l #"SEGA",$2f00(a1)</code>, annotated “security part move ‘SEGA’”), skipped on version-0 hardware (<code>beq.s japan</code>). It ends with notes on the Z80’s reset state. And it contains one typo: <code>;wrok ram clear</code>.
+
+'''<code>MDICE.ASM</code>''' (“Mega Drive ICE”), included from [[The Sonic Code Book/Module Map#row-MAIN.ASM|<code>MAIN.ASM:128</code>]], is an on-target exception handler for bus errors, address errors, illegal instructions, zero divides, CHK, TRAPV, privilege violations and the rest. It prints the error, then waits at [[The Sonic Code Book/Symbol Cross-Reference#row-mdiceret|<code>mdiceret</code>]] for the C button and resumes. [[The Sonic Code Book/Symbol Cross-Reference#row-mdiceret|<code>mdiceret</code>]] is exactly where every script that loads the program (all but <code>G.CMD</code>) sets a breakpoint. Its RAM block is commented <code>ramfc ~ ramfc ( ice use )</code>. After its <code>end</code> there’s a set of test cases that trigger every 68000 exception ([[The Sonic Code Book/Fossils|Chapter 15]]), and its font is behind the disassembly’s <code>@ERO DIVIDE</code> ([[The Sonic Code Book/Mysteries Solved|Chapter 14]]).
+
+{| style="width:100%; margin:1.5em 0; border:3px solid #904800; border-radius:14px; border-collapse:separate; border-spacing:0; background:#fff4e6; color:#1b1830; box-shadow:4px 4px 0 rgba(144,72,0,0.35);"
+! style="padding:.55em 1em; text-align:left; font-weight:700;" | <span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#904800; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Checkpoint</span>
+|-
+| style="padding:0 1.2em .4em;" |
+* The game ran on a ZAX ICE driven by <code>erx68k</code>, with a memory map copied from Sega’s manual.
+* Every session put the console in D-RAM development-cartridge mode via <code>$A11000</code>, a write the game never makes.
+* <code>BH.CMD</code> mapped RAM at <code>$80000</code>, the demo recorder’s buffer, just past the declared end of the ROM.
+* <code>ICD_BLK4.PRG</code> is Sega’s standard boot code with its real labels. <code>MDICE.ASM</code> is the exception handler the ICE breakpoints wait on.
+|}

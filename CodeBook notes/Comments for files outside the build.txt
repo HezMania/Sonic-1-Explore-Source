@@ -1,0 +1,6 @@
+; [AL.BAT:82] rem 以下にＡＳＭファイルを追加してください。
+;     "Please add ASM files below."
+;     (annotates: header of the :allasm x68k list (dev note, §0 #7))
+; [MDICE.ASM:179] キャラクター テーブル
+;     "Character table"
+;     (annotates: ascii = Art_Text font-order string)

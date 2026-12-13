@@ -1,0 +1,150 @@
+{{Sonic_Notes_AI_disclaimer}}
+
+''Chapter 2''<br>''Provenance''
+
+Old source trees turn up with a question attached: ''is this the game, or just something close to it?'' A tree from the right era might be a prototype, a regional build, or the state of somebody’s hard disk a fortnight before master.
+
+This one answers the question itself, because it kept its homework. Sitting in the top directory are the build outputs from the last time anybody pressed the button.
+
+== The tree kept its own build ==
+
+Three files are Motorola S-records, the plain-text format EPROM programmers and in-circuit emulators ate in 1991:
+
+* <code>AC.S28</code>, the main program;
+* <code>TBL.S28</code>, the tables image;
+* <code>ACTTBL.S28</code>, the object-placement image.
+
+Load them into an empty 512 KB image and compare with the two retail ROMs:
+
+{| class="wikitable"
+! Output
+! Covers
+! Bytes
+! vs REV00
+! vs REV01
+|-
+| <code>AC.S28</code>
+| <code>$000000-$01E271</code>
+| 123,506
+| 108,704 differ
+| '''identical'''
+|-
+| <code>TBL.S28</code>
+| <code>$062900-$06AF23</code>
+| 34,340
+| 15,137 differ
+| '''identical'''
+|-
+| <code>ACTTBL.S28</code>
+| <code>$06B000-$071353</code>
+| 25,428
+| 15,541 differ
+| '''identical'''
+|}
+
+Every record checksum in all three files is valid. The only three bytes that differ from the local <code>rom/sonic_rev01.bin</code> are at <code>$1F0-$1F2</code>, where our dump has spaces and the source has <code>'JUE'</code>. The dump on disk is region-blanked. Put <code>JUE</code> back and its MD5 is <code>09dadb5071eb35050067a32462e39c5f</code>, which is exactly the hash the disassembly’s <code>chkbitperfect.lua</code> expects for REV01.
+
+So the tree’s own output, built on '''15 May 1991 at 14:50''', ''is'' the retail REV01 program, byte for byte. This isn’t source “from the same era”. It’s REV01’s source.
+
+{| style="width:100%; margin:1.5em 0; border:3px solid #fc9000; border-radius:14px; border-collapse:separate; border-spacing:0; background:#fffbe0; color:#1b1830; box-shadow:4px 4px 0 rgba(252,144,0,0.35);"
+! style="padding:.55em 1em; text-align:left; font-weight:700;" | <span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#fc9000; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Ring bonus</span> Two roads to the same answer
+|-
+| style="padding:0 1.2em .4em;" |
+The demo-recorder investigation reached REV01 first, from a single symbol. <code>AC.EVT</code> puts the unused demo data [[The Sonic Code Book/Symbol Cross-Reference#row-swbufdat|<code id="ref-swbufdat">swbufdat</code>]] at <code>$40C2</code>. The Cutting Room Floor places that data at <code>$40C0</code> in REV00 and <code>$40C2</code> in REV01. The S-record comparison above settles it for the whole program. ([[The Sonic Code Book/The Demo Recorder|Chapter 16]] has the recorder.)
+|}
+
+== The header remembers REV00 ==
+
+The ROM header lives at the top of [[The Sonic Code Book/Module Map#row-MAIN.ASM|<code id="ref-MAIN.ASM">MAIN.ASM</code>]], and the REV00 version of one line is still there, commented out:
+
+<pre>	dc.b	'SEGA MEGA DRIVE '	;100
+	dc.b	'(C)SEGA 1991.APR'	;110
+	...
+*	dc.b	'GM 00001009-00',$26,$4a	;180 good number &amp; check sum
+	dc.b	'GM 00004049-01',$af,$c7	;180 good number &amp; check sum
+	dc.b	'J               '		;190 controller
+	dc.l	$00000000,$0007ffff,$00ff0000,$00ffffff		;1a0
+	blkb	$40,' '				;1b0 - 1ef memo
+	dc.b	'JUE             '	;1f0</pre>
+
+[[The Sonic Code Book/Module Map#row-MAIN.ASM|<code>MAIN.ASM:36-37</code>]]. Two things changed between revisions: the product code (<code>GM 00001009-00</code> → <code>GM 00004049-01</code>) and the checksum (<code>$264A</code> → <code>$AFC7</code>). Both sit on one <code>dc.b</code> line. The comment calls the checksum the “good number”. The date field says <code>1991.APR</code> in both revisions, so nobody updated it for either.
+
+== A checksum typed by hand ==
+
+The checksum isn’t computed by the build. Somebody '''typed it into the source'''.
+
+That sounds odd until you look at how the ROM was put together. The boot code (<code>startinit</code>, [[The Sonic Code Book/Module Map#row-MAIN.ASM|<code>MAIN.ASM:57-68</code>]]) sums every word from <code>$200</code> to the end address in the header, which is the whole 512 KB, and branches to <code>cs_error</code> if the sum doesn’t match the header word. But the 512 KB image is assembled from separately built pieces ([[The Sonic Code Book/Five Images, One Cartridge|Chapter 6]]), and the program image is only one of them. Nothing in the build ever saw the finished cartridge, so the sum could only be known once a complete image existed.
+
+So the release workflow went like this:
+
+# Build everything.
+# Sum the full image.
+# Type the result into [[The Sonic Code Book/Module Map#row-MAIN.ASM|<code>MAIN.ASM</code>]].
+# Relink.
+
+The file timestamps catch the last lap in the act:
+
+{| class="wikitable"
+! File
+! Saved
+|-
+| <code>TBL.S28</code>, [[The Sonic Code Book/Symbol Cross-Reference#row-TBL.EQU|<code id="ref-TBL.EQU">TBL.EQU</code>]]
+| 1991-05-14 06:14
+|-
+| <code>ACTTBL.S28</code>, [[The Sonic Code Book/Symbol Cross-Reference#row-ACTTBL.EQU|<code id="ref-ACTTBL.EQU">ACTTBL.EQU</code>]]
+| 1991-05-15 14:08
+|-
+| [[The Sonic Code Book/Module Map#row-MAIN.ASM|<code>MAIN.ASM</code>]]
+| 1991-05-15 '''14:45:52'''
+|-
+| <code>AC.S28</code>
+| 1991-05-15 '''14:50:04'''
+|-
+| <code>AC.EVT</code>
+| 1991-05-15 14:50:38
+|}
+
+The checksum edit and the final link are four minutes apart, and the symbol file follows 34 seconds later.
+
+{| class="mw-collapsible mw-collapsed" style="width:100%; margin:1.5em 0; border:3px solid #2448d8; border-radius:14px; border-collapse:separate; border-spacing:0; background:#eef1ff; color:#1b1830; box-shadow:4px 4px 0 rgba(36,72,216,0.35);"
+! style="padding:.55em 1em; text-align:left; font-weight:700;" | <span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#2448d8; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Deep dive</span> The boot checksum loop
+|-
+| style="padding:0 1.2em .4em;" |
+<pre>startinit:			;power_on initial
+	movea.l	#cs_startadr,a0
+	movea.l	#cs_endadr,a1
+	move.l	(a1),d0
+	moveq	#0,d1
+?loop0:
+	add.w	(a0)+,d1
+	cmp.l	a0,d0
+	bcc.b	?loop0
+	movea.l	#cs_dataadr,a1
+	cmp.w	(a1),d1
+	bne.w	cs_error
+*	nop
+*	nop</pre>
+
+The equates are at [[The Sonic Code Book/Module Map#row-MAIN.ASM|<code>MAIN.ASM:10-12</code>]]: <code>cs_startadr equ $200</code> (just past the header), <code>cs_endadr equ $1a4</code> (the header’s ROM-end longword, <code>$0007FFFF</code>) and <code>cs_dataadr equ $18e</code> (the checksum word). So the loop walks the whole cartridge. The two commented-out <code>nop</code>s straight after <code>bne.w cs_error</code> are exactly the size of a <code>bne.w</code>.
+|}
+
+{| style="width:100%; margin:1.5em 0; border:3px solid #906cfc; border-radius:14px; border-collapse:separate; border-spacing:0; background:#f5f0ff; color:#1b1830; box-shadow:4px 4px 0 rgba(144,108,252,0.35);"
+! style="padding:.55em 1em; text-align:left; font-weight:700;" | <span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#906cfc; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Signpost</span> The two <code>nop</code>s
+|-
+| style="padding:0 1.2em .4em;" |
+A dev build could overwrite the checksum branch with two <code>nop</code>s without moving any code. That’s the likely reason they’re sitting there, but nothing in the tree says so.
+|}
+
+== The disassembly ==
+
+The disassembly in this book is the Sonic Retro AS disassembly, February 2026 snapshot (<code>s1disasm-AS_2026-02</code>). Every disassembly path, line number and comment quoted here is from that copy. One comparison in [[The Sonic Code Book/Cut Engine Features#The split that Sonic 2 shipped|Chapter 13]] also cites the Sonic Retro ''Sonic 2'' disassembly, always by its file name, <code>s2.asm</code>. Everywhere else, “the disassembly” means Sonic 1’s. It builds a '''bit-perfect REV01''' (<code>Revision = 1</code>, MD5 <code>09dadb50…</code>), and every address in the book comes from that build’s AS symbol map (<code>-g MAP</code>). An original symbol and a disassembly label are matched only when they sit at the same REV01 address.
+
+{| style="width:100%; margin:1.5em 0; border:3px solid #904800; border-radius:14px; border-collapse:separate; border-spacing:0; background:#fff4e6; color:#1b1830; box-shadow:4px 4px 0 rgba(144,72,0,0.35);"
+! style="padding:.55em 1em; text-align:left; font-weight:700;" | <span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#904800; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Checkpoint</span>
+|-
+| style="padding:0 1.2em .4em;" |
+* The tree’s own S-records equal the REV01 ROM over every byte they cover. This is REV01’s source.
+* REV00’s header line survives as a comment, with its product code and checksum.
+* The checksum was typed in by hand at 14:45 on 15 May 1991, and the final link ran at 14:50.
+* Addresses in this book are REV01, from a bit-perfect build of the disassembly.
+|}

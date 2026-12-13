@@ -1,0 +1,288 @@
+{{Sonic_Notes_AI_disclaimer}}
+
+''Chapter 17''<br>''FCOL.ASM, line by line''
+
+[[The Sonic Code Book/Module Map#row-FCOL.ASM|<code id="ref-FCOL.ASM">FCOL.ASM</code>]] is where Sonic meets the ground. It’s 773 lines, saved on 1991-04-14, link position 80 of 112, and it holds the four-way floor/wall/ceiling probe, the 16×16 block lookup, the height-array lookups and the collision-array converter. The disassembly splits it across five places and, quite reasonably, makes up names for everything.
+
+The original gives the names back. It also explains three bits of “dead code” the disassembly reproduces faithfully without comment, and it still contains the '''1-bit-per-pixel drawings''' the collision height arrays were generated from. Feed those through the converter the game ships switched off, and you get both shipped arrays, byte for byte.
+
+== The map ==
+
+{| class="wikitable"
+! Original
+! Address
+! Disassembly
+! What it is
+|-
+| [[The Sonic Code Book/Symbol Cross-Reference#row-fcol|<code id="ref-fcol">fcol</code>]] (<code>.public</code>)
+| <code>$14D56</code>
+| [[The Sonic Code Book/Symbol Cross-Reference#row-fcol|<code id="ref-Sonic_AnglePos">Sonic_AnglePos</code>]] (<code>_incObj/Sonic AnglePos.asm</code>)
+| “foot collision”: pick a quadrant from [[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-direc|<code id="ref-direc">direc</code>]] (the angle), probe two sensors
+|-
+| <code>fcol_d</code>
+| <code>$14D98</code>
+| the [[The Sonic Code Book/Symbol Cross-Reference#row-fcol|<code>Sonic_AnglePos</code>]] body (<code>loc_14630</code>)
+| the floor quadrant (“down check”: <code>down right</code> / <code>down left</code>)
+|-
+| <code>nomoveh</code>, <code>nomovev</code>, <code>nomove</code>
+| <code>$14E4E</code>, <code>$14E72</code>, <code>$14E90</code>
+| <code>locret_146E6</code>, <code>locret_1470A</code>, the stray second <code>rts</code>, plus unlabelled dead code
+| a disabled push-back (below)
+|-
+| <code>dirchk</code>
+| <code>$14EB8</code>
+| <code>Sonic_Angle</code>
+| choose the sensor that won, write the new angle
+|-
+| <code>fcol_r</code>
+| <code>$14EE4</code>
+| <code>Sonic_WalkVertR</code>
+| the right-wall quadrant
+|-
+| <code>fcol_u</code>
+| <code>$14F80</code>
+| <code>Sonic_WalkCeiling</code>
+| the ceiling quadrant
+|-
+| <code>fcol_l</code>
+| <code>$15022</code>
+| <code>Sonic_WalkVertL</code>
+| the left-wall quadrant
+|-
+| <code>scramapad</code>
+| <code>$150C4</code>
+| <code>FindNearestTile</code> (<code>_incObj/sub FindNearestTile.asm</code>)
+| “scroll-A map address”: level layout → 256×256 chunk → 16×16 block word
+|-
+| [[The Sonic Code Book/Symbol Cross-Reference#row-FindFloor|<code id="ref-scdchk">scdchk</code>]] (<code>.public</code>)
+| <code>$15136</code>
+| [[The Sonic Code Book/Symbol Cross-Reference#row-FindFloor|<code id="ref-FindFloor">FindFloor</code>]] (<code>_incObj/sub FindFloor.asm</code>)
+| the vertical height probe, with one block of look-ahead
+|-
+| <code>scdchk2</code>
+| <code>$151DC</code>
+| <code>FindFloor2</code>
+| the look-ahead probe
+|-
+| [[The Sonic Code Book/Symbol Cross-Reference#row-FindWall|<code id="ref-scdchk_r">scdchk_r</code>]] (<code>.public</code>)
+| <code>$15274</code>
+| [[The Sonic Code Book/Symbol Cross-Reference#row-FindWall|<code id="ref-FindWall">FindWall</code>]] (<code>_incObj/sub FindWall.asm</code>)
+| the horizontal (“90° rotated”) probe
+|-
+| <code>scdchk2_r</code>
+| <code>$1531C</code>
+| <code>FindWall2</code>
+| its look-ahead
+|-
+| [[The Sonic Code Book/Symbol Cross-Reference#row-scdcnv|<code id="ref-scdcnv">scdcnv</code>]] (<code>.public</code>)
+| <code>$153B4</code>
+| [[The Sonic Code Book/Symbol Cross-Reference#row-scdcnv|<code id="ref-ConvertCollisionArray">ConvertCollisionArray</code>]] (<code>sonic.asm</code>)
+| the bitmap → height-array converter, stubbed with <code>rts</code>
+|-
+| <code>scdcnv2</code>, <code>scdcnv2sub</code>
+| —
+| <code>ConvertCollisionArray.convertArray</code>
+| its second stage
+|}
+
+== Names ==
+
+[[The Sonic Code Book/Symbol Cross-Reference#row-fcol|<code>fcol</code>]] is '''foot col'''lision. The file spells it “colition” throughout, which gives us the rest: <code>scd</code> is '''s'''croll '''c'''olition '''d'''ata. The comment above [[The Sonic Code Book/Symbol Cross-Reference#row-FindFloor|<code>scdchk</code>]] reads <code>* scroll colition data check subroutine</code>, and <code>SCDTBL.LIB</code> heads its bitmap <code>* scroll colition data table</code>. So:
+
+* [[The Sonic Code Book/The Table Image#row-scdtbl|<code id="ref-scdtbl">scdtbl</code>]] is the collision table, and [[The Sonic Code Book/The Table Image#row-scddirtbl|<code id="ref-scddirtbl">scddirtbl</code>]] the per-block angle (“direction”) table.
+* [[The Sonic Code Book/The RAM Map#row-scdadr|<code id="ref-scdadr">scdadr</code>]] points at the current zone’s collision index, and [[The Sonic Code Book/The Table Image#row-zone1scd|<code id="ref-zone1scd">zone1scd</code>]]…[[The Sonic Code Book/The Table Image#row-zone6scd|<code id="ref-zone6scd">zone6scd</code>]] are those indexes (the disassembly’s [[The Sonic Code Book/The Table Image#row-Col_GHZ|<code id="ref-Col_GHZ">Col_GHZ</code>]]…).
+* <code>scramapad</code> is “scroll '''A''' map address”: plane A, the foreground.
+* [[The Sonic Code Book/The RAM Map#row-dirstk|<code id="ref-dirstk">dirstk</code>]] (the disassembly’s [[The Sonic Code Book/The RAM Map#row-dirstk|<code id="ref-v_anglebuffer">v_anglebuffer</code>]]) is the “direction stack” the two sensors write their block angles into.
+
+{| style="width:100%; margin:1.5em 0; border:3px solid #006c00; border-radius:14px; border-collapse:separate; border-spacing:0; background:#effae6; color:#1b1830; box-shadow:4px 4px 0 rgba(0,108,0,0.35);"
+! style="padding:.55em 1em; text-align:left; font-weight:700;" | <span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#006c00; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">In the original</span> The Japanese headers
+|-
+| style="padding:0 1.2em .4em;" |
+{| class="wikitable"
+! Line
+! Original
+! English
+|-
+| [[The Sonic Code Book/Module Map#row-FCOL.ASM|<code>FCOL.ASM:425</code>]]
+| <code>ブロックのｓｃｄチェックサブルーチン</code>
+| Block scd-check subroutine
+|-
+| [[The Sonic Code Book/Module Map#row-FCOL.ASM|<code>FCOL.ASM:560</code>]]
+| <code>ブロックのｓｃｄチェックサブルーチン（９０度回転版）</code>
+| Block scd-check subroutine (90°-rotated version)
+|-
+| [[The Sonic Code Book/Module Map#row-FCOL.ASM|<code>FCOL.ASM:690</code>]]
+| <code>ｓｃｄを９０度回転させたデータの作成</code>
+| Building the scd data rotated by 90°
+|}
+
+The probe’s result is documented as <code>out d1 = kuikomi/atarinasi data</code> ([[The Sonic Code Book/Module Map#row-FCOL.ASM|<code>FCOL.ASM:423</code>]], <code>:558</code>). 食い込み (''kuikomi'', “digging in”) is how far the sensor is embedded in the surface, and 当たりなし (''atari nashi'') is “no hit”. That’s exactly the signed distance the disassembly describes.
+|}
+
+=== The block word’s bits ===
+
+The 16×16 block word in a chunk has its bits named at [[The Sonic Code Book/Module Map#row-FCOL.ASM|<code>FCOL.ASM:15-18</code>]]:
+
+{| class="wikitable"
+! Bit
+! Original
+! Disassembly meaning
+|-
+| 11
+| <code>lrrevers</code> “block left&right revers”
+| x-flip
+|-
+| 12
+| <code>udrevers</code> “block up&down revers”
+| y-flip
+|-
+| 13
+| <code>rideonflag</code> “ride on flag”
+| top-solid
+|-
+| 14
+| <code>hitcolflag</code> “hit colition flag”
+| left/right/bottom-solid (defined, never used in this file)
+|}
+
+=== Constants ===
+
+* <code>updotmax equ -14</code> / <code>downdotmax equ 14</code> are the ±14 px step limits the disassembly writes as bare <code>-$E</code> / <code>$E</code>.
+* [[The Sonic Code Book/Symbol Cross-Reference#row-jumpdotmax|<code id="ref-jumpdotmax">jumpdotmax equ 14</code>]] is defined here and never used. A different file exports [[The Sonic Code Book/Symbol Cross-Reference#row-jumpdotmax|<code>jumpdotmax</code>]] as <code>-8</code>, and that’s the value in <code>AC.EVT</code>.
+* [[The Sonic Code Book/Symbol Cross-Reference#row-fcolflag|<code id="ref-fcolflag">fcolflag equ $38</code>]] (“foot colition flag”) is the object field the disassembly calls <code>sticktoconvex</code>, “flag set while running on an SBZ gear”.
+* Four commented-out EQUs ([[The Sonic Code Book/Module Map#row-FCOL.ASM|<code>FCOL.ASM:22-25</code>]]) give [[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-sprvs|<code id="ref-sprvs">sprvo/sprho/sprvs/sprhs</code>]] = <code>$1C-$1F</code> (“v_offset, h_offset, v_size, h_size”). Those are older object-field offsets. In <code>EQU.LIB</code> the shipped [[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-sprvs|<code>sprvs</code>]]/[[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-sprhs|<code>sprhs</code>]] are the [[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-sprvs|<code id="ref-obHeight">obHeight</code>]]/[[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-sprhs|<code id="ref-obWidth">obWidth</code>]] fields at <code>$16</code>/<code>$17</code>.
+
+The file ends with a register crib ([[The Sonic Code Book/Module Map#row-FCOL.ASM|<code>FCOL.ASM:755-769</code>]]): <code>d2 yposi</code>, <code>d3 xposi</code>, <code>d7 action</code>, <code>a0 action</code>, <code>a1 scroll map</code>.
+
+== What the disassembly can’t tell you ==
+
+=== 1. The “dead code” is a disabled push-back ===
+
+After [[The Sonic Code Book/Symbol Cross-Reference#row-fcol|<code>Sonic_AnglePos</code>]]’s <code>rts</code>s the disassembly shows three unlabelled blocks (in <code>Sonic AnglePos.asm</code>, after <code>locret_146E6</code> and <code>locret_1470A</code>). In the original they’re named routines, and the branches that reach them are live.
+
+<code>nomoveh</code> (“no move, horizontal”, used by the floor and ceiling quadrants) undoes the frame’s X movement when Sonic runs into a step more than 14 px high. <code>nomovev</code> (the wall quadrants) undoes the Y movement and subtracts <code>$38</code>, the gravity constant, from [[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-yspeed|<code id="ref-yspeed">yspeed</code>]]. <code>nomove</code> undoes both, and carries a commented-out <code>* add.w #$0038,d0</code>. No live code branches to <code>nomove</code>: it’s the stray second <code>rts</code> at <code>$14E90</code> that the disassembly shows as <code>rts / rts</code>. Its callers were the cut ball bounce’s, which used it to undo a frame’s move ([[The Sonic Code Book/Module Map#row-PLAYER.ASM|<code id="ref-PLAYER.ASM">PLAYER.ASM:1287</code>]], <code>:1376</code>, <code>:1386</code>, all in the [[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-comment|<code id="ref-comment">comment</code>]] block).
+
+Each one was switched off the same way: an <code>rts</code> on its first line. So in the shipped game, a step that’s too tall is '''ignored rather than repelled'''. The disassembly’s <code>blt.s locret_146E6</code> is this <code>blt.b nomoveh</code>.
+
+{| class="mw-collapsible mw-collapsed" style="width:100%; margin:1.5em 0; border:3px solid #2448d8; border-radius:14px; border-collapse:separate; border-spacing:0; background:#eef1ff; color:#1b1830; box-shadow:4px 4px 0 rgba(36,72,216,0.35);"
+! style="padding:.55em 1em; text-align:left; font-weight:700;" | <span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#2448d8; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Deep dive</span> <code>FCOL.ASM:122-163</code>
+|-
+| style="padding:0 1.2em .4em;" |
+<pre>?up:
+	cmpi.w	#updotmax,d1		; step more than 14 px up?
+	blt.b	nomoveh			; → "no move (horizontal)"
+	...
+nomoveh:
+	rts				; ← inserted; the body below is never reached
+	move.l	xposi(a0),d2
+	move.w	xspeed(a0),d0
+	ext.l	d0
+	asl.l	#8,d0
+	sub.l	d0,d2			; x -= x_speed: undo this frame's move
+	move.l	d2,xposi(a0)
+	move.w	#$0038,d0
+	...
+	sub.l	d0,d3
+	move.l	d3,yposi(a0)		; and back up vertically by $38</pre>
+
+(The comments here are ours.)
+|}
+
+{| style="width:100%; margin:1.5em 0; border:3px solid #906cfc; border-radius:14px; border-collapse:separate; border-spacing:0; background:#f5f0ff; color:#1b1830; box-shadow:4px 4px 0 rgba(144,108,252,0.35);"
+! style="padding:.55em 1em; text-align:left; font-weight:700;" | <span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#906cfc; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Signpost</span> Why it was switched off
+|-
+| style="padding:0 1.2em .4em;" |
+The <code>nomoveh</code> body would have misbehaved on the floor path. It subtracts from <code>d3</code> and stores the result as the Y position, but on that path <code>d3</code> holds the X sensor coordinate, not a 32-bit Y position. That may be why it was disabled rather than tuned.
+|}
+
+=== 2. The collision arrays used to be generated at boot ===
+
+[[The Sonic Code Book/Symbol Cross-Reference#row-scdcnv|<code>scdcnv</code>]] is [[The Sonic Code Book/Symbol Cross-Reference#row-scdcnv|<code>ConvertCollisionArray</code>]], which ships as <code>rts</code> followed by the converter. The original shows how it got that way ([[The Sonic Code Book/Module Map#row-FCOL.ASM|<code>FCOL.ASM:691-715</code>]]):
+
+<pre>scdcnv:
+*	nop
+	rts
+	lea	scdtbl,a1
+	lea	scdtblwk,a2
+	...
+*	rts
+scdcnv2:</pre>
+
+The <code>*	nop</code> is the line the <code>rts</code> replaced, and the <code>*	rts</code> at the end of stage 1 is an older stopping point. <code>scdcnv2</code> (stage 2, “count solid pixels per column”) is a label of its own in the original. The disassembly folds it into <code>.convertArray</code>.
+
+<code>SCDTBL.LIB</code> finishes the story. Its raw table is still in the file, inside a <code>comment @ … @</code> block (<code>SCDTBL.LIB:78-596</code>), and the block ends with the '''original RAM destinations''':
+
+<pre>scdtblwk	equ	$ff8000		*ram80+$000	;$2000
+scdtblwk2	equ	$ffa000		*rama0+$000	;$2000
+					@
+*	end
+scdtblwk:
+	dc.w	$0000,$0000,...		; the baked height array</pre>
+
+So [[The Sonic Code Book/The Table Image#row-scdtbl|<code>scdtbl</code>]] was the source: 16 words per block, '''one word per pixel column''', with bit 0 at the bottom. (<code>scdcnv2</code> counts a word’s set bits to get a height, so a word has to be a column. Running the converter, below, confirms it.) [[The Sonic Code Book/The Table Image#row-scdtblwk|<code id="ref-scdtblwk">scdtblwk</code>]]/[[The Sonic Code Book/The Table Image#row-scdtblwk2|<code id="ref-scdtblwk2">scdtblwk2</code>]] (“scd table '''work'''”) were 8 KB work-RAM buffers at <code>$FF8000</code>/<code>$FFA000</code> that [[The Sonic Code Book/Symbol Cross-Reference#row-scdcnv|<code>scdcnv</code>]] filled at boot. Later the outputs were pasted into the table file as data, the bitmap was commented out, and the converter was stubbed.
+
+{| style="width:100%; margin:1.5em 0; border:3px solid #fc9000; border-radius:14px; border-collapse:separate; border-spacing:0; background:#fffbe0; color:#1b1830; box-shadow:4px 4px 0 rgba(252,144,0,0.35);"
+! style="padding:.55em 1em; text-align:left; font-weight:700;" | <span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#fc9000; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Ring bonus</span> Two labels, one address
+|-
+| style="padding:0 1.2em .4em;" |
+Because the comment block leaves <code>scdtbl:</code> sitting directly in front of <code>scdtblwk:</code>, both labels resolve to <code>$62A00</code>. That’s why [[The Sonic Code Book/Symbol Cross-Reference#row-TBL.EQU|<code id="ref-TBL.EQU">TBL.EQU</code>]] lists [[The Sonic Code Book/The Table Image#row-scdtbl|<code>scdtbl</code>]] and [[The Sonic Code Book/The Table Image#row-scdtblwk|<code>scdtblwk</code>]] at the same address, and why the disassembly has to alias <code>RawColBlocks</code> and <code>ConvRowColBlocks</code> both to [[The Sonic Code Book/The Table Image#row-CollArray1|<code id="ref-CollArray1">CollArray1</code>]]. It’s also why the disassembly’s [[The Sonic Code Book/Symbol Cross-Reference#row-scdcnv|<code>ConvertCollisionArray</code>]] reads and writes the same place: its input was commented out of existence.
+|}
+
+There were two generations of the buffers. <code>EQU.LIB:410-411</code> still has [[The Sonic Code Book/The RAM Map#row--scdtblwk|<code id="ref--scdtblwk">*scdtblwk equ ram80+$000&#32;;$1000</code>]] / [[The Sonic Code Book/The RAM Map#row--scdtblwk2|<code id="ref--scdtblwk2">*scdtblwk2 equ ram90+$000</code>]] (<code>$FF8000</code> / <code>$FF9000</code>, 4 KB each), and the <code>SCDTBL.LIB</code> comment has <code>$FF8000</code> / <code>$FFA000</code> at 8 KB each.
+
+{| style="width:100%; margin:1.5em 0; border:3px solid #906cfc; border-radius:14px; border-collapse:separate; border-spacing:0; background:#f5f0ff; color:#1b1830; box-shadow:4px 4px 0 rgba(144,108,252,0.35);"
+! style="padding:.55em 1em; text-align:left; font-weight:700;" | <span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#906cfc; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Signpost</span> From RAM to source
+|-
+| style="padding:0 1.2em .4em;" |
+How the RAM output got into the source can be pieced together, though no step is recorded as such:
+
+* The baked arrays are UPPER-case hex (<code>$FEFE,$FDFD</code>), unlike the hand-written lower-case tables.
+* <code>BT.CMD</code> (December 1990, the script for the table builds) maps <code>$FF0000-$FF9FFF</code> to ICE memory. That covers both buffers of the older 4 KB layout, and the first of the later one ([[The Sonic Code Book/The ICE Age|Chapter 5]]).
+* The tree holds pasted ICE dumps of exactly that region (<code>ERX68K>d 0ff8000,-2</code>, after [[The Sonic Code Book/Module Map#row-SPRSCR.ASM|<code id="ref-SPRSCR.ASM">SPRSCR.ASM</code>]]’s <code>end</code>).
+* An editor macro that turns 16-byte hex-dump lines into <code>dc.b</code> lines heads <code>MAPTBL.LIB</code> ([[The Sonic Code Book/Fossils|Chapter 15]]).
+
+Put together: run the converter on the ICE, dump <code>$FF8000</code>, turn the dump into <code>dc.w</code> lines, paste them into <code>SCDTBL.LIB</code>.
+|}
+
+'''The bitmap is the genuine source data.''' Running the commented-out [[The Sonic Code Book/The Table Image#row-scdtbl|<code>scdtbl</code>]] (4,096 words, 256 blocks) through [[The Sonic Code Book/Symbol Cross-Reference#row-scdcnv|<code>scdcnv</code>]]/<code>scdcnv2</code> reproduces the shipped <code>Collision Array (Normal).bin</code> and <code>Collision Array (Rotated).bin</code> '''byte for byte''', with 0 mismatches in either array (checked 2026-11-20, and again by the book’s figure generator on every run). The disassembly has only the derived height arrays. The original keeps the pixel masks they were made from.
+
+[[File:Sonic_Source_Code_Notes_collision_block.svg|frame|center|alt=Block $2B as a 16 by 16 pixel mask, its sixteen column words, and the height bars the converter makes from it|'''One block, through the converter.''' Block <code>$2B</code> of the commented-out <code>scdtbl</code>: sixteen column words, each counted by <code>scdcnv2</code> into a height. The rotated array comes from the same mask turned 90° by <code>scdcnv</code>. Both rows match the shipped arrays.]]
+
+[[File:Sonic_Source_Code_Notes_collision_masks.png|frame|center|alt=A 16 by 16 grid of all 256 collision masks: floors, ramps, curves and ceilings|'''All 256 masks, the source art of Sonic 1's collision.''' Block <code>$00</code> is top left, and blocks run left to right. Soil is solid. These bitmaps exist only in the original tree: <code>SCDTBL.LIB:78-596</code>, inside a <code>comment @</code> block.]]
+
+=== 3. An older angle map ===
+
+<code>SCDTBL.LIB:41-76</code> keeps a second, commented-out [[The Sonic Code Book/The Table Image#row-scddirtbl|<code>scddirtbl</code>]] beside the live one. 76 of its 256 entries differ. The old map leaves blocks <code>$02-$07</code>, <code>$0C</code>, <code>$E2-$F6</code> and <code>$FB-$FE</code> at angle <code>$00</code>, and has <code>$FF</code> (the “flat, use the quadrant” marker) at <code>$40-$44</code>, <code>$56</code> and <code>$5C-$5F</code>. The live map gives those blocks real slopes, so the old map predates those block shapes. The shipped angle map is byte-identical to the disassembly’s [[The Sonic Code Book/The Table Image#row-scddirtbl|<code id="ref-collide">collide/Angle Map.bin</code>]].
+
+=== 4. The loop-chunk swap was once hard-coded ===
+
+In <code>scramapad</code>, a chunk ID with bit 7 set is a loop chunk with an alternate ID behind the loop (<code>FindNearestTile.specialtile</code>). The live code adds 1, and special-cases <code>$28→$51</code>. Two commented lines show the earlier version ([[The Sonic Code Book/Module Map#row-FCOL.ASM|<code>FCOL.ASM:395-403</code>]]):
+
+<pre>	andi.w	#$7f,d1
+*	move.b	#$35,d1
+	btst.b	#af_loop,actflg(a0)	;loop flag check
+	...
+	move.w	#$51,d1
+*	move.b	#$36,d1</pre>
+
+Originally ''every'' special chunk resolved to <code>$35</code>, or to <code>$36</code> when the object’s [[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-af_loop|<code id="ref-af_loop">af_loop</code>]] flag (render-flag bit 6, the disassembly’s “behind a loop”) was set. So there was a single loop chunk pair in the whole game, later replaced by the per-chunk <code>+1</code> rule. [[The Sonic Code Book/Cut Gameplay|Chapter 12]] covers the even older loop system that rewrote the level layout in RAM.
+
+=== 5. The table moved out of the program ===
+
+The last line before <code>end</code> is <code>*	include scdtbl.lib</code> ([[The Sonic Code Book/Module Map#row-FCOL.ASM|<code>FCOL.ASM:771</code>]]). The collision table was once assembled into this module, and so linked into the main program. It moved to the separately built <code>TBL.ASM</code> image at <code>$62900</code> ([[The Sonic Code Book/Five Images, One Cartridge|Chapter 6]]), which [[The Sonic Code Book/Module Map#row-FCOL.ASM|<code>FCOL.ASM</code>]] reaches through <code>.extern scddirtbl,scdtblwk,scdtblwk2,scdtbl</code>, resolved from [[The Sonic Code Book/Symbol Cross-Reference#row-TBL.EQU|<code>TBL.EQU</code>]].
+
+=== 6. Small things ===
+
+* <code>*	globals on</code> ([[The Sonic Code Book/Module Map#row-FCOL.ASM|<code>FCOL.ASM:9</code>]]) is a commented-out directive that would have exported every label.
+* <code>dirchk</code> writes [[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-direc|<code>direc</code>]] only when bit 0 of the sensor angle is clear (<code>btst.l #0,d2</code>). An odd angle is the “use the quadrant” marker, which the disassembly documents as the <code>$FF</code>/odd handling in <code>Sonic_Angle</code>.
+* The comment <code>ble.b ?jump *>=</code> ([[The Sonic Code Book/Module Map#row-FCOL.ASM|<code>FCOL.ASM:167</code>]]) is a programmer checking which way a comparison goes. It’s the same confusion the <code>68K.LIB</code> crib card exists to prevent ([[The Sonic Code Book/The Paper Trail|Appendix M]]). The identical note turns up in [[The Sonic Code Book/Module Map#row-DIRCOL.ASM|<code id="ref-DIRCOL.ASM">DIRCOL.ASM</code>]]’s <code>dircolchk</code>, next to Naka’s <code>n4/28</code> edit ([[The Sonic Code Book/Signed, Dated, and Slightly Sleep-Deprived#Signed and dated|Chapter 9]]).
+
+{| style="width:100%; margin:1.5em 0; border:3px solid #904800; border-radius:14px; border-collapse:separate; border-spacing:0; background:#fff4e6; color:#1b1830; box-shadow:4px 4px 0 rgba(144,72,0,0.35);"
+! style="padding:.55em 1em; text-align:left; font-weight:700;" | <span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#904800; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Checkpoint</span>
+|-
+| style="padding:0 1.2em .4em;" |
+* [[The Sonic Code Book/Symbol Cross-Reference#row-fcol|<code>fcol</code>]] is foot collision and <code>scd</code> is “scroll colition data”. [[The Sonic Code Book/Symbol Cross-Reference#row-FindFloor|<code>FindFloor</code>]] is [[The Sonic Code Book/Symbol Cross-Reference#row-FindFloor|<code>scdchk</code>]], and its result is the ''kuikomi'' (dig-in) distance.
+* The “dead code” after [[The Sonic Code Book/Symbol Cross-Reference#row-fcol|<code>Sonic_AnglePos</code>]] is a push-back for steps over 14 px, switched off with <code>rts</code>.
+* The height arrays were once built at boot into RAM at <code>$FF8000</code>/<code>$FFA000</code>, then dumped and pasted into the source. Their 1-bit masks are still there, and they reproduce both arrays exactly.
+* An older angle map and a single hard-coded loop-chunk pair survive as comments.
+|}

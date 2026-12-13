@@ -1,0 +1,4104 @@
+{{Sonic_Notes_AI_disclaimer}}
+
+''Appendix D''<br>''Every EQU.LIB variable, matched''
+
+Every RAM symbol in <code>EQU.LIB</code>, with the disassembly name that sits at the same address. The sections follow <code>EQU.LIB</code>’s own pages (<code>ramf6</code>, <code>ramf7</code>, …), in file order. The conventions behind the names, and the notes on what they add, are on the [[The Sonic Code Book/EQU.LIB and MACRO.LIB#Naming conventions in the RAM map|EQU.LIB page]].
+
+<div class="mw-collapsible mw-collapsed">
+'''Told in Chapter 18: The Dictionary'''<br>'''EQU.LIB: the whole RAM map'''
+<div class="mw-collapsible-content">
+<code>EQU.LIB</code> is 910 lines: the RAM map, the object field (SST) layout, bit names, game modes and VBlank IDs. Its conventions make it easy to read once you know them.
+
+* '''Every variable is an offset from a named page.''' <code>ram00…ram70</code> cover <code>$FF0000…</code>, and <code>ramf0…ramff</code> are the 256-byte pages of <code>$FFF000-$FFFFFF</code>. So you write <code>ramf6+$4c</code>, not <code>$FFF64C</code>.
+* '''The comment starts with the size''': <code>;2:</code> for a word, <code>;$400:</code> for a buffer.
+* [[#row-ramfe|<code>ramfe</code>]] / [[#row-ramff|<code>ramff</code>]] are commented “'''just power_on clear'''”. They’re the disassembly’s <code>v_crossresetram</code>, the RAM that survives a soft reset.
+* ''gamen'' (画面, “screen”) is the word for a 256×256 chunk: “<code>82 gamen max</code>”.
+* <code>*_s</code> marks a lamppost-save copy, after [[The Sonic Code Book/Symbol Cross-Reference#row-save|<code>save</code>]], the lamppost object.
+* <code>scra/scrb/scrc/scrz</code> are FG, BG1, BG2 and BG3.
+* [[The Sonic Code Book/Symbol Cross-Reference#row-bitdev|<code>bitdev</code>]] (“bit development”) is the Nemesis decoder. Its [[#row-bitdev_a3|<code>bitdev_a3/d0/…</code>]] fields are the saved registers of an interrupted decode.
+* <code>divdev</code> (“division development”) is the PLC queue.
+* <code>kakure</code> (隠れ, “hidden”) is the cheat state: [[#row-kakureflag|<code>kakureflag</code>]], [[#row-kakurecnt|<code>kakurecnt</code>]].
+
+[[The Sonic Code Book/The Dictionary#EQU.LIB: the whole RAM map|Go to Chapter 18: The Dictionary →]]
+</div>
+</div>
+
+Chapter 18 tells the highlights. This page is the full table.
+
+<div class="mw-collapsible mw-collapsed">
+'''Told in Chapter 14: Mysteries Solved'''<br>'''RAM'''
+<div class="mw-collapsible-content">
+[[The Sonic Code Book/Mysteries Solved#RAM|Go to Chapter 14: Mysteries Solved →]]
+</div>
+</div>
+
+The disasm’s “unused” RAM, solved case by case.
+
+== How to read the table ==
+
+'''Line''' is the <code>EQU.LIB</code> line. '''Definition''' is the EQU’s right-hand side, and '''Address''' is what it evaluates to. A name with a leading <code>*</code> is a commented-out EQU, kept for its address.
+
+'''Disassembly''' is the <code>Variables.asm</code> name at that address. Addresses were evaluated from <code>EQU.LIB</code> and matched against the REV01 symbol map and the <code>ds</code> layout of <code>Variables.asm</code>, both from the REV01 AS listing.
+
+''unused'' means the address falls in an unnamed <code>ds …&#32;; unused</code> gap of <code>Variables.asm</code>. The Note column gives the gap.
+
+'''Comment''' is the original’s own comment. It starts with the size (<code>2:</code>, <code>4:</code>, <code>$400:</code>).
+
+'''Refs''' counts references in assembled code of the <code>AL.LNK</code> modules only. It excludes <code>*</code> lines, <code>comment &lt;d>…&lt;d></code> blocks with any delimiter, text after <code>end</code>, and unlinked files.
+
+* <code>0</code>: the only references are outside linked code. The Note says where.
+* <code>none</code>: no reference was found.
+* <code>—</code>: the EQU itself is commented out.
+
+<code>actwk02…actwk3e</code> are left out (all <code>actwk+$40*n</code>).
+
+== Page bases ==
+
+The page EQUs every variable is written against, plus <code>stack</code>. The <code>$FF8000-$FFFFFF</code> half sits in <code>word_adr .section high32k</code> (<code>EQU.LIB:342</code>), the absolute-short addressable half.
+
+{| class="wikitable"
+! Line
+! Original
+! Definition
+! Address
+! Disassembly
+! Comment
+! Refs
+! Note
+|-
+| <code>:310</code>
+| <code>stack</code>
+| <code>$fffe00</code>
+| <code>$FFFE00</code>
+| <code>v_systemstack</code>
+| -$200: stack area
+| 1
+|
+|-
+| <code>:312</code>
+| <code>ram00</code>
+| <code>$ff0000</code>
+| <code>$FF0000</code>
+| <code>v_256x256</code>
+|
+| none
+|
+|-
+| <code>:313</code>
+| <code>ram10</code>
+| <code>$ff1000</code>
+| <code>$FF1000</code>
+| <code>v_256x256+$1000</code>
+|
+| none
+|
+|-
+| <code>:314</code>
+| <code>ram20</code>
+| <code>$ff2000</code>
+| <code>$FF2000</code>
+| <code>v_256x256+$2000</code>
+|
+| none
+|
+|-
+| <code>:315</code>
+| <code>ram30</code>
+| <code>$ff3000</code>
+| <code>$FF3000</code>
+| <code>v_256x256+$3000</code>
+|
+| none
+|
+|-
+| <code>:316</code>
+| <code>ram40</code>
+| <code>$ff4000</code>
+| <code>$FF4000</code>
+| <code>v_256x256+$4000</code>
+|
+| none
+|
+|-
+| <code>:317</code>
+| <code>ram50</code>
+| <code>$ff5000</code>
+| <code>$FF5000</code>
+| <code>v_256x256+$5000</code>
+|
+| none
+|
+|-
+| <code>:318</code>
+| <code>ram60</code>
+| <code>$ff6000</code>
+| <code>$FF6000</code>
+| <code>v_256x256+$6000</code>
+|
+| none
+|
+|-
+| <code>:319</code>
+| <code>ram68</code>
+| <code>$ff6800</code>
+| <code>$FF6800</code>
+| <code>v_256x256+$6800</code>
+|
+| none
+|
+|-
+| <code>:320</code>
+| <code>ram70</code>
+| <code>$ff7000</code>
+| <code>$FF7000</code>
+| <code>v_256x256+$7000</code>
+|
+| none
+|
+|-
+| <code>:344</code>
+| <code>ram80</code>
+| <code>$ff8000</code>
+| <code>$FF8000</code>
+| <code>v_256x256+$8000</code>
+|
+| 2
+|
+|-
+| <code>:345</code>
+| <code>ram90</code>
+| <code>$ff9000</code>
+| <code>$FF9000</code>
+| <code>v_256x256+$9000</code>
+|
+| 4
+|
+|-
+| <code>:346</code>
+| <code>rama0</code>
+| <code>$ffa000</code>
+| <code>$FFA000</code>
+| <code>v_256x256+$A000</code>
+|
+| none
+|
+|-
+| <code>:347</code>
+| <code>ramb0</code>
+| <code>$ffb000</code>
+| <code>$FFB000</code>
+| <code>v_16x16</code>
+|
+| none
+|
+|-
+| <code>:348</code>
+| <code>ramc0</code>
+| <code>$ffc000</code>
+| <code>$FFC000</code>
+| <code>v_16x16+$1000</code>
+|
+| 0
+| Only refs: unlinked file <code>PHOTO.ASM:52</code>.
+|-
+| <code>:349</code>
+| <code>ramd0</code>
+| <code>$ffd000</code>
+| <code>$FFD000</code>
+| <code>v_objspace</code>
+|
+| 1
+|
+|-
+| <code>:350</code>
+| <code>rame0</code>
+| <code>$ffe000</code>
+| <code>$FFE000</code>
+| <code>v_objspace+$1000</code>
+|
+| none
+|
+|-
+| <code>:351</code>
+| <code>ramf0</code>
+| <code>$fff000</code>
+| <code>$FFF000</code>
+| <code>v_snddriver_ram</code>, <code>v_snddriver_ram.v_sndprio</code>
+|
+| none
+|
+|-
+| <code>:352</code>
+| <code>ramf1</code>
+| <code>$fff100</code>
+| <code>$FFF100</code>
+| <code>v_snddriver_ram+$100</code>
+|
+| none
+|
+|-
+| <code>:353</code>
+| <code>ramf2</code>
+| <code>$fff200</code>
+| <code>$FFF200</code>
+| <code>v_snddriver_ram+$200</code>
+|
+| none
+|
+|-
+| <code>:354</code>
+| <code>ramf3</code>
+| <code>$fff300</code>
+| <code>$FFF300</code>
+| <code>v_snddriver_ram+$300</code>
+|
+| none
+|
+|-
+| <code>:355</code>
+| <code>ramf4</code>
+| <code>$fff400</code>
+| <code>$FFF400</code>
+| <code>v_snddriver_ram+$400</code>
+|
+| none
+|
+|-
+| <code>:356</code>
+| <code>ramf5</code>
+| <code>$fff500</code>
+| <code>$FFF500</code>
+| <code>v_snddriver_ram+$500</code>
+|
+| none
+|
+|-
+| <code>:357</code>
+| <code>ramf6</code>
+| <code>$fff600</code>
+| <code>$FFF600</code>
+| <code>v_gamemode</code>
+|
+| 2
+|
+|-
+| <code>:358</code>
+| <code>ramf7</code>
+| <code>$fff700</code>
+| <code>$FFF700</code>
+| <code>v_screenposx</code>
+|
+| 3
+|
+|-
+| <code>:359</code>
+| <code>ramf8</code>
+| <code>$fff800</code>
+| <code>$FFF800</code>
+| <code>v_spritetablebuffer</code>
+|
+| none
+|
+|-
+| <code>:360</code>
+| <code>ramf9</code>
+| <code>$fff900</code>
+| <code>$FFF900</code>
+| <code>v_spritetablebuffer+$100</code>
+|
+| none
+|
+|-
+| <code>:361</code>
+| <code>ramfa</code>
+| <code>$fffa00</code>
+| <code>$FFFA00</code>
+| <code>v_palette_water_fading</code>
+|
+| none
+| Also <code>v_spritetablebuffer_end-$80</code>.
+|-
+| <code>:362</code>
+| <code>ramfb</code>
+| <code>$fffb00</code>
+| <code>$FFFB00</code>
+| <code>v_palette</code>
+|
+| none
+|
+|-
+| <code>:363</code>
+| <code>ramfc</code><sup>[[The Sonic Code Book/The Dictionary#ref-v_objstate|18]]</sup>
+| <code>$fffc00</code>
+| <code>$FFFC00</code>
+| <code>v_objstate</code>
+| stack
+| 0
+| Only refs: unlinked <code>*</code> <code>MDICE.ASM:21</code>; unlinked file <code>MDICE.ASM:22</code>.
+|-
+| <code>:364</code>
+| <code>ramfd</code>
+| <code>$fffd00</code>
+| <code>$FFFD00</code>
+| unnamed <code>ds</code> at <code>$FFFCC0</code> (“stack”) +<code>$40</code>
+| stack
+| none
+|
+|- id="row-ramfe"
+| <code>:365</code>
+| <code>ramfe</code><sup>[[The Sonic Code Book/The Dictionary#ref-ramfe|18]]</sup>
+| <code>$fffe00</code>
+| <code>$FFFE00</code>
+| <code>v_systemstack</code>
+| just power_on clear
+| 4
+| = the disasm’s <code>v_crossresetram</code>.
+|- id="row-ramff"
+| <code>:366</code>
+| <code>ramff</code><sup>[[The Sonic Code Book/Mysteries Solved#ref-v_chunk0collision|14]]</sup><sup>[[The Sonic Code Book/The Dictionary#ref-ramff|18]]</sup>
+| <code>$ffff00</code>
+| <code>$FFFF00</code>
+| <code>v_chunk0collision</code>
+| just power_on clear
+| none
+| = the disasm’s <code>v_crossresetram</code>.
+|}
+
+<code>ramf1</code>–<code>ramf5</code> fall inside the disassembly’s sound-driver RAM, <code>v_snddriver_ram</code>. <code>SMPS_RAM</code> is <code>$5C0</code> bytes, so <code>$FFF5C0-$FFF5FF</code> is unused there.
+
+== $FF0000–$FF7FFF: chunks and work ==
+
+Work buffers that overlay the chunk area (<code>v_256x256</code>). The group comment reads <code>ram00 ~ rama3 map work ram 82 gamen max</code>.
+
+{| class="wikitable"
+! Line
+! Original
+! Definition
+! Address
+! Disassembly
+! Comment
+! Refs
+! Note
+|-
+| <code>:324</code>
+| <code>workram</code>
+| <code>ram00</code>
+| <code>$FF0000</code>
+| <code>v_256x256</code>
+|
+| 14
+|
+|-
+| <code>:325</code>
+| <code>workcg</code>
+| <code>ram00</code>
+| <code>$FF0000</code>
+| <code>v_256x256</code>
+| $2000
+| none
+|
+|-
+| <code>:329</code>
+| <code>rotmapwk</code>
+| <code>ram00</code>
+| <code>$FF0000</code>
+| <code>v_256x256</code>
+| $4000
+| 0
+| Only refs: unlinked file <code>ROT.ASM:27</code>.
+|-
+| <code>:330</code>
+| <code>rotcgdt</code>
+| <code>ram40</code>
+| <code>$FF4000</code>
+| <code>v_256x256+$4000</code>
+| $2000
+| 0
+| Only refs: unlinked file <code>ROT.ASM:17</code>.
+|-
+| <code>:334</code>
+| <code>mapwk</code>
+| <code>ram00+$000</code>
+| <code>$FF0000</code>
+| <code>v_256x256</code>
+|
+| 11
+|
+|-
+| <code>:335</code>
+| <code>scractwk</code>
+| <code>ram40+$000</code>
+| <code>$FF4000</code>
+| <code>v_256x256+$4000</code>
+|
+| 5
+|
+|-
+| <code>:336</code>
+| <code>scrcntwk</code>
+| <code>ram40+$400</code>
+| <code>$FF4400</code>
+| <code>v_256x256+$4400</code>
+|
+| 3
+|
+|}
+
+== $FF8000–$FFCFFF: layouts, buffers and blocks ==
+
+Layouts, the background scroll and Nemesis buffers, the sprite queue, the 16×16 block map and the player’s DMA buffer. Five commented-out EQUs keep old homes here.
+
+{| class="wikitable"
+! Line
+! Original
+! Definition
+! Address
+! Disassembly
+! Comment
+! Refs
+! Note
+|- id="row--swbuffer"
+| <code>:374</code>
+| <code>*swbuffer</code><sup>[[The Sonic Code Book/The Demo Recorder#ref--swbuffer|16]]</sup><sup>[[The Sonic Code Book/The Dictionary#ref--swbuffer|18]]</sup>
+| <code>rama0+$000</code>
+| <code>$FFA000</code>
+| <code>v_256x256+$A000</code>
+| $400:
+| —
+| The demo recorder’s buffer ([[The Sonic Code Book/The Demo Recorder|Chapter 16]]).
+|- id="row-mapwka"
+| <code>:379</code>
+| <code>mapwka</code><sup>[[The Sonic Code Book/Cut Gameplay#ref-mapwka|12]]</sup>
+| <code>rama0+$400</code>
+| <code>$FFA400</code>
+| <code>v_lvllayout</code>
+| 64*8 gamen
+| 12
+|
+|-
+| <code>:380</code>
+| <code>mapwkb</code>
+| <code>rama0+$440</code>
+| <code>$FFA440</code>
+| <code>v_lvllayout+$40</code>
+| 64*8 gamen
+| 5
+|
+|- id="row--mapwkz"
+| <code>:381</code>
+| <code>*mapwkz</code><sup>[[The Sonic Code Book/Cut Engine Features#ref--mapwkz|13]]</sup><sup>[[The Sonic Code Book/The Dictionary#ref--mapwkz|18]]</sup>
+| <code>rama0+$800</code>
+| <code>$FFA800</code>
+| <code>v_bgscroll_buffer</code>
+| 128*8 gamen
+| —
+| The third layout buffer, for plane z ([[The Sonic Code Book/Cut Engine Features#Plane “z”: a third scroll layer|Chapter 13]]).
+|-
+| <code>:385</code>
+| <code>hscrollwork</code>
+| <code>rama0+$800</code>
+| <code>$FFA800</code>
+| <code>v_bgscroll_buffer</code>
+| $200:
+| 14
+| Took over <code>*mapwkz</code>’s address.
+|-
+| <code>:391</code>
+| <code>bitdevwk</code>
+| <code>rama0+$a00</code>
+| <code>$FFAA00</code>
+| <code>v_ngfx_buffer</code>
+| $200 scratch RAM
+| 3
+|
+|- id="row-windowwk"
+| <code>:392</code>
+| <code>windowwk</code><sup>[[The Sonic Code Book/Cut Engine Features#ref-windowwk|13]]</sup>
+| <code>rama0+$a00</code>
+| <code>$FFAA00</code>
+| <code>v_ngfx_buffer</code>
+| $200
+| 0
+| Only refs: after <code>end</code> <code>GAME.ASM:1336</code>.
+|-
+| <code>:393</code>
+| <code>spbgscrwk</code>
+| <code>rama0+$a00</code>
+| <code>$FFAA00</code>
+| <code>v_ngfx_buffer</code>
+| 40:
+| 3
+|
+|-
+| <code>:394</code>
+| <code>spbgscrwk2</code>
+| <code>rama0+$b00</code>
+| <code>$FFAB00</code>
+| <code>v_ngfx_buffer+$100</code>
+| 40:
+| 2
+|
+|-
+| <code>:400</code>
+| <code>pbuffer</code>
+| <code>rama0+$c00</code>
+| <code>$FFAC00</code>
+| <code>v_spritequeue</code>
+| 2*64*8($400): sprite priority buffer
+| 3
+|
+|- id="row--rotbuf"
+| <code>:405</code>
+| <code>*rotbuf</code><sup>[[The Sonic Code Book/The Dictionary#ref--rotbuf|18]]</sup>
+| <code>ramc0+$400</code>
+| <code>$FFC400</code>
+| <code>v_16x16+$1400</code>
+| 256*4:
+| —
+| The special-stage rotation buffer ([[The Sonic Code Book/Never Linked|Chapter 11]]).
+|- id="row--scdtblwk"
+| <code>:410</code>
+| <code>*scdtblwk</code><sup>[[The Sonic Code Book/Foot Collision#ref--scdtblwk|17]]</sup><sup>[[The Sonic Code Book/The Dictionary#ref--scdtblwk|18]]</sup>
+| <code>ram80+$000</code>
+| <code>$FF8000</code>
+| <code>v_256x256+$8000</code>
+| $1000
+| —
+| Collision used to be converted into RAM ([[The Sonic Code Book/Foot Collision#2. The collision arrays used to be generated at boot|Chapter 17]]).
+|- id="row--scdtblwk2"
+| <code>:411</code>
+| <code>*scdtblwk2</code><sup>[[The Sonic Code Book/Foot Collision#ref--scdtblwk2|17]]</sup><sup>[[The Sonic Code Book/The Dictionary#ref--scdtblwk2|18]]</sup>
+| <code>ram90+$000</code>
+| <code>$FF9000</code>
+| <code>v_256x256+$9000</code>
+| $1000
+| —
+| Second collision array, same story as <code>*scdtblwk</code>.
+|-
+| <code>:416</code>
+| <code>blockwk</code>
+| <code>ramb0+$000</code>
+| <code>$FFB000</code>
+| <code>v_16x16</code>
+| $1800: block map work
+| 3
+|
+|-
+| <code>:421</code>
+| <code>playcgwk</code>
+| <code>ramc0+$800</code>
+| <code>$FFC800</code>
+| <code>v_sgfx_buffer</code>
+| 23*$20:($2e0) ($400)
+| 5
+|
+|-
+| <code>:423</code>
+| <code>playposiwk</code>
+| <code>ramc0+$b00</code>
+| <code>$FFCB00</code>
+| <code>v_tracksonic</code>
+| $100:
+| 2
+|
+|-
+| <code>:427</code>
+| <code>hscrollbuff</code>
+| <code>ramc0+$c00</code>
+| <code>$FFCC00</code>
+| <code>v_hscrolltablebuffer</code>
+| $400:
+| 12
+|
+|}
+
+== $FFD000–$FFEFFF: object RAM ==
+
+<code>actwk</code> is the object work area, 128 slots (<code>EQU.LIB:430</code>, “128 action”). The one-EQU-per-slot list (<code>actwk+$40*n</code>) runs only to <code>actwk41</code>, 66 slots.
+
+{| class="wikitable"
+! Line
+! Original
+! Definition
+! Address
+! Disassembly
+! Comment
+! Refs
+! Note
+|- id="row-actwk"
+| <code>:432</code>
+| <code>actwk</code><sup>[[The Sonic Code Book/Reading the Symbol Files#ref-actwk|19]]</sup>
+| <code>ramd0</code>
+| <code>$FFD000</code>
+| <code>v_objspace</code>
+|
+| 35
+| <code>actwk02…actwk3e</code> (all <code>actwk+$40*n</code>) are left out of this table.
+|-
+| <code>:433</code>
+| <code>actwk00</code>
+| <code>actwk+$000</code>
+| <code>$FFD000</code>
+| <code>v_objspace</code>
+|
+| 31
+|
+|-
+| <code>:434</code>
+| <code>actwk01</code>
+| <code>actwk+$040</code>
+| <code>$FFD040</code>
+| <code>v_objspace+$40</code>
+|
+| 9
+|
+|-
+| <code>:496</code>
+| <code>actwk3f</code>
+| <code>actwk+$fc0</code>
+| <code>$FFDFC0</code>
+| <code>v_objspace+$FC0</code>
+|
+| none
+|
+|-
+| <code>:497</code>
+| <code>actwk40</code>
+| <code>actwk+$1000</code>
+| <code>$FFE000</code>
+| <code>v_objspace+$1000</code>
+|
+| 0
+| Only refs: unlinked file <code>PHOTO.ASM:168</code>.
+|-
+| <code>:498</code>
+| <code>actwk41</code>
+| <code>actwk+$1040</code>
+| <code>$FFE040</code>
+| <code>v_objspace+$1040</code>
+|
+| none
+|
+|-
+| <code>:500</code>
+| <code>playerwk</code>
+| <code>actwk00</code>
+| <code>$FFD000</code>
+| <code>v_objspace</code>
+|
+| 181
+| = <code>actwk00</code>, the player’s slot.
+|}
+
+=== Slot roles ===
+
+<code>playerwk</code> is the only slot with a name. Every other reserved slot is used by number, and the disassembly’s names for them (<code>v_hud</code>, <code>v_titlecard</code>, <code>v_shieldobj</code>…, <code>Variables.asm</code>) are its own. Which numbered slot does what, from the code that fills it:
+
+{| class="wikitable"
+! Slot
+! Address
+! Used for
+! Disassembly
+|-
+| <code>actwk00</code>
+| <code>$FFD000</code>
+| Sonic (<code>playerwk</code>)
+| <code>v_player</code>
+|-
+| <code>actwk01</code>
+| <code>$FFD040</code>
+| HUD (<code>GAME.ASM:158</code>), title Sonic (<code>ADVA.ASM:134</code>), continue text (<code>CONT.ASM:53</code>)
+| <code>v_hud</code>, <code>v_titlesonic</code>, <code>v_continuetext</code>
+|-
+| <code>actwk02</code>
+| <code>$FFD080</code>
+| title card (<code>GAME.ASM:125</code>), SONIC TEAM PRESENTS (<code>ADVA.ASM:57</code>), PRESS START (<code>:135</code>), GAME OVER (<code>PLAYER.ASM:1632</code>)
+| <code>v_titlecard</code>, <code>v_sonicteam</code>, <code>v_pressstart</code>, <code>v_gameovertext1</code>
+|-
+| <code>actwk03</code>
+| <code>$FFD0C0</code>
+| TM, non-Japanese consoles only (<code>ADVA.ASM:136-139</code>); GAME OVER’s second half (<code>PLAYER.ASM:1633</code>)
+| <code>v_titletm</code>, <code>v_gameovertext2</code>
+|-
+| <code>actwk04</code>
+| <code>$FFD100</code>
+| the title’s sprite mask (<code>ADVA.ASM:141-142</code>)
+| <code>v_ttlsonichide</code>
+|-
+| <code>actwk02</code>–<code>05</code>
+|
+| the title-card pieces, stepped together (<code>GAME.ASM:255-258</code>)
+| <code>v_ttlcard*</code>
+|-
+| <code>actwk06</code>
+| <code>$FFD180</code>
+| shield (<code>ITEM.ASM:243</code>)
+| <code>v_shieldobj</code>
+|-
+| <code>actwk08</code>–<code>0b</code>
+| <code>$FFD200</code>
+| invincibility stars, <code>baria_act</code> with <code>mstno</code> 1–4 (<code>ITEM.ASM:252-259</code>)
+| <code>v_starsobj1</code>–<code>4</code>
+|-
+| <code>actwk0c</code>
+| <code>$FFD300</code>
+| water splash (<code>PLAYER.ASM:206</code>, <code>:218</code>)
+| <code>v_splash</code>
+|-
+| <code>actwk0d</code>
+| <code>$FFD340</code>
+| drowning bubbles and countdown (<code>PLAYER.ASM:197</code>)
+| <code>v_sonicbubbles</code>
+|-
+| <code>actwk10</code>
+| <code>$FFD400</code>
+| ending objects (<code>ENDING.ASM:255</code>)
+| —
+|-
+| <code>actwk17</code>
+| <code>$FFD5C0</code>
+| level results (<code>GOLE.ASM:128</code>), special-stage results (<code>SPGAME.ASM:165</code>)
+| <code>v_endcard</code>, <code>v_ssrescard</code>
+|-
+| <code>actwk1e</code>, <code>1f</code>
+| <code>$FFD780</code>
+| LZ water surfaces (<code>GAME.ASM:173-176</code>)
+| <code>v_watersurface1</code>, <code>2</code>
+|-
+| <code>actwk20</code>
+| <code>$FFD800</code>
+| the first free slot: <code>actwkchk</code> searches 96 slots from here (<code>ACTSET.ASM:217-220</code>)
+| <code>v_lvlobjspace</code>
+|}
+
+<code>action</code> runs all 128 slots. While the player is dying it runs only the first 32 and just displays the other 96 (<code>ACTION.ASM:41-62</code>).
+
+== $FFF000: the sound driver ==
+
+<code>soundwk&#32;;$400: sound work ram</code>. Besides <code>soundwk</code>, only three bytes of it are named.
+
+{| class="wikitable"
+! Line
+! Original
+! Definition
+! Address
+! Disassembly
+! Comment
+! Refs
+! Note
+|-
+| <code>:506</code>
+| <code>soundwk</code>
+| <code>ramf0+$00</code>
+| <code>$FFF000</code>
+| <code>v_snddriver_ram</code>, <code>v_snddriver_ram.v_sndprio</code>
+| $400: sound work ram
+| none
+|
+|-
+| <code>:507</code>
+| <code>pause_flg</code>
+| <code>ramf0+$03</code>
+| <code>$FFF003</code>
+| <code>v_snddriver_ram.f_pausemusic</code>
+|
+| 3
+|
+|- id="row-t_flg"
+| <code>:508</code>
+| <code>t_flg</code><sup>[[The Sonic Code Book/The Dictionary#ref-t_flg|18]]</sup>
+| <code>ramf0+$07</code>
+| <code>$FFF007</code>
+| <code>v_snddriver_ram.v_communication_byte</code>
+| timing flag
+| none
+| The disasm’s <code>v_communication_byte</code>.
+|-
+| <code>:509</code>
+| <code>kyflag</code>
+| <code>ramf0+$0a</code>
+| <code>$FFF00A</code>
+| <code>v_snddriver_ram.v_soundqueue0</code>
+|
+| 3
+|
+|}
+
+== $FFF600: system, VDP and PLC ==
+
+The <code>ramf6</code> page: game mode, joypads, VDP shadows, fades, water, palette cycling and the PLC queue.
+
+=== Game mode, joypads and VDP ===
+
+{| class="wikitable"
+! Line
+! Original
+! Definition
+! Address
+! Disassembly
+! Comment
+! Refs
+! Note
+|-
+| <code>:514</code>
+| <code>gmmode</code>
+| <code>ramf6+$00</code>
+| <code>$FFF600</code>
+| <code>v_gamemode</code>
+| 2: game mode number
+| 50
+|
+|- id="row-v_jpadhold2"
+| <code>:515</code>
+| <code>swdata</code><sup>[[The Sonic Code Book/The Demo Recorder#ref-v_jpadhold2|16]]</sup>
+| <code>ramf6+$02</code>
+| <code>$FFF602</code>
+| <code>v_jpadhold2</code>
+| 2: joy_stick now player switch data
+| 36
+|
+|- id="row-swdata1"
+| <code>:516</code>
+| <code>swdata1</code><sup>[[The Sonic Code Book/The Demo Recorder#ref-swdata1|16]]</sup>
+| <code>ramf6+$04</code>
+| <code>$FFF604</code>
+| <code>v_jpadhold1</code>
+| 2: joy_stick 1 switch data (+1 edge)
+| 43
+|
+|-
+| <code>:517</code>
+| <code>swdata2</code>
+| <code>ramf6+$06</code>
+| <code>$FFF606</code>
+| ''unused''
+| 2: joy_stick 2 switch data (+1 edge)
+| 0
+| Only refs: <code>*</code>-commented <code>GAME.ASM:401</code>; disasm <code>ds</code> gap <code>$FFF606-$FFF60B</code>; 2-player remnant ([[The Sonic Code Book/Cut Engine Features#Two players and a window plane|Chapter 13]]).
+|-
+| <code>:518</code>
+| <code>sbufadr</code>
+| <code>ramf6+$08</code>
+| <code>$FFF608</code>
+| ''unused''
+| 4: now sprite buffer address save
+| none
+| Disasm <code>ds</code> gap <code>$FFF606-$FFF60B</code>.
+|- id="row-v_vdp_buffer1"
+| <code>:519</code>
+| <code>*vscrbufadr</code><sup>[[The Sonic Code Book/The Dictionary#ref-v_vdp_buffer1|18]]</sup>
+| <code>ramf6+$0c</code>
+| <code>$FFF60C</code>
+| <code>v_vdp_buffer1</code>
+| 4: v scroll buffer address
+| —
+| Replaced by <code>reg1</code>.
+|- id="row-reg1"
+| <code>:520</code>
+| <code>reg1</code><sup>[[The Sonic Code Book/The Dictionary#ref-v_vdp_buffer1|18]]</sup>
+| <code>ramf6+$0c</code>
+| <code>$FFF60C</code>
+| <code>v_vdp_buffer1</code>
+| 2: reg.1 data save
+| 1
+| Shadow of VDP mode register 1; [[The Sonic Code Book/EQU.LIB and MACRO.LIB#What the original names add|note]].
+|-
+| <code>:521</code>
+| <code>stacksave</code>
+| <code>ramf6+$0e</code>
+| <code>$FFF60E</code>
+| ''unused''
+| 4: use screen clear routine (action)
+| none
+| Disasm <code>ds</code> gap <code>$FFF60E-$FFF613</code>.
+|-
+| <code>:522</code>
+| <code>*cellno</code>
+| <code>ramf6+$12</code>
+| <code>$FFF612</code>
+| ''unused''
+| 2: cell no
+| —
+| Disasm <code>ds</code> gap <code>$FFF60E-$FFF613</code>; replaced by <code>sprpage</code>.
+|-
+| <code>:523</code>
+| <code>sprpage</code>
+| <code>ramf6+$12</code>
+| <code>$FFF612</code>
+| ''unused''
+| 2: sprite set number ( max.80 )
+| none
+| Disasm <code>ds</code> gap <code>$FFF60E-$FFF613</code>.
+|-
+| <code>:524</code>
+| <code>waittimer</code>
+| <code>ramf6+$14</code>
+| <code>$FFF614</code>
+| <code>v_generictimer</code>
+| 2: wait timer
+| 34
+|
+|-
+| <code>:525</code>
+| <code>vscroll</code>
+| <code>ramf6+$16</code>
+| <code>$FFF616</code>
+| <code>v_scrposy_vdp</code>
+| 4: vscroll data
+| 17
+|
+|-
+| <code>:526</code>
+| <code>hscroll</code>
+| <code>ramf6+$1a</code>
+| <code>$FFF61A</code>
+| <code>v_scrposx_vdp</code>
+| 4: hscroll data
+| 2
+|
+|- id="row-vscroll3"
+| <code>:527</code>
+| <code>vscroll3</code><sup>[[The Sonic Code Book/The Prototype#ref-vscroll3|8]]</sup><sup>[[The Sonic Code Book/Cut Engine Features#ref-vscroll3|13]]</sup>
+| <code>ramf6+$1e</code>
+| <code>$FFF61E</code>
+| <code>v_bg3scrposy_vdp</code>
+| 2: vscroll data 3
+| 0
+| Only refs: after <code>end</code> <code>INT.ASM:418</code>; <code>*</code>-commented <code>SCROLL.ASM:333</code>; the split layer’s scroll value; plane z ([[The Sonic Code Book/Cut Engine Features#Plane “z”: a third scroll layer|Chapter 13]]).
+|- id="row-hscroll3"
+| <code>:528</code>
+| <code>hscroll3</code><sup>[[The Sonic Code Book/The Prototype#ref-hscroll3|8]]</sup><sup>[[The Sonic Code Book/Cut Engine Features#ref-v_bg3scrposx_vdp|13]]</sup>
+| <code>ramf6+$20</code>
+| <code>$FFF620</code>
+| <code>v_bg3scrposx_vdp</code>
+| 2: hscroll data 3
+| 0
+| Only refs: after <code>end</code> <code>INT.ASM:419</code>; <code>*</code>-commented <code>SCROLL.ASM:332</code>; the split layer’s scroll value; plane z ([[The Sonic Code Book/Cut Engine Features#Plane “z”: a third scroll layer|Chapter 13]]).
+|- id="row-vscroll3stk"
+| <code>:529</code>
+| <code>vscroll3stk</code><sup>[[The Sonic Code Book/Cut Engine Features#ref-vscroll3stk|13]]</sup>
+| <code>ramf6+$22</code>
+| <code>$FFF622</code>
+| ''unused''
+| 2: vscroll data 3 stack
+| 0
+| Only refs: after <code>end</code> <code>INT.ASM:408</code>; disasm <code>ds</code> gap <code>$FFF622-$FFF623</code>.
+|-
+| <code>:530</code>
+| <code>hintposi</code>
+| <code>ramf6+$24</code>
+| <code>$FFF624</code>
+| <code>v_hbla_hreg</code>
+| 2: h-int position
+| 13
+|
+|}
+
+=== Palette, interrupts and water ===
+
+{| class="wikitable"
+! Line
+! Original
+! Definition
+! Address
+! Disassembly
+! Comment
+! Refs
+! Note
+|-
+| <code>:532</code>
+| <code>startcolor</code>
+| <code>ramf6+$26</code>
+| <code>$FFF626</code>
+| <code>v_pfade_start</code>
+| 1: start color no
+| 19
+|
+|-
+| <code>:533</code>
+| <code>colorcnt</code>
+| <code>ramf6+$27</code>
+| <code>$FFF627</code>
+| <code>v_pfade_size</code>
+| 1: color counter
+| 10
+|
+|- id="row-intcnt"
+| <code>:534</code>
+| <code>intcnt</code><sup>[[The Sonic Code Book/Mysteries Solved#ref-v_vbla_0e_counter|14]]</sup><sup>[[The Sonic Code Book/The Dictionary#ref-v_vbla_0e_counter|18]]</sup>
+| <code>ramf6+$28</code>
+| <code>$FFF628</code>
+| <code>v_vbla_0e_counter</code>
+| 2: int counter
+| 1
+| A CPU-load meter; [[The Sonic Code Book/EQU.LIB and MACRO.LIB#What the original names add|note]].
+|-
+| <code>:535</code>
+| <code>int_flg</code>
+| <code>ramf6+$2a</code>
+| <code>$FFF62A</code>
+| <code>v_vbla_routine</code>
+| 1: int. syncro flag
+| 29
+|
+|-
+| <code>:536</code>
+| <code>linkdata</code>
+| <code>ramf6+$2c</code>
+| <code>$FFF62C</code>
+| <code>v_spritecount</code>
+| 1: link_data save
+| 3
+|
+|-
+| <code>:537</code>
+| <code>cltbladr</code>
+| <code>ramf6+$2e</code>
+| <code>$FFF62E</code>
+| ''unused''
+| 4: color table address
+| none
+| Disasm <code>ds</code> gap <code>$FFF62D-$FFF631</code>.
+|-
+| <code>:538</code>
+| <code>clchgcnt</code>
+| <code>ramf6+$32</code>
+| <code>$FFF632</code>
+| <code>v_pcyc_num</code>
+| 2: color change counter
+| 16
+|
+|-
+| <code>:539</code>
+| <code>clchgtim</code>
+| <code>ramf6+$34</code>
+| <code>$FFF634</code>
+| <code>v_pcyc_time</code>
+| 2: color change timer
+| 17
+|
+|-
+| <code>:540</code>
+| <code>ranum</code>
+| <code>ramf6+$36</code>
+| <code>$FFF636</code>
+| <code>v_random</code>
+| 4: random number
+| 4
+|
+|-
+| <code>:541</code>
+| <code>pauseflag</code>
+| <code>ramf6+$3a</code>
+| <code>$FFF63A</code>
+| <code>f_pause</code>
+| 2: pause flag
+| 8
+|
+|-
+| <code>:542</code>
+| <code>cgwrtcnt</code>
+| <code>ramf6+$3c</code>
+| <code>$FFF63C</code>
+| ''unused''
+| 2: cg write counter
+| none
+| Disasm <code>ds</code> gap <code>$FFF63C-$FFF63F</code>.
+|-
+| <code>:543</code>
+| <code>cgwrttim</code>
+| <code>ramf6+$3e</code>
+| <code>$FFF63E</code>
+| ''unused''
+| 2: cg write timer
+| none
+| Disasm <code>ds</code> gap <code>$FFF63C-$FFF63F</code>.
+|- id="row-dmastack"
+| <code>:544</code>
+| <code>dmastack</code><sup>[[The Sonic Code Book/The Dictionary#ref-v_vdp_buffer2|18]]</sup>
+| <code>ramf6+$40</code>
+| <code>$FFF640</code>
+| <code>v_vdp_buffer2</code>
+| 4: dma write address stack
+| none
+| Last DMA command word; [[The Sonic Code Book/EQU.LIB and MACRO.LIB#What the original names add|note]].
+|- id="row-hintflag"
+| <code>:545</code>
+| <code>hintflag</code><sup>[[The Sonic Code Book/Cut Engine Features#ref-hintflag|13]]</sup>
+| <code>ramf6+$44</code>
+| <code>$FFF644</code>
+| <code>f_hbla_pal</code>
+| 2: h int flag
+| 4
+|
+|- id="row-waterposi"
+| <code>:546</code>
+| <code>waterposi</code><sup>[[The Sonic Code Book/Cut Engine Features#ref-waterposi|13]]</sup>
+| <code>ramf6+$46</code>
+| <code>$FFF646</code>
+| <code>v_waterpos1</code>
+| 2: water position
+| 13
+|
+|-
+| <code>:547</code>
+| <code>waterposi_m</code>
+| <code>ramf6+$48</code>
+| <code>$FFF648</code>
+| <code>v_waterpos2</code>
+| 2: water position master
+| 12
+|
+|-
+| <code>:548</code>
+| <code>watermoveposi</code>
+| <code>ramf6+$4a</code>
+| <code>$FFF64A</code>
+| <code>v_waterpos3</code>
+| 2: water move position
+| 13
+|
+|- id="row-waterspeed"
+| <code>:549</code>
+| <code>waterspeed</code><sup>[[The Sonic Code Book/Mysteries Solved#ref-f_water|14]]</sup><sup>[[The Sonic Code Book/The Dictionary#ref-f_water|18]]</sup>
+| <code>ramf6+$4c</code>
+| <code>$FFF64C</code>
+| <code>f_water</code>
+| 1: water speed
+| 2
+| The water level’s move speed, not a flag; [[The Sonic Code Book/EQU.LIB and MACRO.LIB#What the original names add|note]].
+|-
+| <code>:550</code>
+| <code>water_flag</code>
+| <code>ramf6+$4d</code>
+| <code>$FFF64D</code>
+| <code>v_wtr_routine</code>
+| 1: water flag
+| 12
+|
+|-
+| <code>:551</code>
+| <code>waterflag</code>
+| <code>ramf6+$4e</code>
+| <code>$FFF64E</code>
+| <code>f_wtr_state</code>
+| 1: water flag
+| 15
+|
+|-
+| <code>:552</code>
+| <code>waterflag2</code>
+| <code>ramf6+$4f</code>
+| <code>$FFF64F</code>
+| <code>f_doupdatesinhblank</code>
+| 1: water flag 2
+| 3
+|
+|}
+
+=== Palette-cycle and logo counters ===
+
+<code>$FFF650-$FFF665</code>, inside the disasm’s <code>v_pal_buffer</code>.
+
+{| class="wikitable"
+! Line
+! Original
+! Definition
+! Address
+! Disassembly
+! Comment
+! Refs
+! Note
+|-
+| <code>:554</code>
+| <code>clchgcnt1</code>
+| <code>ramf6+$50</code>
+| <code>$FFF650</code>
+| <code>v_pal_buffer</code>
+| 2: color change counter 1
+| 3
+| LZ conveyor palette counter, and the base of SBZ’s (timer, counter) array; [[The Sonic Code Book/EQU.LIB and MACRO.LIB#What the original names add|note]].
+|-
+| <code>:555</code>
+| <code>clchgcnt2</code>
+| <code>ramf6+$52</code>
+| <code>$FFF652</code>
+| <code>v_pal_buffer+$2</code>
+| 2: color change counter 2
+| none
+|
+|-
+| <code>:556</code>
+| <code>clchgcnt3</code>
+| <code>ramf6+$54</code>
+| <code>$FFF654</code>
+| <code>v_pal_buffer+$4</code>
+| 2: color change counter 3
+| none
+|
+|-
+| <code>:557</code>
+| <code>clchgflag1</code>
+| <code>ramf6+$56</code>
+| <code>$FFF656</code>
+| <code>v_pal_buffer+$6</code>
+| 2: color change flag 1
+| none
+|
+|-
+| <code>:558</code>
+| <code>clchgflag2</code>
+| <code>ramf6+$58</code>
+| <code>$FFF658</code>
+| <code>v_pal_buffer+$8</code>
+| 2: color change flag 2
+| none
+|
+|-
+| <code>:559</code>
+| <code>clchgflag3</code>
+| <code>ramf6+$5a</code>
+| <code>$FFF65A</code>
+| <code>v_pal_buffer+$A</code>
+| 2: color change flag 3
+| none
+|
+|-
+| <code>:561</code>
+| <code>logotimer</code>
+| <code>ramf6+$60</code>
+| <code>$FFF660</code>
+| <code>v_pal_buffer+$10</code>
+| 2: logo timer
+| 1
+| Cleared by <code>GM_Sega</code>; [[The Sonic Code Book/EQU.LIB and MACRO.LIB#What the original names add|note]].
+|-
+| <code>:562</code>
+| <code>logocnt</code>
+| <code>ramf6+$62</code>
+| <code>$FFF662</code>
+| <code>v_pal_buffer+$12</code>
+| 2: logo counter
+| 1
+|
+|-
+| <code>:563</code>
+| <code>sprflip</code>
+| <code>ramf6+$64</code>
+| <code>$FFF664</code>
+| <code>v_pal_buffer+$14</code>
+| 2: sprite flip flag
+| 0
+| Only refs: <code>*</code>-commented <code>SPRSCR.ASM:89</code>; a planned double-buffered sprite table; [[The Sonic Code Book/EQU.LIB and MACRO.LIB#What the original names add|note]].
+|}
+
+=== PLC queue and Nemesis decoder ===
+
+{| class="wikitable"
+! Line
+! Original
+! Definition
+! Address
+! Disassembly
+! Comment
+! Refs
+! Note
+|- id="row-v_plc_buffer"
+| <code>:565</code>
+| <code>divdevwk</code><sup>[[The Sonic Code Book/The Dictionary#ref-v_plc_buffer|18]]</sup>
+| <code>ramf6+$80</code>
+| <code>$FFF680</code>
+| <code>v_plc_buffer</code>
+| (16-1)*6:division development work
+| 14
+| 15 PLC entries of 6 bytes; [[The Sonic Code Book/EQU.LIB and MACRO.LIB#What the original names add|note]].
+|-
+| <code>:566</code>
+| <code>bitdev_a0</code><sup>[[The Sonic Code Book/The Dictionary#ref-v_plc_buffer|18]]</sup>
+| <code>ramf6+$80</code>
+| <code>$FFF680</code>
+| <code>v_plc_buffer</code>
+| 4: bitdev stack work a0
+| 4
+|
+|-
+| <code>:567</code>
+| <code>bitdevadr</code>
+| <code>ramf6+$84</code>
+| <code>$FFF684</code>
+| <code>v_plc_buffer+$4</code>
+| 2: bitdev vdp address
+| 4
+|
+|- id="row-bitdev_a3"
+| <code>:569</code>
+| <code>bitdev_a3</code><sup>[[The Sonic Code Book/The Dictionary#ref-bitdev_a3|18]]</sup>
+| <code>ramf6+$e0</code>
+| <code>$FFF6E0</code>
+| <code>v_plc_ptrnemcode</code>
+| 4: bitdev stack work a3
+| 3
+| Saved registers of the interrupted Nemesis decoder; [[The Sonic Code Book/EQU.LIB and MACRO.LIB#What the original names add|note]].
+|-
+| <code>:570</code>
+| <code>bitdev_d0</code>
+| <code>ramf6+$e4</code>
+| <code>$FFF6E4</code>
+| <code>v_plc_repeatcount</code>
+| 4: bitdev stack work d0
+| 3
+|
+|-
+| <code>:571</code>
+| <code>bitdev_d1</code>
+| <code>ramf6+$e8</code>
+| <code>$FFF6E8</code>
+| <code>v_plc_paletteindex</code>
+| 4: bitdev stack work d1
+| 3
+|
+|-
+| <code>:572</code>
+| <code>bitdev_d2</code>
+| <code>ramf6+$ec</code>
+| <code>$FFF6EC</code>
+| <code>v_plc_previousrow</code>
+| 4: bitdev stack work d2
+| 3
+|
+|-
+| <code>:573</code>
+| <code>bitdev_d5</code>
+| <code>ramf6+$f0</code>
+| <code>$FFF6F0</code>
+| <code>v_plc_dataword</code>
+| 4: bitdev stack work d5
+| 3
+|
+|-
+| <code>:574</code>
+| <code>bitdev_d6</code>
+| <code>ramf6+$f4</code>
+| <code>$FFF6F4</code>
+| <code>v_plc_shiftvalue</code>
+| 4: bitdev stack work d6
+| 3
+|
+|-
+| <code>:575</code>
+| <code>bitdevcnt</code>
+| <code>ramf6+$f8</code>
+| <code>$FFF6F8</code>
+| <code>v_plc_patternsleft</code>
+| 2: bitdev counter
+| 5
+|
+|-
+| <code>:576</code>
+| <code>bitdevcnt2</code>
+| <code>ramf6+$fa</code>
+| <code>$FFF6FA</code>
+| <code>v_plc_framepatternsleft</code>
+| 2: bitdev counter 2
+| 3
+|
+|}
+
+== $FFF700: scrolling, player and level state ==
+
+The <code>ramf7</code> page. Plane positions come in four sets, <code>scra/scrb/scrc/scrz</code> = FG, BG1, BG2 and BG3.
+
+=== Scroll positions ===
+
+{| class="wikitable"
+! Line
+! Original
+! Definition
+! Address
+! Disassembly
+! Comment
+! Refs
+! Note
+|-
+| <code>:579</code>
+| <code>scra_h_posit</code>
+| <code>ramf7+$00</code>
+| <code>$FFF700</code>
+| <code>v_screenposx</code>
+| 4:
+| 150
+|
+|-
+| <code>:580</code>
+| <code>scra_v_posit</code>
+| <code>ramf7+$04</code>
+| <code>$FFF704</code>
+| <code>v_screenposy</code>
+| 4:
+| 42
+|
+|-
+| <code>:581</code>
+| <code>scrb_h_posit</code>
+| <code>ramf7+$08</code>
+| <code>$FFF708</code>
+| <code>v_bgscreenposx</code>
+| 4:
+| 22
+|
+|-
+| <code>:582</code>
+| <code>scrb_v_posit</code>
+| <code>ramf7+$0c</code>
+| <code>$FFF70C</code>
+| <code>v_bgscreenposy</code>
+| 4:
+| 42
+|
+|-
+| <code>:583</code>
+| <code>scrc_h_posit</code>
+| <code>ramf7+$10</code>
+| <code>$FFF710</code>
+| <code>v_bg2screenposx</code>
+| 4:
+| 12
+|
+|-
+| <code>:584</code>
+| <code>scrc_v_posit</code>
+| <code>ramf7+$14</code>
+| <code>$FFF714</code>
+| <code>v_bg2screenposy</code>
+| 4:
+| 7
+|
+|-
+| <code>:585</code>
+| <code>scrz_h_posit</code>
+| <code>ramf7+$18</code>
+| <code>$FFF718</code>
+| <code>v_bg3screenposx</code>
+| 4:
+| 17
+|
+|-
+| <code>:586</code>
+| <code>scrz_v_posit</code>
+| <code>ramf7+$1c</code>
+| <code>$FFF71C</code>
+| <code>v_bg3screenposy</code>
+| 4:
+| 6
+|
+|}
+
+=== Scroll limits, shifts and flags ===
+
+{| class="wikitable"
+! Line
+! Original
+! Definition
+! Address
+! Disassembly
+! Comment
+! Refs
+! Note
+|-
+| <code>:588</code>
+| <code>scralim_n_left</code>
+| <code>ramf7+$20</code>
+| <code>$FFF720</code>
+| <code>v_limitleft1</code>
+| 2:
+| 1
+| The “n” limits; [[The Sonic Code Book/EQU.LIB and MACRO.LIB#What the original names add|note]].
+|-
+| <code>:589</code>
+| <code>scralim_n_right</code>
+| <code>ramf7+$22</code>
+| <code>$FFF722</code>
+| <code>v_limitright1</code>
+| 2:
+| none
+|
+|-
+| <code>:590</code>
+| <code>scralim_n_up</code>
+| <code>ramf7+$24</code>
+| <code>$FFF724</code>
+| <code>v_limittop1</code>
+| 2:
+| 1
+|
+|-
+| <code>:591</code>
+| <code>scralim_n_down</code>
+| <code>ramf7+$26</code>
+| <code>$FFF726</code>
+| <code>v_limitbtm1</code>
+| 2:
+| 38
+|
+|-
+| <code>:592</code>
+| <code>scralim_left</code>
+| <code>ramf7+$28</code>
+| <code>$FFF728</code>
+| <code>v_limitleft2</code>
+| 2:
+| 15
+|
+|-
+| <code>:593</code>
+| <code>scralim_right</code>
+| <code>ramf7+$2a</code>
+| <code>$FFF72A</code>
+| <code>v_limitright2</code>
+| 2:
+| 22
+|
+|-
+| <code>:594</code>
+| <code>scralim_up</code>
+| <code>ramf7+$2c</code>
+| <code>$FFF72C</code>
+| <code>v_limittop2</code>
+| 2:
+| 14
+|
+|-
+| <code>:595</code>
+| <code>scralim_down</code>
+| <code>ramf7+$2e</code>
+| <code>$FFF72E</code>
+| <code>v_limitbtm2</code>
+| 2:
+| 21
+|
+|- id="row-scrar_no"
+| <code>:596</code>
+| <code>scrar_no</code><sup>[[The Sonic Code Book/Mysteries Solved#ref-v_unused11|14]]</sup><sup>[[The Sonic Code Book/The Dictionary#ref-scrar_no|18]]</sup>
+| <code>ramf7+$30</code>
+| <code>$FFF730</code>
+| <code>v_unused11</code>
+| 2:
+| 1
+| = <code>v_unused11</code>; [[The Sonic Code Book/Mysteries Solved#RAM|Chapter 14]].
+|-
+| <code>:597</code>
+| <code>scra_h_keep</code>
+| <code>ramf7+$32</code>
+| <code>$FFF732</code>
+| <code>v_limitleft3</code>
+| 2:
+| 1
+| The only one of the four <code>scra_*</code> keep/move words in use; [[The Sonic Code Book/EQU.LIB and MACRO.LIB#What the original names add|note]].
+|-
+| <code>:598</code>
+| <code>scra_v_keep</code>
+| <code>ramf7+$34</code>
+| <code>$FFF734</code>
+| ''unused''
+| 2:
+| none
+| Disasm <code>ds</code> gap <code>$FFF734-$FFF739</code>.
+|-
+| <code>:599</code>
+| <code>scra_v_moving</code>
+| <code>ramf7+$36</code>
+| <code>$FFF736</code>
+| ''unused''
+| 2:
+| none
+| Disasm <code>ds</code> gap <code>$FFF734-$FFF739</code>.
+|-
+| <code>:600</code>
+| <code>scra_v_speed</code>
+| <code>ramf7+$38</code>
+| <code>$FFF738</code>
+| ''unused''
+| 2:
+| none
+| Disasm <code>ds</code> gap <code>$FFF734-$FFF739</code>.
+|-
+| <code>:601</code>
+| <code>scra_hz</code>
+| <code>ramf7+$3a</code>
+| <code>$FFF73A</code>
+| <code>v_scrshiftx</code>
+| 2:
+| 12
+|
+|-
+| <code>:602</code>
+| <code>scra_vz</code>
+| <code>ramf7+$3c</code>
+| <code>$FFF73C</code>
+| <code>v_scrshifty</code>
+| 2:
+| 7
+|
+|- id="row-scra_vline"
+| <code>:603</code>
+| <code>scra_vline</code><sup>[[The Sonic Code Book/Signed, Dated, and Slightly Sleep-Deprived#ref-scra_vline|9]]</sup>
+| <code>ramf7+$3e</code>
+| <code>$FFF73E</code>
+| <code>v_lookshift</code>
+| 2:
+| 14
+|
+|- id="row-scrh_flag"
+| <code>:604</code>
+| <code>scrh_flag</code><sup>[[The Sonic Code Book/Mysteries Solved#ref-v_unused7|14]]</sup><sup>[[The Sonic Code Book/The Dictionary#ref-scrh_flag|18]]</sup>
+| <code>ramf7+$40</code>
+| <code>$FFF740</code>
+| <code>v_unused7</code>
+| 1:
+| 1
+| = <code>v_unused7</code>; [[The Sonic Code Book/Mysteries Solved#RAM|Chapter 14]].
+|- id="row-scrv_flag"
+| <code>:605</code>
+| <code>scrv_flag</code><sup>[[The Sonic Code Book/Mysteries Solved#ref-scrv_flag|14]]</sup><sup>[[The Sonic Code Book/The Dictionary#ref-scrv_flag|18]]</sup>
+| <code>ramf7+$41</code>
+| <code>$FFF741</code>
+| <code>v_unused8</code>
+| 1:
+| 1
+| = <code>v_unused8</code>; [[The Sonic Code Book/Mysteries Solved#RAM|Chapter 14]].
+|- id="row-zone_flag"
+| <code>:606</code>
+| <code>zone_flag</code><sup>[[The Sonic Code Book/Signed, Dated, and Slightly Sleep-Deprived#ref-zone_flag|9]]</sup>
+| <code>ramf7+$42</code>
+| <code>$FFF742</code>
+| <code>v_dle_routine</code>
+| 2:
+| 32
+|
+|-
+| <code>:607</code>
+| <code>scroll_start</code>
+| <code>ramf7+$44</code>
+| <code>$FFF744</code>
+| <code>f_nobgscroll</code>
+| 2:
+| 3
+|
+|- id="row-scr_die"
+| <code>:608</code>
+| <code>scr_die</code><sup>[[The Sonic Code Book/Mysteries Solved#ref-scr_die|14]]</sup><sup>[[The Sonic Code Book/The Dictionary#ref-scr_die|18]]</sup>
+| <code>ramf7+$46</code>
+| <code>$FFF746</code>
+| <code>v_unused9</code>
+| 2:
+| 1
+| = <code>v_unused9</code>; [[The Sonic Code Book/Mysteries Solved#RAM|Chapter 14]].
+|- id="row-scr_timer"
+| <code>:609</code>
+| <code>scr_timer</code><sup>[[The Sonic Code Book/Mysteries Solved#ref-scr_timer|14]]</sup><sup>[[The Sonic Code Book/The Dictionary#ref-scr_timer|18]]</sup>
+| <code>ramf7+$48</code>
+| <code>$FFF748</code>
+| <code>v_unused10</code>
+| 2:
+| 1
+| = <code>v_unused10</code>; [[The Sonic Code Book/Mysteries Solved#RAM|Chapter 14]].
+|-
+| <code>:610</code>
+| <code>scra_h_count</code>
+| <code>ramf7+$4a</code>
+| <code>$FFF74A</code>
+| <code>v_fg_xblock</code>
+| 1:
+| 3
+|
+|-
+| <code>:611</code>
+| <code>scra_v_count</code>
+| <code>ramf7+$4b</code>
+| <code>$FFF74B</code>
+| <code>v_fg_yblock</code>
+| 1:
+| 2
+|
+|-
+| <code>:612</code>
+| <code>scrb_h_count</code>
+| <code>ramf7+$4c</code>
+| <code>$FFF74C</code>
+| <code>v_bg1_xblock</code>
+| 1:
+| 4
+|
+|-
+| <code>:613</code>
+| <code>scrb_v_count</code>
+| <code>ramf7+$4d</code>
+| <code>$FFF74D</code>
+| <code>v_bg1_yblock</code>
+| 1:
+| 6
+|
+|-
+| <code>:614</code>
+| <code>scrc_h_count</code>
+| <code>ramf7+$4e</code>
+| <code>$FFF74E</code>
+| <code>v_bg2_xblock</code>
+| 1:
+| 2
+|
+|-
+| <code>:615</code>
+| <code>scrc_v_count</code>
+| <code>ramf7+$4f</code>
+| <code>$FFF74F</code>
+| <code>v_bg2_yblock</code>
+| 1:
+| none
+|
+|-
+| <code>:616</code>
+| <code>scrz_h_count</code>
+| <code>ramf7+$50</code>
+| <code>$FFF750</code>
+| <code>v_bg3_xblock</code>
+| 1:
+| 2
+|
+|-
+| <code>:617</code>
+| <code>scrz_v_count</code>
+| <code>ramf7+$51</code>
+| <code>$FFF751</code>
+| <code>v_bg3_yblock</code>
+| 1:
+| none
+|
+|-
+| <code>:619</code>
+| <code>*scrhithz</code>
+| <code>ramf7+$52</code>
+| <code>$FFF752</code>
+| ''unused''
+| 2:
+| —
+| Disasm <code>ds</code> gap <code>$FFF752-$FFF753</code>; replaced by <code>scrb_vz</code>.
+|-
+| <code>:620</code>
+| <code>scrb_vz</code>
+| <code>ramf7+$52</code>
+| <code>$FFF752</code>
+| ''unused''
+| 2:
+| 0
+| Only refs: comment block <code>IO.ASM:272</code>; disasm <code>ds</code> gap <code>$FFF752-$FFF753</code>.
+|-
+| <code>:622</code>
+| <code>scrflaga</code>
+| <code>ramf7+$54</code>
+| <code>$FFF754</code>
+| <code>v_fg_scroll_flags</code>
+| 2:
+| 9
+|
+|-
+| <code>:623</code>
+| <code>scrflagb</code>
+| <code>ramf7+$56</code>
+| <code>$FFF756</code>
+| <code>v_bg1_scroll_flags</code>
+| 2:
+| 16
+|
+|-
+| <code>:624</code>
+| <code>scrflagc</code>
+| <code>ramf7+$58</code>
+| <code>$FFF758</code>
+| <code>v_bg2_scroll_flags</code>
+| 2:
+| 7
+|
+|-
+| <code>:625</code>
+| <code>scrflagz</code>
+| <code>ramf7+$5a</code>
+| <code>$FFF75A</code>
+| <code>v_bg3_scroll_flags</code>
+| 2:
+| 6
+|
+|-
+| <code>:627</code>
+| <code>limmoveflag</code>
+| <code>ramf7+$5c</code>
+| <code>$FFF75C</code>
+| <code>f_bgscrollvert</code>
+| 1:
+| 5
+|
+|}
+
+=== Player speed and frame ===
+
+{| class="wikitable"
+! Line
+! Original
+! Definition
+! Address
+! Disassembly
+! Comment
+! Refs
+! Note
+|-
+| <code>:629</code>
+| <code>plmaxspdwk</code>
+| <code>ramf7+$60</code>
+| <code>$FFF760</code>
+| <code>v_sonspeedmax</code>
+| 2: player max speed work
+| 8
+|
+|-
+| <code>:630</code>
+| <code>pladdspdwk</code>
+| <code>ramf7+$62</code>
+| <code>$FFF762</code>
+| <code>v_sonspeedacc</code>
+| 2: player add speed work
+| 8
+|
+|-
+| <code>:631</code>
+| <code>plretspdwk</code>
+| <code>ramf7+$64</code>
+| <code>$FFF764</code>
+| <code>v_sonspeeddec</code>
+| 2: player ret speed work
+| 7
+|
+|- id="row--plleverspd"
+| <code>:632</code>
+| <code>*plleverspd</code><sup>[[The Sonic Code Book/The Dictionary#ref--plleverspd|18]]</sup>
+| <code>ramf7+$60</code>
+| <code>$FFF760</code>
+| <code>v_sonspeedmax</code>
+| 2: player lever speed
+| —
+| Old name of <code>plmaxspdwk</code>.
+|-
+| <code>:633</code>
+| <code>*plmovespd</code><sup>[[The Sonic Code Book/The Dictionary#ref--plleverspd|18]]</sup>
+| <code>ramf7+$62</code>
+| <code>$FFF762</code>
+| <code>v_sonspeedacc</code>
+| 2: player move speed
+| —
+| Old name of <code>pladdspdwk</code>.
+|-
+| <code>:634</code>
+| <code>*plmvcond</code><sup>[[The Sonic Code Book/The Dictionary#ref--plleverspd|18]]</sup>
+| <code>ramf7+$64</code>
+| <code>$FFF764</code>
+| <code>v_sonspeeddec</code>
+| 2: player move condition
+| —
+| Old name of <code>plretspdwk</code>.
+|-
+| <code>:635</code>
+| <code>playpatno</code>
+| <code>ramf7+$66</code>
+| <code>$FFF766</code>
+| <code>v_sonframenum</code>
+| 1: player pattern no
+| 2
+|
+|-
+| <code>:636</code>
+| <code>playwrtflag</code>
+| <code>ramf7+$67</code>
+| <code>$FFF767</code>
+| <code>f_sonframechg</code>
+| 1: player write flag
+| 9
+|
+|- id="row-dirstk"
+| <code>:637</code>
+| <code>dirstk</code><sup>[[The Sonic Code Book/Foot Collision#ref-dirstk|17]]</sup>
+| <code>ramf7+$68</code>
+| <code>$FFF768</code>
+| <code>v_anglebuffer</code>
+| 4: direction stack
+| 43
+|
+|}
+
+=== Object placement pointers ===
+
+{| class="wikitable"
+! Line
+! Original
+! Definition
+! Address
+! Disassembly
+! Comment
+! Refs
+! Note
+|-
+| <code>:639</code>
+| <code>actset_rno</code>
+| <code>ramf7+$6c</code>
+| <code>$FFF76C</code>
+| <code>v_opl_routine</code>
+| 2: action set check r no
+| 2
+|
+|-
+| <code>:640</code>
+| <code>asetposi</code>
+| <code>ramf7+$6e</code>
+| <code>$FFF76E</code>
+| <code>v_opl_screen</code>
+| 2: action set position
+| 4
+|
+|-
+| <code>:641</code>
+| <code>asetadr</code>
+| <code>ramf7+$70</code>
+| <code>$FFF770</code>
+| <code>v_opl_data</code>
+| 4: action set address
+| 7
+| Right/left pointers into the main object list; [[The Sonic Code Book/EQU.LIB and MACRO.LIB#What the original names add|note]].
+|-
+| <code>:642</code>
+| <code>asetadr2</code>
+| <code>ramf7+$74</code>
+| <code>$FFF774</code>
+| <code>v_opl_data+$4</code>
+| 4: action set address
+| 7
+|
+|- id="row-asetadrz"
+| <code>:643</code>
+| <code>asetadrz</code><sup>[[The Sonic Code Book/Cut Engine Features#ref-asetadrz|13]]</sup>
+| <code>ramf7+$78</code>
+| <code>$FFF778</code>
+| <code>v_opl_data+$8</code>
+| 4: action set address z
+| 1
+| Pointer into the z object list; plane z ([[The Sonic Code Book/Cut Engine Features#Plane “z”: a third scroll layer|Chapter 13]]).
+|- id="row-asetadrz2"
+| <code>:644</code>
+| <code>asetadrz2</code><sup>[[The Sonic Code Book/Cut Engine Features#ref-asetadrz2|13]]</sup>
+| <code>ramf7+$7c</code>
+| <code>$FFF77C</code>
+| <code>v_opl_data+$C</code>
+| 4: action set address z
+| 1
+| Pointer into the z object list; plane z ([[The Sonic Code Book/Cut Engine Features#Plane “z”: a third scroll layer|Chapter 13]]).
+|}
+
+=== Special stage ===
+
+{| class="wikitable"
+! Line
+! Original
+! Definition
+! Address
+! Disassembly
+! Comment
+! Refs
+! Note
+|- id="row-rotdir"
+| <code>:646</code>
+| <code>rotdir</code><sup>[[The Sonic Code Book/Never Linked#ref-rotdir|11]]</sup>
+| <code>ramf7+$80</code>
+| <code>$FFF780</code>
+| <code>v_ssangle</code>
+| 2:
+| 13
+|
+|- id="row-rotspd"
+| <code>:647</code>
+| <code>rotspd</code><sup>[[The Sonic Code Book/Never Linked#ref-rotspd|11]]</sup>
+| <code>ramf7+$82</code>
+| <code>$FFF782</code>
+| <code>v_ssrotate</code>
+| 2:
+| 14
+|
+|- id="row-zoomsize"
+| <code>:648</code>
+| <code>zoomsize</code><sup>[[The Sonic Code Book/Never Linked#ref-zoomsize|11]]</sup><sup>[[The Sonic Code Book/Mysteries Solved#ref-zoomsize|14]]</sup>
+| <code>ramf7+$84</code>
+| <code>$FFF784</code>
+| ''unused''
+| 2:
+| 0
+| Only refs: unlinked file <code>ROT.ASM:12</code>; disasm <code>ds</code> gap <code>$FFF784-$FFF78F</code>; <code>ROT.ASM</code>’s zoom; [[The Sonic Code Book/Mysteries Solved#RAM|Chapter 14]].
+|- id="row-screenx"
+| <code>:649</code>
+| <code>screenx</code><sup>[[The Sonic Code Book/Never Linked#ref-screenx|11]]</sup><sup>[[The Sonic Code Book/Mysteries Solved#ref-screenx|14]]</sup>
+| <code>ramf7+$86</code>
+| <code>$FFF786</code>
+| ''unused''
+| 4:
+| 0
+| Only refs: unlinked file <code>ROT.ASM:13</code>; disasm <code>ds</code> gap <code>$FFF784-$FFF78F</code>.
+|- id="row-screeny"
+| <code>:650</code>
+| <code>screeny</code><sup>[[The Sonic Code Book/Never Linked#ref-screeny|11]]</sup><sup>[[The Sonic Code Book/Mysteries Solved#ref-screeny|14]]</sup>
+| <code>ramf7+$8a</code>
+| <code>$FFF78A</code>
+| ''unused''
+| 4:
+| 0
+| Only refs: unlinked file <code>ROT.ASM:14</code>; disasm <code>ds</code> gap <code>$FFF784-$FFF78F</code>.
+|- id="row-rottimer"
+| <code>:651</code>
+| <code>rottimer</code><sup>[[The Sonic Code Book/Never Linked#ref-rottimer|11]]</sup><sup>[[The Sonic Code Book/Mysteries Solved#ref-rottimer|14]]</sup>
+| <code>ramf7+$8e</code>
+| <code>$FFF78E</code>
+| ''unused''
+| 2:
+| none
+| Disasm <code>ds</code> gap <code>$FFF784-$FFF78F</code>.
+|}
+
+=== Demo, fade, collision, bosses and loops ===
+
+{| class="wikitable"
+! Line
+! Original
+! Definition
+! Address
+! Disassembly
+! Comment
+! Refs
+! Note
+|- id="row-swbufcnt"
+| <code>:653</code>
+| <code>swbufcnt</code><sup>[[The Sonic Code Book/The Demo Recorder#ref-swbufcnt|16]]</sup>
+| <code>ramf7+$90</code>
+| <code>$FFF790</code>
+| <code>v_btnpushtime1</code>
+| 2:
+| 7
+| Demo recorder counter ([[The Sonic Code Book/The Demo Recorder#Where it lives|Chapter 16]]).
+|- id="row-replaycnt"
+| <code>:654</code>
+| <code>replaycnt</code><sup>[[The Sonic Code Book/The Demo Recorder#ref-replaycnt|16]]</sup>
+| <code>ramf7+$92</code>
+| <code>$FFF792</code>
+| <code>v_btnpushtime2</code>
+| 2:
+| 6
+| Demo recorder counter ([[The Sonic Code Book/The Demo Recorder#Where it lives|Chapter 16]]).
+|-
+| <code>:655</code>
+| <code>fouttimer</code>
+| <code>ramf7+$94</code>
+| <code>$FFF794</code>
+| <code>v_palchgspeed</code>
+| 2:
+| 9
+|
+|-
+| <code>:656</code>
+| <code>fintimer</code>
+| <code>ramf7+$94</code>
+| <code>$FFF794</code>
+| <code>v_palchgspeed</code>
+| 2:
+| 0
+| Only refs: <code>*</code>-commented <code>ENDING.ASM:113</code>.
+|- id="row-scdadr"
+| <code>:657</code>
+| <code>scdadr</code><sup>[[The Sonic Code Book/Foot Collision#ref-scdadr|17]]</sup>
+| <code>ramf7+$96</code>
+| <code>$FFF796</code>
+| <code>v_collindex</code>
+| 4:
+| 6
+|
+|-
+| <code>:659</code>
+| <code>spbgno</code>
+| <code>ramf7+$9a</code>
+| <code>$FFF79A</code>
+| <code>v_palss_num</code>
+| 2:
+| 2
+|
+|-
+| <code>:660</code>
+| <code>spbgtim</code>
+| <code>ramf7+$9c</code>
+| <code>$FFF79C</code>
+| <code>v_palss_time</code>
+| 2:
+| 2
+|
+|- id="row-v_palss_index"
+| <code>:661</code>
+| <code>spbgcol</code><sup>[[The Sonic Code Book/Mysteries Solved#ref-v_palss_index|14]]</sup>
+| <code>ramf7+$9e</code>
+| <code>$FFF79E</code>
+| <code>v_palss_index</code>
+| 2:
+| 1
+|
+|-
+| <code>:662</code>
+| <code>spbgflag</code>
+| <code>ramf7+$a0</code>
+| <code>$FFF7A0</code>
+| <code>v_ssbganim</code>
+| 2:
+| 2
+|
+|- id="row-photoflag"
+| <code>:663</code>
+| <code>photoflag</code><sup>[[The Sonic Code Book/Never Linked#ref-photoflag|11]]</sup>
+| <code>ramf7+$a2</code>
+| <code>$FFF7A2</code>
+| ''unused''
+| 2:
+| none
+| Disasm <code>ds</code> gap <code>$FFF7A2-$FFF7A3</code>; cf. the unlinked <code>PHOTO.ASM</code>; [[The Sonic Code Book/EQU.LIB and MACRO.LIB#What the original names add|note]].
+|-
+| <code>:664</code>
+| <code>rideposi</code>
+| <code>ramf7+$a4</code>
+| <code>$FFF7A4</code>
+| <code>v_obj31ypos</code>
+| 2:
+| 4
+| [[The Sonic Code Book/EQU.LIB and MACRO.LIB#What the original names add|note]].
+|-
+| <code>:665</code>
+| <code>clearflag</code>
+| <code>ramf7+$a6</code>
+| <code>$FFF7A6</code>
+| ''unused''
+| 1:
+| 0
+| Only refs: <code>*</code>-commented <code>MASIN.ASM:205</code>; disasm <code>ds</code> gap <code>$FFF7A6-$FFF7A6</code>.
+|- id="row-bossflag"
+| <code>:666</code>
+| <code>bossflag</code><sup>[[The Sonic Code Book/Cut Gameplay#ref-bossflag|12]]</sup>
+| <code>ramf7+$a7</code>
+| <code>$FFF7A7</code>
+| <code>v_bossstatus</code>
+| 1:
+| 12
+|
+|-
+| <code>:667</code>
+| <code>plposiwkadr</code>
+| <code>ramf7+$a8</code>
+| <code>$FFF7A8</code>
+| <code>v_trackpos</code>
+| 2:
+| 3
+|
+|-
+| <code>:668</code>
+| <code>bossstart</code>
+| <code>ramf7+$aa</code>
+| <code>$FFF7AA</code>
+| <code>f_lockscreen</code>
+| 1:
+| 13
+|
+|- id="row-loopmapno"
+| <code>:670</code>
+| <code>loopmapno</code><sup>[[The Sonic Code Book/Cut Gameplay#ref-loopmapno|12]]</sup>
+| <code>ramf7+$ac</code>
+| <code>$FFF7AC</code>
+| <code>v_256loop1</code>
+| 1:
+| 2
+|
+|-
+| <code>:671</code>
+| <code>loopmapno2</code>
+| <code>ramf7+$ad</code>
+| <code>$FFF7AD</code>
+| <code>v_256loop2</code>
+| 1:
+| 1
+|
+|-
+| <code>:672</code>
+| <code>ballmapno</code>
+| <code>ramf7+$ae</code>
+| <code>$FFF7AE</code>
+| <code>v_256roll1</code>
+| 1:
+| 1
+|
+|-
+| <code>:673</code>
+| <code>ballmapno2</code>
+| <code>ramf7+$af</code>
+| <code>$FFF7AF</code>
+| <code>v_256roll2</code>
+| 1:
+| 1
+|
+|}
+
+=== Level-art animation counters ===
+
+One set of names per zone over the same bytes: zone 1 (GHZ), zone 3 (MZ), zone 6 (SBZ), and zone 7 (the ending), whose first three pairs are commented out.
+
+{| class="wikitable"
+! Line
+! Original
+! Definition
+! Address
+! Disassembly
+! Comment
+! Refs
+! Note
+|- id="row-takicnt"
+| <code>:675</code>
+| <code>takicnt</code><sup>[[The Sonic Code Book/The Dictionary#ref-takicnt|18]]</sup>
+| <code>ramf7+$b0</code>
+| <code>$FFF7B0</code>
+| <code>v_lani0_frame</code>
+| 1: zone1
+| 2
+| GHZ waterfall (''taki''); [[The Sonic Code Book/EQU.LIB and MACRO.LIB#What the original names add|note]].
+|-
+| <code>:676</code>
+| <code>takitimer</code>
+| <code>ramf7+$b1</code>
+| <code>$FFF7B1</code>
+| <code>v_lani0_time</code>
+| 1:
+| 2
+|
+|- id="row-himacnt"
+| <code>:677</code>
+| <code>himacnt</code><sup>[[The Sonic Code Book/The Dictionary#ref-himacnt|18]]</sup>
+| <code>ramf7+$b2</code>
+| <code>$FFF7B2</code>
+| <code>v_lani1_frame</code>
+| 1:
+| 4
+| GHZ sunflower (''himawari'').
+|-
+| <code>:678</code>
+| <code>himatimer</code>
+| <code>ramf7+$b3</code>
+| <code>$FFF7B3</code>
+| <code>v_lani1_time</code>
+| 1:
+| 4
+|
+|- id="row-hanacnt"
+| <code>:679</code>
+| <code>hanacnt</code><sup>[[The Sonic Code Book/The Dictionary#ref-hanacnt|18]]</sup>
+| <code>ramf7+$b4</code>
+| <code>$FFF7B4</code>
+| <code>v_lani2_frame</code>
+| 1:
+| 4
+| GHZ flower (''hana'').
+|- id="row-v_lani2_time"
+| <code>:680</code>
+| <code>hanatimer</code><sup>[[The Sonic Code Book/Cut Engine Features#ref-v_lani2_time|13]]</sup>
+| <code>ramf7+$b5</code>
+| <code>$FFF7B5</code>
+| <code>v_lani2_time</code>
+| 1:
+| 5
+|
+|- id="row-yogancnt"
+| <code>:682</code>
+| <code>yogancnt</code><sup>[[The Sonic Code Book/The Dictionary#ref-yogancnt|18]]</sup>
+| <code>ramf7+$b0</code>
+| <code>$FFF7B0</code>
+| <code>v_lani0_frame</code>
+| 1: zone3
+| 3
+| MZ lava (''yogan'').
+|-
+| <code>:683</code>
+| <code>yogantimer</code>
+| <code>ramf7+$b1</code>
+| <code>$FFF7B1</code>
+| <code>v_lani0_time</code>
+| 1:
+| 2
+|
+|-
+| <code>:684</code>
+| <code>yoganposi</code>
+| <code>ramf7+$b2</code>
+| <code>$FFF7B2</code>
+| <code>v_lani1_frame</code>
+| 1:
+| 2
+|
+|-
+| <code>:685</code>
+| <code>yogantimer2</code>
+| <code>ramf7+$b3</code>
+| <code>$FFF7B3</code>
+| <code>v_lani1_time</code>
+| 1:
+| 2
+|
+|- id="row-bakyuracnt"
+| <code>:686</code>
+| <code>bakyuracnt</code><sup>[[The Sonic Code Book/Cut Engine Features#ref-bakyuracnt|13]]</sup><sup>[[The Sonic Code Book/The Dictionary#ref-bakyuracnt|18]]</sup>
+| <code>ramf7+$b4</code>
+| <code>$FFF7B4</code>
+| <code>v_lani2_frame</code>
+| 1:
+| 0
+| Only refs: comment block <code>EFECT.ASM:151</code>; <code>bakyura</code> is unclear.
+|-
+| <code>:687</code>
+| <code>bakyuratimer</code><sup>[[The Sonic Code Book/Cut Engine Features#ref-v_lani2_time|13]]</sup>
+| <code>ramf7+$b5</code>
+| <code>$FFF7B5</code>
+| <code>v_lani2_time</code>
+| 1:
+| 2
+|
+|-
+| <code>:688</code>
+| <code>efirecnt</code>
+| <code>ramf7+$b6</code>
+| <code>$FFF7B6</code>
+| <code>v_lani3_frame</code>
+| 1:
+| 3
+|
+|-
+| <code>:689</code>
+| <code>efiretimer</code>
+| <code>ramf7+$b7</code>
+| <code>$FFF7B7</code>
+| <code>v_lani3_time</code>
+| 1:
+| none
+|
+|- id="row-bomcnt"
+| <code>:691</code>
+| <code>bomcnt</code><sup>[[The Sonic Code Book/The Dictionary#ref-bomcnt|18]]</sup>
+| <code>ramf7+$b0</code>
+| <code>$FFF7B0</code>
+| <code>v_lani0_frame</code>
+| 1: zone6
+| 2
+| SBZ.
+|-
+| <code>:692</code>
+| <code>bomtimer</code>
+| <code>ramf7+$b1</code>
+| <code>$FFF7B1</code>
+| <code>v_lani0_time</code>
+| 1:
+| 2
+|
+|-
+| <code>:693</code>
+| <code>bomcnt2</code>
+| <code>ramf7+$b2</code>
+| <code>$FFF7B2</code>
+| <code>v_lani1_frame</code>
+| 1:
+| 2
+|
+|-
+| <code>:694</code>
+| <code>bomtimer2</code>
+| <code>ramf7+$b3</code>
+| <code>$FFF7B3</code>
+| <code>v_lani1_time</code>
+| 1:
+| 2
+|
+|-
+| <code>:695</code>
+| <code>bomtimer_m</code>
+| <code>ramf7+$b4</code>
+| <code>$FFF7B4</code>
+| <code>v_lani2_frame</code>
+| 1:
+| 3
+|
+|-
+| <code>:696</code>
+| <code>bomtimer2_m</code><sup>[[The Sonic Code Book/Cut Engine Features#ref-v_lani2_time|13]]</sup>
+| <code>ramf7+$b5</code>
+| <code>$FFF7B5</code>
+| <code>v_lani2_time</code>
+| 1:
+| 3
+|
+|-
+| <code>:698</code>
+| <code>*takicnt</code>
+| <code>ramf7+$b0</code>
+| <code>$FFF7B0</code>
+| <code>v_lani0_frame</code>
+| 1: zone7
+| —
+| The ending’s own copy of the GHZ counter, removed.
+|-
+| <code>:699</code>
+| <code>*takitimer</code>
+| <code>ramf7+$b1</code>
+| <code>$FFF7B1</code>
+| <code>v_lani0_time</code>
+| 1:
+| —
+|
+|-
+| <code>:700</code>
+| <code>*himacnt</code>
+| <code>ramf7+$b2</code>
+| <code>$FFF7B2</code>
+| <code>v_lani1_frame</code>
+| 1:
+| —
+|
+|-
+| <code>:701</code>
+| <code>*himatimer</code>
+| <code>ramf7+$b3</code>
+| <code>$FFF7B3</code>
+| <code>v_lani1_time</code>
+| 1:
+| —
+|
+|-
+| <code>:702</code>
+| <code>*hanacnt</code>
+| <code>ramf7+$b4</code>
+| <code>$FFF7B4</code>
+| <code>v_lani2_frame</code>
+| 1:
+| —
+|
+|-
+| <code>:703</code>
+| <code>*hanatimer</code><sup>[[The Sonic Code Book/Cut Engine Features#ref-v_lani2_time|13]]</sup>
+| <code>ramf7+$b5</code>
+| <code>$FFF7B5</code>
+| <code>v_lani2_time</code>
+| 1:
+| —
+|
+|-
+| <code>:704</code>
+| <code>hanaacnt</code>
+| <code>ramf7+$b6</code>
+| <code>$FFF7B6</code>
+| <code>v_lani3_frame</code>
+| 1:
+| none
+| The first of the three ending flower sets.
+|-
+| <code>:705</code>
+| <code>hanaatimer</code>
+| <code>ramf7+$b7</code>
+| <code>$FFF7B7</code>
+| <code>v_lani3_time</code>
+| 1:
+| none
+|
+|-
+| <code>:706</code>
+| <code>hanabcnt</code>
+| <code>ramf7+$b8</code>
+| <code>$FFF7B8</code>
+| <code>v_lani4_frame</code>
+| 1:
+| 2
+|
+|-
+| <code>:707</code>
+| <code>hanabtimer</code>
+| <code>ramf7+$b9</code>
+| <code>$FFF7B9</code>
+| <code>v_lani4_time</code>
+| 1:
+| 2
+|
+|-
+| <code>:708</code>
+| <code>hanaccnt</code>
+| <code>ramf7+$ba</code>
+| <code>$FFF7BA</code>
+| <code>v_lani5_frame</code>
+| 1:
+| 2
+|
+|-
+| <code>:709</code>
+| <code>hanactimer</code>
+| <code>ramf7+$bb</code>
+| <code>$FFF7BB</code>
+| <code>v_lani5_time</code>
+| 1:
+| 2
+|
+|-
+| <code>:711</code>
+| <code>bigringcnt</code>
+| <code>ramf7+$be</code>
+| <code>$FFF7BE</code>
+| <code>v_gfxbigring</code>
+| 2: bigring only
+| 4
+|
+|}
+
+=== Object flags, bonuses and switches ===
+
+{| class="wikitable"
+! Line
+! Original
+! Definition
+! Address
+! Disassembly
+! Comment
+! Refs
+! Note
+|-
+| <code>:713</code>
+| <code>kassyaflag</code>
+| <code>ramf7+$c0</code>
+| <code>$FFF7C0</code>
+| <code>f_conveyrev</code>
+| 1:
+| 5
+| Alias of <code>beltcflag</code>; [[The Sonic Code Book/EQU.LIB and MACRO.LIB#What the original names add|note]].
+|-
+| <code>:714</code>
+| <code>kassyaflag0</code>
+| <code>ramf7+$c1</code>
+| <code>$FFF7C1</code>
+| <code>v_obj63</code>
+| 6:
+| 2
+|
+|-
+| <code>:715</code>
+| <code>beltcflag</code>
+| <code>ramf7+$c0</code>
+| <code>$FFF7C0</code>
+| <code>f_conveyrev</code>
+| 1:
+| 1
+| Alias of <code>kassyaflag</code>.
+|-
+| <code>:716</code>
+| <code>beltcflag0</code>
+| <code>ramf7+$c1</code>
+| <code>$FFF7C1</code>
+| <code>v_obj63</code>
+| 6:
+| 2
+|
+|-
+| <code>:717</code>
+| <code>watercoliflag</code>
+| <code>ramf7+$c7</code>
+| <code>$FFF7C7</code>
+| <code>f_wtunnelmode</code>
+| 1:
+| 5
+|
+|-
+| <code>:718</code>
+| <code>playerflag</code>
+| <code>ramf7+$c8</code>
+| <code>$FFF7C8</code>
+| <code>f_playerctrl</code>
+| 1:
+| 19
+|
+|- id="row-waterstop"
+| <code>:719</code>
+| <code>waterstop</code><sup>[[The Sonic Code Book/Fossils#ref-waterstop|15]]</sup>
+| <code>ramf7+$c9</code>
+| <code>$FFF7C9</code>
+| <code>f_wtunnelallow</code>
+| 1:
+| 8
+|
+|-
+| <code>:720</code>
+| <code>mizuflag</code>
+| <code>ramf7+$ca</code>
+| <code>$FFF7CA</code>
+| <code>f_slidemode</code>
+| 1:
+| 6
+|
+|-
+| <code>:721</code>
+| <code>sekichyuflag</code>
+| <code>ramf7+$cb</code>
+| <code>$FFF7CB</code>
+| <code>v_obj6B</code>
+| 1:
+| 3
+| ''sekichū'' (石柱), stone pillar; [[The Sonic Code Book/EQU.LIB and MACRO.LIB#What the original names add|note]].
+|-
+| <code>:722</code>
+| <code>plautoflag</code>
+| <code>ramf7+$cc</code>
+| <code>$FFF7CC</code>
+| <code>f_lockctrl</code>
+| 1:
+| 9
+|
+|- id="row-specflag"
+| <code>:723</code>
+| <code>specflag</code><sup>[[The Sonic Code Book/The Prototype#ref-specflag|8]]</sup>
+| <code>ramf7+$cd</code>
+| <code>$FFF7CD</code>
+| <code>f_bigring</code>
+| 1:
+| 3
+| [[The Sonic Code Book/EQU.LIB and MACRO.LIB#What the original names add|note]].
+|-
+| <code>:724</code>
+| <code>dai2rmvflag</code>
+| <code>ramf7+$ce</code>
+| <code>$FFF7CE</code>
+| <code>f_obj56</code>
+| 1:
+| 3
+| “dai2 remove flag”; [[The Sonic Code Book/EQU.LIB and MACRO.LIB#What the original names add|note]].
+|-
+| <code>:726</code>
+| <code>emyscorecnt</code>
+| <code>ramf7+$d0</code>
+| <code>$FFF7D0</code>
+| <code>v_itembonus</code>
+| 2:
+| 9
+| “enemy score count”, the chain counter; [[The Sonic Code Book/EQU.LIB and MACRO.LIB#What the original names add|note]].
+|-
+| <code>:727</code>
+| <code>timebonus</code>
+| <code>ramf7+$d2</code>
+| <code>$FFF7D2</code>
+| <code>v_timebonus</code>
+| 2: time bonus
+| 5
+|
+|-
+| <code>:728</code>
+| <code>ringbonus</code>
+| <code>ramf7+$d4</code>
+| <code>$FFF7D4</code>
+| <code>v_ringbonus</code>
+| 2: ring bonus
+| 8
+|
+|-
+| <code>:729</code>
+| <code>bonus_f</code>
+| <code>ramf7+$d6</code>
+| <code>$FFF7D6</code>
+| <code>f_endactbonus</code>
+| 1: bonus flag
+| 8
+|
+|-
+| <code>:730</code>
+| <code>edplayflag</code>
+| <code>ramf7+$d7</code>
+| <code>$FFF7D7</code>
+| <code>v_sonicend</code>
+| 1: ending player controle flag
+| 4
+|
+|-
+| <code>:731</code>
+| <code>waterdirec</code>
+| <code>ramf7+$d8</code>
+| <code>$FFF7D8</code>
+| <code>v_lz_deform</code>
+| 2:
+| 2
+|
+|- id="row-switchflag"
+| <code>:733</code>
+| <code>switchflag</code><sup>[[The Sonic Code Book/Cut Gameplay#ref-switchflag|12]]</sup>
+| <code>ramf7+$e0</code>
+| <code>$FFF7E0</code>
+| <code>f_switch</code>
+| 16:
+| 18
+|
+|-
+| <code>:734</code>
+| <code>hscrollwk</code>
+| <code>ramf7+$f0</code>
+| <code>$FFF7F0</code>
+| <code>v_scroll_block_1_size</code>
+| 16:
+| 0
+| Only refs: comment block <code>SCROLL.ASM:197</code>; its only writer is commented out; [[The Sonic Code Book/EQU.LIB and MACRO.LIB#What the original names add|note]].
+|}
+
+== $FFF800: sprite tables ==
+
+{| class="wikitable"
+! Line
+! Original
+! Definition
+! Address
+! Disassembly
+! Comment
+! Refs
+! Note
+|- id="row-sprbuf"
+| <code>:738</code>
+| <code>sprbuf</code><sup>[[The Sonic Code Book/Cut Engine Features#ref-sprbuf|13]]</sup>
+| <code>ramf8+$00</code>
+| <code>$FFF800</code>
+| <code>v_spritetablebuffer</code>
+| 8*80($280): sprite data buffer
+| 7
+|
+|- id="row-sprbuf2"
+| <code>:739</code>
+| <code>sprbuf2</code><sup>[[The Sonic Code Book/Cut Engine Features#ref-sprbuf2|13]]</sup>
+| <code>ramc0+$500</code>
+| <code>$FFC500</code>
+| <code>v_16x16+$1500</code>
+| 8*80($280): sprite data buffer
+| 0
+| Only refs: after <code>end</code> <code>INT.ASM:474</code>; a second sprite table, in the <code>ramc0</code> page; 2-player remnant ([[The Sonic Code Book/Cut Engine Features#Two players and a window plane|Chapter 13]]).
+|}
+
+== $FFFA00–$FFFBFF: palettes ==
+
+{| class="wikitable"
+! Line
+! Original
+! Definition
+! Address
+! Disassembly
+! Comment
+! Refs
+! Note
+|-
+| <code>:744</code>
+| <code>colorwk</code>
+| <code>ramfb+$00</code>
+| <code>$FFFB00</code>
+| <code>v_palette</code>
+| 32*4($80):
+| 67
+|
+|-
+| <code>:745</code>
+| <code>colorwk2</code>
+| <code>ramfb+$80</code>
+| <code>$FFFB80</code>
+| <code>v_palette_fading</code>
+| 32*4($80):
+| 8
+|
+|-
+| <code>:746</code>
+| <code>colorwk3</code>
+| <code>ramfa+$80</code>
+| <code>$FFFA80</code>
+| <code>v_palette_water</code>
+| 32*4($80):
+| 11
+|
+|-
+| <code>:747</code>
+| <code>colorwk4</code>
+| <code>ramfa+$00</code>
+| <code>$FFFA00</code>
+| <code>v_palette_water_fading</code>
+| 32*4($80):
+| 2
+|
+|}
+
+== $FFFC00: object state ==
+
+{| class="wikitable"
+! Line
+! Original
+! Definition
+! Address
+! Disassembly
+! Comment
+! Refs
+! Note
+|- id="row-v_objstate"
+| <code>:752</code>
+| <code>flagworkcnt</code><sup>[[The Sonic Code Book/The Dictionary#ref-v_objstate|18]]</sup>
+| <code>ramfc+$00</code>
+| <code>$FFFC00</code>
+| <code>v_objstate</code>
+| 1:
+| 34
+| “event flag work”; [[The Sonic Code Book/EQU.LIB and MACRO.LIB#What the original names add|note]].
+|- id="row-flagworkcnt2"
+| <code>:753</code>
+| <code>flagworkcnt2</code><sup>[[The Sonic Code Book/The Dictionary#ref-flagworkcnt2|18]]</sup>
+| <code>ramfc+$01</code>
+| <code>$FFFC01</code>
+| <code>v_objstate+$1</code>
+| 1:
+| none
+|
+|-
+| <code>:754</code>
+| <code>flagwork</code>
+| <code>ramfc+$02</code>
+| <code>$FFFC02</code>
+| <code>v_objstate+$2</code>
+| 126:
+| none
+|
+|}
+
+== $FFFE00: game state ==
+
+The <code>ramfe</code> page, cleared only at power-on.
+
+=== Game flags, timers and debug ===
+
+{| class="wikitable"
+! Line
+! Original
+! Definition
+! Address
+! Disassembly
+! Comment
+! Refs
+! Note
+|- id="row-play_status"
+| <code>:762</code>
+| <code>play_status</code><sup>[[The Sonic Code Book/Cut Engine Features#ref-play_status|13]]</sup>
+| <code>ramfe+$00</code>
+| <code>$FFFE00</code>
+| <code>v_systemstack</code> (label)
+| 1: 1P or 2P&#32;?
+| 0
+| Only refs: comment block <code>SCROLL.ASM:2265</code>; the 2 bytes at <code>$FFFE00</code> are unused in the disasm; 2-player remnant ([[The Sonic Code Book/Cut Engine Features#Two players and a window plane|Chapter 13]]).
+|-
+| <code>:763</code>
+| <code>gameflag</code>
+| <code>ramfe+$02</code>
+| <code>$FFFE02</code>
+| <code>f_restart</code>
+| 2: gameflag
+| 18
+|
+|- id="row-gametimer"
+| <code>:764</code>
+| <code>gametimer</code><sup>[[The Sonic Code Book/The Dictionary#ref-gametimer|18]]</sup>
+| <code>ramfe+$04</code>
+| <code>$FFFE04</code>
+| <code>v_framecount</code>
+| 2: gametimer
+| 16
+|
+|- id="row--gametype"
+| <code>:765</code>
+| <code>*gametype</code><sup>[[The Sonic Code Book/The Dictionary#ref--gametype|18]]</sup>
+| <code>ramfe+$04</code>
+| <code>$FFFE04</code>
+| <code>v_framecount</code>
+| 2: game type
+| —
+| Replaced by <code>gametimer</code>.
+|-
+| <code>:766</code>
+| <code>editno</code>
+| <code>ramfe+$06</code>
+| <code>$FFFE06</code>
+| <code>v_debugitem</code>
+| 2: editno
+| 9
+|
+|-
+| <code>:767</code>
+| <code>editmode</code>
+| <code>ramfe+$08</code>
+| <code>$FFFE08</code>
+| <code>v_debuguse</code>
+| 2: editmode
+| 27
+|
+|- id="row-v_debugspeedtimer"
+| <code>:768</code>
+| <code>edittimer</code><sup>[[The Sonic Code Book/The Dictionary#ref-v_debugspeedtimer|18]]</sup>
+| <code>ramfe+$0a</code>
+| <code>$FFFE0A</code>
+| <code>v_debugspeedtimer</code>
+| 2: edittimer
+| 9
+| A word: <code>v_debugspeedtimer</code> + <code>v_debugspeed</code>; [[The Sonic Code Book/EQU.LIB and MACRO.LIB#What the original names add|note]].
+|-
+| <code>:769</code>
+| <code>systemtimer</code>
+| <code>ramfe+$0c</code>
+| <code>$FFFE0C</code>
+| <code>v_vbla_count</code>
+| 4: system timer
+| 22
+|
+|}
+
+=== Zone, lives and air ===
+
+{| class="wikitable"
+! Line
+! Original
+! Definition
+! Address
+! Disassembly
+! Comment
+! Refs
+! Note
+|- id="row-stageno"
+| <code>:772</code>
+| <code>stageno</code><sup>[[The Sonic Code Book/Cut Engine Features#ref-stageno|13]]</sup>
+| <code>ramfe+$10</code>
+| <code>$FFFE10</code>
+| <code>v_zone</code>
+| 2: stage number
+| 119
+|
+|- id="row-pl_suu"
+| <code>:773</code>
+| <code>pl_suu</code><sup>[[The Sonic Code Book/Cut Engine Features#ref-pl_suu|13]]</sup>
+| <code>ramfe+$12</code>
+| <code>$FFFE12</code>
+| <code>v_lives</code>
+| 1: player suu
+| 12
+| ''suu'' (数), number: the lives count.
+|- id="row-pl_air"
+| <code>:774</code>
+| <code>pl_air</code><sup>[[The Sonic Code Book/Cut Gameplay#ref-pl_air|12]]</sup>
+| <code>ramfe+$14</code>
+| <code>$FFFE14</code>
+| <code>v_air</code>
+| 2: player air
+| 10
+|
+|-
+| <code>:775</code>
+| <code>spstageno</code>
+| <code>ramfe+$16</code>
+| <code>$FFFE16</code>
+| <code>v_lastspecial</code>
+| 2: special stage number
+| 6
+|
+|-
+| <code>:776</code>
+| <code>continue_suu</code>
+| <code>ramfe+$18</code>
+| <code>$FFFE18</code>
+| <code>v_continues</code>
+| 1: continue suu
+| 5
+| ''suu'' (数), number.
+|}
+
+=== HUD flags, counters and power-ups ===
+
+{| class="wikitable"
+! Line
+! Original
+! Definition
+! Address
+! Disassembly
+! Comment
+! Refs
+! Note
+|-
+| <code>:778</code>
+| <code>pltimeover_f</code>
+| <code>ramfe+$1a</code>
+| <code>$FFFE1A</code>
+| <code>f_timeover</code>
+| 1: player time over flag
+| 5
+|
+|- id="row-plring_f2"
+| <code>:779</code>
+| <code>plring_f2</code><sup>[[The Sonic Code Book/Cut Gameplay#ref-plring_f2|12]]</sup><sup>[[The Sonic Code Book/Mysteries Solved#ref-v_lifecount|14]]</sup><sup>[[The Sonic Code Book/The Dictionary#ref-v_lifecount|18]]</sup>
+| <code>ramfe+$1b</code>
+| <code>$FFFE1B</code>
+| <code>v_lifecount</code>
+| 1: player ring flag 1up check flag
+| 12
+| The 100/200-ring 1-UP bits, not a lives counter; [[The Sonic Code Book/Mysteries Solved#RAM|Chapter 14]].
+|-
+| <code>:780</code>
+| <code>pl_suu_f</code>
+| <code>ramfe+$1c</code>
+| <code>$FFFE1C</code>
+| <code>f_lifecount</code>
+| 1: player suu flag
+| 9
+|
+|-
+| <code>:781</code>
+| <code>plring_f</code>
+| <code>ramfe+$1d</code>
+| <code>$FFFE1D</code>
+| <code>f_ringcount</code>
+| 1: player ring flag
+| 9
+|
+|-
+| <code>:782</code>
+| <code>pltime_f</code>
+| <code>ramfe+$1e</code>
+| <code>$FFFE1E</code>
+| <code>f_timecount</code>
+| 1: player time flag
+| 9
+|
+|-
+| <code>:783</code>
+| <code>plscore_f</code>
+| <code>ramfe+$1f</code>
+| <code>$FFFE1F</code>
+| <code>f_scorecount</code>
+| 1: player score flag
+| 6
+|
+|-
+| <code>:785</code>
+| <code>plring</code>
+| <code>ramfe+$20</code>
+| <code>$FFFE20</code>
+| <code>v_rings</code>
+| 2: player ring
+| 31
+|
+|-
+| <code>:786</code>
+| <code>pltime</code>
+| <code>ramfe+$22</code>
+| <code>$FFFE22</code>
+| <code>v_time</code>
+| 4: player time
+| 17
+|
+|-
+| <code>:787</code>
+| <code>plscore</code>
+| <code>ramfe+$26</code>
+| <code>$FFFE26</code>
+| <code>v_score</code>
+| 4: player score
+| 7
+|
+|-
+| <code>:789</code>
+| <code>plpower_b</code>
+| <code>ramfe+$2c</code>
+| <code>$FFFE2C</code>
+| <code>v_shield</code>
+| 1: player power baria
+| 7
+|
+|-
+| <code>:790</code>
+| <code>plpower_m</code>
+| <code>ramfe+$2d</code>
+| <code>$FFFE2D</code>
+| <code>v_invinc</code>
+| 1: player power muteki
+| 14
+|
+|-
+| <code>:791</code>
+| <code>plpower_s</code>
+| <code>ramfe+$2e</code>
+| <code>$FFFE2E</code>
+| <code>v_shoes</code>
+| 1: player power speedup
+| 5
+|
+|- id="row-v_unused1"
+| <code>:792</code>
+| <code>plpower_a</code><sup>[[The Sonic Code Book/Press Start#ref-v_unused1|1]]</sup><sup>[[The Sonic Code Book/Cut Gameplay#ref-v_unused1|12]]</sup><sup>[[The Sonic Code Book/Mysteries Solved#ref-v_unused1|14]]</sup><sup>[[The Sonic Code Book/The Dictionary#ref-v_unused1|18]]</sup>
+| <code>ramfe+$2f</code>
+| <code>$FFFE2F</code>
+| <code>v_unused1</code>
+| 1: player power akuarangu
+| 2
+| The aqualung ([[The Sonic Code Book/Cut Gameplay#The aqualung|Chapter 12]]).
+|}
+
+=== Lamppost save ===
+
+The <code>*_s</code> copies, after <code>save</code>, the lamppost object.
+
+{| class="wikitable"
+! Line
+! Original
+! Definition
+! Address
+! Disassembly
+! Comment
+! Refs
+! Note
+|-
+| <code>:794</code>
+| <code>plflag</code>
+| <code>ramfe+$30</code>
+| <code>$FFFE30</code>
+| <code>v_lastlamp</code>
+| 1: player flag
+| 17
+|
+|-
+| <code>:795</code>
+| <code>plflag_s</code>
+| <code>ramfe+$31</code>
+| <code>$FFFE31</code>
+| <code>v_lastlamp+$1</code>
+| 1: player flag
+| 2
+| The lamppost save of <code>plflag</code>; [[The Sonic Code Book/EQU.LIB and MACRO.LIB#What the original names add|note]].
+|-
+| <code>:796</code>
+| <code>plxposi_s</code>
+| <code>ramfe+$32</code>
+| <code>$FFFE32</code>
+| <code>v_lamp_xpos</code>
+| 2: player xposi
+| 3
+|
+|-
+| <code>:797</code>
+| <code>plyposi_s</code>
+| <code>ramfe+$34</code>
+| <code>$FFFE34</code>
+| <code>v_lamp_ypos</code>
+| 2: player yposi
+| 2
+|
+|-
+| <code>:798</code>
+| <code>plring_s</code>
+| <code>ramfe+$36</code>
+| <code>$FFFE36</code>
+| <code>v_lamp_rings</code>
+| 2: player ring
+| 2
+|
+|-
+| <code>:799</code>
+| <code>pltime_s</code>
+| <code>ramfe+$38</code>
+| <code>$FFFE38</code>
+| <code>v_lamp_time</code>
+| 4: player time
+| 3
+|
+|-
+| <code>:800</code>
+| <code>zone_flag_s</code>
+| <code>ramfe+$3c</code>
+| <code>$FFFE3C</code>
+| <code>v_lamp_dle</code>
+| 1: zone flag
+| 2
+|
+|-
+| <code>:802</code>
+| <code>scralim_down_s</code>
+| <code>ramfe+$3e</code>
+| <code>$FFFE3E</code>
+| <code>v_lamp_limitbtm</code>
+| 2:
+| 3
+|
+|-
+| <code>:804</code>
+| <code>scra_h_posit_s</code>
+| <code>ramfe+$40</code>
+| <code>$FFFE40</code>
+| <code>v_lamp_scrx</code>
+| 2:
+| 2
+|
+|-
+| <code>:805</code>
+| <code>scra_v_posit_s</code>
+| <code>ramfe+$42</code>
+| <code>$FFFE42</code>
+| <code>v_lamp_scry</code>
+| 2:
+| 2
+|
+|-
+| <code>:806</code>
+| <code>scrb_h_posit_s</code>
+| <code>ramfe+$44</code>
+| <code>$FFFE44</code>
+| <code>v_lamp_bgscrx</code>
+| 2:
+| 2
+|
+|-
+| <code>:807</code>
+| <code>scrb_v_posit_s</code>
+| <code>ramfe+$46</code>
+| <code>$FFFE46</code>
+| <code>v_lamp_bgscry</code>
+| 2:
+| 2
+|
+|-
+| <code>:808</code>
+| <code>scrc_h_posit_s</code>
+| <code>ramfe+$48</code>
+| <code>$FFFE48</code>
+| <code>v_lamp_bg2scrx</code>
+| 2:
+| 2
+|
+|-
+| <code>:809</code>
+| <code>scrc_v_posit_s</code>
+| <code>ramfe+$4a</code>
+| <code>$FFFE4A</code>
+| <code>v_lamp_bg2scry</code>
+| 2:
+| 2
+|
+|-
+| <code>:810</code>
+| <code>scrz_h_posit_s</code>
+| <code>ramfe+$4c</code>
+| <code>$FFFE4C</code>
+| <code>v_lamp_bg3scrx</code>
+| 2:
+| 2
+|
+|-
+| <code>:811</code>
+| <code>scrz_v_posit_s</code>
+| <code>ramfe+$4e</code>
+| <code>$FFFE4E</code>
+| <code>v_lamp_bg3scry</code>
+| 2:
+| 2
+|
+|-
+| <code>:813</code>
+| <code>waterposi_m_s</code>
+| <code>ramfe+$50</code>
+| <code>$FFFE50</code>
+| <code>v_lamp_wtrpos</code>
+| 2: water position master
+| 2
+|
+|-
+| <code>:814</code>
+| <code>water_flag_s</code>
+| <code>ramfe+$52</code>
+| <code>$FFFE52</code>
+| <code>v_lamp_wtrrout</code>
+| 1: water flag
+| 3
+|
+|-
+| <code>:815</code>
+| <code>waterflag_s</code>
+| <code>ramfe+$53</code>
+| <code>$FFFE53</code>
+| <code>v_lamp_wtrstat</code>
+| 1: water flag
+| 3
+|
+|- id="row-v_lamp_lives"
+| <code>:816</code>
+| <code>plring_f2_s</code><sup>[[The Sonic Code Book/Mysteries Solved#ref-plring_f2_s|14]]</sup><sup>[[The Sonic Code Book/The Dictionary#ref-plring_f2_s|18]]</sup>
+| <code>ramfe+$54</code>
+| <code>$FFFE54</code>
+| <code>v_lamp_lives</code>
+| 1: player ring flag 1up check flag
+| 2
+| Lamppost copy of <code>plring_f2</code>.
+|}
+
+=== Emeralds and oscillators ===
+
+<code>sysdirec0-15</code> / <code>sysdirspd0-15</code> are 16 (value, speed) pairs. The disasm’s <code>v_timingvariables</code> is an unnamed <code>ds.b $40</code>, “values which oscillate”.
+
+{| class="wikitable"
+! Line
+! Original
+! Definition
+! Address
+! Disassembly
+! Comment
+! Refs
+! Note
+|-
+| <code>:818</code>
+| <code>chaoscnt</code>
+| <code>ramfe+$57</code>
+| <code>$FFFE57</code>
+| <code>v_emeralds</code>
+| 1:
+| 14
+|
+|-
+| <code>:819</code>
+| <code>chaosflag</code>
+| <code>ramfe+$58</code>
+| <code>$FFFE58</code>
+| <code>v_emldlist</code>
+| 6:
+| 6
+|
+|- id="row-v_oscillate"
+| <code>:821</code>
+| <code>sysdirflag</code><sup>[[The Sonic Code Book/The Dictionary#ref-v_oscillate|18]]</sup>
+| <code>ramfe+$5e</code>
+| <code>$FFFE5E</code>
+| <code>v_oscillate</code>
+| 2:
+| 3
+|
+|-
+| <code>:822</code>
+| <code>sysdirec0</code>
+| <code>ramfe+$60</code>
+| <code>$FFFE60</code>
+| <code>v_timingvariables</code>
+| 2:
+| 2
+|
+|-
+| <code>:823</code>
+| <code>sysdirspd0</code>
+| <code>ramfe+$62</code>
+| <code>$FFFE62</code>
+| <code>v_timingvariables+$2</code>
+| 2:
+| none
+|
+|-
+| <code>:824</code>
+| <code>sysdirec1</code>
+| <code>ramfe+$64</code>
+| <code>$FFFE64</code>
+| <code>v_timingvariables+$4</code>
+| 2:
+| 3
+|
+|-
+| <code>:825</code>
+| <code>sysdirspd1</code>
+| <code>ramfe+$66</code>
+| <code>$FFFE66</code>
+| <code>v_timingvariables+$6</code>
+| 2:
+| none
+|
+|-
+| <code>:826</code>
+| <code>sysdirec2</code>
+| <code>ramfe+$68</code>
+| <code>$FFFE68</code>
+| <code>v_timingvariables+$8</code>
+| 2:
+| 4
+|
+|-
+| <code>:827</code>
+| <code>sysdirspd2</code>
+| <code>ramfe+$6a</code>
+| <code>$FFFE6A</code>
+| <code>v_timingvariables+$A</code>
+| 2:
+| none
+|
+|-
+| <code>:828</code>
+| <code>sysdirec3</code>
+| <code>ramfe+$6c</code>
+| <code>$FFFE6C</code>
+| <code>v_timingvariables+$C</code>
+| 2:
+| 7
+|
+|-
+| <code>:829</code>
+| <code>sysdirspd3</code>
+| <code>ramfe+$6e</code>
+| <code>$FFFE6E</code>
+| <code>v_timingvariables+$E</code>
+| 2:
+| none
+|
+|-
+| <code>:830</code>
+| <code>sysdirec4</code>
+| <code>ramfe+$70</code>
+| <code>$FFFE70</code>
+| <code>v_timingvariables+$10</code>
+| 2:
+| 5
+|
+|-
+| <code>:831</code>
+| <code>sysdirspd4</code>
+| <code>ramfe+$72</code>
+| <code>$FFFE72</code>
+| <code>v_timingvariables+$12</code>
+| 2:
+| none
+|
+|-
+| <code>:832</code>
+| <code>sysdirec5</code>
+| <code>ramfe+$74</code>
+| <code>$FFFE74</code>
+| <code>v_timingvariables+$14</code>
+| 2:
+| 1
+|
+|-
+| <code>:833</code>
+| <code>sysdirspd5</code>
+| <code>ramfe+$76</code>
+| <code>$FFFE76</code>
+| <code>v_timingvariables+$16</code>
+| 2:
+| none
+|
+|-
+| <code>:834</code>
+| <code>sysdirec6</code>
+| <code>ramfe+$78</code>
+| <code>$FFFE78</code>
+| <code>v_timingvariables+$18</code>
+| 2:
+| 2
+|
+|-
+| <code>:835</code>
+| <code>sysdirspd6</code>
+| <code>ramfe+$7a</code>
+| <code>$FFFE7A</code>
+| <code>v_timingvariables+$1A</code>
+| 2:
+| none
+|
+|-
+| <code>:836</code>
+| <code>sysdirec7</code>
+| <code>ramfe+$7c</code>
+| <code>$FFFE7C</code>
+| <code>v_timingvariables+$1C</code>
+| 2:
+| 3
+|
+|-
+| <code>:837</code>
+| <code>sysdirspd7</code>
+| <code>ramfe+$7e</code>
+| <code>$FFFE7E</code>
+| <code>v_timingvariables+$1E</code>
+| 2:
+| none
+|
+|-
+| <code>:838</code>
+| <code>sysdirec8</code>
+| <code>ramfe+$80</code>
+| <code>$FFFE80</code>
+| <code>v_timingvariables+$20</code>
+| 2:
+| 2
+|
+|-
+| <code>:839</code>
+| <code>sysdirspd8</code>
+| <code>ramfe+$82</code>
+| <code>$FFFE82</code>
+| <code>v_timingvariables+$22</code>
+| 2:
+| none
+|
+|-
+| <code>:840</code>
+| <code>sysdirec9</code>
+| <code>ramfe+$84</code>
+| <code>$FFFE84</code>
+| <code>v_timingvariables+$24</code>
+| 2:
+| 2
+|
+|-
+| <code>:841</code>
+| <code>sysdirspd9</code>
+| <code>ramfe+$86</code>
+| <code>$FFFE86</code>
+| <code>v_timingvariables+$26</code>
+| 2:
+| none
+|
+|-
+| <code>:842</code>
+| <code>sysdirec10</code>
+| <code>ramfe+$88</code>
+| <code>$FFFE88</code>
+| <code>v_timingvariables+$28</code>
+| 2:
+| 1
+|
+|-
+| <code>:843</code>
+| <code>sysdirspd10</code>
+| <code>ramfe+$8a</code>
+| <code>$FFFE8A</code>
+| <code>v_timingvariables+$2A</code>
+| 2:
+| 2
+|
+|-
+| <code>:844</code>
+| <code>sysdirec11</code>
+| <code>ramfe+$8c</code>
+| <code>$FFFE8C</code>
+| <code>v_timingvariables+$2C</code>
+| 2:
+| 1
+|
+|-
+| <code>:845</code>
+| <code>sysdirspd11</code>
+| <code>ramfe+$8e</code>
+| <code>$FFFE8E</code>
+| <code>v_timingvariables+$2E</code>
+| 2:
+| 1
+|
+|-
+| <code>:846</code>
+| <code>sysdirec12</code>
+| <code>ramfe+$90</code>
+| <code>$FFFE90</code>
+| <code>v_timingvariables+$30</code>
+| 2:
+| 1
+|
+|-
+| <code>:847</code>
+| <code>sysdirspd12</code>
+| <code>ramfe+$92</code>
+| <code>$FFFE92</code>
+| <code>v_timingvariables+$32</code>
+| 2:
+| 1
+|
+|-
+| <code>:848</code>
+| <code>sysdirec13</code>
+| <code>ramfe+$94</code>
+| <code>$FFFE94</code>
+| <code>v_timingvariables+$34</code>
+| 2:
+| 1
+|
+|-
+| <code>:849</code>
+| <code>sysdirspd13</code>
+| <code>ramfe+$96</code>
+| <code>$FFFE96</code>
+| <code>v_timingvariables+$36</code>
+| 2:
+| 1
+|
+|-
+| <code>:850</code>
+| <code>sysdirec14</code>
+| <code>ramfe+$98</code>
+| <code>$FFFE98</code>
+| <code>v_timingvariables+$38</code>
+| 2:
+| none
+|
+|-
+| <code>:851</code>
+| <code>sysdirspd14</code>
+| <code>ramfe+$9a</code>
+| <code>$FFFE9A</code>
+| <code>v_timingvariables+$3A</code>
+| 2:
+| none
+|
+|-
+| <code>:852</code>
+| <code>sysdirec15</code>
+| <code>ramfe+$9c</code>
+| <code>$FFFE9C</code>
+| <code>v_timingvariables+$3C</code>
+| 2:
+| none
+|
+|-
+| <code>:853</code>
+| <code>sysdirspd15</code>
+| <code>ramfe+$9e</code>
+| <code>$FFFE9E</code>
+| <code>v_timingvariables+$3E</code>
+| 2:
+| none
+|
+|}
+
+=== Animation timers and debug stack ===
+
+{| class="wikitable"
+! Line
+! Original
+! Definition
+! Address
+! Disassembly
+! Comment
+! Refs
+! Note
+|-
+| <code>:855</code>
+| <code>sys_pattim</code>
+| <code>ramfe+$c0</code>
+| <code>$FFFEC0</code>
+| <code>v_ani0_time</code>
+| 1:
+| 4
+|
+|-
+| <code>:856</code>
+| <code>sys_patno</code>
+| <code>ramfe+$c1</code>
+| <code>$FFFEC1</code>
+| <code>v_ani0_frame</code>
+| 1:
+| 6
+|
+|-
+| <code>:857</code>
+| <code>sys_pattim2</code>
+| <code>ramfe+$c2</code>
+| <code>$FFFEC2</code>
+| <code>v_ani1_time</code>
+| 1:
+| 4
+|
+|-
+| <code>:858</code>
+| <code>sys_patno2</code>
+| <code>ramfe+$c3</code>
+| <code>$FFFEC3</code>
+| <code>v_ani1_frame</code>
+| 1:
+| 7
+|
+|-
+| <code>:859</code>
+| <code>sys_pattim3</code>
+| <code>ramfe+$c4</code>
+| <code>$FFFEC4</code>
+| <code>v_ani2_time</code>
+| 1:
+| 4
+|
+|-
+| <code>:860</code>
+| <code>sys_patno3</code>
+| <code>ramfe+$c5</code>
+| <code>$FFFEC5</code>
+| <code>v_ani2_frame</code>
+| 1:
+| 6
+|
+|-
+| <code>:861</code>
+| <code>sys_pattim4</code>
+| <code>ramfe+$c6</code>
+| <code>$FFFEC6</code>
+| <code>v_ani3_time</code>
+| 1:
+| 7
+|
+|-
+| <code>:862</code>
+| <code>sys_patno4</code>
+| <code>ramfe+$c7</code>
+| <code>$FFFEC7</code>
+| <code>v_ani3_frame</code>
+| 1:
+| 5
+|
+|-
+| <code>:863</code>
+| <code>sys_ringtimer</code>
+| <code>ramfe+$c8</code>
+| <code>$FFFEC8</code>
+| <code>v_ani3_buf</code>
+| 2:
+| 2
+|
+|-
+| <code>:865</code>
+| <code>editstack</code>
+| <code>ramfe+$f0</code>
+| <code>$FFFEF0</code>
+| <code>v_limittopdb</code>
+| 2: edit stack
+| 2
+| “edit” = debug mode; [[The Sonic Code Book/EQU.LIB and MACRO.LIB#What the original names add|note]].
+|-
+| <code>:866</code>
+| <code>editstack2</code>
+| <code>ramfe+$f2</code>
+| <code>$FFFEF2</code>
+| <code>v_limitbtmdb</code>
+| 2: edit stack
+| 2
+|
+|}
+
+== $FFFF00: copies, level select and cheats ==
+
+The <code>ramff</code> page, cleared only at power-on. The <code>*_w</code> scroll words are the copies the disasm calls <code>*_dup</code>.
+
+=== Scroll copies ===
+
+{| class="wikitable"
+! Line
+! Original
+! Definition
+! Address
+! Disassembly
+! Comment
+! Refs
+! Note
+|- id="row-mapcheck"
+| <code>:868</code>
+| <code>mapcheck</code><sup>[[The Sonic Code Book/Mysteries Solved#ref-v_chunk0collision|14]]</sup><sup>[[The Sonic Code Book/The Dictionary#ref-v_chunk0collision|18]]</sup>
+| <code>ramff+$00</code>
+| <code>$FFFF00</code>
+| <code>v_chunk0collision</code>
+| 2: $0000 only
+| none
+| A deliberately reserved zero word; [[The Sonic Code Book/Mysteries Solved#RAM|Chapter 14]].
+|-
+| <code>:870</code>
+| <code>scra_h_posiw</code>
+| <code>ramff+$10</code>
+| <code>$FFFF10</code>
+| <code>v_screenposx_dup</code>
+| 4:
+| 3
+|
+|-
+| <code>:871</code>
+| <code>scra_v_posiw</code>
+| <code>ramff+$14</code>
+| <code>$FFFF14</code>
+| <code>v_screenposy_dup</code>
+| 4:
+| none
+|
+|-
+| <code>:872</code>
+| <code>scrb_h_posiw</code>
+| <code>ramff+$18</code>
+| <code>$FFFF18</code>
+| <code>v_bgscreenposx_dup</code>
+| 4:
+| 3
+|
+|-
+| <code>:873</code>
+| <code>scrb_v_posiw</code>
+| <code>ramff+$1c</code>
+| <code>$FFFF1C</code>
+| <code>v_bgscreenposy_dup</code>
+| 4:
+| none
+|
+|-
+| <code>:874</code>
+| <code>scrc_h_posiw</code>
+| <code>ramff+$20</code>
+| <code>$FFFF20</code>
+| <code>v_bg2screenposx_dup</code>
+| 4:
+| 2
+|
+|-
+| <code>:875</code>
+| <code>scrc_v_posiw</code>
+| <code>ramff+$24</code>
+| <code>$FFFF24</code>
+| <code>v_bg2screenposy_dup</code>
+| 4:
+| none
+|
+|-
+| <code>:876</code>
+| <code>scrz_h_posiw</code>
+| <code>ramff+$28</code>
+| <code>$FFFF28</code>
+| <code>v_bg3screenposx_dup</code>
+| 4:
+| 2
+|
+|-
+| <code>:877</code>
+| <code>scrz_v_posiw</code>
+| <code>ramff+$2c</code>
+| <code>$FFFF2C</code>
+| <code>v_bg3screenposy_dup</code>
+| 4:
+| none
+|
+|-
+| <code>:879</code>
+| <code>scrflagaw</code>
+| <code>ramff+$30</code>
+| <code>$FFFF30</code>
+| <code>v_fg_scroll_flags_dup</code>
+| 2:
+| 3
+|
+|-
+| <code>:880</code>
+| <code>scrflagbw</code>
+| <code>ramff+$32</code>
+| <code>$FFFF32</code>
+| <code>v_bg1_scroll_flags_dup</code>
+| 2:
+| 1
+|
+|-
+| <code>:881</code>
+| <code>scrflagcw</code>
+| <code>ramff+$34</code>
+| <code>$FFFF34</code>
+| <code>v_bg2_scroll_flags_dup</code>
+| 2:
+| 1
+|
+|-
+| <code>:882</code>
+| <code>scrflagzw</code>
+| <code>ramff+$36</code>
+| <code>$FFFF36</code>
+| <code>v_bg3_scroll_flags_dup</code>
+| 2:
+| 1
+|
+|}
+
+=== Level select, score and cheats ===
+
+{| class="wikitable"
+! Line
+! Original
+! Definition
+! Address
+! Disassembly
+! Comment
+! Refs
+! Note
+|-
+| <code>:884</code>
+| <code>advatimer</code>
+| <code>ramff+$80</code>
+| <code>$FFFF80</code>
+| <code>v_levseldelay</code>
+| 2: adva timer
+| 2
+|
+|-
+| <code>:885</code>
+| <code>advacnt</code>
+| <code>ramff+$82</code>
+| <code>$FFFF82</code>
+| <code>v_levselitem</code>
+| 2: adva counter
+| 6
+|
+|-
+| <code>:886</code>
+| <code>soundcnt</code>
+| <code>ramff+$84</code>
+| <code>$FFFF84</code>
+| <code>v_levselsound</code>
+| 2: sound counter
+| 4
+|
+|- id="row-v_scorelife"
+| <code>:888</code>
+| <code>*hiscore</code><sup>[[The Sonic Code Book/Cut Engine Features#ref-v_scorelife|13]]</sup><sup>[[The Sonic Code Book/The Dictionary#ref--hiscore|18]]</sup>
+| <code>ramff+$c0</code>
+| <code>$FFFFC0</code>
+| <code>v_scorelife</code>
+| 4: high score
+| —
+| A planned high score ([[The Sonic Code Book/Cut Engine Features#The high score|Chapter 13]]).
+|- id="row-extrascore"
+| <code>:889</code>
+| <code>extrascore</code><sup>[[The Sonic Code Book/Cut Engine Features#ref-extrascore|13]]</sup><sup>[[The Sonic Code Book/The Dictionary#ref-extrascore|18]]</sup>
+| <code>ramff+$c0</code>
+| <code>$FFFFC0</code>
+| <code>v_scorelife</code>
+| 4: extra score
+| 5
+| REV01: points needed for the next extra life.
+|- id="row-kakureflag"
+| <code>:891</code>
+| <code>kakureflag</code><sup>[[The Sonic Code Book/The Dictionary#ref-kakureflag|18]]</sup>
+| <code>ramff+$e0</code>
+| <code>$FFFFE0</code>
+| <code>f_levselcheat</code>
+| 4:
+| 7
+| The four cheat flags.
+|- id="row-kakurecnt"
+| <code>:892</code>
+| <code>kakurecnt</code><sup>[[The Sonic Code Book/The Dictionary#ref-kakurecnt|18]]</sup>
+| <code>ramff+$e4</code>
+| <code>$FFFFE4</code>
+| <code>v_title_dcount</code>
+| 2: kakure counter
+| 5
+| Title button counter.
+|-
+| <code>:893</code>
+| <code>kakurecnt2</code>
+| <code>ramff+$e6</code>
+| <code>$FFFFE6</code>
+| <code>v_title_ccount</code>
+| 2: kakure counter 2
+| 3
+| Title button counter.
+|}
+
+=== Debug, demo and system ===
+
+{| class="wikitable"
+! Line
+! Original
+! Definition
+! Address
+! Disassembly
+! Comment
+! Refs
+! Note
+|-
+| <code>:895</code>
+| <code>dualmode</code>
+| <code>ramff+$e8</code>
+| <code>$FFFFE8</code>
+| ''unused''
+| 2: dual mode flag
+| 0
+| Only refs: <code>*</code>-commented <code>GAME.ASM:73</code>; after <code>end</code> <code>INT.ASM:469</code>; unlinked file <code>PHOTO.ASM:83</code>; disasm <code>ds</code> gap <code>$FFFFE8-$FFFFE9</code>; 2-player remnant ([[The Sonic Code Book/Cut Engine Features#Two players and a window plane|Chapter 13]]).
+|- id="row-yu2"
+| <code>:896</code>
+| <code>yu2</code><sup>[[The Sonic Code Book/Mysteries Solved#ref-v_unused2|14]]</sup><sup>[[The Sonic Code Book/The Dictionary#ref-v_unused2|18]]</sup>
+| <code>ramff+$ea</code>
+| <code>$FFFFEA</code>
+| <code>v_unused2</code>
+| 2: yu2
+| 1
+| Only cleared (<code>ADVA.ASM:80</code>); [[The Sonic Code Book/Mysteries Solved#RAM|Chapter 14]].
+|- id="row-debugwork"
+| <code>:898</code>
+| <code>debugwork</code><sup>[[The Sonic Code Book/Mysteries Solved#ref-v_unused3|14]]</sup><sup>[[The Sonic Code Book/Fossils#ref-debugwork|15]]</sup><sup>[[The Sonic Code Book/The Dictionary#ref-debugwork|18]]</sup>
+| <code>ramff+$ec</code>
+| <code>$FFFFEC</code>
+| <code>v_unused3</code>
+| 4: debug work
+| 4
+| Jump-collision debug values (<code>v_unused3..6</code>); [[The Sonic Code Book/Mysteries Solved#RAM|Chapter 14]].
+|- id="row-demoflag"
+| <code>:900</code>
+| <code>demoflag</code><sup>[[The Sonic Code Book/The Demo Recorder#ref-demoflag|16]]</sup>
+| <code>ramff+$f0</code>
+| <code>$FFFFF0</code>
+| <code>f_demo</code>
+| 2: demo flag
+| 17
+|
+|-
+| <code>:901</code>
+| <code>demono</code>
+| <code>ramff+$f2</code>
+| <code>$FFFFF2</code>
+| <code>v_demonum</code>
+| 2: demo no
+| 4
+|
+|-
+| <code>:902</code>
+| <code>enddemono</code>
+| <code>ramff+$f4</code>
+| <code>$FFFFF4</code>
+| <code>v_creditsnum</code>
+| 2: end demo no
+| 13
+|
+|-
+| <code>:903</code>
+| <code>mdstatus</code>
+| <code>ramff+$f8</code>
+| <code>$FFFFF8</code>
+| <code>v_megadrive</code>
+| 1: mega drive status
+| 8
+|
+|-
+| <code>:904</code>
+| <code>debugflag</code>
+| <code>ramff+$fa</code>
+| <code>$FFFFFA</code>
+| <code>f_debugmode</code>
+| 2: debug flag
+| 8
+|
+|-
+| <code>:905</code>
+| <code>resetflg</code>
+| <code>ramff+$fc</code>
+| <code>$FFFFFC</code>
+| <code>v_init</code>
+| 4: reset check flag
+| 2
+|
+|}

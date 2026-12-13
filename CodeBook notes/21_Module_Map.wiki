@@ -1,0 +1,691 @@
+{{Sonic_Notes_AI_disclaimer}}
+
+''Appendix A''<br>''Original files → disassembly files''
+
+Every linked module of the original, in <code>AL.LNK</code> order, with the ROM range it occupies and the disassembly files whose lines assemble into that range (from the REV01 AS map).
+
+'''How the ranges were made.''' Each module’s range runs from its first public symbol to the next module’s. So a module’s code ''before'' its first public symbol is credited to the previous module. The boss files’ shared <code>ＥＸＩＴ</code> stubs (<code>erase_status: jmp frameout</code>) are the main case: BOSS3’s <code>sonic.asm</code> line is really BOSS4’s EXIT, and BOSS5’s is BOSS6’s ([[The Sonic Code Book/Unused Code: Objects, MAWARU to MASIN, and the Bosses|Appendix K]]).
+
+'''Reading the right-hand column.''' <code>sonic.asm</code> entries list the main labels in range. Paths are relative to the disassembly ([[The Sonic Code Book/Byte for Byte#The disassembly|Chapter 2]]).
+
+'''Not in the table.''' <code>TBL.ASM</code> covers <code>collide/</code>, <code>sslayout/</code>, <code>artunc/</code> (animated art, giant ring) and <code>levels/</code>. <code>ACTTBL.ASM</code> covers <code>objpos/</code>. Neither is in the link list ([[The Sonic Code Book/Five Images, One Cartridge|Chapter 6]]). Nor are the five unlinked modules ([[The Sonic Code Book/Never Linked|Chapter 11]]), or <code>MDICE.ASM</code>, which <code>MAIN.ASM</code> includes.
+
+{| class="wikitable"
+! #
+! Original
+! Date
+! ROM range
+! Disassembly counterpart(s)
+|- id="row-MAIN.ASM"
+| 1
+| <code>MAIN.ASM</code><sup>[[The Sonic Code Book/Press Start#ref-MAIN.ASM|1]]</sup><sup>[[The Sonic Code Book/Byte for Byte#ref-MAIN.ASM|2]]</sup><sup>[[The Sonic Code Book/What's in the Box#ref-MAIN.ASM|3]]</sup><sup>[[The Sonic Code Book/The Workbench#ref-MAIN.ASM|4]]</sup><sup>[[The Sonic Code Book/The ICE Age#ref-MAIN.ASM|5]]</sup><sup>[[The Sonic Code Book/The Calendar#ref-MAIN.ASM|7]]</sup><sup>[[The Sonic Code Book/The Prototype#ref-MAIN.ASM|8]]</sup><sup>[[The Sonic Code Book/Mysteries Solved#ref-MAIN.ASM|14]]</sup><sup>[[The Sonic Code Book/Fossils#ref-MAIN.ASM|15]]</sup><sup>[[The Sonic Code Book/The Demo Recorder#ref-MAIN.ASM|16]]</sup>
+| 1991-05-15
+| <code>000000–000B0F</code>
+| <code>sonic.asm</code> (<code>PortA_Ok</code>, <code>SkipSecurity</code>, <code>VDPInitLoop</code>, <code>WaitForZ80</code>, <code>Z80InitLoop</code>, …)
+|- id="row-INT.ASM"
+| 2
+| <code>INT.ASM</code><sup>[[The Sonic Code Book/What's in the Box#ref-INT.ASM|3]]</sup><sup>[[The Sonic Code Book/The Prototype#ref-INT.ASM|8]]</sup><sup>[[The Sonic Code Book/Cut Engine Features#ref-INT.ASM|13]]</sup><sup>[[The Sonic Code Book/Mysteries Solved#ref-INT.ASM|14]]</sup><sup>[[The Sonic Code Book/Fossils#ref-INT.ASM|15]]</sup><sup>[[The Sonic Code Book/The Demo Recorder#ref-INT.ASM|16]]</sup>
+| 1991-04-29
+| <code>000B10–0011B5</code>
+| <code>sonic.asm</code> (<code>VBla_Music</code>, <code>VBla_Exit</code>, <code>VBla_Index</code>, <code>VBla_00</code>, <code>VBla_02</code>, …)
+|- id="row-IO.ASM"
+| 3
+| <code>IO.ASM</code><sup>[[The Sonic Code Book/What's in the Box#ref-IO.ASM|3]]</sup><sup>[[The Sonic Code Book/The Calendar#ref-IO.ASM|7]]</sup><sup>[[The Sonic Code Book/The Prototype#ref-IO.ASM|8]]</sup><sup>[[The Sonic Code Book/Signed, Dated, and Slightly Sleep-Deprived#ref-IO.ASM|9]]</sup><sup>[[The Sonic Code Book/Cut Engine Features#ref-IO.ASM|13]]</sup><sup>[[The Sonic Code Book/Mysteries Solved#ref-IO.ASM|14]]</sup><sup>[[The Sonic Code Book/Fossils#ref-IO.ASM|15]]</sup>
+| 1991-05-10
+| <code>0011B6–001933</code>
+| <code>sonic.asm</code> (<code>ReadJoypads</code>, <code>VDPSetupGame</code>, <code>VDPSetupArray</code>, <code>VDPSetupArray_End</code>, <code>ClearScreen</code>, …)<br><code>_inc/Enigma Decompression.asm</code><br><code>_inc/Nemesis Decompression.asm</code><br><code>_inc/Kosinski Decompression.asm</code><br><code>_inc/PauseGame.asm</code><br><code>_inc/Queue Sound Routines.asm</code>
+|- id="row-COLOR.ASM"
+| 4
+| <code>COLOR.ASM</code><sup>[[The Sonic Code Book/What's in the Box#ref-COLOR.ASM|3]]</sup><sup>[[The Sonic Code Book/Cut Engine Features#ref-COLOR.ASM|13]]</sup>
+| 1991-04-28
+| <code>001934–00299F</code>
+| <code>sonic.asm</code> (<code>PalFadeIn_Alt</code>, <code>FadeIn_FromBlack</code>, <code>FadeIn_AddColour</code>, <code>PaletteFadeOut</code>, <code>FadeOut_ToBlack</code>, …)<br><code>_inc/PaletteCycle.asm</code><br><code>_inc/Palette Index.asm</code><br><code>_inc/SBZ Palette Scripts.asm</code>
+|- id="row-ETC.ASM"
+| 5
+| <code>ETC.ASM</code><sup>[[The Sonic Code Book/What's in the Box#ref-ETC.ASM|3]]</sup><sup>[[The Sonic Code Book/Fossils#ref-ETC.ASM|15]]</sup>
+| 1991-05-10
+| <code>0029A0–002DD1</code>
+| <code>_incObj/sub CalcAngle.asm</code><br><code>_incObj/sub RandomNumber.asm</code><br><code>_incObj/sub CalcSine.asm</code><br><code>sonic.asm</code> (<code>WaitForVBla (part)</code>)
+|- id="row-LOGO.ASM"
+| 6
+| <code>LOGO.ASM</code><sup>[[The Sonic Code Book/What's in the Box#ref-LOGO.ASM|3]]</sup><sup>[[The Sonic Code Book/The Calendar#ref-LOGO.ASM|7]]</sup><sup>[[The Sonic Code Book/Cut Engine Features#ref-LOGO.ASM|13]]</sup>
+| 1991-05-14
+| <code>002DD2–002EF3</code>
+| <code>sonic.asm</code> (<code>Sega_WaitPal</code>, <code>Sega_WaitEnd</code>, <code>Sega_GotoTitle</code>)
+|- id="row-ADVA.ASM"
+| 7
+| <code>ADVA.ASM</code><sup>[[The Sonic Code Book/What's in the Box#ref-ADVA.ASM|3]]</sup><sup>[[The Sonic Code Book/The Calendar#ref-ADVA.ASM|7]]</sup><sup>[[The Sonic Code Book/The Prototype#ref-ADVA.ASM|8]]</sup><sup>[[The Sonic Code Book/Signed, Dated, and Slightly Sleep-Deprived#ref-ADVA.ASM|9]]</sup><sup>[[The Sonic Code Book/Cut Engine Features#ref-ADVA.ASM|13]]</sup><sup>[[The Sonic Code Book/Mysteries Solved#ref-ADVA.ASM|14]]</sup><sup>[[The Sonic Code Book/Fossils#ref-ADVA.ASM|15]]</sup><sup>[[The Sonic Code Book/The Demo Recorder#ref-ADVA.ASM|16]]</sup>
+| 1991-05-15
+| <code>002EF4–003795</code>
+| <code>sonic.asm</code> (<code>Tit_LoadText</code>, <code>Tit_MainLoop</code>, <code>Tit_ChkRegion</code>, <code>Tit_RegionJap</code>, <code>Tit_EnterCheat</code>, …)
+|- id="row-GAME.ASM"
+| 8
+| <code>GAME.ASM</code><sup>[[The Sonic Code Book/What's in the Box#ref-GAME.ASM|3]]</sup><sup>[[The Sonic Code Book/The Calendar#ref-GAME.ASM|7]]</sup><sup>[[The Sonic Code Book/The Prototype#ref-GAME.ASM|8]]</sup><sup>[[The Sonic Code Book/Never Linked#ref-GAME.ASM|11]]</sup><sup>[[The Sonic Code Book/Cut Gameplay#ref-GAME.ASM|12]]</sup><sup>[[The Sonic Code Book/Cut Engine Features#ref-GAME.ASM|13]]</sup><sup>[[The Sonic Code Book/Mysteries Solved#ref-GAME.ASM|14]]</sup><sup>[[The Sonic Code Book/Fossils#ref-GAME.ASM|15]]</sup><sup>[[The Sonic Code Book/The Demo Recorder#ref-GAME.ASM|16]]</sup>
+| 1991-05-15
+| <code>003796–0045DD</code>
+| <code>sonic.asm</code> (<code>GM_Level</code>, <code>Level_NoMusicFade</code>, <code>Level_ClrRam</code>, <code>Level_LoadPal</code>, <code>Level_WaterPal</code>, …)<br><code>_inc/LZWaterFeatures.asm</code><br><code>_inc/Oscillatory Routines.asm</code><br><code>_inc/MoveSonicInDemo.asm</code>
+|- id="row-SPGAME.ASM"
+| 9
+| <code>SPGAME.ASM</code><sup>[[The Sonic Code Book/What's in the Box#ref-SPGAME.ASM|3]]</sup><sup>[[The Sonic Code Book/The Workbench#ref-SPGAME.ASM|4]]</sup><sup>[[The Sonic Code Book/The Calendar#ref-SPGAME.ASM|7]]</sup><sup>[[The Sonic Code Book/Cut Engine Features#ref-SPGAME.ASM|13]]</sup><sup>[[The Sonic Code Book/Mysteries Solved#ref-SPGAME.ASM|14]]</sup><sup>[[The Sonic Code Book/The Demo Recorder#ref-SPGAME.ASM|16]]</sup>
+| 1991-05-15
+| <code>0045DE–004CEB</code>
+| <code>sonic.asm</code> (<code>SS_NoDebug</code>, <code>SS_MainLoop</code>, <code>SS_ChkEnd</code>, <code>SS_Finish</code>, <code>SS_FinLoop</code>, …)
+|- id="row-CONT.ASM"
+| 10
+| <code>CONT.ASM</code><sup>[[The Sonic Code Book/What's in the Box#ref-CONT.ASM|3]]</sup>
+| 1991-04-26
+| <code>004CEC–0050F1</code>
+| <code>_maps/Continue Screen.asm</code><br><code>sonic.asm</code> (<code>Cont_MainLoop</code>, <code>Cont_GotoLevel</code>)<br><code>_incObj/80 Continue Screen Elements.asm</code><br><code>_incObj/81 Continue Screen Sonic.asm</code><br><code>_anim/Continue Screen Sonic.asm</code>
+|- id="row-ENDING.ASM"
+| 11
+| <code>ENDING.ASM</code><sup>[[The Sonic Code Book/What's in the Box#ref-ENDING.ASM|3]]</sup><sup>[[The Sonic Code Book/The Calendar#ref-ENDING.ASM|7]]</sup><sup>[[The Sonic Code Book/Never Linked#ref-ENDING.ASM|11]]</sup><sup>[[The Sonic Code Book/Cut Gameplay#ref-ENDING.ASM|12]]</sup><sup>[[The Sonic Code Book/Cut Engine Features#ref-ENDING.ASM|13]]</sup>
+| 1991-05-14
+| <code>0050F2–0057D1</code>
+| <code>_maps/Ending Sequence Sonic.asm</code><br><code>sonic.asm</code> (<code>End_LoadData</code>, <code>End_LoadSonic</code>, <code>End_MainLoop</code>, <code>End_ChkEmerald</code>, <code>End_AllEmlds</code>, …)<br><code>_incObj/87 Ending Sequence Sonic.asm</code><br><code>_incObj/88 Ending Sequence Emeralds.asm</code><br><code>_maps/Ending Sequence Emeralds.asm</code><br><code>_incObj/89 Ending Sequence STH.asm</code><br><code>_maps/Ending Sequence STH.asm</code><br><code>_anim/Ending Sequence Sonic.asm</code>
+|- id="row-ENDDEMO.ASM"
+| 12
+| <code>ENDDEMO.ASM</code><sup>[[The Sonic Code Book/What's in the Box#ref-ENDDEMO.ASM|3]]</sup><sup>[[The Sonic Code Book/Fossils#ref-ENDDEMO.ASM|15]]</sup>
+| 1991-04-30
+| <code>0057D2–005ECB</code>
+| <code>_maps/Try Again & End Eggman.asm</code><br><code>sonic.asm</code> (<code>Cred_SkipObjGfx</code>, <code>Cred_WaitLoop</code>, <code>EndingDemoLoad</code>, <code>EndDemo_LampLoad</code>, <code>EndDemo_Exit</code>, …)<br><code>_incObj/8C Try Again Emeralds.asm</code><br><code>_incObj/8B Try Again & End Eggman.asm</code><br><code>_anim/Try Again & End Eggman.asm</code>
+|- id="row-SCROLL.ASM"
+| 13
+| <code>SCROLL.ASM</code><sup>[[The Sonic Code Book/What's in the Box#ref-SCROLL.ASM|3]]</sup><sup>[[The Sonic Code Book/The Calendar#ref-SCROLL.ASM|7]]</sup><sup>[[The Sonic Code Book/The Prototype#ref-SCROLL.ASM|8]]</sup><sup>[[The Sonic Code Book/Signed, Dated, and Slightly Sleep-Deprived#ref-SCROLL.ASM|9]]</sup><sup>[[The Sonic Code Book/Cut Engine Features#ref-SCROLL.ASM|13]]</sup><sup>[[The Sonic Code Book/Mysteries Solved#ref-SCROLL.ASM|14]]</sup><sup>[[The Sonic Code Book/Fossils#ref-SCROLL.ASM|15]]</sup>
+| 1991-05-15
+| <code>005ECC–0073B5</code>
+| <code>_inc/DeformLayers (JP1).asm</code><br><code>_inc/Level Drawing (JP1).asm</code><br><code>_inc/LevelSizeLoad & BgScrollSpeed (JP1).asm</code><br><code>sonic.asm</code> (<code>LevelLayoutLoad</code>, <code>LevLoad_ClrRam</code>, <code>LevelLayoutLoad2</code>, <code>LevLoad_NumRows</code>, <code>LevLoad_Row</code>)<br><code>_inc/Start Location Array - Levels.asm</code>
+|- id="row-SCRCHK.ASM"
+| 14
+| <code>SCRCHK.ASM</code><sup>[[The Sonic Code Book/What's in the Box#ref-SCRCHK.ASM|3]]</sup><sup>[[The Sonic Code Book/The Calendar#ref-SCRCHK.ASM|7]]</sup><sup>[[The Sonic Code Book/Signed, Dated, and Slightly Sleep-Deprived#ref-SCRCHK.ASM|9]]</sup><sup>[[The Sonic Code Book/Who Wrote What#ref-SCRCHK.ASM|10]]</sup><sup>[[The Sonic Code Book/Mysteries Solved#ref-SCRCHK.ASM|14]]</sup>
+| 1991-05-15
+| <code>0073B6–0079A5</code>
+| <code>_inc/DynamicLevelEvents.asm</code>
+|- id="row-HASHI.ASM"
+| 15
+| <code>HASHI.ASM</code><sup>[[The Sonic Code Book/What's in the Box#ref-HASHI.ASM|3]]</sup><sup>[[The Sonic Code Book/The Prototype#ref-HASHI.ASM|8]]</sup><sup>[[The Sonic Code Book/Cut Gameplay#ref-HASHI.ASM|12]]</sup><sup>[[The Sonic Code Book/Fossils#ref-HASHI.ASM|15]]</sup>
+| 1991-04-24
+| <code>0079A6–007FCF</code>
+| <code>sonic.asm</code> (<code>Plat_NoXCheck</code>, <code>Platform3</code>, <code>Plat_Exit</code>, <code>SlopeObject</code>, <code>Swing_Solid</code>, …)<br><code>_incObj/11 Bridge (part 3).asm</code><br><code>_incObj/11 Bridge (part 1).asm</code><br><code>_maps/Bridge.asm</code><br><code>_incObj/11 Bridge (part 2).asm</code>
+|- id="row-BURANKO.ASM"
+| 16
+| <code>BURANKO.ASM</code><sup>[[The Sonic Code Book/What's in the Box#ref-BURANKO.ASM|3]]</sup><sup>[[The Sonic Code Book/Cut Gameplay#ref-BURANKO.ASM|12]]</sup>
+| 1991-04-16
+| <code>007FD0–00831F</code>
+| <code>_incObj/15 Swinging Platforms (part 1).asm</code><br><code>_incObj/15 Swinging Platforms (part 2).asm</code><br><code>_maps/Swinging Platforms (SLZ).asm</code><br><code>_maps/Swinging Platforms (GHZ).asm</code><br><code>sonic.asm</code> (<code>MvSonicOnPtfm2</code>, <code>MvSonic2</code>)
+|- id="row-THASHI.ASM"
+| 17
+| <code>THASHI.ASM</code><sup>[[The Sonic Code Book/What's in the Box#ref-THASHI.ASM|3]]</sup><sup>[[The Sonic Code Book/Cut Gameplay#ref-THASHI.ASM|12]]</sup><sup>[[The Sonic Code Book/Mysteries Solved#ref-THASHI.ASM|14]]</sup>
+| 1991-02-14
+| <code>008320–0084AF</code>
+| <code>_incObj/17 Spiked Pole Helix.asm</code><br><code>_maps/Spiked Pole Helix.asm</code>
+|- id="row-SHIMA.ASM"
+| 18
+| <code>SHIMA.ASM</code><sup>[[The Sonic Code Book/What's in the Box#ref-SHIMA.ASM|3]]</sup><sup>[[The Sonic Code Book/Cut Gameplay#ref-SHIMA.ASM|12]]</sup>
+| 1991-03-11
+| <code>0084B0–008825</code>
+| <code>_incObj/18 Platforms.asm</code><br><code>_maps/Platforms (GHZ).asm</code><br><code>_maps/Platforms (unused).asm</code><br><code>_maps/Platforms (SYZ).asm</code><br><code>_maps/Platforms (SLZ).asm</code>
+|- id="row-BALL.ASM"
+| 19
+| <code>BALL.ASM</code><sup>[[The Sonic Code Book/What's in the Box#ref-BALL.ASM|3]]</sup><sup>[[The Sonic Code Book/The Prototype#ref-BALL.ASM|8]]</sup><sup>[[The Sonic Code Book/Cut Gameplay#ref-BALL.ASM|12]]</sup><sup>[[The Sonic Code Book/Mysteries Solved#ref-BALL.ASM|14]]</sup><sup>[[The Sonic Code Book/Fossils#ref-BALL.ASM|15]]</sup>
+| 1991-04-24
+| <code>008826–00888D</code>
+| <code>_maps/GHZ Ball.asm</code><br><code>_incObj/19.asm</code>
+|- id="row-BREAK.ASM"
+| 20
+| <code>BREAK.ASM</code><sup>[[The Sonic Code Book/What's in the Box#ref-BREAK.ASM|3]]</sup><sup>[[The Sonic Code Book/Cut Gameplay#ref-BREAK.ASM|12]]</sup>
+| 1991-04-07
+| <code>00888E–008E47</code>
+| <code>_maps/Collapsing Ledge.asm</code><br><code>_maps/Collapsing Floors.asm</code><br><code>_incObj/53 Collapsing Floors.asm</code><br><code>_incObj/1A Collapsing Ledge (part 1).asm</code><br><code>sonic.asm</code> (<code>CFlo_Data1</code>, <code>CFlo_Data2</code>, <code>CFlo_Data3</code>, <code>SlopeObject2</code>)
+|- id="row-BGSPR.ASM"
+| 21
+| <code>BGSPR.ASM</code><sup>[[The Sonic Code Book/What's in the Box#ref-BGSPR.ASM|3]]</sup>
+| 1991-03-22
+| <code>008E48–008EDB</code>
+| <code>_incObj/1C Scenery.asm</code><br><code>_maps/Scenery.asm</code>
+|- id="row-SWITCH.ASM"
+| 22
+| <code>SWITCH.ASM</code><sup>[[The Sonic Code Book/What's in the Box#ref-SWITCH.ASM|3]]</sup><sup>[[The Sonic Code Book/The Prototype#ref-SWITCH.ASM|8]]</sup><sup>[[The Sonic Code Book/Never Linked#ref-SWITCH.ASM|11]]</sup><sup>[[The Sonic Code Book/Cut Gameplay#ref-SWITCH.ASM|12]]</sup>
+| 1990-11-30
+| <code>008EDC–008FB1</code>
+| <code>_incObj/1D Unused Switch.asm</code><br><code>_maps/Unused Switch.asm</code>
+|- id="row-DOOR.ASM"
+| 23
+| <code>DOOR.ASM</code><sup>[[The Sonic Code Book/What's in the Box#ref-DOOR.ASM|3]]</sup><sup>[[The Sonic Code Book/The Prototype#ref-DOOR.ASM|8]]</sup><sup>[[The Sonic Code Book/Cut Gameplay#ref-DOOR.ASM|12]]</sup>
+| 1991-04-16
+| <code>008FB2–0091C9</code>
+| <code>_maps/SBZ Small Door.asm</code><br><code>sonic.asm</code> (<code>Obj44_SolidWall2</code>)<br><code>_incObj/2A SBZ Small Door.asm</code><br><code>_anim/SBZ Small Door.asm</code>
+|- id="row-BUTA.ASM"
+| 24
+| <code>BUTA.ASM</code><sup>[[The Sonic Code Book/What's in the Box#ref-BUTA.ASM|3]]</sup><sup>[[The Sonic Code Book/The Prototype#ref-BUTA.ASM|8]]</sup><sup>[[The Sonic Code Book/Cut Gameplay#ref-BUTA.ASM|12]]</sup>
+| 1991-04-27
+| <code>0091CA–00959F</code>
+| <code>_maps/Explosions.asm</code><br><code>_incObj/24, 27 & 3F Explosions.asm</code><br><code>_maps/Ball Hog.asm</code><br><code>_incObj/20 Cannonball.asm</code><br><code>_incObj/1E Ball Hog.asm</code><br><code>_maps/Buzz Bomber Missile Dissolve.asm</code><br><code>_anim/Ball Hog.asm</code>
+|- id="row-FRIEND.ASM"
+| 25
+| <code>FRIEND.ASM</code><sup>[[The Sonic Code Book/What's in the Box#ref-FRIEND.ASM|3]]</sup><sup>[[The Sonic Code Book/The Workbench#ref-FRIEND.ASM|4]]</sup><sup>[[The Sonic Code Book/Signed, Dated, and Slightly Sleep-Deprived#ref-FRIEND.ASM|9]]</sup><sup>[[The Sonic Code Book/Who Wrote What#ref-FRIEND.ASM|10]]</sup>
+| 1991-04-29
+| <code>0095A0–009B6D</code>
+| <code>_incObj/28 Animals.asm</code><br><code>_maps/Points.asm</code><br><code>_maps/Animals 1.asm</code><br><code>_maps/Animals 2.asm</code><br><code>_maps/Animals 3.asm</code><br><code>_incObj/29 Points.asm</code>
+|- id="row-KANI.ASM"
+| 26
+| <code>KANI.ASM</code><sup>[[The Sonic Code Book/What's in the Box#ref-KANI.ASM|3]]</sup><sup>[[The Sonic Code Book/Cut Gameplay#ref-KANI.ASM|12]]</sup>
+| 1991-02-21
+| <code>009B6E–009E5B</code>
+| <code>_incObj/1F Crabmeat.asm</code><br><code>_maps/Crabmeat.asm</code><br><code>_anim/Crabmeat.asm</code>
+|- id="row-HACHI.ASM"
+| 27
+| <code>HACHI.ASM</code><sup>[[The Sonic Code Book/What's in the Box#ref-HACHI.ASM|3]]</sup><sup>[[The Sonic Code Book/Cut Gameplay#ref-HACHI.ASM|12]]</sup><sup>[[The Sonic Code Book/Mysteries Solved#ref-HACHI.ASM|14]]</sup>
+| 1991-04-19
+| <code>009E5C–00A1A3</code>
+| <code>_maps/Buzz Bomber.asm</code><br><code>_incObj/22 Buzz Bomber.asm</code><br><code>_incObj/23 Buzz Bomber Missile.asm</code><br><code>_maps/Buzz Bomber Missile.asm</code><br><code>_anim/Buzz Bomber.asm</code><br><code>_anim/Buzz Bomber Missile.asm</code>
+|- id="row-RING.ASM"
+| 28
+| <code>RING.ASM</code><sup>[[The Sonic Code Book/What's in the Box#ref-RING.ASM|3]]</sup><sup>[[The Sonic Code Book/The Prototype#ref-RING.ASM|8]]</sup><sup>[[The Sonic Code Book/Cut Gameplay#ref-RING.ASM|12]]</sup><sup>[[The Sonic Code Book/Fossils#ref-RING.ASM|15]]</sup>
+| 1991-05-15
+| <code>00A1A4–00A799</code>
+| <code>_incObj/25 & 37 Rings.asm</code><br><code>_maps/Giant Ring.asm</code><br><code>_maps/Ring Flash.asm</code><br><code>_maps/Rings (JP1).asm</code><br><code>_incObj/4B Giant Ring.asm</code><br><code>_incObj/7C Ring Flash.asm</code><br><code>_anim/Rings.asm</code>
+|- id="row-ITEM.ASM"
+| 29
+| <code>ITEM.ASM</code><sup>[[The Sonic Code Book/What's in the Box#ref-ITEM.ASM|3]]</sup><sup>[[The Sonic Code Book/The Calendar#ref-ITEM.ASM|7]]</sup><sup>[[The Sonic Code Book/Cut Gameplay#ref-ITEM.ASM|12]]</sup><sup>[[The Sonic Code Book/Fossils#ref-ITEM.ASM|15]]</sup>
+| 1991-05-15
+| <code>00A79A–00ACA5</code>
+| <code>_maps/Monitor.asm</code><br><code>_incObj/26 Monitor.asm</code><br><code>_incObj/2E Monitor Content Power-Up.asm</code><br><code>_incObj/26 Monitor (SolidSides subroutine).asm</code><br><code>_anim/Monitor.asm</code>
+|- id="row-ADVASP.ASM"
+| 30
+| <code>ADVASP.ASM</code><sup>[[The Sonic Code Book/What's in the Box#ref-ADVASP.ASM|3]]</sup><sup>[[The Sonic Code Book/Never Linked#ref-ADVASP.ASM|11]]</sup>
+| 1991-04-28
+| <code>00ACA6–00B1A9</code>
+| <code>_maps/Title Screen Sonic.asm</code><br><code>_maps/Press Start and TM.asm</code><br><code>_incObj/sub AnimateSprite.asm</code><br><code>_incObj/0E Title Screen Sonic.asm</code><br><code>_incObj/0F Press Start and TM.asm</code><br><code>_anim/Title Screen Sonic.asm</code><br><code>_anim/Press Start and TM.asm</code>
+|- id="row-FISH.ASM"
+| 31
+| <code>FISH.ASM</code><sup>[[The Sonic Code Book/What's in the Box#ref-FISH.ASM|3]]</sup>
+| 1991-03-29
+| <code>00B1AA–00B32D</code>
+| <code>_maps/Jaws.asm</code><br><code>_incObj/2B Chopper.asm</code><br><code>_incObj/2C Jaws.asm</code><br><code>_maps/Chopper.asm</code><br><code>_anim/Chopper.asm</code><br><code>_anim/Jaws.asm</code>
+|- id="row-MOGURA.ASM"
+| 32
+| <code>MOGURA.ASM</code><sup>[[The Sonic Code Book/What's in the Box#ref-MOGURA.ASM|3]]</sup><sup>[[The Sonic Code Book/The Prototype#ref-MOGURA.ASM|8]]</sup>
+| 1991-04-02
+| <code>00B32E–00B541</code>
+| <code>_incObj/2D Burrobot.asm</code><br><code>_maps/Burrobot.asm</code><br><code>_anim/Burrobot.asm</code>
+|- id="row-YUKA.ASM"
+| 33
+| <code>YUKA.ASM</code><sup>[[The Sonic Code Book/What's in the Box#ref-YUKA.ASM|3]]</sup><sup>[[The Sonic Code Book/Signed, Dated, and Slightly Sleep-Deprived#ref-YUKA.ASM|9]]</sup><sup>[[The Sonic Code Book/Fossils#ref-YUKA.ASM|15]]</sup>
+| 1991-02-14
+| <code>00B542–00BA27</code>
+| <code>_incObj/2F MZ Large Grassy Platforms.asm</code><br><code>_maps/MZ Large Grassy Platforms.asm</code><br><code>_incObj/35 Burning Grass.asm</code><br><code>_maps/Fireballs.asm</code><br><code>_anim/Burning Grass.asm</code>
+|- id="row-OCHI.ASM"
+| 34
+| <code>OCHI.ASM</code><sup>[[The Sonic Code Book/What's in the Box#ref-OCHI.ASM|3]]</sup>
+| 1991-04-25
+| <code>00BA28–00BD05</code>
+| <code>_incObj/30 MZ Large Green Glass Blocks.asm</code><br><code>_maps/MZ Large Green Glass Blocks.asm</code>
+|- id="row-TURI.ASM"
+| 35
+| <code>TURI.ASM</code><sup>[[The Sonic Code Book/What's in the Box#ref-TURI.ASM|3]]</sup><sup>[[The Sonic Code Book/Cut Gameplay#ref-TURI.ASM|12]]</sup>
+| 1991-04-17
+| <code>00BD06–00C3B7</code>
+| <code>_maps/Chained Stompers.asm</code><br><code>_incObj/31 Chained Stompers.asm</code><br><code>_maps/Sideways Stomper.asm</code><br><code>_incObj/45 Sideways Stomper.asm</code>
+|- id="row-SWITCH2.ASM"
+| 36
+| <code>SWITCH2.ASM</code><sup>[[The Sonic Code Book/What's in the Box#ref-SWITCH2.ASM|3]]</sup><sup>[[The Sonic Code Book/Mysteries Solved#ref-SWITCH2.ASM|14]]</sup>
+| 1991-04-05
+| <code>00C3B8–00C55B</code>
+| <code>_incObj/32 Button.asm</code><br><code>_maps/Button.asm</code>
+|- id="row-BOX.ASM"
+| 37
+| <code>BOX.ASM</code><sup>[[The Sonic Code Book/What's in the Box#ref-BOX.ASM|3]]</sup><sup>[[The Sonic Code Book/Cut Gameplay#ref-BOX.ASM|12]]</sup><sup>[[The Sonic Code Book/Fossils#ref-BOX.ASM|15]]</sup>
+| 1991-04-26
+| <code>00C55C–00C98F</code>
+| <code>_incObj/33 Pushable Blocks.asm</code><br><code>_maps/Pushable Blocks.asm</code>
+|- id="row-ZONE.ASM"
+| 38
+| <code>ZONE.ASM</code><sup>[[The Sonic Code Book/What's in the Box#ref-ZONE.ASM|3]]</sup><sup>[[The Sonic Code Book/The Calendar#ref-ZONE.ASM|7]]</sup><sup>[[The Sonic Code Book/Signed, Dated, and Slightly Sleep-Deprived#ref-ZONE.ASM|9]]</sup><sup>[[The Sonic Code Book/Cut Engine Features#ref-ZONE.ASM|13]]</sup>
+| 1991-05-09
+| <code>00C990–00D4B5</code>
+| <code>sonic.asm</code> (<code>M_Card_GHZ</code>, <code>M_Card_LZ</code>, <code>M_Card_MZ</code>, <code>M_Card_SLZ</code>, <code>M_Card_SYZ</code>, …)<br><code>_incObj/3A Got Through Card.asm</code><br><code>_incObj/7E Special Stage Results.asm</code><br><code>_incObj/34 Title Cards.asm</code><br><code>_incObj/39 Game Over.asm</code><br><code>_maps/Game Over.asm</code><br><code>_maps/SS Result Chaos Emeralds.asm</code><br><code>_incObj/7F SS Result Chaos Emeralds.asm</code>
+|- id="row-TOGE.ASM"
+| 39
+| <code>TOGE.ASM</code><sup>[[The Sonic Code Book/What's in the Box#ref-TOGE.ASM|3]]</sup><sup>[[The Sonic Code Book/The Calendar#ref-TOGE.ASM|7]]</sup><sup>[[The Sonic Code Book/Cut Gameplay#ref-TOGE.ASM|12]]</sup>
+| 1991-04-28
+| <code>00D4B6–00D6DD</code>
+| <code>_incObj/36 Spikes.asm</code><br><code>_maps/Spikes.asm</code>
+|- id="row-JYAMA.ASM"
+| 40
+| <code>JYAMA.ASM</code><sup>[[The Sonic Code Book/What's in the Box#ref-JYAMA.ASM|3]]</sup>
+| 1991-01-19
+| <code>00D6DE–00D7A9</code>
+| <code>_incObj/3B Purple Rock.asm</code><br><code>_incObj/49 Waterfall Sound.asm</code><br><code>_maps/Purple Rock.asm</code>
+|- id="row-BRKABE.ASM"
+| 41
+| <code>BRKABE.ASM</code><sup>[[The Sonic Code Book/What's in the Box#ref-BRKABE.ASM|3]]</sup><sup>[[The Sonic Code Book/Fossils#ref-BRKABE.ASM|15]]</sup>
+| 1991-02-21
+| <code>00D7AA–00D9C5</code>
+| <code>_maps/Smashable Walls.asm</code><br><code>_incObj/3C Smashable Wall.asm</code><br><code>_incObj/sub SmashObject.asm</code><br><code>sonic.asm</code> (<code>Smash_FragSpd1</code>, <code>Smash_FragSpd2</code>)
+|- id="row-ACTION.ASM"
+| 42
+| <code>ACTION.ASM</code><sup>[[The Sonic Code Book/What's in the Box#ref-ACTION.ASM|3]]</sup><sup>[[The Sonic Code Book/The Prototype#ref-ACTION.ASM|8]]</sup><sup>[[The Sonic Code Book/Never Linked#ref-ACTION.ASM|11]]</sup><sup>[[The Sonic Code Book/Cut Engine Features#ref-ACTION.ASM|13]]</sup><sup>[[The Sonic Code Book/Mysteries Solved#ref-ACTION.ASM|14]]</sup>
+| 1991-04-29
+| <code>00D9C6–00DF67</code>
+| <code>sonic.asm</code> (<code>Obj_Index</code>, <code>BldSpr_ScrPos</code>, <code>BuildSprites</code>, <code>BuildSpr_Draw</code>, <code>BuildSpr_Normal</code>, …)<br><code>_inc/Object Pointers.asm</code><br><code>_incObj/sub ChkObjectVisible.asm</code><br><code>_incObj/sub DisplaySprite.asm</code><br><code>_incObj/sub ObjectFall.asm</code><br><code>_incObj/sub SpeedToPos.asm</code><br><code>_incObj/sub DeleteObject.asm</code>
+|- id="row-ACTSET.ASM"
+| 43
+| <code>ACTSET.ASM</code><sup>[[The Sonic Code Book/What's in the Box#ref-ACTSET.ASM|3]]</sup><sup>[[The Sonic Code Book/Cut Engine Features#ref-ACTSET.ASM|13]]</sup>
+| 1991-04-29
+| <code>00DF68–00E14B</code>
+| <code>sonic.asm</code> (<code>OPL_Index</code>, <code>OPL_Main</code>, <code>OPL_ClrList</code>, <code>OPL_Next</code>, <code>OPL_MakeItem</code>)<br><code>_incObj/sub FindFreeObj.asm</code>
+|- id="row-SJUMP.ASM"
+| 44
+| <code>SJUMP.ASM</code><sup>[[The Sonic Code Book/What's in the Box#ref-SJUMP.ASM|3]]</sup><sup>[[The Sonic Code Book/The Prototype#ref-SJUMP.ASM|8]]</sup>
+| 1991-02-28
+| <code>00E14C–00E3F5</code>
+| <code>_incObj/41 Springs.asm</code><br><code>_maps/Springs.asm</code><br><code>_anim/Springs.asm</code>
+|- id="row-KAMERE.ASM"
+| 45
+| <code>KAMERE.ASM</code><sup>[[The Sonic Code Book/What's in the Box#ref-KAMERE.ASM|3]]</sup><sup>[[The Sonic Code Book/Fossils#ref-KAMERE.ASM|15]]</sup>
+| 1991-03-22
+| <code>00E3F6–00E687</code>
+| <code>_maps/Newtron.asm</code><br><code>_incObj/42 Newtron.asm</code><br><code>_anim/Newtron.asm</code>
+|- id="row-ARUMA.ASM"
+| 46
+| <code>ARUMA.ASM</code><sup>[[The Sonic Code Book/What's in the Box#ref-ARUMA.ASM|3]]</sup>
+| 1991-03-22
+| <code>00E688–00E861</code>
+| <code>_incObj/43 Roller.asm</code><br><code>_maps/Roller.asm</code><br><code>_anim/Roller.asm</code>
+|- id="row-KAGEB.ASM"
+| 47
+| <code>KAGEB.ASM</code><sup>[[The Sonic Code Book/What's in the Box#ref-KAGEB.ASM|3]]</sup>
+| 1990-12-27
+| <code>00E862–00E923</code>
+| <code>_maps/GHZ Edge Walls.asm</code><br><code>_incObj/44 GHZ Edge Walls.asm</code>
+|- id="row-FIRE.ASM"
+| 48
+| <code>FIRE.ASM</code><sup>[[The Sonic Code Book/What's in the Box#ref-FIRE.ASM|3]]</sup><sup>[[The Sonic Code Book/Signed, Dated, and Slightly Sleep-Deprived#ref-FIRE.ASM|9]]</sup><sup>[[The Sonic Code Book/Who Wrote What#ref-FIRE.ASM|10]]</sup>
+| 1991-04-13
+| <code>00E924–00EE5D</code>
+| <code>_maps/Flamethrower.asm</code><br><code>_incObj/14 Lava Ball.asm</code><br><code>_incObj/6D Flamethrower.asm</code><br><code>_incObj/13 Lava Ball Maker.asm</code><br><code>_anim/Fireballs.asm</code><br><code>_anim/Flamethrower.asm</code>
+|- id="row-FBLOCK.ASM"
+| 49
+| <code>FBLOCK.ASM</code><sup>[[The Sonic Code Book/What's in the Box#ref-FBLOCK.ASM|3]]</sup><sup>[[The Sonic Code Book/The Calendar#ref-FBLOCK.ASM|7]]</sup><sup>[[The Sonic Code Book/Cut Gameplay#ref-FBLOCK.ASM|12]]</sup><sup>[[The Sonic Code Book/Mysteries Solved#ref-FBLOCK.ASM|14]]</sup>
+| 1991-05-13
+| <code>00EE5E–00EF97</code>
+| <code>_incObj/46 MZ Bricks.asm</code><br><code>_maps/MZ Bricks.asm</code>
+|- id="row-SIGNAL.ASM"
+| 50
+| <code>SIGNAL.ASM</code><sup>[[The Sonic Code Book/What's in the Box#ref-SIGNAL.ASM|3]]</sup>
+| 1991-03-13
+| <code>00EF98–00F05B</code>
+| <code>_maps/Light.asm</code><br><code>_incObj/12 Light.asm</code>
+|- id="row-BOBIN.ASM"
+| 51
+| <code>BOBIN.ASM</code><sup>[[The Sonic Code Book/What's in the Box#ref-BOBIN.ASM|3]]</sup>
+| 1991-04-17
+| <code>00F05C–00F1B3</code>
+| <code>_incObj/47 Bumper.asm</code><br><code>_maps/Bumper.asm</code><br><code>_anim/Bumper.asm</code>
+|- id="row-GOLE.ASM"
+| 52
+| <code>GOLE.ASM</code><sup>[[The Sonic Code Book/What's in the Box#ref-GOLE.ASM|3]]</sup><sup>[[The Sonic Code Book/Cut Gameplay#ref-GOLE.ASM|12]]</sup><sup>[[The Sonic Code Book/Cut Engine Features#ref-GOLE.ASM|13]]</sup><sup>[[The Sonic Code Book/Fossils#ref-GOLE.ASM|15]]</sup>
+| 1991-04-28
+| <code>00F1B4–00F40F</code>
+| <code>_incObj/0D Signpost.asm</code><br><code>_maps/Signpost.asm</code><br><code>_anim/Signpost.asm</code>
+|- id="row-YOGAN.ASM"
+| 53
+| <code>YOGAN.ASM</code><sup>[[The Sonic Code Book/What's in the Box#ref-YOGAN.ASM|3]]</sup><sup>[[The Sonic Code Book/The Prototype#ref-YOGAN.ASM|8]]</sup><sup>[[The Sonic Code Book/Cut Gameplay#ref-YOGAN.ASM|12]]</sup><sup>[[The Sonic Code Book/Fossils#ref-YOGAN.ASM|15]]</sup>
+| 1991-04-28
+| <code>00F410–00FCA5</code>
+| <code>_maps/Lava Geyser.asm</code><br><code>_maps/Wall of Lava.asm</code><br><code>_incObj/4C & 4D Lava Geyser Maker.asm</code><br><code>_incObj/4E Wall of Lava.asm</code><br><code>_incObj/54 Lava Tag.asm</code><br><code>_anim/Lava Geyser.asm</code><br><code>_maps/Lava Tag.asm</code><br><code>_anim/Wall of Lava.asm</code>
+|- id="row-MUSI.ASM"
+| 54
+| <code>MUSI.ASM</code><sup>[[The Sonic Code Book/What's in the Box#ref-MUSI.ASM|3]]</sup>
+| 1991-04-10
+| <code>00FCA6–00FE91</code>
+| <code>_maps/Moto Bug.asm</code><br><code>_incObj/40 Moto Bug.asm</code><br><code>_incObj/sub RememberState.asm</code><br><code>_anim/Moto Bug.asm</code>
+|- id="row-USA.ASM"
+| 55
+| <code>USA.ASM</code><sup>[[The Sonic Code Book/What's in the Box#ref-USA.ASM|3]]</sup><sup>[[The Sonic Code Book/The Prototype#ref-USA.ASM|8]]</sup><sup>[[The Sonic Code Book/Cut Gameplay#ref-USA.ASM|12]]</sup>
+| 1991-04-24
+| <code>00FE92–00FEC5</code>
+| <code>_incObj/50 Yadrin.asm</code><br><code>_incObj/4F.asm</code>
+|- id="row-YADO.ASM"
+| 56
+| <code>YADO.ASM</code><sup>[[The Sonic Code Book/What's in the Box#ref-YADO.ASM|3]]</sup>
+| 1991-02-21
+| <code>00FEC6–010061</code>
+| <code>_maps/Yadrin.asm</code><br><code>_incObj/50 Yadrin.asm</code><br><code>_anim/Yadrin.asm</code>
+|- id="row-RIDECHK.ASM"
+| 57
+| <code>RIDECHK.ASM</code><sup>[[The Sonic Code Book/What's in the Box#ref-RIDECHK.ASM|3]]</sup><sup>[[The Sonic Code Book/The Calendar#ref-RIDECHK.ASM|7]]</sup><sup>[[The Sonic Code Book/Signed, Dated, and Slightly Sleep-Deprived#ref-RIDECHK.ASM|9]]</sup><sup>[[The Sonic Code Book/Cut Engine Features#ref-RIDECHK.ASM|13]]</sup>
+| 1991-05-14
+| <code>010062–01031D</code>
+| <code>_incObj/sub SolidObject.asm</code>
+|- id="row-BRYUKA.ASM"
+| 58
+| <code>BRYUKA.ASM</code><sup>[[The Sonic Code Book/What's in the Box#ref-BRYUKA.ASM|3]]</sup>
+| 1991-04-17
+| <code>01031E–010483</code>
+| <code>_incObj/51 Smashable Green Block.asm</code><br><code>_maps/Smashable Green Block.asm</code>
+|- id="row-DAI.ASM"
+| 59
+| <code>DAI.ASM</code><sup>[[The Sonic Code Book/What's in the Box#ref-DAI.ASM|3]]</sup>
+| 1991-04-25
+| <code>010484–010733</code>
+| <code>_incObj/52 Moving Blocks.asm</code><br><code>_maps/Moving Blocks (MZ and SBZ).asm</code><br><code>_maps/Moving Blocks (LZ).asm</code>
+|- id="row-BAT.ASM"
+| 60
+| <code>BAT.ASM</code><sup>[[The Sonic Code Book/What's in the Box#ref-BAT.ASM|3]]</sup><sup>[[The Sonic Code Book/Cut Gameplay#ref-BAT.ASM|12]]</sup><sup>[[The Sonic Code Book/Mysteries Solved#ref-BAT.ASM|14]]</sup>
+| 1991-04-19
+| <code>010734–010911</code>
+| <code>_incObj/55 Basaran.asm</code><br><code>_maps/Basaran.asm</code><br><code>_anim/Basaran.asm</code>
+|- id="row-DAI2.ASM"
+| 61
+| <code>DAI2.ASM</code><sup>[[The Sonic Code Book/What's in the Box#ref-DAI2.ASM|3]]</sup><sup>[[The Sonic Code Book/The Calendar#ref-DAI2.ASM|7]]</sup>
+| 1991-05-14
+| <code>010912–010E55</code>
+| <code>_incObj/56 Floating Blocks and Doors.asm</code><br><code>_maps/Floating Blocks and Doors.asm</code>
+|- id="row-TEKYU.ASM"
+| 62
+| <code>TEKYU.ASM</code><sup>[[The Sonic Code Book/What's in the Box#ref-TEKYU.ASM|3]]</sup>
+| 1991-03-21
+| <code>010E56–011049</code>
+| <code>_incObj/57 Spiked Ball and Chain.asm</code><br><code>_maps/Spiked Ball and Chain (LZ).asm</code><br><code>_maps/Spiked Ball and Chain (SYZ).asm</code>
+|- id="row-FETAMA.ASM"
+| 63
+| <code>FETAMA.ASM</code><sup>[[The Sonic Code Book/What's in the Box#ref-FETAMA.ASM|3]]</sup>
+| 1991-04-04
+| <code>01104A–0111A5</code>
+| <code>_incObj/58 Big Spiked Ball.asm</code><br><code>_maps/Big Spiked Ball.asm</code>
+|- id="row-ELEV.ASM"
+| 64
+| <code>ELEV.ASM</code><sup>[[The Sonic Code Book/What's in the Box#ref-ELEV.ASM|3]]</sup>
+| 1991-03-11
+| <code>0111A6–01142D</code>
+| <code>_incObj/59 SLZ Elevators.asm</code><br><code>_maps/SLZ Elevators.asm</code>
+|- id="row-PEDAL.ASM"
+| 65
+| <code>PEDAL.ASM</code><sup>[[The Sonic Code Book/What's in the Box#ref-PEDAL.ASM|3]]</sup><sup>[[The Sonic Code Book/The Calendar#ref-PEDAL.ASM|7]]</sup><sup>[[The Sonic Code Book/The Prototype#ref-PEDAL.ASM|8]]</sup>
+| 1991-03-11
+| <code>01142E–011563</code>
+| <code>_incObj/5A SLZ Circling Platform.asm</code><br><code>_maps/SLZ Circling Platform.asm</code>
+|- id="row-STEP.ASM"
+| 66
+| <code>STEP.ASM</code><sup>[[The Sonic Code Book/What's in the Box#ref-STEP.ASM|3]]</sup>
+| 1991-03-11
+| <code>011564–011717</code>
+| <code>_incObj/5B Staircase.asm</code><br><code>_maps/Staircase.asm</code>
+|- id="row-ETCSPR.ASM"
+| 67
+| <code>ETCSPR.ASM</code><sup>[[The Sonic Code Book/What's in the Box#ref-ETCSPR.ASM|3]]</sup>
+| 1991-04-16
+| <code>011718–011BCF</code>
+| <code>_maps/Water Surface.asm</code><br><code>_incObj/0B Pole that Breaks.asm</code><br><code>_maps/Invisible Barriers.asm</code><br><code>_maps/Pylon.asm</code><br><code>_incObj/71 Invisible Barriers.asm</code><br><code>_incObj/1B Water Surface.asm</code><br><code>_incObj/0C Flapping Door.asm</code><br><code>_maps/Flapping Door.asm</code><br><code>_maps/Pole that Breaks.asm</code><br><code>_incObj/5C Pylon.asm</code><br><code>_anim/Flapping Door.asm</code>
+|- id="row-FUN.ASM"
+| 68
+| <code>FUN.ASM</code><sup>[[The Sonic Code Book/What's in the Box#ref-FUN.ASM|3]]</sup><sup>[[The Sonic Code Book/Fossils#ref-FUN.ASM|15]]</sup>
+| 1991-03-14
+| <code>011BD0–011D0F</code>
+| <code>_incObj/5D Fan.asm</code><br><code>_maps/Fan.asm</code>
+|- id="row-SISOO.ASM"
+| 69
+| <code>SISOO.ASM</code><sup>[[The Sonic Code Book/What's in the Box#ref-SISOO.ASM|3]]</sup><sup>[[The Sonic Code Book/Who Wrote What#ref-SISOO.ASM|10]]</sup><sup>[[The Sonic Code Book/Fossils#ref-SISOO.ASM|15]]</sup>
+| 1991-04-15
+| <code>011D10–0120C9</code>
+| <code>_incObj/5E Seesaw.asm</code><br><code>_maps/Seesaw.asm</code><br><code>_maps/Seesaw Ball.asm</code>
+|- id="row-BROBO.ASM"
+| 70
+| <code>BROBO.ASM</code><sup>[[The Sonic Code Book/What's in the Box#ref-BROBO.ASM|3]]</sup><sup>[[The Sonic Code Book/The Prototype#ref-BROBO.ASM|8]]</sup>
+| 1991-03-16
+| <code>0120CA–0123A1</code>
+| <code>_maps/Bomb Enemy.asm</code><br><code>_incObj/5F Bomb Enemy.asm</code><br><code>_anim/Bomb Enemy.asm</code>
+|- id="row-UNI.ASM"
+| 71
+| <code>UNI.ASM</code><sup>[[The Sonic Code Book/What's in the Box#ref-UNI.ASM|3]]</sup>
+| 1991-03-28
+| <code>0123A2–0125D7</code>
+| <code>_incObj/60 Orbinaut.asm</code><br><code>_maps/Orbinaut.asm</code><br><code>_anim/Orbinaut.asm</code>
+|- id="row-YARI.ASM"
+| 72
+| <code>YARI.ASM</code><sup>[[The Sonic Code Book/What's in the Box#ref-YARI.ASM|3]]</sup>
+| 1991-03-28
+| <code>0125D8–0126A7</code>
+| <code>_maps/Harpoon.asm</code><br><code>_incObj/16 Harpoon.asm</code><br><code>_anim/Harpoon.asm</code>
+|- id="row-DAI3.ASM"
+| 73
+| <code>DAI3.ASM</code><sup>[[The Sonic Code Book/What's in the Box#ref-DAI3.ASM|3]]</sup>
+| 1991-03-30
+| <code>0126A8–0128BB</code>
+| <code>_incObj/61 LZ Blocks.asm</code><br><code>_maps/LZ Blocks.asm</code>
+|- id="row-KAZARI.ASM"
+| 74
+| <code>KAZARI.ASM</code><sup>[[The Sonic Code Book/What's in the Box#ref-KAZARI.ASM|3]]</sup>
+| 1991-04-12
+| <code>0128BC–012A0F</code>
+| <code>_incObj/62 Gargoyle.asm</code><br><code>_maps/Gargoyle.asm</code>
+|- id="row-KASSYA.ASM"
+| 75
+| <code>KASSYA.ASM</code><sup>[[The Sonic Code Book/What's in the Box#ref-KASSYA.ASM|3]]</sup><sup>[[The Sonic Code Book/Cut Gameplay#ref-KASSYA.ASM|12]]</sup>
+| 1991-04-28
+| <code>012A10–012D77</code>
+| <code>_incObj/63 LZ Conveyor.asm</code><br><code>_maps/LZ Conveyor.asm</code>
+|- id="row-AWA.ASM"
+| 76
+| <code>AWA.ASM</code><sup>[[The Sonic Code Book/What's in the Box#ref-AWA.ASM|3]]</sup>
+| 1991-04-16
+| <code>012D78–013171</code>
+| <code>_maps/Bubbles.asm</code><br><code>_incObj/64 Bubbles.asm</code><br><code>_anim/Bubbles.asm</code>
+|- id="row-MIZU.ASM"
+| 77
+| <code>MIZU.ASM</code><sup>[[The Sonic Code Book/What's in the Box#ref-MIZU.ASM|3]]</sup>
+| 1991-04-03
+| <code>013172–0132AB</code>
+| <code>_maps/Waterfalls.asm</code><br><code>_incObj/65 Waterfalls.asm</code><br><code>_anim/Waterfalls.asm</code>
+|- id="row-PLAYER.ASM"
+| 78
+| <code>PLAYER.ASM</code><sup>[[The Sonic Code Book/What's in the Box#ref-PLAYER.ASM|3]]</sup><sup>[[The Sonic Code Book/The Calendar#ref-PLAYER.ASM|7]]</sup><sup>[[The Sonic Code Book/The Prototype#ref-PLAYER.ASM|8]]</sup><sup>[[The Sonic Code Book/Signed, Dated, and Slightly Sleep-Deprived#ref-PLAYER.ASM|9]]</sup><sup>[[The Sonic Code Book/Who Wrote What#ref-PLAYER.ASM|10]]</sup><sup>[[The Sonic Code Book/Cut Gameplay#ref-PLAYER.ASM|12]]</sup><sup>[[The Sonic Code Book/Mysteries Solved#ref-PLAYER.ASM|14]]</sup><sup>[[The Sonic Code Book/Fossils#ref-PLAYER.ASM|15]]</sup><sup>[[The Sonic Code Book/Foot Collision#ref-PLAYER.ASM|17]]</sup><sup>[[The Sonic Code Book/The Dictionary#ref-PLAYER.ASM|18]]</sup>
+| 1991-05-01
+| <code>0132AC–01436B</code>
+| <code>_incObj/01 Sonic.asm</code><br><code>_anim/Sonic.asm</code>
+|- id="row-PLAYSUB.ASM"
+| 79
+| <code>PLAYSUB.ASM</code><sup>[[The Sonic Code Book/What's in the Box#ref-PLAYSUB.ASM|3]]</sup><sup>[[The Sonic Code Book/The Calendar#ref-PLAYSUB.ASM|7]]</sup><sup>[[The Sonic Code Book/The Prototype#ref-PLAYSUB.ASM|8]]</sup><sup>[[The Sonic Code Book/Signed, Dated, and Slightly Sleep-Deprived#ref-PLAYSUB.ASM|9]]</sup><sup>[[The Sonic Code Book/Cut Gameplay#ref-PLAYSUB.ASM|12]]</sup><sup>[[The Sonic Code Book/Mysteries Solved#ref-PLAYSUB.ASM|14]]</sup><sup>[[The Sonic Code Book/Fossils#ref-PLAYSUB.ASM|15]]</sup>
+| 1991-05-15
+| <code>01436C–014D55</code>
+| <code>_maps/Special Stage Entry (Unused).asm</code><br><code>_incObj/0A Drowning Countdown.asm</code><br><code>_maps/Shield and Invincibility.asm</code><br><code>_incObj/38 Shield and Invincibility.asm</code><br><code>_anim/Drowning Countdown.asm</code><br><code>_incObj/4A Special Stage Entry (Unused).asm</code><br><code>_maps/Water Splash.asm</code><br><code>_incObj/08 Water Splash.asm</code><br><code>sonic.asm</code> (<code>ResumeMusic (part)</code>)<br><code>_anim/Shield and Invincibility.asm</code><br><code>_maps/Drowning Countdown.asm</code><br><code>_anim/Water Splash.asm</code><br><code>_anim/Special Stage Entry (Unused).asm</code>
+|- id="row-FCOL.ASM"
+| 80
+| <code>FCOL.ASM</code><sup>[[The Sonic Code Book/What's in the Box#ref-FCOL.ASM|3]]</sup><sup>[[The Sonic Code Book/The Workbench#ref-FCOL.ASM|4]]</sup><sup>[[The Sonic Code Book/Five Images, One Cartridge#ref-FCOL.ASM|6]]</sup><sup>[[The Sonic Code Book/The Calendar#ref-FCOL.ASM|7]]</sup><sup>[[The Sonic Code Book/Signed, Dated, and Slightly Sleep-Deprived#ref-FCOL.ASM|9]]</sup><sup>[[The Sonic Code Book/Never Linked#ref-FCOL.ASM|11]]</sup><sup>[[The Sonic Code Book/Cut Gameplay#ref-FCOL.ASM|12]]</sup><sup>[[The Sonic Code Book/Fossils#ref-FCOL.ASM|15]]</sup><sup>[[The Sonic Code Book/Foot Collision#ref-FCOL.ASM|17]]</sup>
+| 1991-04-14
+| <code>014D56–015445</code>
+| <code>_incObj/Sonic AnglePos.asm</code><br><code>_incObj/sub FindFloor.asm</code><br><code>_incObj/sub FindWall.asm</code><br><code>sonic.asm</code> (<code>ConvertCollisionArray (part)</code>)<br><code>_incObj/sub FindNearestTile.asm</code>
+|- id="row-DIRCOL.ASM"
+| 81
+| <code>DIRCOL.ASM</code><sup>[[The Sonic Code Book/What's in the Box#ref-DIRCOL.ASM|3]]</sup><sup>[[The Sonic Code Book/The Calendar#ref-DIRCOL.ASM|7]]</sup><sup>[[The Sonic Code Book/Signed, Dated, and Slightly Sleep-Deprived#ref-DIRCOL.ASM|9]]</sup><sup>[[The Sonic Code Book/Cut Engine Features#ref-DIRCOL.ASM|13]]</sup><sup>[[The Sonic Code Book/Foot Collision#ref-DIRCOL.ASM|17]]</sup>
+| 1991-04-27
+| <code>015446–015801</code>
+| <code>sonic.asm</code> (<code>Sonic_HitFloor</code>, <code>ObjHitWallRight</code>, <code>Sonic_DontRunOnWalls</code>, <code>ObjHitCeiling</code>, <code>Sonic_HitWall</code>, …)<br><code>_incObj/sub ObjFloorDist.asm</code>
+|- id="row-MAWARU.ASM"
+| 82
+| <code>MAWARU.ASM</code><sup>[[The Sonic Code Book/What's in the Box#ref-MAWARU.ASM|3]]</sup><sup>[[The Sonic Code Book/Cut Gameplay#ref-MAWARU.ASM|12]]</sup><sup>[[The Sonic Code Book/Mysteries Solved#ref-MAWARU.ASM|14]]</sup><sup>[[The Sonic Code Book/Fossils#ref-MAWARU.ASM|15]]</sup>
+| 1991-04-07
+| <code>015802–015C49</code>
+| <code>_maps/Rotating Junction.asm</code><br><code>_incObj/66 Rotating Junction.asm</code>
+|- id="row-HAGURUMA.ASM"
+| 83
+| <code>HAGURUMA.ASM</code><sup>[[The Sonic Code Book/What's in the Box#ref-HAGURUMA.ASM|3]]</sup>
+| 1991-04-06
+| <code>015C4A–015DF5</code>
+| <code>_incObj/67 Running Disc.asm</code><br><code>_maps/Running Disc.asm</code>
+|- id="row-BELT.ASM"
+| 84
+| <code>BELT.ASM</code><sup>[[The Sonic Code Book/What's in the Box#ref-BELT.ASM|3]]</sup>
+| 1991-04-14
+| <code>015DF6–015E97</code>
+| <code>_incObj/68 Conveyor Belt.asm</code>
+|- id="row-PATA.ASM"
+| 85
+| <code>PATA.ASM</code><sup>[[The Sonic Code Book/What's in the Box#ref-PATA.ASM|3]]</sup>
+| 1991-04-24
+| <code>015E98–0160E3</code>
+| <code>_incObj/69 SBZ Spinning Platforms.asm</code><br><code>_maps/Trapdoor.asm</code><br><code>_maps/SBZ Spinning Platforms.asm</code><br><code>_anim/SBZ Spinning Platforms.asm</code>
+|- id="row-NOKO.ASM"
+| 86
+| <code>NOKO.ASM</code><sup>[[The Sonic Code Book/What's in the Box#ref-NOKO.ASM|3]]</sup>
+| 1991-04-29
+| <code>0160E4–016379</code>
+| <code>_incObj/6A Saws and Pizza Cutters.asm</code><br><code>_maps/Saws and Pizza Cutters.asm</code>
+|- id="row-DAI4.ASM"
+| 87
+| <code>DAI4.ASM</code><sup>[[The Sonic Code Book/What's in the Box#ref-DAI4.ASM|3]]</sup><sup>[[The Sonic Code Book/Fossils#ref-DAI4.ASM|15]]</sup>
+| 1991-04-24
+| <code>01637A–01675F</code>
+| <code>_incObj/6B SBZ Stomper and Door.asm</code><br><code>_maps/SBZ Stomper and Door.asm</code>
+|- id="row-YUKAE.ASM"
+| 88
+| <code>YUKAE.ASM</code><sup>[[The Sonic Code Book/What's in the Box#ref-YUKAE.ASM|3]]</sup><sup>[[The Sonic Code Book/Cut Gameplay#ref-YUKAE.ASM|12]]</sup>
+| 1991-04-09
+| <code>016760–0168AD</code>
+| <code>_incObj/6C SBZ Vanishing Platforms.asm</code><br><code>_maps/SBZ Vanishing Platforms.asm</code><br><code>_anim/SBZ Vanishing Platforms.asm</code>
+|- id="row-ELE.ASM"
+| 89
+| <code>ELE.ASM</code><sup>[[The Sonic Code Book/What's in the Box#ref-ELE.ASM|3]]</sup>
+| 1991-04-29
+| <code>0168AE–0169D1</code>
+| <code>_maps/Electrocuter.asm</code><br><code>_incObj/6E Electrocuter.asm</code><br><code>_anim/Electrocuter.asm</code>
+|- id="row-BELTC.ASM"
+| 90
+| <code>BELTC.ASM</code><sup>[[The Sonic Code Book/What's in the Box#ref-BELTC.ASM|3]]</sup><sup>[[The Sonic Code Book/Cut Gameplay#ref-BELTC.ASM|12]]</sup>
+| 1991-04-28
+| <code>0169D2–016C91</code>
+| <code>_incObj/6F SBZ Spin Platform Conveyor.asm</code><br><code>sonic.asm</code> (<code>off_164A6</code>)<br><code>_anim/SBZ Spin Platform Conveyor.asm</code>
+|- id="row-YUKAI.ASM"
+| 91
+| <code>YUKAI.ASM</code><sup>[[The Sonic Code Book/What's in the Box#ref-YUKAI.ASM|3]]</sup>
+| 1991-04-10
+| <code>016C92–016DCF</code>
+| <code>_maps/Girder Block.asm</code><br><code>_incObj/70 Girder Block.asm</code>
+|- id="row-SHOOTER.ASM"
+| 92
+| <code>SHOOTER.ASM</code><sup>[[The Sonic Code Book/What's in the Box#ref-SHOOTER.ASM|3]]</sup><sup>[[The Sonic Code Book/Cut Gameplay#ref-SHOOTER.ASM|12]]</sup><sup>[[The Sonic Code Book/Fossils#ref-SHOOTER.ASM|15]]</sup>
+| 1991-04-25
+| <code>016DD0–01709B</code>
+| <code>_incObj/72 Teleporter.asm</code>
+|- id="row-IMO.ASM"
+| 93
+| <code>IMO.ASM</code><sup>[[The Sonic Code Book/What's in the Box#ref-IMO.ASM|3]]</sup><sup>[[The Sonic Code Book/The Calendar#ref-IMO.ASM|7]]</sup><sup>[[The Sonic Code Book/Cut Gameplay#ref-IMO.ASM|12]]</sup><sup>[[The Sonic Code Book/Mysteries Solved#ref-IMO.ASM|14]]</sup>
+| 1991-05-14
+| <code>01709C–0175D9</code>
+| <code>_incObj/78 Caterkiller.asm</code><br><code>_maps/Caterkiller.asm</code><br><code>_anim/Caterkiller.asm</code>
+|- id="row-SAVE.ASM"
+| 94
+| <code>SAVE.ASM</code><sup>[[The Sonic Code Book/What's in the Box#ref-SAVE.ASM|3]]</sup><sup>[[The Sonic Code Book/Cut Gameplay#ref-SAVE.ASM|12]]</sup>
+| 1991-04-28
+| <code>0175DA–017909</code>
+| <code>_incObj/79 Lamppost.asm</code><br><code>_maps/Lamppost.asm</code>
+|- id="row-BTEN.ASM"
+| 95
+| <code>BTEN.ASM</code><sup>[[The Sonic Code Book/What's in the Box#ref-BTEN.ASM|3]]</sup><sup>[[The Sonic Code Book/Mysteries Solved#ref-BTEN.ASM|14]]</sup>
+| 1991-04-21
+| <code>01790A–017A0F</code>
+| <code>_incObj/7D Hidden Bonuses.asm</code><br><code>_maps/Hidden Bonuses.asm</code>
+|- id="row-STAFF.ASM"
+| 96
+| <code>STAFF.ASM</code><sup>[[The Sonic Code Book/What's in the Box#ref-STAFF.ASM|3]]</sup><sup>[[The Sonic Code Book/The Calendar#ref-STAFF.ASM|7]]</sup><sup>[[The Sonic Code Book/Signed, Dated, and Slightly Sleep-Deprived#ref-STAFF.ASM|9]]</sup><sup>[[The Sonic Code Book/Mysteries Solved#ref-STAFF.ASM|14]]</sup>
+| 1991-05-01
+| <code>017A10–017EAB</code>
+| <code>_maps/Credits.asm</code><br><code>_incObj/8A Credits.asm</code>
+|- id="row-BOSS1.ASM"
+| 97
+| <code>BOSS1.ASM</code><sup>[[The Sonic Code Book/What's in the Box#ref-BOSS1.ASM|3]]</sup><sup>[[The Sonic Code Book/Who Wrote What#ref-BOSS1.ASM|10]]</sup><sup>[[The Sonic Code Book/Cut Gameplay#ref-BOSS1.ASM|12]]</sup><sup>[[The Sonic Code Book/Mysteries Solved#ref-BOSS1.ASM|14]]</sup><sup>[[The Sonic Code Book/Fossils#ref-BOSS1.ASM|15]]</sup>
+| 1991-04-29
+| <code>017EAC–0185E1</code>
+| <code>_maps/Eggman.asm</code><br><code>_incObj/3D Boss - Green Hill (part 2).asm</code><br><code>_incObj/48 Eggman's Swinging Ball.asm</code><br><code>_incObj/3D Boss - Green Hill (part 1).asm</code><br><code>_maps/Boss Items.asm</code><br><code>sonic.asm</code> (<code>BossMove</code>)<br><code>_anim/Eggman.asm</code>
+|- id="row-BOSS2.ASM"
+| 98
+| <code>BOSS2.ASM</code><sup>[[The Sonic Code Book/What's in the Box#ref-BOSS2.ASM|3]]</sup><sup>[[The Sonic Code Book/The Calendar#ref-BOSS2.ASM|7]]</sup><sup>[[The Sonic Code Book/Signed, Dated, and Slightly Sleep-Deprived#ref-BOSS2.ASM|9]]</sup><sup>[[The Sonic Code Book/Who Wrote What#ref-BOSS2.ASM|10]]</sup><sup>[[The Sonic Code Book/Cut Gameplay#ref-BOSS2.ASM|12]]</sup>
+| 1991-05-15
+| <code>0185E2–0189DF</code>
+| <code>_incObj/77 Boss - Labyrinth.asm</code>
+|- id="row-BOSS3.ASM"
+| 99
+| <code>BOSS3.ASM</code><sup>[[The Sonic Code Book/What's in the Box#ref-BOSS3.ASM|3]]</sup><sup>[[The Sonic Code Book/Signed, Dated, and Slightly Sleep-Deprived#ref-BOSS3.ASM|9]]</sup><sup>[[The Sonic Code Book/Cut Gameplay#ref-BOSS3.ASM|12]]</sup>
+| 1991-04-29
+| <code>0189E0–019067</code>
+| <code>_incObj/73 Boss - Marble.asm</code><br><code>_incObj/74 MZ Boss Fire.asm</code><br><code>sonic.asm</code> (<code>BossStarLight_Delete (part)</code>)
+|- id="row-BOSS4.ASM"
+| 100
+| <code>BOSS4.ASM</code><sup>[[The Sonic Code Book/What's in the Box#ref-BOSS4.ASM|3]]</sup><sup>[[The Sonic Code Book/The Workbench#ref-BOSS4.ASM|4]]</sup><sup>[[The Sonic Code Book/Signed, Dated, and Slightly Sleep-Deprived#ref-BOSS4.ASM|9]]</sup><sup>[[The Sonic Code Book/Cut Gameplay#ref-BOSS4.ASM|12]]</sup><sup>[[The Sonic Code Book/Mysteries Solved#ref-BOSS4.ASM|14]]</sup><sup>[[The Sonic Code Book/Fossils#ref-BOSS4.ASM|15]]</sup>
+| 1991-04-29
+| <code>019068–01989D</code>
+| <code>_incObj/7B SLZ Boss Spikeball.asm</code><br><code>_incObj/7A Boss - Star Light.asm</code><br><code>_maps/SLZ Boss Spikeball.asm</code>
+|- id="row-BOSS5.ASM"
+| 101
+| <code>BOSS5.ASM</code><sup>[[The Sonic Code Book/What's in the Box#ref-BOSS5.ASM|3]]</sup><sup>[[The Sonic Code Book/Mysteries Solved#ref-BOSS5.ASM|14]]</sup><sup>[[The Sonic Code Book/Fossils#ref-BOSS5.ASM|15]]</sup>
+| 1991-04-29
+| <code>01989E–019FE1</code>
+| <code>_incObj/75 Boss - Spring Yard.asm</code><br><code>_incObj/76 SYZ Boss Blocks.asm</code><br><code>_maps/SYZ Boss Blocks.asm</code><br><code>sonic.asm</code> (<code>Map_BossBlock (part)</code>)
+|- id="row-BOSS6.ASM"
+| 102
+| <code>BOSS6.ASM</code><sup>[[The Sonic Code Book/What's in the Box#ref-BOSS6.ASM|3]]</sup><sup>[[The Sonic Code Book/The Workbench#ref-BOSS6.ASM|4]]</sup><sup>[[The Sonic Code Book/Signed, Dated, and Slightly Sleep-Deprived#ref-BOSS6.ASM|9]]</sup><sup>[[The Sonic Code Book/Cut Gameplay#ref-BOSS6.ASM|12]]</sup><sup>[[The Sonic Code Book/Mysteries Solved#ref-BOSS6.ASM|14]]</sup><sup>[[The Sonic Code Book/Fossils#ref-BOSS6.ASM|15]]</sup>
+| 1991-04-29
+| <code>019FE2–01A507</code>
+| <code>_maps/Eggman - Scrap Brain 2.asm</code><br><code>_incObj/83 SBZ Eggman's Crumbling Floor.asm</code><br><code>_incObj/82 Eggman - Scrap Brain 2.asm</code><br><code>_maps/SBZ Eggman's Crumbling Floor.asm</code><br><code>_anim/Eggman - Scrap Brain 2 & Final.asm</code><br><code>_incObj/85 Boss - Final.asm</code>
+|- id="row-BOSS7.ASM"
+| 103
+| <code>BOSS7.ASM</code><sup>[[The Sonic Code Book/What's in the Box#ref-BOSS7.ASM|3]]</sup><sup>[[The Sonic Code Book/The Workbench#ref-BOSS7.ASM|4]]</sup><sup>[[The Sonic Code Book/The Calendar#ref-BOSS7.ASM|7]]</sup><sup>[[The Sonic Code Book/Signed, Dated, and Slightly Sleep-Deprived#ref-BOSS7.ASM|9]]</sup><sup>[[The Sonic Code Book/Cut Gameplay#ref-BOSS7.ASM|12]]</sup><sup>[[The Sonic Code Book/Fossils#ref-BOSS7.ASM|15]]</sup>
+| 1991-05-15
+| <code>01A508–01AC03</code>
+| <code>_incObj/85 Boss - Final.asm</code><br><code>_maps/FZ Damaged Eggmobile.asm</code><br><code>_maps/FZ Eggmobile Legs.asm</code><br><code>_anim/FZ Eggman in Ship.asm</code><br><code>_incObj/84 FZ Eggman's Cylinders.asm</code>
+|- id="row-B7ETC.ASM"
+| 104
+| <code>B7ETC.ASM</code><sup>[[The Sonic Code Book/What's in the Box#ref-B7ETC.ASM|3]]</sup><sup>[[The Sonic Code Book/The Workbench#ref-B7ETC.ASM|4]]</sup><sup>[[The Sonic Code Book/Cut Gameplay#ref-B7ETC.ASM|12]]</sup><sup>[[The Sonic Code Book/Mysteries Solved#ref-B7ETC.ASM|14]]</sup>
+| 1991-04-29
+| <code>01AC04–01B2D7</code>
+| <code>_maps/FZ Eggman's Cylinders.asm</code><br><code>_incObj/84 FZ Eggman's Cylinders.asm</code><br><code>_incObj/86 FZ Plasma Ball Launcher.asm</code><br><code>_maps/Plasma Balls.asm</code><br><code>_maps/Plasma Ball Launcher.asm</code><br><code>_anim/Plasma Ball Launcher.asm</code><br><code>_anim/Plasma Balls.asm</code>
+|- id="row-MASIN.ASM"
+| 105
+| <code>MASIN.ASM</code><sup>[[The Sonic Code Book/What's in the Box#ref-MASIN.ASM|3]]</sup><sup>[[The Sonic Code Book/Cut Gameplay#ref-MASIN.ASM|12]]</sup><sup>[[The Sonic Code Book/Mysteries Solved#ref-MASIN.ASM|14]]</sup><sup>[[The Sonic Code Book/Fossils#ref-MASIN.ASM|15]]</sup>
+| 1991-04-21
+| <code>01B2D8–01B599</code>
+| <code>_incObj/3E Prison Capsule.asm</code><br><code>_maps/Prison Capsule.asm</code><br><code>_anim/Prison Capsule.asm</code>
+|- id="row-COLI.ASM"
+| 106
+| <code>COLI.ASM</code><sup>[[The Sonic Code Book/What's in the Box#ref-COLI.ASM|3]]</sup><sup>[[The Sonic Code Book/The Prototype#ref-COLI.ASM|8]]</sup><sup>[[The Sonic Code Book/Cut Gameplay#ref-COLI.ASM|12]]</sup><sup>[[The Sonic Code Book/Mysteries Solved#ref-COLI.ASM|14]]</sup><sup>[[The Sonic Code Book/Fossils#ref-COLI.ASM|15]]</sup>
+| 1991-04-27
+| <code>01B59A–01B903</code>
+| <code>_incObj/sub ReactToItem.asm</code>
+|- id="row-SPRSCR.ASM"
+| 107
+| <code>SPRSCR.ASM</code><sup>[[The Sonic Code Book/What's in the Box#ref-SPRSCR.ASM|3]]</sup><sup>[[The Sonic Code Book/The ICE Age#ref-SPRSCR.ASM|5]]</sup><sup>[[The Sonic Code Book/Never Linked#ref-SPRSCR.ASM|11]]</sup><sup>[[The Sonic Code Book/Cut Engine Features#ref-SPRSCR.ASM|13]]</sup><sup>[[The Sonic Code Book/Fossils#ref-SPRSCR.ASM|15]]</sup><sup>[[The Sonic Code Book/Foot Collision#ref-SPRSCR.ASM|17]]</sup>
+| 1991-04-23
+| <code>01B904–01C139</code>
+| <code>sonic.asm</code> (<code>SS_AniWallsRings</code>, <code>SS_WaRiVramSet</code>, <code>SS_RemoveCollectedItem</code>, <code>SS_AniItems</code>, <code>SS_AniIndex</code>, …)<br><code>_inc/Special Stage Mappings & VRAM Pointers.asm</code><br><code>_maps/SS Chaos Emeralds.asm</code><br><code>_maps/SS Glass Block.asm</code><br><code>_maps/SS R Block.asm</code><br><code>_maps/SS UP Block.asm</code><br><code>_maps/SS DOWN Block.asm</code>
+|- id="row-SPACT.ASM"
+| 108
+| <code>SPACT.ASM</code><sup>[[The Sonic Code Book/What's in the Box#ref-SPACT.ASM|3]]</sup><sup>[[The Sonic Code Book/The Prototype#ref-SPACT.ASM|8]]</sup><sup>[[The Sonic Code Book/Never Linked#ref-SPACT.ASM|11]]</sup><sup>[[The Sonic Code Book/Cut Engine Features#ref-SPACT.ASM|13]]</sup><sup>[[The Sonic Code Book/Mysteries Solved#ref-SPACT.ASM|14]]</sup><sup>[[The Sonic Code Book/Fossils#ref-SPACT.ASM|15]]</sup>
+| 1991-04-29
+| <code>01C13A–01C7D9</code>
+| <code>_incObj/09 Sonic in Special Stage.asm</code><br><code>_incObj/10.asm</code>
+|- id="row-EFECT.ASM"
+| 109
+| <code>EFECT.ASM</code><sup>[[The Sonic Code Book/What's in the Box#ref-EFECT.ASM|3]]</sup><sup>[[The Sonic Code Book/Cut Engine Features#ref-EFECT.ASM|13]]</sup><sup>[[The Sonic Code Book/Fossils#ref-EFECT.ASM|15]]</sup>
+| 1991-04-26
+| <code>01C7DA–01CCFD</code>
+| <code>_inc/AnimateLevelGfx.asm</code>
+|- id="row-SCORE.ASM"
+| 110
+| <code>SCORE.ASM</code><sup>[[The Sonic Code Book/What's in the Box#ref-SCORE.ASM|3]]</sup><sup>[[The Sonic Code Book/The Calendar#ref-SCORE.ASM|7]]</sup><sup>[[The Sonic Code Book/Mysteries Solved#ref-SCORE.ASM|14]]</sup><sup>[[The Sonic Code Book/Fossils#ref-SCORE.ASM|15]]</sup>
+| 1991-05-15
+| <code>01CCFE–01D6E5</code>
+| <code>_maps/HUD.asm</code><br><code>_inc/HUD_Update.asm</code><br><code>_inc/HUD (part 2).asm</code><br><code>sonic.asm</code> (<code>ContScrCounter</code>, <code>ContScr_Loop</code>)<br><code>_incObj/21 HUD.asm</code>
+|- id="row-EDIT.ASM"
+| 111
+| <code>EDIT.ASM</code><sup>[[The Sonic Code Book/What's in the Box#ref-EDIT.ASM|3]]</sup><sup>[[The Sonic Code Book/The Workbench#ref-EDIT.ASM|4]]</sup><sup>[[The Sonic Code Book/The Calendar#ref-EDIT.ASM|7]]</sup><sup>[[The Sonic Code Book/Cut Gameplay#ref-EDIT.ASM|12]]</sup><sup>[[The Sonic Code Book/Fossils#ref-EDIT.ASM|15]]</sup>
+| 1991-05-15
+| <code>01D6E6–01DD15</code>
+| <code>_inc/DebugList.asm</code><br><code>_incObj/DebugMode.asm</code>
+|- id="row-DEVTBL.ASM"
+| 112
+| <code>DEVTBL.ASM</code><sup>[[The Sonic Code Book/What's in the Box#ref-DEVTBL.ASM|3]]</sup><sup>[[The Sonic Code Book/The Calendar#ref-DEVTBL.ASM|7]]</sup><sup>[[The Sonic Code Book/The Prototype#ref-DEVTBL.ASM|8]]</sup><sup>[[The Sonic Code Book/Signed, Dated, and Slightly Sleep-Deprived#ref-DEVTBL.ASM|9]]</sup><sup>[[The Sonic Code Book/Cut Gameplay#ref-DEVTBL.ASM|12]]</sup><sup>[[The Sonic Code Book/Cut Engine Features#ref-DEVTBL.ASM|13]]</sup><sup>[[The Sonic Code Book/Mysteries Solved#ref-DEVTBL.ASM|14]]</sup><sup>[[The Sonic Code Book/Fossils#ref-DEVTBL.ASM|15]]</sup>
+| 1991-05-14
+| <code>01DD16–01E271</code>
+| <code>_inc/Pattern Load Cues.asm</code><br><code>_inc/LevelHeaders.asm</code>
+|}

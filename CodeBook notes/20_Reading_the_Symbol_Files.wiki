@@ -1,0 +1,149 @@
+{{Sonic_Notes_AI_disclaimer}}
+
+''Chapter 19''<br>''AC.EVT, TBL.EQU and ACTTBL.EQU''
+
+Everything in this book that says “the original’s [[The Sonic Code Book/Symbol Cross-Reference#row-FindFloor|<code id="ref-scdchk">scdchk</code>]] is the disassembly’s [[The Sonic Code Book/Symbol Cross-Reference#row-FindFloor|<code id="ref-FindFloor">FindFloor</code>]]” rests on one file. <code>AC.EVT</code> is the symbol table the in-circuit emulator loaded with <code>l ac.evt</code>, so the team could set breakpoints by name. It’s a plain list of names and addresses, and because the tree is REV01 byte for byte ([[The Sonic Code Book/Byte for Byte|Chapter 2]]), every address in it lands on something in a REV01 disassembly build.
+
+That makes it a Rosetta Stone. This chapter shows how it’s built and what’s in it. The full mapping is [[The Sonic Code Book/Symbol Cross-Reference|Appendix B]], and the module-by-module map of the ROM is [[The Sonic Code Book/Module Map|Appendix A]].
+
+== Three files ==
+
+{| class="wikitable"
+! File
+! Made by
+! Format
+! Contents
+|-
+| <code>AC.EVT</code>
+| <code>cf -zb h:ac.sym h:ac.evt</code>
+| <code> name 0aaaaaah</code>, alphabetical, 840 lines
+| every <code>.public</code> symbol of the linked program, plus the data and sound symbols it was linked against
+|-
+| [[The Sonic Code Book/Symbol Cross-Reference#row-TBL.EQU|<code id="ref-TBL.EQU">TBL.EQU</code>]]
+| <code>cf -eb tbl.sym tbl.equ</code>
+| <code>name&lt;tab>equ&lt;tab>$aaaaaa</code>
+| 25 symbols of the table image
+|-
+| [[The Sonic Code Book/Symbol Cross-Reference#row-ACTTBL.EQU|<code id="ref-ACTTBL.EQU">ACTTBL.EQU</code>]]
+| <code>cf -eb acttbl.sym acttbl.equ</code>
+| the same
+| 1 symbol: [[The Sonic Code Book/Symbol Cross-Reference#row-ACTTBL.EQU|<code id="ref-asettbl">asettbl equ $06b000</code>]]
+|}
+
+<code>cf</code> is the symbol converter from the toolchain ([[The Sonic Code Book/The Workbench|Chapter 4]]). <code>-zb</code> writes the ICE’s table, and <code>-eb</code> writes an assembler <code>EQU</code> file so the program can link against the separately built table images ([[The Sonic Code Book/Five Images, One Cartridge|Chapter 6]]).
+
+== What’s in AC.EVT ==
+
+The 840 lines break down as:
+
+* '''623 program addresses''', from <code>$000206</code> ([[The Sonic Code Book/Symbol Cross-Reference#row-EntryPoint|<code id="ref-start">start</code>]]) to <code>$01DD86</code>.
+* '''168 data-image addresses''': [[The Sonic Code Book/Symbol Cross-Reference#row-Nem_SegaLogo|<code id="ref-logocg">logocg</code>]] at <code>$1E700</code> (the disassembly’s [[The Sonic Code Book/Symbol Cross-Reference#row-Nem_SegaLogo|<code id="ref-Nem_SegaLogo">Nem_SegaLogo</code>]]) through [[The Sonic Code Book/Symbol Cross-Reference#row-zone6map|<code id="ref-zone6map">zone6map</code>]] and [[The Sonic Code Book/Symbol Cross-Reference#row-endbosscg|<code id="ref-endbosscg">endbosscg</code>]]. The art itself isn’t in the tree, but its names are.
+* '''26 table and object-placement addresses'''.
+* '''3 sound-bank addresses''': [[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-sound|<code id="ref-sound">sound</code>]] = <code>$71B4C</code> ([[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-sound|<code id="ref-UpdateMusic">UpdateMusic</code>]]), [[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-pcm_top|<code id="ref-pcm_top">pcm_top</code>]] = <code>$72E7C</code> ([[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-pcm_top|<code id="ref-DACDriver">DACDriver</code>]]), [[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-pcm_end|<code id="ref-pcm_end">pcm_end</code>]] = <code>$745DC</code>.
+* '''20 public constants''':
+** Sonic’s tuning: <code>plmaxspd $600</code>, <code>pladdspd $C</code>, <code>plretspd $80</code>, <code>plstaspd $80</code>, <code>pljump $680</code>, <code>pljump_w $380</code>;
+** shared object-field offsets, exported by whichever module defined them first: <code>nocolitimer $30</code>, <code>mutekitimer $32</code>, <code>speeduptimer $34</code>, <code>footdir $36</code>, <code>fcolflag $38</code>, <code>dietimer $3A</code>, <code>jumpflag $3C</code>, <code>rideactwkno $3D</code>, <code>falltimer $3E</code>, <code>plawacounter $32</code>;
+** <code>swbuffer $80000</code> (the demo recorder’s buffer, [[The Sonic Code Book/The Demo Recorder|Chapter 16]]), and [[The Sonic Code Book/Symbol Cross-Reference#row-jumpdotmax|<code id="ref-jumpdotmax">jumpdotmax</code>]] = −8.
+
+That’s 623 + 168 + 26 + 3 + 20 = 840, and the count checks out.
+
+{| style="width:100%; margin:1.5em 0; border:3px solid #fc9000; border-radius:14px; border-collapse:separate; border-spacing:0; background:#fffbe0; color:#1b1830; box-shadow:4px 4px 0 rgba(252,144,0,0.35);"
+! style="padding:.55em 1em; text-align:left; font-weight:700;" | <span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#fc9000; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Ring bonus</span> Only the public names
+|-
+| style="padding:0 1.2em .4em;" |
+<code>AC.EVT</code> holds no local labels. <code>?loop</code>, <code>?jump2</code> and friends never left the assembler, so the ICE could only show public names. When you read a disassembly label like <code>loc_14DD0</code>, the original’s name for that spot (<code>dircolchk</code>) comes from the source, not from the symbol file.
+|}
+
+== Matching names to labels ==
+
+Every one of the 820 addresses matches a REV01 disassembly label at the same address, either exactly or as a short offset into one. That’s how [[The Sonic Code Book/Symbol Cross-Reference|Appendix B]] was made: the newer disassembly copy was built bit-perfect with an AS symbol map (<code>-g MAP</code>), and each original address was looked up in it. A few pairs, to get your ear in:
+
+{| class="wikitable"
+! Original
+! Disassembly
+! Original
+! Disassembly
+|-
+| [[The Sonic Code Book/Symbol Cross-Reference#row-EntryPoint|<code>start</code>]]
+| [[The Sonic Code Book/Symbol Cross-Reference#row-EntryPoint|<code id="ref-EntryPoint">EntryPoint</code>]]
+| [[The Sonic Code Book/Symbol Cross-Reference#row-GM_Sega|<code id="ref-logo">logo</code>]] / [[The Sonic Code Book/Symbol Cross-Reference#row-GM_Title|<code id="ref-adva">adva</code>]] / [[The Sonic Code Book/Symbol Cross-Reference#row-GM_Level|<code id="ref-game">game</code>]] / [[The Sonic Code Book/Symbol Cross-Reference#row-GM_Special|<code id="ref-spgame">spgame</code>]]
+| [[The Sonic Code Book/Symbol Cross-Reference#row-GM_Sega|<code id="ref-GM_Sega">GM_Sega</code>]] / [[The Sonic Code Book/Symbol Cross-Reference#row-GM_Title|<code id="ref-GM_Title">GM_Title</code>]] / [[The Sonic Code Book/Symbol Cross-Reference#row-GM_Level|<code id="ref-GM_Level">GM_Level</code>]] / [[The Sonic Code Book/Symbol Cross-Reference#row-GM_Special|<code id="ref-GM_Special">GM_Special</code>]]
+|-
+| [[The Sonic Code Book/Symbol Cross-Reference#row-v_int|<code id="ref-v_int">v_int</code>]] / [[The Sonic Code Book/Symbol Cross-Reference#row-h_int|<code id="ref-h_int">h_int</code>]]
+| [[The Sonic Code Book/Symbol Cross-Reference#row-v_int|<code id="ref-VBlank">VBlank</code>]] / [[The Sonic Code Book/Symbol Cross-Reference#row-h_int|<code id="ref-HBlank">HBlank</code>]]
+| [[The Sonic Code Book/Symbol Cross-Reference#row-swread|<code id="ref-swread">swread</code>]]
+| [[The Sonic Code Book/Symbol Cross-Reference#row-swread|<code id="ref-ReadJoypads">ReadJoypads</code>]]
+|-
+| [[The Sonic Code Book/Symbol Cross-Reference#row-bitdev|<code id="ref-bitdev">bitdev</code>]] / [[The Sonic Code Book/Symbol Cross-Reference#row-mapdevr|<code id="ref-mapdevr">mapdevr</code>]] / [[The Sonic Code Book/Symbol Cross-Reference#row-unlze|<code id="ref-unlze">unlze</code>]]
+| [[The Sonic Code Book/Symbol Cross-Reference#row-bitdev|<code id="ref-NemDec">NemDec</code>]] / [[The Sonic Code Book/Symbol Cross-Reference#row-mapdevr|<code id="ref-EniDec">EniDec</code>]] / [[The Sonic Code Book/Symbol Cross-Reference#row-unlze|<code id="ref-KosDec">KosDec</code>]]
+| [[The Sonic Code Book/Symbol Cross-Reference#row-divdevset|<code id="ref-divdevset">divdevset</code>]] / [[The Sonic Code Book/Symbol Cross-Reference#row-divdevcnt|<code id="ref-divdevcnt">divdevcnt</code>]]
+| [[The Sonic Code Book/Symbol Cross-Reference#row-divdevset|<code id="ref-AddPLC">AddPLC</code>]] / [[The Sonic Code Book/Symbol Cross-Reference#row-divdevcnt|<code id="ref-RunPLC">RunPLC</code>]]
+|-
+| [[The Sonic Code Book/Symbol Cross-Reference#row-clchgctr|<code id="ref-clchgctr">clchgctr</code>]]
+| [[The Sonic Code Book/Symbol Cross-Reference#row-clchgctr|<code id="ref-PaletteCycle">PaletteCycle</code>]]
+| [[The Sonic Code Book/Symbol Cross-Reference#row-colorset2|<code id="ref-colorset2">colorset2</code>]]
+| [[The Sonic Code Book/Symbol Cross-Reference#row-colorset2|<code id="ref-PalLoad">PalLoad</code>]]
+|-
+| [[The Sonic Code Book/Symbol Cross-Reference#row-sync|<code id="ref-sync">sync</code>]] / [[The Sonic Code Book/Symbol Cross-Reference#row-random|<code id="ref-random">random</code>]] / [[The Sonic Code Book/Symbol Cross-Reference#row-sinset|<code id="ref-sinset">sinset</code>]] / [[The Sonic Code Book/Symbol Cross-Reference#row-atan|<code id="ref-atan">atan</code>]]
+| [[The Sonic Code Book/Symbol Cross-Reference#row-sync|<code id="ref-WaitForVBla">WaitForVBla</code>]] / [[The Sonic Code Book/Symbol Cross-Reference#row-random|<code id="ref-RandomNumber">RandomNumber</code>]] / [[The Sonic Code Book/Symbol Cross-Reference#row-sinset|<code id="ref-CalcSine">CalcSine</code>]] / [[The Sonic Code Book/Symbol Cross-Reference#row-atan|<code id="ref-CalcAngle">CalcAngle</code>]]
+| [[The Sonic Code Book/Symbol Cross-Reference#row-swbufset|<code id="ref-swbufset">swbufset</code>]] / [[The Sonic Code Book/Symbol Cross-Reference#row-MDemo_On|<code id="ref-replay">replay</code>]]
+| [[The Sonic Code Book/Symbol Cross-Reference#row-swbufset|<code id="ref-MoveSonicInDemo">MoveSonicInDemo</code>]] / [[The Sonic Code Book/Symbol Cross-Reference#row-MDemo_On|<code id="ref-MDemo_On">MDemo_On</code>]]
+|-
+| [[The Sonic Code Book/Symbol Cross-Reference#row-action|<code id="ref-action">action</code>]] / [[The Sonic Code Book/Symbol Cross-Reference#row-DisplaySprite|<code id="ref-actionsub">actionsub</code>]] / [[The Sonic Code Book/Symbol Cross-Reference#row-DeleteObject|<code id="ref-frameout">frameout</code>]]
+| [[The Sonic Code Book/Symbol Cross-Reference#row-action|<code id="ref-ExecuteObjects">ExecuteObjects</code>]] / [[The Sonic Code Book/Symbol Cross-Reference#row-DisplaySprite|<code id="ref-DisplaySprite">DisplaySprite</code>]] / [[The Sonic Code Book/Symbol Cross-Reference#row-DeleteObject|<code id="ref-DeleteObject">DeleteObject</code>]]
+| [[The Sonic Code Book/Symbol Cross-Reference#row-FindFreeObj|<code id="ref-actwkchk">actwkchk</code>]]
+| [[The Sonic Code Book/Symbol Cross-Reference#row-FindFreeObj|<code id="ref-FindFreeObj">FindFreeObj</code>]]
+|-
+| [[The Sonic Code Book/Symbol Cross-Reference#row-ObjectFall|<code id="ref-speedset">speedset</code>]] / [[The Sonic Code Book/Symbol Cross-Reference#row-SpeedToPos|<code id="ref-speedset2">speedset2</code>]]
+| [[The Sonic Code Book/Symbol Cross-Reference#row-ObjectFall|<code id="ref-ObjectFall">ObjectFall</code>]] / [[The Sonic Code Book/Symbol Cross-Reference#row-SpeedToPos|<code id="ref-SpeedToPos">SpeedToPos</code>]]
+| [[The Sonic Code Book/Symbol Cross-Reference#row-AnimateSprite|<code id="ref-patchg">patchg</code>]]
+| [[The Sonic Code Book/Symbol Cross-Reference#row-AnimateSprite|<code id="ref-AnimateSprite">AnimateSprite</code>]]
+|-
+| [[The Sonic Code Book/Symbol Cross-Reference#row-ridechk|<code id="ref-ridechk">ridechk</code>]] / [[The Sonic Code Book/Symbol Cross-Reference#row-atariridechk|<code id="ref-atariridechk">atariridechk</code>]]
+| [[The Sonic Code Book/Symbol Cross-Reference#row-ridechk|<code id="ref-ExitPlatform">ExitPlatform</code>]] / [[The Sonic Code Book/Symbol Cross-Reference#row-atariridechk|<code id="ref-Solid_ChkEnter">Solid_ChkEnter</code>]]
+| [[The Sonic Code Book/Symbol Cross-Reference#row-ObjFloorDist|<code id="ref-emycol_d">emycol_d</code>]]
+| [[The Sonic Code Book/Symbol Cross-Reference#row-ObjFloorDist|<code id="ref-ObjFloorDist">ObjFloorDist</code>]]
+|-
+| [[The Sonic Code Book/Symbol Cross-Reference#row-fcol|<code id="ref-fcol">fcol</code>]] / [[The Sonic Code Book/Symbol Cross-Reference#row-FindFloor|<code>scdchk</code>]] / [[The Sonic Code Book/Symbol Cross-Reference#row-FindWall|<code id="ref-scdchk_r">scdchk_r</code>]]
+| [[The Sonic Code Book/Symbol Cross-Reference#row-fcol|<code id="ref-Sonic_AnglePos">Sonic_AnglePos</code>]] / [[The Sonic Code Book/Symbol Cross-Reference#row-FindFloor|<code>FindFloor</code>]] / [[The Sonic Code Book/Symbol Cross-Reference#row-FindWall|<code id="ref-FindWall">FindWall</code>]]
+| [[The Sonic Code Book/Symbol Cross-Reference#row-DynamicLevelEvents|<code id="ref-scrchk">scrchk</code>]]
+| [[The Sonic Code Book/Symbol Cross-Reference#row-DynamicLevelEvents|<code id="ref-DynamicLevelEvents">DynamicLevelEvents</code>]]
+|-
+| [[The Sonic Code Book/Symbol Cross-Reference#row-AddPoints|<code id="ref-scoreup">scoreup</code>]]
+| [[The Sonic Code Book/Symbol Cross-Reference#row-AddPoints|<code id="ref-AddPoints">AddPoints</code>]]
+| [[The Sonic Code Book/Symbol Cross-Reference#row-edit|<code id="ref-edit">edit</code>]]
+| [[The Sonic Code Book/Symbol Cross-Reference#row-edit|<code id="ref-DebugMode">DebugMode</code>]]
+|-
+| [[The Sonic Code Book/The Table Image#row-zonemaptbl|<code id="ref-zonemaptbl">zonemaptbl</code>]]
+| [[The Sonic Code Book/The Table Image#row-Level_Index|<code id="ref-Level_Index">Level_Index</code>]]
+| [[The Sonic Code Book/Symbol Cross-Reference#row-ACTTBL.EQU|<code>asettbl</code>]]
+| [[The Sonic Code Book/Object Placement#row-ObjPos_Index|<code id="ref-ObjPos_Index">ObjPos_Index</code>]]
+|-
+| [[The Sonic Code Book/The Table Image#row-scddirtbl|<code id="ref-scddirtbl">scddirtbl</code>]] / [[The Sonic Code Book/The Table Image#row-scdtbl|<code id="ref-scdtbl">scdtbl</code>]]
+| [[The Sonic Code Book/The Table Image#row-AngleMap|<code id="ref-AngleMap">AngleMap</code>]] / [[The Sonic Code Book/The Table Image#row-CollArray1|<code id="ref-CollArray1">CollArray1</code>]]
+| <code>rotmaptbl0-5</code>
+| <code>SS_1-6</code>
+|}
+
+{| style="width:100%; margin:1.5em 0; border:3px solid #fc9000; border-radius:14px; border-collapse:separate; border-spacing:0; background:#fffbe0; color:#1b1830; box-shadow:4px 4px 0 rgba(252,144,0,0.35);"
+! style="padding:.55em 1em; text-align:left; font-weight:700;" | <span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#fc9000; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Ring bonus</span> A small vocabulary
+|-
+| style="padding:0 1.2em .4em;" |
+A few words cover most of the names. <code>act</code> is an object (“action”), [[The Sonic Code Book/The RAM Map#row-actwk|<code id="ref-actwk">actwk</code>]] its RAM slot (“action work”). [[The Sonic Code Book/Symbol Cross-Reference#row-AnimateSprite|<code>patchg</code>]] is “pattern change”: animation. <code>dev</code> is “development”, i.e. decompression ([[The Sonic Code Book/Symbol Cross-Reference#row-bitdev|<code>bitdev</code>]] for Nemesis, [[The Sonic Code Book/Symbol Cross-Reference#row-mapdevr|<code>mapdevr</code>]] for Enigma, <code>divdev</code> for the PLC queue). [[The Sonic Code Book/Symbol Cross-Reference#row-edit|<code>edit</code>]] is debug mode. <code>sw</code> is a joypad switch. [[The Sonic Code Book/Symbol Cross-Reference#row-GM_Title|<code>adva</code>]] is the title screen, most likely “advertise” (no comment in the tree says so). <code>scd</code> is collision ([[The Sonic Code Book/Foot Collision|Chapter 17]]). And [[The Sonic Code Book/Symbol Cross-Reference#row-DeleteObject|<code>frameout</code>]] is the polite way to delete yourself.
+|}
+
+{| class="mw-collapsible mw-collapsed" style="width:100%; margin:1.5em 0; border:3px solid #2448d8; border-radius:14px; border-collapse:separate; border-spacing:0; background:#eef1ff; color:#1b1830; box-shadow:4px 4px 0 rgba(36,72,216,0.35);"
+! style="padding:.55em 1em; text-align:left; font-weight:700;" | <span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#2448d8; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Deep dive</span> Why 820 and not 840
+|-
+| style="padding:0 1.2em .4em;" |
+Of the 840 lines, 20 are constants rather than addresses. The other 820 (623 program, 168 data, 26 table and placement, 3 sound) are addresses, and all of them match. Program symbols match labels in the main code; data symbols match the disassembly’s <code>binclude</code>d files, so they have a label but no source file of their own. Table and sound symbols are the same.
+|}
+
+{| style="width:100%; margin:1.5em 0; border:3px solid #904800; border-radius:14px; border-collapse:separate; border-spacing:0; background:#fff4e6; color:#1b1830; box-shadow:4px 4px 0 rgba(144,72,0,0.35);"
+! style="padding:.55em 1em; text-align:left; font-weight:700;" | <span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#904800; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Checkpoint</span>
+|-
+| style="padding:0 1.2em .4em;" |
+* <code>AC.EVT</code> is the ICE’s symbol table: 623 program, 168 data, 26 table, 3 sound and 20 constant symbols, all public.
+* [[The Sonic Code Book/Symbol Cross-Reference#row-TBL.EQU|<code>TBL.EQU</code>]] and [[The Sonic Code Book/Symbol Cross-Reference#row-ACTTBL.EQU|<code>ACTTBL.EQU</code>]] export the table images’ symbols so the program can link against them.
+* Every one of the 820 addresses lands on a REV01 disassembly label, which is how every name in this book was matched.
+|}

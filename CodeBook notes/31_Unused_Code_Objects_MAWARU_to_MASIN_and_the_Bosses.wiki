@@ -1,0 +1,2089 @@
+{{Sonic_Notes_AI_disclaimer}}
+
+''Appendix K''<br>''Scrap Brain machinery, seven bosses and a capsule''
+
+This page covers the late object files and the bosses, in link order: MAWARU, HAGURUMA, BELT, PATA, NOKO, DAI4, YUKAE, ELE, BELTC, YUKAI, SHOOTER, IMO, SAVE, BTEN, STAFF, BOSS1–BOSS7, B7ETC and MASIN. After the name table come three reference sections on the boss files (the EXIT banners, their RAM-field and tuning EQUs, and the habits they share), then one section per file.
+
+Line numbers are original-tree lines, the same in the UTF-8 copies. Where a chapter already tells a file’s story, a SEE card at the top of its section points there, and the section keeps the line-by-line detail.
+
+{| class="wikitable"
+! Kind
+! What it is
+|-
+| K1
+| commented-out instruction or data
+|-
+| K2
+| <code>comment @…@</code> block
+|-
+| K3
+| after <code>end</code>, never assembled
+|-
+| K4
+| assembled but dead
+|}
+
+<div class="mw-collapsible mw-collapsed">
+'''Told in Chapter 15: Fossils'''<br>'''Four kinds of unused code'''
+<div class="mw-collapsible-content">
+Not all dead code is equally dead, and the difference matters when you cite it.
+
+{| class="wikitable"
+! Kind
+! Looks like
+! In the ROM?
+|-
+| '''1. Commented-out lines'''
+| <code>*</code> or <code>;</code> in column 1
+| no
+|-
+| '''2. [[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-comment|<code>comment</code>]] blocks'''
+| <code>comment @</code> … <code>@</code> (any delimiter; nearly always <code>@</code>)
+| no
+|-
+| '''3. Text after <code>end</code>'''
+| anything below the file’s <code>end</code> directive
+| no: the assembler stops reading
+|-
+| '''4. Assembled but dead'''
+| code after an unconditional <code>rts</code>/<code>bra</code>, a routine stubbed with <code>rts</code>, an unreferenced label
+| '''yes'''
+|}
+
+Only the first three are invisible in the ROM. Kind 4 is what the disassembly finds and wonders about: [[The Sonic Code Book/Mysteries Solved|Chapter 14]] is mostly kind 4 explained by kinds 1–3 sitting beside it.
+
+[[The Sonic Code Book/Fossils#Four kinds of unused code|Go to Chapter 15: Fossils →]]
+</div>
+</div>
+
+'''No K3 in the bosses.''' BOSS1–7 and B7ETC have '''no''' <code>end</code> directive: they run to EOF, so they have no post-end scrap.
+
+'''One line not repeated below.''' Every file has <code>*	globals	on</code> (a commented-out assembler directive) near the top.
+
+== Name table ==
+
+<div class="mw-collapsible mw-collapsed">
+'''Told in Chapter 10: Who Wrote What'''<br>'''Bosses by zone number, not by play order'''
+<div class="mw-collapsible-content">
+Boss files are numbered by '''internal zone ID + 1''', not by the order you meet them. BOSS7 is the exception: Final Zone is zone ID 5 (stage <code>$0502</code>, Scrap Brain act 3), the same as BOSS6, so it simply takes the next number.
+
+{| class="wikitable"
+! File
+! Zone
+! Disassembly object
+|-
+| BOSS1
+| Green Hill
+| Obj3D, Obj48 (the ball)
+|-
+| BOSS2
+| Labyrinth
+| Obj77
+|-
+| BOSS3
+| Marble
+| Obj73, Obj74 (fire)
+|-
+| BOSS4
+| Star Light
+| Obj7A, Obj7B (spikeball)
+|-
+| BOSS5
+| Spring Yard
+| Obj75, Obj76 (blocks)
+|-
+| BOSS6
+| Scrap Brain 2 Eggman
+| Obj82, Obj83 (crumbling floor)
+|-
+| BOSS7 + B7ETC
+| Final Zone
+| Obj85; Obj84 (pistons), Obj86 (lamp and plasma)
+|}
+
+BOSS6 even calls itself “boss 1 of ZONE 6”, and BOSS7 opens with <code>最後の大ボスだーっ！！</code>, “It’s the last big boss!!”. The same 1-based zone numbering runs through <code>SONIC.DOC</code> ([[The Sonic Code Book/The Paper Trail|Appendix M]]) and the <code>ZONE1ACT.LIB</code>…<code>ZONE6ACT.LIB</code> file names.
+
+[[The Sonic Code Book/Who Wrote What#Bosses by zone number, not by play order|Go to Chapter 10: Who Wrote What →]]
+</div>
+</div>
+
+{| class="wikitable"
+! File
+! Romaji / meaning
+! Disasm object
+|-
+| MAWARU
+| 回る ''mawaru'' “rotate”
+| Obj66 Rotating Junction
+|-
+| HAGURUMA
+| 歯車 ''haguruma'' “gear wheel”
+| Obj67 Running Disc
+|-
+| BELT
+| “belt”
+| Obj68 Conveyor Belt (invisible)
+|-
+| PATA
+| パタパタ “flip-flap” (onomatopoeia); also <code>yukaf*</code> = “floor F”
+| Obj69 SBZ Spinning Platforms / Trapdoor
+|-
+| NOKO
+| 鋸 ''noko(giri)'' “saw”
+| Obj6A Saws and Pizza Cutters
+|-
+| DAI4
+| 台 “platform” #4; frame <code>SEKICHYU</code> 石柱 “stone pillar”, flag <code>sekichyuflag</code>
+| Obj6B SBZ Stomper and Door
+|-
+| YUKAE
+| 床 ''yuka'' “floor” E
+| Obj6C SBZ Vanishing Platforms
+|-
+| ELE
+| “elec(tric)”
+| Obj6E Electrocuter
+|-
+| BELTC
+| “belt C”
+| Obj6F SBZ Spin Platform Conveyor
+|-
+| YUKAI
+| 床 “floor” I
+| Obj70 Girder Block
+|-
+| SHOOTER
+| “shooter”
+| Obj72 Teleporter
+|-
+| IMO
+| 芋(虫) ''imomushi'' “caterpillar”; <code>imokarada</code> 体 “body”
+| Obj78 Caterkiller
+|-
+| SAVE
+| “save” (<code>playsave</code>/<code>playload</code>)
+| Obj79 Lamppost
+|-
+| BTEN
+| “bonus ten” (points)
+| Obj7D Hidden Bonuses
+|-
+| STAFF
+| “staff” (credits)
+| Obj8A Credits
+|-
+| BOSS1
+| boss 1 + <code>btama</code> “boss ball” (<code>kusari</code> 鎖 “chain”)
+| Obj3D GHZ boss, Obj48 swinging ball
+|-
+| BOSS2
+| boss 2
+| Obj77 LZ boss
+|-
+| BOSS3
+| boss 3 + <code>b3fire</code>
+| Obj73 MZ boss, Obj74 MZ boss fire
+|-
+| BOSS4
+| boss 4 + <code>b4sball</code> “boss-4 seesaw ball”, <code>b4sb_mini</code>
+| Obj7A SLZ boss, Obj7B spikeball
+|-
+| BOSS5
+| boss 5 + <code>b5blk</code> “block”, <code>bossneedle</code> 針 “needle”
+| Obj75 SYZ boss, Obj76 SYZ boss blocks
+|-
+| BOSS6
+| boss 6 (“SBZ boss 1”, BOSS6.ASM:33) + <code>b6blk</code>
+| Obj82 SBZ2 Eggman, Obj83 crumbling floor
+|-
+| BOSS7
+| boss 7 (<code>最後の大ボスだーっ！！</code> = “the last big boss!!”, BOSS7.ASM:51)
+| Obj85 FZ boss
+|-
+| B7ETC
+| “boss-7 etc.”: <code>piston</code>, <code>lamp</code>, <code>onibi</code> 鬼火 “will-o’-the-wisp”
+| Obj84 FZ cylinders, Obj86 plasma launcher + balls
+|-
+| MASIN
+| マシン “machine”; comment <code>エネミー製造機</code> “enemy-making machine” (<code>:68</code>)
+| Obj3E Prison Capsule
+|}
+
+== EXIT and ENTRANCE banners ==
+
+<div class="mw-collapsible mw-collapsed">
+'''Told in Appendix O: Boss Comments, Translated'''<br>'''Appendix O: Boss Comments, Translated'''
+<div class="mw-collapsible-content">
+Translations of the Japanese comments in <code>BOSS1-7.ASM</code>, <code>B7ETC.ASM</code> and <code>MASIN.ASM</code>, the most heavily annotated files in the original Sonic 1 source tree. See also [[The Sonic Code Book/Source Comments, Translated|Appendix N]], and [[The Sonic Code Book/Who Wrote What|Chapter 10]] for the story.
+
+Source: the original tree (line numbers = original tree). Disasm counterparts from [[The Sonic Code Book/Module Map|Appendix A]] / [[The Sonic Code Book/Symbol Cross-Reference|Appendix B]].
+
+{| class="wikitable"
+! File
+! Lines
+! Lines with Japanese
+! File date (mtime)
+! Disasm counterpart
+|-
+| BOSS1.ASM
+| 748
+| 203
+| 1991-04-29 14:35
+| <code>3D Boss - Green Hill</code> (BossGreenHill), <code>48 Eggman's Swinging Ball</code> (BossBall), <code>BossDefeated</code>/<code>BossMove</code> (sonic.asm 6847–6890), <code>_maps/Eggman</code>, <code>_anim/Eggman</code>, <code>_maps/Boss Items</code>
+|-
+| BOSS2.ASM
+| 454
+| 129
+| 1991-05-15 14:04
+| <code>77 Boss - Labyrinth</code>
+|-
+| BOSS3.ASM
+| 719
+| 255
+| 1991-04-29 14:39
+| <code>73 Boss - Marble</code>, <code>74 MZ Boss Fire</code>
+|-
+| BOSS4.ASM
+| 900
+| 297
+| 1991-04-29 15:46
+| <code>7A Boss - Star Light</code>, <code>7B SLZ Boss Spikeball</code>
+|-
+| BOSS5.ASM
+| 847
+| 278
+| 1991-04-29 14:41
+| <code>75 Boss - Spring Yard</code>, <code>76 SYZ Boss Blocks</code>
+|-
+| BOSS6.ASM
+| 526
+| 137
+| 1991-04-29 02:05
+| <code>82 Eggman - Scrap Brain 2</code> (ScrapEggman), <code>83 SBZ Eggman's Crumbling Floor</code> (FalseFloor), <code>Map_SEgg</code>/<code>Ani_SEgg</code>
+|-
+| BOSS7.ASM
+| 718
+| 156
+| 1991-05-15 00:35
+| <code>85 Boss - Final</code> (BossFinal)
+|-
+| B7ETC.ASM
+| 709
+| 140
+| 1991-04-29 03:00
+| <code>84 FZ Eggman's Cylinders</code> (EggmanCylinder), <code>86 FZ Plasma Ball Launcher</code> (BossPlasma)
+|-
+| MASIN.ASM
+| 320
+| 90
+| 1991-04-21 16:11
+| <code>3E Prison Capsule</code> (Prison)
+|}
+
+[[The Sonic Code Book/Boss Comments, Translated|Go to Appendix O: Boss Comments, Translated →]]
+</div>
+</div>
+
+The banner is entry B13 there. The [[The Sonic Code Book/Module Map|Module Map]] explains the range shift.
+
+The banners are drawn in PC-98 box characters.
+
+{| class="wikitable"
+! Location
+! Banner
+! Labels
+! Disasm
+|-
+| BOSS4.ASM:68-72
+| <code>┌────┐│ＥＸＩＴ│└────┘</code>
+| <code>erase_status: jmp frameout</code>
+| <code>BossStarLight_Delete</code>, sonic.asm:6904 ($19062)
+|-
+| BOSS6.ASM:26-30
+| same
+| same
+| <code>loc_1982C</code>, sonic.asm:6914 ($19FDC; a stale label name)
+|-
+| BOSS7.ASM:44-48
+| same
+| same
+| <code>BossFinal_Delete</code> (<code>85 Boss - Final.asm:5</code>, $1A502)
+|-
+| B7ETC.ASM:45-49
+| same
+| same
+| <code>EggmanCylinder_Delete</code> (<code>84 FZ Eggman's Cylinders.asm:5</code>, $1ABFE)
+|-
+| B7ETC.ASM:51-53
+| <code>┌────────┐│ＥＮＴＲＡＮＣＥ│└────────┘</code>
+| <code>piston:</code> (the file’s first object entry)
+| <code>EggmanCylinder</code>
+|}
+
+The EXIT stub is a shared “delete object” exit placed at the top of the file, so that the many <code>bpl.w erase_status</code> exits can reach it.
+
+Because each stub sits before the file’s first public symbol, [[The Sonic Code Book/Module Map|Appendix A]] assigns it to the ''previous'' file. BOSS3’s <code><nowiki>sonic.asm[6905]</nowiki></code> is really BOSS4’s EXIT, and BOSS5’s <code><nowiki>sonic.asm[6915]</nowiki></code> is BOSS6’s.
+
+== Boss RAM fields and tuning EQUs ==
+
+The disasm uses <code>objoff_XX</code> throughout, and positions relative to <code>boss_*_x/y</code> (Constants.asm:360-385). Every original absolute value matches <code>boss_*</code> + the disasm’s offset, so the shipped values agree. Only the comments and the unused EQUs add information.
+
+=== BOSS1 ===
+
+BOSS1.ASM:12-17 (the boss) and :380-386 (the ball and chain).
+
+{| class="wikitable"
+! EQU
+! Meaning
+|-
+| <code>xposi_m $30</code>
+| master X position (4 bytes), moved by <code>speedset_m</code>
+|-
+| <code>yposi_m $38</code>
+| master Y position (4 bytes)
+|-
+| <code>actwkadr $34</code>
+| <code>;本体のワークのアドレス</code> = “address of the main body’s work”
+|-
+| <code>boss1_time $3c</code>
+| timer
+|-
+| <code>boss1_flag $3e</code>
+| flash counter
+|-
+| <code>boss_direc $3f</code>
+| sine angle for the hover
+|-
+| <code>yposi_plus $32</code>
+| ball/chain field
+|-
+| <code>yposi_mm $38</code>
+| ball/chain field
+|-
+| <code>xposi_mm $3a</code>
+| ball/chain field
+|-
+| <code>length $3c</code>
+| ball/chain field
+|-
+| <code>buranko_flag $3d</code>
+| unused: it’s from BURANKO, the swing
+|-
+| <code>dirspeed $3e</code>
+| ball/chain field
+|-
+| <code>kusarisuu equ userflag</code>
+| “number of chain links”
+|}
+
+The HP is <code>colicnt 8</code> (<code>:61</code>).
+
+=== BOSS2 ===
+
+BOSS2.ASM:11-37, in two blocks headed <code>;ワークアサイン</code> “work assign” and <code>;ヴァリューアサイン</code> “value assign”.
+
+{| class="wikitable"
+! EQU
+! Meaning
+|-
+| <code>boss_time $3c ;汎用タイマー</code>
+| “general timer”
+|-
+| <code>bomb_flag $3d ;爆発用タイマー</code>
+| “explosion timer”
+|-
+| <code>boss_flag $3e ;汎用(主にダメージングカウント)</code>
+| “general (mainly the damage count)”
+|-
+| <code>boss_angle $3f ;ｓｉｎ関数用</code>
+| “for the sin function”
+|-
+| <code>init_H/V $1e10/$05c0</code>
+| the start of the route
+|-
+| <code>h_01..h_04</code>/<code>v_01..v_04</code>
+| “destination ①–④”, with deltas in comments
+|-
+| <code>h_03 equ $1e70 ;移動先③Ｈは、ダミー</code>
+| “destination ③: H is a dummy” (unused)
+|-
+| <code>waitposi_H0 $1da0 ;移動を始めるきっかけ</code>
+| “trigger to start moving”
+|-
+| <code>waitposi_H1/V1 $1ec8/$00f0 ;画面外に逃げるきっかけ</code>
+| “trigger to flee off-screen”
+|-
+| <code>end_scr_limit $2030</code>
+| the disasm’s <code>boss_lz_end</code>
+|}
+
+=== BOSS3 ===
+
+BOSS3.ASM:16-45.
+
+{| class="wikitable"
+! EQU
+! Meaning
+|-
+| <code>canon_cnt equ $34 ;沸き上がる火の玉用のタイマー</code>
+| “timer for the welling-up fireballs” (the lava “cannon”)
+|-
+| <code>r_no2 equ userflag</code>
+| —
+|-
+| <code>;$19f0,xposi(a1) ;ボス３出現位置</code>
+| “boss 3 appearance position” (<code>:26-27</code>)
+|-
+| <code>x_stop_right $1910</code> / <code>x_stop_left $1830</code>
+| “right/left end during the swing”
+|-
+| <code>x_width</code>, <code>x_center</code>
+| unused. The comment says “amplitude 224 ($e0) dots, centre $18a0”
+|-
+| <code>right_edge $1940 ;火の球を消す位置</code>
+| “where fireballs are deleted”
+|-
+| <code>go_up_hight 72</code>
+| <code>go_up_hight equ 72&#32;;…(偶数の事！)</code> = “(must be even!)” (<code>:36-38</code>)
+|-
+| <code>y_stop_upper $022c</code>
+| —
+|-
+| <code>y_stop_lower equ y_stop_upper+go_up_hight</code>
+| an unused swing lower bound
+|-
+| <code>up_G $0004</code>
+| upward acceleration
+|-
+| <code>down_V $0100</code>
+| —
+|-
+| <code>horizon_V $0200</code>
+| —
+|-
+| <code>edge_sp $0180 ;端で上昇する速度</code>
+| “rising speed at the ends”
+|-
+| <code>canon_left $1878</code>, <code>canon_btm $02e8</code>
+| —
+|-
+| <code>b3_fall_limit $0270 ;ボスが落ちる限界</code>
+| “limit of the boss’s fall”
+|}
+
+=== BOSS4 ===
+
+BOSS4.ASM:16-64.
+
+{| class="wikitable"
+! EQU
+! Meaning
+|-
+| <code>b4siso0/1/2 $2a/$2c/$2e ;シーソーのワークアドレスの下位</code>
+| “low word of the seesaw ①②③ work address”. Init scans for them: <code>;シーソーを捜せ！！ ３台あるはずだ！</code> = “Find the seesaws!! There should be three!” (<code>:131</code>)
+|-
+| <code>;userflag+1 equ $29 ;1:良く使うワークだね。</code>
+| commented out: “a field we use a lot, huh” (<code>:18</code>)
+|-
+| <code>jumpflag $3c</code>
+| Sonic’s field
+|-
+| <code>sxp_m $30</code>, <code>syp_m $34</code>
+| the bomb’s fields
+|-
+| <code>sysp_m $38 ;yspeed_m 相当</code>
+| “equivalent to yspeed_m”
+|-
+| <code>sisoo_flag $3a ;左下０，水平１，右下２</code>
+| “left-down 0, level 1, right-down 2 (= frame number)”
+|-
+| <code>s_actwkadr $3c</code>
+| the bomb’s field
+|-
+| <code>screen_l $2000</code>
+| = <code>boss_slz_x</code> (number assign)
+|-
+| <code>xstop_l/xstop_r</code>
+| —
+|-
+| <code>y_upper $02c0-19*8</code>
+| —
+|-
+| <code>end_scr_limit $2160 ;1fc8</code>
+| <code>end_scr_limit equ $2160 ;1fc8</code> (<code>:52</code>): the old scroll limit in the comment
+|-
+| <code>horizon_V $0200</code>
+| see below
+|-
+| <code>rise_V $02c0</code>, <code>fall_V $0280</code>
+| unused
+|-
+| <code>fire_wait 40 ;攻撃中の停止時間</code>
+| “stop time while attacking”
+|-
+| <code>swidth $28</code>
+| —
+|-
+| <code>xs0..xs5</code>
+| unused (seesaw X positions): <code>xs0</code>–<code>xs5</code>
+|}
+
+<div class="mw-collapsible mw-collapsed">
+'''Told in Chapter 9: Signed, Dated, and Slightly Sleep-Deprived'''<br>'''Comments that contradict the code'''
+<div class="mw-collapsible-content">
+Comments drift. Code gets retuned, the comment stays. These ones say something the code doesn’t do.
+
+{| class="wikitable"
+! Where
+! Comment
+! Code
+|-
+| [[The Sonic Code Book/Module Map#row-BOSS4.ASM|<code>BOSS4.ASM:54</code>]]
+| <code>horizon_V equ $0200 ;通常の横スピード。今回は絶対１以下！！！</code> “normal horizontal speed. This time absolutely 1 or less!!!”
+| <code>$0200</code> (2 px/frame), as shipped
+|-
+| [[The Sonic Code Book/Module Map#row-BOSS3.ASM|<code>BOSS3.ASM:205</code>]]
+| <code>;要らないかもしれない。</code> “might not be needed”
+| the <code>and</code> it labels is what wraps the state counter
+|-
+| [[The Sonic Code Book/Module Map#row-BOSS3.ASM|<code>BOSS3.ASM:639</code>]]
+| child timer <code>$34</code>
+| <code>$67</code> (also in the disasm)
+|-
+| [[The Sonic Code Book/Module Map#row-BOSS2.ASM|<code>BOSS2.ASM:24-31</code>]]
+| waypoint deltas
+| the constants they describe have since moved
+|-
+| [[The Sonic Code Book/Module Map#row-BOSS6.ASM|<code>BOSS6.ASM:243</code>]] vs <code>:318</code>
+| frame 9 is “surprised ②” in one place and “angry ②” in the other
+| —
+|-
+| [[The Sonic Code Book/Module Map#row-FRIEND.ASM|<code>FRIEND.ASM:190</code>]]
+| <code>;縦も横もスピードを消す。</code> “clear both vertical and horizontal speed”
+| <code>clr.w xspeed(a0)</code> only
+|-
+| [[The Sonic Code Book/Module Map#row-FRIEND.ASM|<code>FRIEND.ASM:299-300</code>]]
+| <code>通常のフリッキー</code> “normal Flicky” / <code>;こいつは、本当に普通のフリッキー。</code> “this one really is a normal Flicky” (commented out)
+| falls through into the back-and-forth Flicky
+|-
+| [[The Sonic Code Book/Module Map#row-PLAYER.ASM|<code>PLAYER.ASM:2082-2099</code>]]
+| GetAir = frame 74; the damage animations = <code>75/76/77, 78-82</code> (the <code>PLAY.TST</code> spec, [[The Sonic Code Book/The Paper Trail|Appendix M]])
+| GetAir is <code>86,86,10,11</code>. Each damage animation is its first frame only, and 78-82 moved to the death animation
+|-
+| [[The Sonic Code Book/Module Map#row-SCROLL.ASM|<code>SCROLL.ASM:1015</code>]]
+| <code>*普通　$60 上　$08　下　$c8</code> “normal $60, up $08, down $c8”
+| [[The Sonic Code Book/Module Map#row-PLAYER.ASM|<code>PLAYER.ASM</code>]] drives looking '''up''' to <code>$C8</code> and '''down''' to <code>$08</code>
+|-
+| [[The Sonic Code Book/Module Map#row-FCOL.ASM|<code>FCOL.ASM:690</code>]]
+| “building the rotated scd data”
+| <code>rts</code> ([[The Sonic Code Book/Foot Collision|Chapter 17]])
+|}
+
+[[The Sonic Code Book/Signed, Dated, and Slightly Sleep-Deprived#Comments that contradict the code|Go to Chapter 9: Signed, Dated, and Slightly Sleep-Deprived →]]
+</div>
+</div>
+
+<code>horizon_V equ $0200 ;通常の横スピード。今回は絶対１以下！！！</code> = “normal horizontal speed. This time absolutely 1 or less!!!” (<code>:54</code>), on a value of 2 px/frame. The disasm also uses <code>$200</code>.
+
+=== BOSS5 ===
+
+BOSS5.ASM:12-32. Lines <code>:24</code> and <code>:30-32</code> use <code>:</code> instead of <code>;</code> before the comment, and it still assembles.
+
+{| class="wikitable"
+! EQU
+! Meaning
+|-
+| <code>boss_blk $34 ;どのブロックの上にいるのか</code>
+| “which block it’s above”
+|-
+| <code>b5blkadr $36 ;壊れるブロックのアドレスの下位</code>
+| “low word of the breaking block’s address”
+|-
+| <code>attack_flag $3d ;連続攻撃を避けるため。本体専用</code>
+| “to avoid consecutive attacks; body only”
+|-
+| <code>needle_offset $3c ;針専用。本体からのＹオフセット</code>
+| “needle only; Y offset from the body”
+|-
+| <code>screen_l $2c00</code>
+| —
+|-
+| <code>floor_hight $0572 ;床の高さ</code>
+| “floor height”
+|-
+| <code>end_scr_limit $2d40</code>
+| —
+|-
+| <code>yp_top floor_hight-8*19 ;高さのマックス</code>
+| “max height”
+|-
+| <code>horizon_V $0140</code>, <code>rise_V $0800</code>, <code>fall_V $0180</code>
+| —
+|}
+
+=== BOSS6 ===
+
+BOSS6.ASM:12-22.
+
+{| class="wikitable"
+! EQU
+! Meaning
+|-
+| <code>xstop_r $2140</code>
+| unused
+|-
+| <code>sw_x/sw_y $2130/$05bc ;スイッチのＸ位置</code>
+| “switch X/Y”
+|-
+| <code>initx/inity $2160/$05a4</code>
+| —
+|-
+| <code>xposi_m</code>, <code>yposi_m</code>, <code>boss_flag</code>, <code>boss_angle</code>
+| all unused: the file was copied from the Eggmobile bosses
+|}
+
+The HP is <code>colicnt 16</code> (<code>:60</code>), the only boss with 16 (disasm <code>$10</code>). ''Inference'': it’s a cutscene, so the HP never matters.
+
+=== BOSS7 and B7ETC ===
+
+BOSS7.ASM:18-35 and B7ETC.ASM:13-41.
+
+{| class="wikitable"
+! EQU
+! Meaning
+|-
+| <code>b7flag0 $30 ;汎用フラグ１(主にOUT)</code>
+| “general flag 1 (mainly OUT)”
+|-
+| <code>b7flag1 $32&#32;;…(主に IN)</code>
+| “flag 2 (mainly IN)”
+|-
+| <code>subr $34 ;r_no1の代わり</code>
+| “replacement for r_no1”
+|-
+| <code>bywork $35</code>
+| BOSS7 says 1 byte, B7ETC says <code>;4:</code>
+|-
+| <code>lampadr $36</code>
+| low word of the lamp’s address
+|-
+| <code>pisadr0..3 $38-$3e</code>
+| low words of the piston addresses. <code>pisadr1-3</code> are only reached by indexing
+|-
+| <code>wait_x/wait_y $26e0/$0596</code>
+| —
+|-
+| <code>boss_ride $30 ;00 == no ride, ff == ride</code>
+| —
+|}
+
+B7ETC adds:
+
+{| class="wikitable"
+! EQU
+! Meaning
+|-
+| <code>move_speed $8000</code>, <code>move_speed2 $30000</code>, <code>move_speed3 $20000</code>, <code>slow_speed $10000</code>
+| all <code>;slide speed.</code>
+|-
+| <code>offset_max $a0</code>
+| —
+|-
+| <code>y_offset $3c ;ピストン用移動量</code>
+| “piston travel”
+|-
+| <code>index $30</code>
+| lamp only
+|-
+| <code>childcnt $32 ;鬼火の数</code>
+| “number of will-o’-wisps”
+|-
+| <code>childcnt2 $38</code>
+| its backup
+|-
+| <code>start_scroll $24e0 ;action start switch.</code>
+| '''unused'''
+|-
+| <code>erase_scroll $259c ;action stop switch.</code>
+| '''unused'''
+|}
+
+BOSS7.ASM:37-41 lists the VRAM load map: <code>dco pistoncg ,$300*$20&#32;;$9c</code>, <code>boss1cg ,$400*$20&#32;;$6c</code>, <code>boss7cg ,$470*$20&#32;;$90</code>.
+
+The <code>b7init_word</code> rows carry test marks <code>ok</code>/<code>OK</code> (<code>:71-86</code>). The body’s table entry uses the placeholder position <code>$0100,$0100</code>.
+
+== Habits shared by the boss files ==
+
+=== The afterburner, cut from every Eggmobile boss ===
+
+<div class="mw-collapsible mw-collapsed">
+'''Told in Chapter 12: Cut Gameplay'''<br>'''The afterburner'''
+<div class="mw-collapsible-content">
+Every Eggmobile boss, BOSS1 to BOSS5, carries the same seven commented-out lines at its re-ignition point ([[The Sonic Code Book/Module Map#row-BOSS1.ASM|<code>BOSS1.ASM:271-277</code>]] and the matching block in each of BOSS2–5):
+
+<pre>;		jsr	actwkchk		;アフターバーナー   afterburner</pre>
+
+They spawned a separate [[The Sonic Code Book/Object IDs#row-yarare2_act|<code>yarare2_act</code>]] explosion at −34,+7 as an afterburner. It was replaced by flame frames on the ship itself, labelled <code>;追加のバックファイア</code>, “additional backfire” ([[The Sonic Code Book/Module Map#row-BOSS1.ASM|<code>BOSS1.ASM:677-689</code>]], the disassembly’s <code>.escapeflame</code>). [[The Sonic Code Book/Module Map#row-BOSS1.ASM|<code>BOSS1.ASM:596-597</code>]] also shows that ship and pilot were once one sprite: the ship mapping still has Eggman’s two head pieces, commented out.
+
+[[The Sonic Code Book/Cut Gameplay#The afterburner|Go to Chapter 12: Cut Gameplay →]]
+</div>
+</div>
+
+The same 7 commented lines (<code>;jsr actwkchk ;アフターバーナー</code> = “afterburner”, spawning <code>yarare2_act</code> at −34,+7) appear in five files:
+
+{| class="wikitable"
+! File
+! Lines
+|-
+| BOSS1
+| BOSS1:271-277
+|-
+| BOSS2
+| BOSS2:323-329
+|-
+| BOSS3
+| BOSS3:375-381
+|-
+| BOSS4
+| BOSS4:392-398
+|-
+| BOSS5
+| BOSS5:459-465
+|}
+
+They were replaced by the flame animation on the backfire part. In BOSS1.ASM:677-689 the extra frames are labelled <code>;追加のバックファイア</code> = “additional backfire” (disasm <code>.escapeflame</code>).
+
+=== <code>moveq #63-1</code>: “the number of object slots” ===
+
+<div class="mw-collapsible mw-collapsed">
+'''Told in Chapter 14: Mysteries Solved'''<br>'''Case 13: the “nonsensical” moveq #63-1 slot scans'''
+<div class="mw-collapsible-content">
+'''The disassembly''' flags every one of them: “Nonsensical length, it only covers the first half of object RAM”, in the prison capsule (<code>Pri_EndAct</code>), the Star Light boss and its spikeball, the Spring Yard boss and the SBZ2 Eggman. Why would six scans stop at slot 63 of a 128-slot table?
+
+'''The original''' shows it was a belief, not a slip. The same idiom, commented <code>;ワーク数</code> (“number of work slots”), appears in [[The Sonic Code Book/Module Map#row-BOSS4.ASM|<code>BOSS4.ASM:135</code>]], <code>:314</code>, <code>:696</code>, [[The Sonic Code Book/Module Map#row-BOSS5.ASM|<code>BOSS5.ASM:395</code>]], [[The Sonic Code Book/Module Map#row-BOSS6.ASM|<code>BOSS6.ASM:169</code>]] and [[The Sonic Code Book/Module Map#row-MASIN.ASM|<code>MASIN.ASM:194</code>]]. And <code>EQU.LIB:78</code> still defines [[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-actcnt|<code>actcnt equ 64</code>]], referenced nowhere, while the RAM map at <code>EQU.LIB:430</code> says <code>(128 action)</code>.
+
+{| style="width:100%; margin:1.5em 0; border:3px solid #906cfc; border-radius:14px; border-collapse:separate; border-spacing:0; background:#f5f0ff; color:#1b1830; box-shadow:4px 4px 0 rgba(144,108,252,0.35);"
+! style="padding:.55em 1em; text-align:left; font-weight:700;" | <span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#906cfc; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Signpost</span> Sixty-four slots
+|-
+| style="padding:0 1.2em .4em;" |
+A consistent idiom plus a stale constant: the boss author was working from a 64-slot object table that had since doubled.
+|}
+
+[[The Sonic Code Book/Mysteries Solved#Case 13: the “nonsensical” moveq #63-1 slot scans|Go to Chapter 14: Mysteries Solved →]]
+</div>
+</div>
+
+{| class="wikitable"
+! File
+! Lines
+|-
+| BOSS4
+| BOSS4:135, 314, 696
+|-
+| BOSS5
+| BOSS5:395
+|-
+| BOSS6
+| BOSS6:169
+|-
+| MASIN
+| MASIN:194 (<code>;ワーク数</code> = “number of work slots”)
+|}
+
+The scans cover only slots 1–63 of 128. The disasm flags every instance: “Nonsensical length, it only covers the first half of object RAM” (<code>Pri_EndAct</code>, the SLZ boss and spikeball, the SYZ boss, the SBZ2 Eggman). ''Inference'': the idiom is consistent, and <code>EQU.LIB:78</code> still has <code>actcnt equ 64</code>, so the author probably assumed 64 slots.
+
+=== <code>bpl.w frameout</code> turned into a local <code>jmp</code> ===
+
+<code>bpl.w frameout</code> was replaced by a local <code>jmp</code>, because <code>frameout</code> went out of short range. It starts in BOSS1 (<code>:295</code>, <code>:336</code>, <code>:355</code>) and recurs in BOSS2, BOSS3 and BOSS5: see their sections.
+
+=== <code>break_work</code> in BOSS5 and BOSS6 ===
+
+BOSS6’s routine is a copy of BOSS5’s with the X speeds removed.
+
+{| class="wikitable"
+! Line
+! Kind
+! What
+|-
+| BOSS5:770, BOSS6:454
+| K4
+| <code>moveq #$0038,d2 ;additional Y speed.</code> is never read
+|-
+| BOSS5:802, BOSS6:484
+| K1
+| <code>move.w #$cb,d0 *b9,d0</code>: the sound went from collapse (<code>$B9</code>) to wall-smash (<code>$CB</code>)
+|-
+| BOSS5:809
+| K1
+| old, faster shatter speeds
+|}
+
+== MAWARU.ASM ==
+
+<div class="mw-collapsible mw-collapsed">
+'''Told in Chapter 12: Cut Gameplay'''<br>'''Smaller object changes'''
+<div class="mw-collapsible-content">
+{| class="wikitable"
+! Object
+! What changed
+! Where
+|-
+| Rotating junction (<code>MAWARU</code>)
+| turned every 2 frames, now every 8: '''four times slower''' than first written
+| [[The Sonic Code Book/Module Map#row-MAWARU.ASM|<code>MAWARU.ASM:133</code>]], <code>move.b #08-1,pattim(a0) *#2-1</code>
+|-
+| Vanishing platform (<code>YUKAE</code>)
+| was a '''solid block''' ([[The Sonic Code Book/Symbol Cross-Reference#row-SolidObject|<code>atariridesub</code>]], width <code>($20+22)/2</code>) before it became a top-only platform
+| post-<code>end</code>, [[The Sonic Code Book/Module Map#row-YUKAE.ASM|<code>YUKAE.ASM:155-160</code>]]
+|-
+| Lamppost (<code>SAVE</code>)
+| once counted lampposts up (<code>*	addq.b #1,plflag</code>), now stores its subtype
+| [[The Sonic Code Book/Module Map#row-SAVE.ASM|<code>SAVE.ASM:151</code>]]
+|-
+| Lamppost (<code>SAVE</code>)
+| restores the ring count and 1-up flags, then '''clears both at once''': an assembled dead store the disassembly keeps
+| [[The Sonic Code Book/Module Map#row-SAVE.ASM|<code>SAVE.ASM:177-179</code>]]
+|-
+| Spikes (<code>TOGE</code>)
+| once deleted on spawn (<code>*	bra.w frameout</code>), and once used touch collision instead of being solid
+| [[The Sonic Code Book/Module Map#row-TOGE.ASM|<code>TOGE.ASM:19</code>]], <code>:28-33</code>
+|-
+| Lava Tag (<code>YOGAN</code>, Obj54)
+| drew '''4 corner markers''' in debug mode; the shipped mapping is empty
+| [[The Sonic Code Book/Module Map#row-YOGAN.ASM|<code>YOGAN.ASM:376-391</code>]], <code>:409-431</code>
+|}
+
+[[The Sonic Code Book/Cut Gameplay#Smaller object changes|Go to Chapter 12: Cut Gameplay →]]
+</div>
+</div>
+
+Obj66.
+
+{| class="wikitable"
+! Lines
+! Kind
+! What
+|-
+| <code>:133</code>
+| K1
+| <code>move.b	#08-1,pattim(a0)		*#2-1,pattim(a0)</code>. The rotation step was every 2 frames, now every 8: the junction turns 4× slower than first written
+|-
+| <code>:193</code>, <code>:392-401</code>
+| K1, K2
+| <code>*	dc.w	mawarusp17-mawarupat</code>, and the <code>comment</code> block holding <code>mawarusp17</code>, <code>; A Ｈサイズ 048 Ｖサイズ 048</code>: a standalone 48×48 4-piece frame (the centre block on its own), cut from the table
+|-
+| <code>:206-209</code>
+| K1
+| four <code>$0a</code> pieces at origin offsets in frame 0, an earlier placement of the 2×2 centre
+|-
+| <code>:50</code>
+| K4
+| <code>move.w #1*60,mawaru_timer(a0)</code> is written and never read (also in the disasm, <code>objoff_30</code>): a leftover timer
+|}
+
+== HAGURUMA.ASM ==
+
+Obj67.
+
+{| class="wikitable"
+! Lines
+! Kind
+! What
+|-
+| <code>:162-180</code>
+| K2
+| <code>hagurumaposi</code>, a 128-pair (x,y) circle table of radius <code>$18</code> (= <code>length</code>), replaced by <code>sinset</code> in <code>hagurumaposiset</code>
+|-
+| <code>:104-105</code>
+| K1
+| the direction was taken from <code>cd_right</code>; it’s now the sign of <code>dirspeed</code>
+|-
+| <code>:18</code>
+| K4
+| <code>falltimer equ $3e</code> is unused (copied from a platform file)
+|-
+| <code>:62</code>
+| —
+| <code>*$730-$6ed=$043</code>, a size or address note (inference)
+|}
+
+== BELT.ASM ==
+
+Obj68.
+
+; <code>:30-34</code> · K1, and <code>:84-93</code> · K2
+: The sprite init and <code>beltpat</code> (“KAGE” 16×16). The invisible conveyor had a debug sprite during development.
+: Its <code>beltfoutchk</code> returns without <code>actionsub</code>, so it never displays.
+
+== PATA.ASM ==
+
+Obj69.
+
+{| class="wikitable"
+! Lines
+! Kind
+! What
+|-
+| <code>:92</code>
+| K1
+| <code>*	andi.w	#$3f,d0</code>: the fixed spin period was replaced by the subtype-derived <code>pataand</code>
+|-
+| <code>:103-104</code>
+| K1
+| spinning platforms no longer play <code>$bb</code> (the trapdoor/door sound) when they flip
+|-
+| <code>:116-119</code>
+| K1
+| an <code>r_no0</code> fix-up was removed
+|-
+| <code>:145-146</code>, <code>:152-153</code>
+| K1
+| older spin animations (<code>06-1</code> timer, 5 frames), replaced by the 17-frame <code>02-1</code> versions
+|}
+
+== NOKO.ASM ==
+
+Obj6A.
+
+{| class="wikitable"
+! Lines
+! Kind
+! What
+|-
+| <code>:27</code>
+| K1
+| <code>*	dc.w	nokomove2-noko_move_tbl</code>, a cut third routine
+|-
+| <code>:41-42</code>
+| K1
+| <code>sprvsize $80/2</code> + <code>af_sprvsize</code> was dropped
+|-
+| <code>:120-122</code>
+| K1
+| the vertical saw (<code>noko_ud6</code>) played <code>$b0</code> every 16 frames. Now it plays it once, when the oscillator <code>sysdirec1 == $18</code>
+|-
+| <code>:248-253</code>
+| K1
+| <code>; SASAE</code>, 支え “support”, a 3-piece pole frame. Its pieces were merged into frames 0/1 (<code>$04+3</code>)
+|}
+
+== DAI4.ASM ==
+
+<div class="mw-collapsible mw-collapsed">
+'''Told in Chapter 15: Fossils'''<br>'''Where the scrap is'''
+<div class="mw-collapsible-content">
+Twenty-seven modules have non-blank text after <code>end</code>. The biggest piles, in non-blank lines:
+
+{| class="wikitable"
+! File
+! Lines
+! What’s in it
+|-
+| [[The Sonic Code Book/Module Map#row-GAME.ASM|<code>GAME.ASM</code>]]
+| 457
+| demo-recorder fragments, <code>changeblockset</code>, the hex readouts and capacity tests, the early end-of-act routine
+|-
+| <code>ACT.ASM</code>
+| 455
+| scenery sprites, <code>de1991</code>, PHOTO’s objects ([[The Sonic Code Book/Never Linked|Chapter 11]])
+|-
+| [[The Sonic Code Book/Module Map#row-SPRSCR.ASM|<code>SPRSCR.ASM</code>]]
+| 450
+| old special-stage map setup, unfinished rotation code, a pasted <code>ERX68K>d 0ff8000,-2</code> session
+|-
+| [[The Sonic Code Book/Module Map#row-PLAYER.ASM|<code>PLAYER.ASM</code>]]
+| 306
+| the old animation engine, death sequence and speed tables
+|-
+| [[The Sonic Code Book/Module Map#row-BALL.ASM|<code>BALL.ASM</code>]]
+| 267
+| two versions of the boulder
+|-
+| [[The Sonic Code Book/Module Map#row-DAI4.ASM|<code>DAI4.ASM</code>]]
+| 154
+| a copy of DAI2’s kinds table, LZ [[The Sonic Code Book/The RAM Map#row-waterstop|<code>waterstop</code>]] code and all: DAI4 was cloned from DAI2
+|-
+| [[The Sonic Code Book/Module Map#row-INT.ASM|<code>INT.ASM</code>]]
+| 131
+| plane z’s raster split, the window HBlank, the load meter
+|-
+| [[The Sonic Code Book/Module Map#row-HASHI.ASM|<code>HASHI.ASM</code>]]
+| 125
+| the bridge-sag generator and older ride code
+|-
+| [[The Sonic Code Book/Module Map#row-EFECT.ASM|<code>EFECT.ASM</code>]]
+| 100
+| an older lava shifter
+|-
+| [[The Sonic Code Book/Module Map#row-SHOOTER.ASM|<code>SHOOTER.ASM</code>]]
+| 86
+| three older teleporter speed routines
+|}
+
+[[The Sonic Code Book/Fossils#Where the scrap is|Go to Chapter 15: Fossils →]]
+</div>
+</div>
+
+DAI4 was cloned from DAI2.
+
+Obj6B, the SBZ stomper and door.
+
+; <code>DAI4.ASM:370-528</code> · K3
+: DAI2’s kind table, types 0–7 (<code>lr4 lr8 ud4 ud8 swu swd rmv</code>), renamed <code>dai4_*</code>.
+: It includes DAI2’s LZ-only <code>waterstop</code> code (<code>cmpi.w #$100,stageno</code> … <code>move.b #1,waterstop</code>). Compare DAI2.ASM:152-160, 209-231, 303-314.
+: The <code>dai4_rmv</code> there moves <code>56*16</code> px when <code>switchflag+15</code> is set (DAI2’s <code>dai2_rmv</code>).
+; <code>:102-105</code> · K1
+: A restore of the “already moved” state from <code>flagworkcnt</code> on respawn was disabled.
+; <code>:305-306</code>, <code>:329</code>
+: Coordinate notes <code>*a80 0c0 / *980 140</code>, and the VRAM arithmetic <code>*$46f-$2c0=$1af</code>.
+
+== YUKAE.ASM ==
+
+<div class="mw-collapsible mw-collapsed">
+'''Told in Chapter 12: Cut Gameplay'''<br>'''Smaller object changes'''
+<div class="mw-collapsible-content">
+{| class="wikitable"
+! Object
+! What changed
+! Where
+|-
+| Rotating junction (<code>MAWARU</code>)
+| turned every 2 frames, now every 8: '''four times slower''' than first written
+| [[The Sonic Code Book/Module Map#row-MAWARU.ASM|<code>MAWARU.ASM:133</code>]], <code>move.b #08-1,pattim(a0) *#2-1</code>
+|-
+| Vanishing platform (<code>YUKAE</code>)
+| was a '''solid block''' ([[The Sonic Code Book/Symbol Cross-Reference#row-SolidObject|<code>atariridesub</code>]], width <code>($20+22)/2</code>) before it became a top-only platform
+| post-<code>end</code>, [[The Sonic Code Book/Module Map#row-YUKAE.ASM|<code>YUKAE.ASM:155-160</code>]]
+|-
+| Lamppost (<code>SAVE</code>)
+| once counted lampposts up (<code>*	addq.b #1,plflag</code>), now stores its subtype
+| [[The Sonic Code Book/Module Map#row-SAVE.ASM|<code>SAVE.ASM:151</code>]]
+|-
+| Lamppost (<code>SAVE</code>)
+| restores the ring count and 1-up flags, then '''clears both at once''': an assembled dead store the disassembly keeps
+| [[The Sonic Code Book/Module Map#row-SAVE.ASM|<code>SAVE.ASM:177-179</code>]]
+|-
+| Spikes (<code>TOGE</code>)
+| once deleted on spawn (<code>*	bra.w frameout</code>), and once used touch collision instead of being solid
+| [[The Sonic Code Book/Module Map#row-TOGE.ASM|<code>TOGE.ASM:19</code>]], <code>:28-33</code>
+|-
+| Lava Tag (<code>YOGAN</code>, Obj54)
+| drew '''4 corner markers''' in debug mode; the shipped mapping is empty
+| [[The Sonic Code Book/Module Map#row-YOGAN.ASM|<code>YOGAN.ASM:376-391</code>]], <code>:409-431</code>
+|}
+
+[[The Sonic Code Book/Cut Gameplay#Smaller object changes|Go to Chapter 12: Cut Gameplay →]]
+</div>
+</div>
+
+Obj6C.
+
+{| class="wikitable"
+! Lines
+! Kind
+! What
+|-
+| <code>:155-160</code>
+| K3
+| <code>atariridesub</code> with a <code>($20+22)/2</code> width: the platform was once a solid block. The shipped code uses <code>rideonchk</code>/<code>ridechk</code>
+|-
+| <code>:40</code>
+| K1
+| <code>mulu #128</code> replaced by <code>lsl.w #7</code>
+|-
+| <code>:48-49</code>
+| K1
+| a fixed <code>128-1</code> period
+|-
+| <code>:65-66</code>
+| K1
+| the old phase formula <code>sub.b userflag(a0),d0 / andi.w #$0ff,d0</code>
+|-
+| <code>:46-47</code>, <code>:59-62</code>
+| —
+| timing notes (<code>869</code> is a typo for 896 in the subtype→period row)
+|}
+
+== ELE.ASM, YUKAI.ASM and STAFF.ASM ==
+
+Obj6E, Obj70 and Obj8A. No dead code.
+
+STAFF’s mapping comments carry the staff pseudonyms (STAFF.ASM:61-323), for whoever documents the credits: <code>CAROL</code>, <code>YU2</code>, <code>BIG</code>, <code>JINYA</code>, <code>RIE</code>, <code>MASATO</code>, <code>JIMITA</code>, <code>MACKY</code>, <code>FUJIO</code>, <code>PAPA</code>. See also [[The Sonic Code Book/Mysteries Solved#Case 24: v unused2|Case 24]] for <code>YU2</code>.
+
+== BELTC.ASM ==
+
+<div class="mw-collapsible mw-collapsed">
+'''Told in Chapter 12: Cut Gameplay'''<br>'''The conveyor hum'''
+<div class="mw-collapsible-content">
+In a [[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-comment|<code>comment</code>]] block in [[The Sonic Code Book/Module Map#row-BELTC.ASM|<code>BELTC.ASM</code>]] (<code>:148-159</code>), every SBZ spin-conveyor platform played sound <code>$BF</code> every eight frames. The LZ conveyor platforms did the same ([[The Sonic Code Book/Module Map#row-KASSYA.ASM|<code>KASSYA.ASM:181-192</code>]]). Both are silent in the shipped game, and in the final sound list <code>$BF</code> is <code>sfx_Continue</code>.
+
+{| style="width:100%; margin:1.5em 0; border:3px solid #906cfc; border-radius:14px; border-collapse:separate; border-spacing:0; background:#f5f0ff; color:#1b1830; box-shadow:4px 4px 0 rgba(144,108,252,0.35);"
+! style="padding:.55em 1em; text-align:left; font-weight:700;" | <span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#906cfc; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Signpost</span> A renumbered sound
+|-
+| style="padding:0 1.2em .4em;" |
+A continue jingle every eight frames would have been unbearable, so <code>$BF</code> was presumably a machine hum before the sound IDs were reassigned. The roll sound shows the same renumbering ([[The Sonic Code Book/Fossils#Tuning history|Chapter 15]]).
+|}
+
+[[The Sonic Code Book/Cut Gameplay#The conveyor hum|Go to Chapter 12: Cut Gameplay →]]
+</div>
+</div>
+
+Obj6F.
+
+; <code>BELTC.ASM:148-159</code> · K2
+: Every platform played SFX <code>$bf</code> every 8 frames. The EQU <code>beltcsound $2c</code> is only used inside this block.
+: In the final sound list <code>$BF</code> is <code>sfx_Continue</code>. ''Inference'': the ID was reassigned.
+; <code>:293-320</code> · K3
+: The older ride logic, based on <code>rideonchk</code>/<code>ridechk</code>/<code>rideplayset</code>.
+
+{| class="wikitable"
+! Lines
+! Kind
+! What
+|-
+| <code>:45-46</code>
+| K1
+| a <code>frameoutflag</code> test
+|-
+| <code>:60</code>, <code>:147</code>
+| K1
+| a cut <code>beltcride</code> routine
+|-
+| <code>:65</code>
+| K1
+| subtype reset
+|-
+| <code>:144</code>
+| K1
+| <code>move.b #1,beltcsound(a0)</code>
+|-
+| <code>:222-224</code>, <code>:233-236</code>
+| K1
+| older animations (2-frame timer, 5 frames, and a looping variant)
+|-
+| <code>:247-288</code>
+| —
+| all 6 path tables are commented <code>*zone6 stage 1</code>, using 1-based zone numbering (SBZ = 6)
+|}
+
+== SHOOTER.ASM ==
+
+<div class="mw-collapsible mw-collapsed">
+'''Told in Chapter 12: Cut Gameplay'''<br>'''The teleporter was a launcher'''
+<div class="mw-collapsible-content">
+[[The Sonic Code Book/Module Map#row-SHOOTER.ASM|<code>SHOOTER.ASM</code>]] is the SBZ tube teleporter (Obj72), and its name gives away its past: it was a '''shooter'''. The commented-out ending of <code>shootermove2</code> (<code>:104-110</code>) fires Sonic straight up (<code>yspeed $800</code>, or <code>-$C00</code>) and lets go. A commented timer ending (<code>:166-170</code>) pushes him left at <code>-$200</code>. After <code>end</code> (<code>:304-392</code>) are three earlier attempts at the speed routine, and all eight route tables keep their old start coordinates as <code>*</code> comments (<code>:248-298</code>).
+
+[[The Sonic Code Book/Cut Gameplay#The teleporter was a launcher|Go to Chapter 12: Cut Gameplay →]]
+</div>
+</div>
+
+Obj72.
+
+; <code>SHOOTER.ASM:104-110</code>, <code>:112</code> · K1
+: The commented ending of <code>shootermove2</code> fires Sonic straight up (<code>yspeed $800</code>, or <code>-$c00</code> if <code>userflag≠0</code>) and releases him.
+; <code>:166-170</code> · K1
+: A commented timer ending pushes him left at <code>-$200</code>.
+; <code>:304-392</code> · K3
+: Three earlier attempts at <code>shooterspdset</code>, writing sub-pixel positions, with <code>nop</code> placeholders at <code>:356</code> and <code>:383</code>.
+; <code>:248-298</code> · K1
+: All 8 route tables keep their old start points as <code>*</code> comments, all <code>$x90</code>-aligned: e.g. <code>*	dc.w	$0794,$0690</code> → <code>$0794,$018c+$0800</code>.
+: <code>:272-276</code>: intermediate corner coordinates. <code>:271</code>, <code>:274</code>, <code>:289</code> carry delta and old-value notes.
+
+{| class="wikitable"
+! Lines
+! Kind
+! What
+|-
+| <code>:53-54</code>
+| K1
+| the initial speed set at init was removed
+|-
+| <code>:123-128</code>
+| K1
+| the old “arrived?” test compared exact positions. It’s now a frame countdown (<code>movetimer</code>)
+|-
+| <code>:132</code>
+| K1
+| the Y wrap moved to <code>?end</code>
+|}
+
+== IMO.ASM ==
+
+<div class="mw-collapsible mw-collapsed">
+'''Told in Chapter 12: Cut Gameplay'''<br>'''Caterkiller on a sine wave'''
+<div class="mw-collapsible-content">
+After [[The Sonic Code Book/Module Map#row-IMO.ASM|<code>IMO.ASM</code>]]’s <code>end</code> (<code>:556-569</code>) the Caterkiller '''bobbed on a sine wave''': <code>yposi = yposi_m + sin>>6</code>. The same fragment writes the curve into RAM at <code>$FFA000</code>, which looks like a tuning dump read out through the ICE. The shipped Caterkiller is a segment chain following its head.
+
+[[The Sonic Code Book/Cut Gameplay#Caterkiller on a sine wave|Go to Chapter 12: Cut Gameplay →]]
+</div>
+</div>
+
+Obj78.
+
+; <code>IMO.ASM:556-569</code> · K3
+: <code>sinset</code> on <code>direc</code>, <code>yposi = yposi_m + sin>>6</code>, and the curve written to RAM at '''<code>$ffa000</code>'''.
+: That address is inside the 256×256 chunk table. ''Inference'': a scratch dump used to tune <code>imopattbl</code>.
+: Leftovers: the dead EQU <code>yposi_m equ $2a</code> (aliased with <code>imo_time</code>) and <code>*	move.w yposi(a0),yposi_m(a0)</code> (<code>:42</code>).
+
+{| class="wikitable"
+! Lines
+! Kind
+! What
+|-
+| <code>:70</code>
+| K1
+| <code>bne.b ?worknai</code>. Missing body segments used to be skipped; now a missing slot deletes the head
+|-
+| <code>:166-231</code>, <code>:280-305</code>
+| K1
+| many <code>*</code> lines: an earlier pixel-loop version of the body-segment follow code
+|-
+| <code>:323-328</code>
+| K1
+| the cut <code>imoyararesub</code>
+|}
+
+== SAVE.ASM ==
+
+<div class="mw-collapsible mw-collapsed">
+'''Told in Chapter 12: Cut Gameplay'''<br>'''Smaller object changes'''
+<div class="mw-collapsible-content">
+{| class="wikitable"
+! Object
+! What changed
+! Where
+|-
+| Rotating junction (<code>MAWARU</code>)
+| turned every 2 frames, now every 8: '''four times slower''' than first written
+| [[The Sonic Code Book/Module Map#row-MAWARU.ASM|<code>MAWARU.ASM:133</code>]], <code>move.b #08-1,pattim(a0) *#2-1</code>
+|-
+| Vanishing platform (<code>YUKAE</code>)
+| was a '''solid block''' ([[The Sonic Code Book/Symbol Cross-Reference#row-SolidObject|<code>atariridesub</code>]], width <code>($20+22)/2</code>) before it became a top-only platform
+| post-<code>end</code>, [[The Sonic Code Book/Module Map#row-YUKAE.ASM|<code>YUKAE.ASM:155-160</code>]]
+|-
+| Lamppost (<code>SAVE</code>)
+| once counted lampposts up (<code>*	addq.b #1,plflag</code>), now stores its subtype
+| [[The Sonic Code Book/Module Map#row-SAVE.ASM|<code>SAVE.ASM:151</code>]]
+|-
+| Lamppost (<code>SAVE</code>)
+| restores the ring count and 1-up flags, then '''clears both at once''': an assembled dead store the disassembly keeps
+| [[The Sonic Code Book/Module Map#row-SAVE.ASM|<code>SAVE.ASM:177-179</code>]]
+|-
+| Spikes (<code>TOGE</code>)
+| once deleted on spawn (<code>*	bra.w frameout</code>), and once used touch collision instead of being solid
+| [[The Sonic Code Book/Module Map#row-TOGE.ASM|<code>TOGE.ASM:19</code>]], <code>:28-33</code>
+|-
+| Lava Tag (<code>YOGAN</code>, Obj54)
+| drew '''4 corner markers''' in debug mode; the shipped mapping is empty
+| [[The Sonic Code Book/Module Map#row-YOGAN.ASM|<code>YOGAN.ASM:376-391</code>]], <code>:409-431</code>
+|}
+
+[[The Sonic Code Book/Cut Gameplay#Smaller object changes|Go to Chapter 12: Cut Gameplay →]]
+</div>
+</div>
+
+The lamppost’s count-up and its dead store. <code>plring_f2</code> itself is [[The Sonic Code Book/Mysteries Solved#Case 28: v lifecount|Case 28]].
+
+Obj79.
+
+{| class="wikitable"
+! Lines
+! Kind
+! What
+|-
+| <code>:24-37</code>
+| K2
+| the private <code>savefoutchk</code>, replaced by the common <code>frameoutchk</code>
+|-
+| <code>:131-135</code>
+| K1
+| the spin stopped when <code>direc</code> wrapped; it now stops on the <code>save_timer</code> of 32 frames
+|-
+| <code>:151</code>
+| K1
+| <code>*	addq.b	#1,plflag</code>: lampposts once counted up, and now store their subtype
+|-
+| <code>:177-179</code>
+| K4
+| <code>plring</code>/<code>plring_f2</code> are restored and then cleared at once. The disasm keeps both; <code>plring_f2</code> is the disasm’s <code>v_lifecount</code>
+|-
+| <code>:206-209</code>
+| K1
+| the left scroll limit on respawn was once derived from the screen position
+|}
+
+== BTEN.ASM ==
+
+<div class="mw-collapsible mw-collapsed">
+'''Told in Chapter 14: Mysteries Solved'''<br>'''Case 15: hidden bonus, “wrong number of points”'''
+<div class="mw-collapsible-content">
+'''The original''' ([[The Sonic Code Book/Module Map#row-BTEN.ASM|<code>BTEN.ASM:73</code>]]):
+
+<pre>btentbl:	dc.w	0,10000/10,1000/10,10/10</pre>
+
+[[The Sonic Code Book/Symbol Cross-Reference#row-AddPoints|<code>scoreup</code>]] takes points divided by ten, and the frame this entry pairs with is labelled <code>; 100</code> (<code>:121</code>). It should be <code>100/10</code>. A '''dropped zero''': the 100-point bonus pays 10.
+
+[[The Sonic Code Book/Mysteries Solved#Case 15: hidden bonus, “wrong number of points”|Go to Chapter 14: Mysteries Solved →]]
+</div>
+</div>
+
+The dropped zero in <code>btentbl</code> (BTEN.ASM:73): <code>10/10</code> should have been <code>100/10</code>.
+
+Obj7D. <code>scoreup</code> takes points/10, and the sprite for frame 3 is labelled <code>; 100</code> (<code>:121</code>). The disasm only says “wrong number of points”.
+
+{| class="wikitable"
+! Lines
+! Kind
+! What
+|-
+| <code>:73</code>
+| —
+| <code>btentbl: dc.w 0,10000/10,1000/10,10/10</code>
+|-
+| <code>:77-86</code>
+| K1
+| a commented blink routine
+|-
+| <code>:40-41</code>
+| K1
+| a commented <code>pltime_f</code> test
+|}
+
+== BOSS1.ASM ==
+
+<div class="mw-collapsible mw-collapsed">
+'''Told in Chapter 15: Fossils'''<br>'''Tuning history'''
+<div class="mw-collapsible-content">
+Sonic Team kept old values beside new ones, either as trailing comments (<code>*old</code>) or as commented-out lines. Read together, they’re a record of the game being tuned:
+
+{| class="wikitable"
+! Constant
+! Old
+! Shipped
+! Where
+|-
+| Sonic top speed
+| <code>$C00</code>, <code>$800</code>
+| <code>$600</code>
+| [[The Sonic Code Book/Module Map#row-PLAYER.ASM|<code>PLAYER.ASM:14</code>]] (the <code>$C00</code>/<code>$018</code> pair may be the speed-shoe values, [[The Sonic Code Book/Module Map#row-ITEM.ASM|<code>ITEM.ASM:11-17</code>]])
+|-
+| deceleration
+| <code>$40</code>
+| <code>$80</code>
+| <code>:17</code>
+|-
+| jump / underwater jump
+| <code>$700</code> / <code>$700</code>
+| <code>$680</code> / <code>$380</code>
+| <code>:19-20</code>
+|-
+| a measured jump arc
+| Y <code>$2F9-$36D</code> (apex 116 px), with a per-frame speed trace
+| —
+| <code>:807-810</code>
+|-
+| slope factor (walk)
+| <code>$38</code> → <code>$2A</code>
+| <code>$20</code>
+| <code>:921</code>
+|-
+| slope factor (roll)
+| <code>$20>>7</code>
+| <code>$50>>8</code>
+| <code>:952</code>
+|-
+| standing collision height
+| 18
+| 19
+| <code>:1683-1691</code>
+|-
+| roll sound
+| <code>$A1</code>
+| <code>$BE</code>
+| <code>:796</code>. Sound IDs were renumbered: <code>$A1</code> is now the lamppost
+|-
+| scattered rings
+| 48
+| 32
+| [[The Sonic Code Book/Module Map#row-RING.ASM|<code>RING.ASM:183</code>]]
+|-
+| extra lives at
+| 50, 100, 200 rings
+| 100, 200
+| [[The Sonic Code Book/Module Map#row-RING.ASM|<code>RING.ASM:148</code>]]
+|-
+| junction rotation step
+| every 2 frames
+| every 8
+| [[The Sonic Code Book/Module Map#row-MAWARU.ASM|<code>MAWARU.ASM:133</code>]]
+|-
+| seesaw launch speeds
+| <code>$A10</code>, <code>$0DE</code>, <code>-$EE0</code>
+| <code>$AF0</code>, <code>$0CC</code>, <code>-$E00</code>
+| [[The Sonic Code Book/Module Map#row-SISOO.ASM|<code>SISOO.ASM:196-200</code>]]
+|-
+| SLZ boss scroll limit
+| <code>$1FC8</code>
+| <code>$2160</code>
+| [[The Sonic Code Book/Module Map#row-BOSS4.ASM|<code>BOSS4.ASM:52</code>]]
+|-
+| GHZ boss position
+| X <code>$0200</code>, limit <code>$02C0</code>
+| <code>$2A00</code>, <code>$2AC0</code> (exactly <code>$2800</code> further)
+| [[The Sonic Code Book/Module Map#row-BOSS1.ASM|<code>BOSS1.ASM:180</code>]], <code>:289</code>
+|-
+| block-shatter sound
+| <code>$B9</code>
+| <code>$CB</code>
+| [[The Sonic Code Book/Module Map#row-BOSS5.ASM|<code>BOSS5.ASM:802</code>]], [[The Sonic Code Book/Module Map#row-BOSS6.ASM|<code>BOSS6.ASM:484</code>]]
+|-
+| final boss HP
+| 1 (<code>;TEST</code>)
+| 8
+| [[The Sonic Code Book/Module Map#row-BOSS7.ASM|<code>BOSS7.ASM:146</code>]]
+|-
+| enemy points
+| a flat 100
+| the chain table
+| [[The Sonic Code Book/Module Map#row-COLI.ASM|<code>COLI.ASM:201</code>]]
+|-
+| Sonic’s hurtbox
+| fixed <code>$14</code>/<code>$28</code>
+| from [[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-sprvs|<code>sprvs</code>]]
+| [[The Sonic Code Book/Module Map#row-COLI.ASM|<code>COLI.ASM:30-32</code>]]
+|-
+| LZ slide speeds
+| <code>$06</code>/<code>$07</code>
+| <code>$0A</code>/<code>$0B</code>
+| [[The Sonic Code Book/Module Map#row-GAME.ASM|<code>GAME.ASM:712-718</code>]]
+|-
+| fan reach (horizontal / vertical band)
+| <code>20*8</code> / <code>2*8</code>–<code>4*8</code>
+| <code>30*8</code> / <code>12*8</code>–<code>14*8</code>
+| [[The Sonic Code Book/Module Map#row-FUN.ASM|<code>FUN.ASM:50-57</code>]]
+|-
+| smash-wall speed threshold
+| <code>$520</code>
+| <code>$480</code>
+| [[The Sonic Code Book/Module Map#row-BRKABE.ASM|<code>BRKABE.ASM:50</code>]]
+|-
+| Newtron glide speed
+| <code>$180</code>
+| <code>$200</code>
+| [[The Sonic Code Book/Module Map#row-KAMERE.ASM|<code>KAMERE.ASM:95</code>]]
+|-
+| lava-wall trigger range
+| <code>$E0</code>
+| <code>$C0</code>
+| [[The Sonic Code Book/Module Map#row-YOGAN.ASM|<code>YOGAN.ASM:285</code>]]
+|-
+| MZ grass-fire spread
+| 4 px/frame (<code>$40000</code>)
+| 1 px/frame
+| [[The Sonic Code Book/Module Map#row-YUKA.ASM|<code>YUKA.ASM:308</code>]]
+|-
+| MZ2 lava-sink X position
+| <code>$0B50+$20</code>
+| <code>$0B80+$20</code>
+| [[The Sonic Code Book/Module Map#row-BOX.ASM|<code>BOX.ASM:213</code>]]
+|}
+
+[[The Sonic Code Book/Fossils#Tuning history|Go to Chapter 15: Fossils →]]
+</div>
+</div>
+
+The GHZ boss was placed exactly <code>$2800</code> further left. The ship-and-pilot sprite is in [[The Sonic Code Book/Who Wrote What#The old man in the airship|The old man in the airship]].
+
+Obj3D and Obj48.
+
+'''The old coordinates.''' Commented alternatives <code>*	cmpi.w	#$0200,xposi_m(a0)</code> (BOSS1.ASM:180, 203) and <code>*	cmpi.w	#$02c0,scralim_right</code> (<code>:289</code>), plus a dead <code>move.w #$02a0,scralim_right</code> block (<code>:130-135</code>). They sit beside the shipped <code>$2a00</code>/<code>$2ac0</code>. All the old values are exactly <code>$2800</code> lower: ''probably'' a test placement near the start of a level.
+
+{| class="wikitable"
+! Lines
+! Kind
+! What
+|-
+| <code>:130-135</code>, <code>:180</code>, <code>:203</code>, <code>:289</code>
+| K1
+| the old coordinates (above)
+|-
+| <code>:222-225</code>
+| K1
+| a longer first swing when <code>xspeed == -$80</code>
+|-
+| <code>:271-277</code>
+| K1
+| the afterburner ([[#The afterburner, cut from every Eggmobile boss|above]])
+|-
+| <code>:295</code>, <code>:336</code>, <code>:355</code>
+| K1
+| <code>bpl.w frameout</code> replaced by a local <code>jmp</code> ([[#Habits shared by the boss files|above]])
+|-
+| <code>:342-344</code>
+| K1
+| an abandoned table-driven face selector: <code>;?oyaji_mstno: ;r_no1 00…0c ;dc.b 01,01,04,01,10,01</code>
+|-
+| <code>:432</code>
+| K1
+| <code>move.b (a3)+,length(a1)</code>: the chain lengths came from a table, and are now grown by <code>btamamove</code>
+|-
+| BOSS1.ASM:596-597
+| K1
+| Eggman’s two head pieces in the ship frame: ship and pilot were a single sprite before the split into separate objects
+|}
+
+Notes in <code>boss2pat</code>:
+
+{| class="wikitable"
+! Frame
+! Comment
+! Meaning
+|-
+| 2
+| <code>;絆創膏</code> (<code>:695</code>)
+| “sticking plaster/band-aid”, the disasm’s <code>.cross</code>
+|-
+| 3
+| <code>シーソー爆弾のノズル</code>
+| “seesaw-bomb nozzle”
+|-
+| 4
+| <code>火の玉のノズル</code>
+| “fireball nozzle”
+|-
+| 5
+| <code>針</code>
+| “needle”
+|-
+| 6, 7
+| <code>脚のつけね</code> / <code>脚</code>
+| “leg base” / “leg”
+|}
+
+<code>:205</code> says <code>;１番最初だけは、ゆっくりと左に向かう</code> = “only the very first time, it heads left slowly”.
+
+== BOSS2.ASM ==
+
+<div class="mw-collapsible mw-collapsed">
+'''Told in Chapter 12: Cut Gameplay'''<br>'''Labyrinth: a flame you never see, a face that never chars'''
+<div class="mw-collapsible-content">
+Two code slips in [[The Sonic Code Book/Module Map#row-BOSS2.ASM|<code>BOSS2.ASM</code>]] survive into the ROM.
+
+{| style="width:100%; margin:1.5em 0; border:3px solid #d80000; border-radius:14px; border-collapse:separate; border-spacing:0; background:#fff0ec; color:#1b1830; box-shadow:4px 4px 0 rgba(216,0,0,0.35);"
+! style="padding:.55em 1em; text-align:left; font-weight:700;" | <span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#d80000; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Spikes</span> BOSS2’s unreachable flame and blind face
+|-
+| style="padding:0 1.2em .4em;" |
+<ul>
+<li>
+'''The flame.''' In <code>bossfire</code>, the “show the moving flame” block sits behind a <code>?pass</code> label that nothing branches to ([[The Sonic Code Book/Module Map#row-BOSS2.ASM|<code>BOSS2.ASM:429-432</code>]]):
+<pre>	bra.s	?jump
+?pass:
+	tst.w	xspeed(a1)	;横に移動しないときは、  when not moving sideways,
+	beq.b	?jump		;出さない。              don't show it.
+	move.b	#08,mstno(a0)</pre>
+So the LZ ship never shows its moving flame. The disassembly keeps the bytes, unlabelled, after <code>BossLabyrinth_FlameMain</code>.
+</li>
+<li>
+'''The face.''' <code>bossoyaji</code> picks Eggman’s expression from the body’s state (<code>r_no1(a1)</code>), but tests <code>bomb_flag(a0)</code>, the ''face'' object’s own field ([[The Sonic Code Book/Module Map#row-BOSS2.ASM|<code>BOSS2.ASM:385</code>]]). Only the body sets that flag, so the charred-Eggman face (<code>;黒こげエッグマン</code>, <code>:387</code>) can never appear on this boss. The disassembly has it as <code>tst.b objoff_3D(a0)</code>, unflagged.
+</li>
+</ul>
+|}
+
+[[The Sonic Code Book/Cut Gameplay#Labyrinth: a flame you never see, a face that never chars|Go to Chapter 12: Cut Gameplay →]]
+</div>
+</div>
+
+Obj77.
+
+; <code>BOSS2.ASM:429-432</code> · K4 · <code>?pass</code>
+: In <code>bossfire</code>, the block after <code>bra.s ?jump</code> has the label <code>?pass</code>, referenced nowhere. It would show flame <code>mstno 8</code> while moving, so the LZ ship never shows its moving flame.
+: The disasm keeps the bytes unlabelled (<code>77 Boss - Labyrinth.asm</code>, after <code>BossLabyrinth_FlameMain</code>).
+; <code>:385</code> · a probable a0/a1 slip
+: In <code>bossoyaji</code>, <code>tst.b bomb_flag(a0)</code> tests the Eggman object’s own field. Only the body (<code>a1</code>) ever sets it.
+: So the “charred Eggman” face (<code>黒こげエッグマン</code>, <code>:387</code>) can’t show on this boss (inference). The disasm’s <code>objoff_3D(a0)</code> is not flagged as a bug.
+
+{| class="wikitable"
+! Lines
+! Kind
+! What
+|-
+| <code>:323-329</code>
+| K1
+| the afterburner
+|-
+| <code>:365</code>, <code>:405</code>
+| K1
+| the <code>bpl.w frameout</code> variants
+|}
+
+== BOSS3.ASM ==
+
+<div class="mw-collapsible mw-collapsed">
+'''Told in Chapter 10: Who Wrote What'''<br>'''The bosses, as their authors described them'''
+<div class="mw-collapsible-content">
+The boss comments are design notes as much as code comments. Read in order, they tell you what each fight was meant to be. (Full tables in [[The Sonic Code Book/Boss Comments, Translated|Appendix O]].)
+
+'''Green Hill (BOSS1).''' A seven-state airship: “slowly comes down from above, advances to its set position, waits, moves left and right, explodes, falls, flees”. On arrival it lowers a chain, link by link (<code>鎖を降ろす</code>). The ball is “the chain’s main body”, and the links only watch for the body’s death. Eggman laughs when Sonic gets hurt. The ship mapping still has Eggman’s head pieces commented out (<code>:596-597</code>): ship and pilot were one sprite before his face became its own object.
+
+'''Labyrinth (BOSS2).''' The states are “wait ①, escape ①–⑥, wait ②”. This boss never attacks. It waits for Sonic to pass X <code>$1DA0</code>, then climbs to tuned waypoints, swaying on the way (<code>左右に揺れるはず</code>, “it ''should'' sway”). It rubber-bands, too: the climb slows when Sonic falls more than 9 cells behind, slows again past 14, and past 19 the comment says <code>止まってていいよ</code>, “you can stay stopped”.
+
+[[The Sonic Code Book/Who Wrote What#The bosses, as their authors described them|Go to Chapter 10: Who Wrote What →]]
+</div>
+</div>
+
+The Marble boss’s self-doubting comments, and its thrown-away random bit.
+
+Obj73 and Obj74.
+
+; <code>BOSS3.ASM:256</code> · K4
+: <code>lsr.b #07,d1 ;get 00 or 01</code> is immediately overwritten by <code>move.w #$00ff,userflag(a1)</code>. The disasm keeps it uncommented (<code>73 Boss - Marble.asm:190</code>).
+; <code>:205</code>, <code>:543</code> · comments
+: The author marked their own code as possibly unneeded: <code>;要らないかもしれない。</code> = “might not be needed” (<code>:205</code>), and <code>;恐らく要らない。</code> = “probably unneeded” (<code>:543</code>).
+
+Unused EQUs: <code>x_width</code>, <code>x_center</code> and <code>y_stop_lower</code> ([[#BOSS3|BOSS3 EQUs]]).
+
+{| class="wikitable"
+! Lines
+! Kind
+! What
+|-
+| <code>:375-381</code>
+| K1
+| the afterburner
+|-
+| <code>:402</code>, <code>:450</code>, <code>:469</code>, <code>:508</code>, <code>:570</code>
+| K1
+| the <code>bpl.w</code>/<code>bhi.w frameout</code> variants
+|}
+
+== BOSS4.ASM ==
+
+<div class="mw-collapsible mw-collapsed">
+'''Told in Chapter 12: Cut Gameplay'''<br>'''Magic words: “SP”, “SW”, “GO”'''
+<div class="mw-collapsible-content">
+The bosses talk to their parts by writing two ASCII characters into [[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-userflag|<code>userflag</code>]]:
+
+{| class="wikitable"
+! Word
+! Where
+! Meaning
+|-
+| <code>"SP"</code>
+| [[The Sonic Code Book/Module Map#row-BOSS4.ASM|<code>BOSS4.ASM:639</code>]], <code>:668</code>, <code>:842</code>
+| split: a SLZ spikeball should burst into four mini-balls
+|-
+| <code>"SW"</code>
+| [[The Sonic Code Book/Module Map#row-BOSS6.ASM|<code>BOSS6.ASM:158</code>]]
+| <code>;スイッチにスイッチ（？？）</code>, “switch to the switch (??)”: Eggman has jumped onto the SBZ2 switch
+|-
+| <code>"GO"</code>
+| BOSS6
+| <code>;落ちろ！！</code>, “fall!!”: tells the floor to crumble
+|}
+
+<code>"SW"</code> and <code>"GO"</code> assemble as expected, to <code>$5357</code> and <code>$474F</code>.
+
+[[The Sonic Code Book/Cut Gameplay#Magic words: “SP”, “SW”, “GO”|Go to Chapter 12: Cut Gameplay →]]
+</div>
+</div>
+
+The <code>"SP"</code> word, and why it assembles to <code>$0020</code>.
+
+Obj7A and Obj7B.
+
+; <code>:639</code>, <code>:668</code>, <code>:842</code> · the <code>"SP"</code> word
+: <code>move.w #"SP",userflag(a0)</code> tags a spikeball that should split into 4 mini balls. The REV01 ROM has '''<code>$0020</code>''' there (dis listing <code>195CC: 317C 0020 0028</code>).
+: The same construct <code>"SW"</code>/<code>"GO"</code> in BOSS6 assembles to <code>$5357</code>/<code>$474F</code>, as expected. It’s unknown why <code>"SP"</code> gives <code>$20</code>: it could be assembler parsing, or the tree’s BOSS4 differing from the build.
+: <code>:790</code>: <code>move.w #$0000,userflag(a0) ;分裂しない</code> = “won’t split”.
+; <code>:623-628</code> · K1 · old values
+: Commented old launch speeds sit beside the shipped ones: <code>;a10</code>, <code>;0de</code>, <code>;-$e00</code>, <code>;-$096</code>.
+: The block is SISOO’s seesaw launch code, copied in. Its comments match SISOO’s own (<code>SISOO.ASM:196-200</code>: <code>*a10</code>, <code>*0de</code>, <code>*-$096</code>, and <code>-$e00</code> there is the live value), and BOSS4 retuned the copy to <code>-$960</code>, <code>-$f4</code>, <code>-$a20</code>, <code>-$080</code>. So these are the values the copy started from, not BOSS4 values that were ever tested on their own (inference).
+; <code>:52</code> · old value
+: <code>end_scr_limit equ $2160 ;1fc8</code>, the old scroll limit ([[#BOSS4|BOSS4 EQUs]]). The unused EQUs are <code>rise_V</code>, <code>fall_V</code> and <code>xs0</code>–<code>xs5</code>.
+
+{| class="wikitable"
+! Lines
+! Kind
+! What
+|-
+| <code>:184</code>, <code>:479</code>, <code>:767</code>
+| K1
+| commented branches that make fall-through deliberate
+|-
+| <code>:392-398</code>
+| K1
+| the afterburner
+|-
+| <code>:471-472</code>
+| K1
+| the flame once showed only while moving. The new rule hides it while attacking or exploding
+|}
+
+Comments:
+
+{| class="wikitable"
+! Line
+! Comment
+! Meaning
+|-
+| <code>:305</code>
+| <code>;ここでジャンプは非常に困る</code>
+| “jumping from here would be very bad”
+|-
+| <code>:702</code>
+| <code>;ここでジャンプはぜってーまじー</code> (slang)
+| “jumping from here is totally not OK”
+|}
+
+== BOSS5.ASM ==
+
+Obj75 and Obj76. For <code>break_work</code> (<code>:770</code>, <code>:802</code>, <code>:809</code>) see [[#break work in BOSS5 and BOSS6|above]].
+
+{| class="wikitable"
+! Lines
+! Kind
+! What
+|-
+| <code>:459-465</code>
+| K1
+| the afterburner
+|-
+| <code>:542</code>
+| K1
+| a fall-through
+|-
+| <code>:569</code>
+| K1
+| a <code>bpl.w frameout</code> variant
+|-
+| <code>:791</code>
+| K1
+| a priority copy
+|-
+| <code>:809</code>
+| K1
+| old shatter speeds
+|-
+| <code>:371</code>
+| K4
+| <code>tst.w b5blkadr(a0)</code> right before <code>add.w</code> (its flags are discarded)
+|-
+| <code>:770</code>
+| K4
+| <code>d2</code> unused
+|-
+| <code>:802</code>
+| K1
+| the old sound <code>$b9</code>
+|}
+
+Comments: <code>:223</code> <code>;うまくいかなかったら消す</code> = “delete this if it doesn’t work out”. <code>:221</code> <code>;いないっぴょーん</code> = “not there~” (playful).
+
+== BOSS6.ASM ==
+
+<div class="mw-collapsible mw-collapsed">
+'''Told in Chapter 12: Cut Gameplay'''<br>'''Magic words: “SP”, “SW”, “GO”'''
+<div class="mw-collapsible-content">
+The bosses talk to their parts by writing two ASCII characters into [[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-userflag|<code>userflag</code>]]:
+
+{| class="wikitable"
+! Word
+! Where
+! Meaning
+|-
+| <code>"SP"</code>
+| [[The Sonic Code Book/Module Map#row-BOSS4.ASM|<code>BOSS4.ASM:639</code>]], <code>:668</code>, <code>:842</code>
+| split: a SLZ spikeball should burst into four mini-balls
+|-
+| <code>"SW"</code>
+| [[The Sonic Code Book/Module Map#row-BOSS6.ASM|<code>BOSS6.ASM:158</code>]]
+| <code>;スイッチにスイッチ（？？）</code>, “switch to the switch (??)”: Eggman has jumped onto the SBZ2 switch
+|-
+| <code>"GO"</code>
+| BOSS6
+| <code>;落ちろ！！</code>, “fall!!”: tells the floor to crumble
+|}
+
+<code>"SW"</code> and <code>"GO"</code> assemble as expected, to <code>$5357</code> and <code>$474F</code>.
+
+[[The Sonic Code Book/Cut Gameplay#Magic words: “SP”, “SW”, “GO”|Go to Chapter 12: Cut Gameplay →]]
+</div>
+</div>
+
+Obj82 and Obj83. For <code>break_work</code> (<code>:454</code>, <code>:484</code>) see [[#break work in BOSS5 and BOSS6|above]].
+
+{| class="wikitable"
+! Lines
+! Kind
+! What
+|-
+| <code>:101-104</code>
+| K1
+| the copy of the facing bits was removed. <code>:246</code> explains why: <code>;いっとくが、全部のパターンは左向きだ</code> = “let me say it: every pattern faces left”
+|-
+| <code>:122</code>, <code>:392</code>
+| K1
+| fall-throughs
+|-
+| <code>:409-410</code>
+| K1
+| collision-size tweaks
+|-
+| <code>:454</code>
+| K4
+| as in BOSS5
+|-
+| <code>:484</code>
+| K1
+| as in BOSS5
+|-
+| <code>:348</code>
+| K4
+| jump-table entry 3, <code>b6blk_exit</code>, is never dispatched: <code>b6blk_break</code> falls into it, and <code>r_no0</code> never reaches 6
+|-
+| <code>:158</code>
+| —
+| <code>move.w #"SW",userflag(a0) ;スイッチにスイッチ（？？）</code> = “switch to the switch (??)”. The ROM has <code>$5357</code>
+|}
+
+== BOSS7.ASM ==
+
+<div class="mw-collapsible mw-collapsed">
+'''Told in Chapter 9: Signed, Dated, and Slightly Sleep-Deprived'''<br>'''Signed and dated'''
+<div class="mw-collapsible-content">
+Most of the tree’s dates are file timestamps (see [[The Sonic Code Book/The Calendar|Chapter 7]]). A handful were typed into the source by hand, and those are the good ones.
+
+{| class="wikitable"
+! Where
+! Text
+! Meaning
+|-
+| [[The Sonic Code Book/Module Map#row-PLAYER.ASM|<code>PLAYER.ASM:995</code>]]
+| <code>clr.w mspeed(a0)  *3/12 naka</code>
+| Yuji Naka, 12 March 1991: slipping off a steep slope now zeroes ground speed
+|-
+| [[The Sonic Code Book/Module Map#row-PLAYER.ASM|<code>PLAYER.ASM:1271</code>]]
+| <code>*	move.w	#0,falltimer(a0)	*3/12 naka</code>
+| the same day: landing no longer clears the slope-slip control lock
+|-
+| [[The Sonic Code Book/Module Map#row-RIDECHK.ASM|<code>RIDECHK.ASM:238</code>]]
+| <code>*	addq.w	#4,d1		*4/18 naka</code>
+| 18 April 1991: the platform ride-on width is no longer padded by 4 px
+|-
+| [[The Sonic Code Book/Module Map#row-DIRCOL.ASM|<code>DIRCOL.ASM:174</code>]]
+| <code>*n4/28	move.w	d0,d1</code>
+| “n”, 28 April: the floor check now returns ''both'' sensor distances (below)
+|-
+| [[The Sonic Code Book/Module Map#row-BOSS7.ASM|<code>BOSS7.ASM:345-462</code>]]
+| seven lines ending <code>;5/1 wed</code>
+| 1 May 1991, a Wednesday: the [[The Sonic Code Book/The RAM Map#row-zone_flag|<code>zone_flag</code>]] advance moved from the fly-away state to the give-up state, and Eggman’s platform collision turns off once he’s airborne
+|-
+| [[The Sonic Code Book/Module Map#row-PLAYSUB.ASM|<code>PLAYSUB.ASM:165</code>]]
+| <code>*91/05/15 y.naka</code>
+| 15 May 1991: the drowning-bubble wobble table doubled and its stray <code>$04</code> fixed. This is the REV01 change the disassembly gates on <code>Revision=0</code>
+|-
+| <code>ZONE5ACT.LIB:1805</code>
+| <code>;dai2_3	９１／５／１４　中</code>
+| 14 May 1991, signed 中, presumably ''Naka''. It heads the SYZ3 floating block at <code>$1F38,$0549</code> (object <code>$56</code>, subtype <code>$37</code>), which is in the disassembly’s REV01 <code>objpos/syz3 (JP1).bin</code> and absent from REV00’s. A dated REV01 layout fix. Its <code>dc.b</code> line (<code>:1807</code>) and its sibling <code>dai2_3</code> entry at <code>:1762</code> are the only space-indented lines in all six ACT files: a different editor, or a different person
+|-
+| [[The Sonic Code Book/Module Map#row-PLAYER.ASM|<code>PLAYER.ASM:1981</code>]], <code>:2357</code>
+| <code>*1312551355152213551355135513551655135513666135551655513555135555  by M.Yumie</code>
+| a 64-digit string signed “M.Yumie”, above the animation table (and repeated in the old table after <code>end</code>). Not code. Meaning unknown
+|-
+| [[The Sonic Code Book/Module Map#row-STAFF.ASM|<code>STAFF.ASM:61-323</code>]]
+| mapping labels <code>CAROL</code>, <code>YU2</code>, <code>BIG</code>, <code>JINYA</code>, <code>RIE</code>, <code>MASATO</code>, <code>JIMITA</code>, <code>MACKY</code>, <code>FUJIO</code>, <code>PAPA</code>
+| the credits’ staff pseudonyms, used as cell names in the sprite tool
+|-
+| [[The Sonic Code Book/Module Map#row-BOSS7.ASM|<code>BOSS7.ASM:7-8</code>]], <code>:511-512</code>
+| <code>エンディングにいくのはここをサーチして下さい(Eが６こ)</code> / <code>EEEEEE</code>
+| “To get to the ending, search for this (six E’s)”: a grep bookmark on the <code>move.b #endingmd,gmmode</code> line
+|}
+
+[[The Sonic Code Book/Signed, Dated, and Slightly Sleep-Deprived#Signed and dated|Go to Chapter 9: Signed, Dated, and Slightly Sleep-Deprived →]]
+</div>
+</div>
+
+The six-E bookmark and the <code>;5/1 wed</code> edits.
+
+Obj85.
+
+'''Dev markers.'''
+
+* <code>エンディングにいくのはここをサーチして下さい(Eが６こ) EEEEEE</code> = “To get to the ending, search for this (six E’s)” (BOSS7.ASM:7-8). The matching <code>;		EEEEEE</code> sits on the <code>move.b #endingmd,gmmode</code> line (<code>:511-512</code>).
+* A test HP: <code>*	move.b	#01,colicnt(a0)	;TEST</code> (<code>:146</code>).
+* Edits dated '''<code>;5/1 wed</code>''' (<code>:345</code>, <code>:366</code>, <code>:434-445</code>, <code>:462</code>). 1 May 1991 was a Wednesday.
+
+{| class="wikitable"
+! Lines
+! Kind
+! What
+|-
+| <code>:97</code>
+| K1
+| <code>;move.w #$25a0,scralim_right ;スクロールを止める</code> = “stop the scroll”
+|-
+| <code>:146</code>
+| K1
+| the TEST HP
+|-
+| <code>:462</code>
+| K1
+| the <code>zone_flag</code> advance moved from fly0 to giveup (<code>;5/1 wed</code>)
+|-
+| <code>:499</code>
+| K1
+| a cut “Sonic looks up” at the end: <code>*	move.b	#07,mstno+actwk00	;上を見る</code> = “look up”
+|-
+| <code>:539</code>
+| K1
+| a fall-through
+|-
+| <code>:684-689</code>
+| K1
+| two cut damaged-Eggmobile frames, <code>bo_demo_smp2/3</code>
+|-
+| <code>:118</code>
+| K4?
+| <code>bset.b #af_screen,actflg(a0)</code> sits inside the child-spawn loop and targets <code>a0</code> (the body) rather than <code>a1</code>. The disasm has the same (<code>bset #7,obRender(a0)</code>). Probably an a0/a1 slip (inference)
+|}
+
+Comments:
+
+{| class="wikitable"
+! Line
+! Comment
+! Meaning
+|-
+| <code>:330</code>
+| <code>ＯＨ　ＭＹ　ＧＯＤ！！</code>
+| the give-up state
+|-
+| <code>:448</code>, <code>:467</code>
+| <code>鳥になって・・・</code>
+| “becoming a bird…” (the fly-away states)
+|-
+| <code>:424</code>
+| <code>;なんと戦闘までするか！</code>
+| “what, it even fights!”: Eggman is given 1 HP after boarding the ship
+|-
+| <code>:671-673</code>
+| <code>ぶち壊れライト</code>, <code>ぼろぼろエンジン</code>, <code>エンジンのケツ</code>
+| the broken-Eggmobile pieces: “busted light”, “battered engine”, “engine’s backside”
+|}
+
+== B7ETC.ASM ==
+
+<div class="mw-collapsible mw-collapsed">
+'''Told in Chapter 12: Cut Gameplay'''<br>'''Final Zone: the plasma that had a timetable'''
+<div class="mw-collapsible-content">
+The FZ plasma launcher ([[The Sonic Code Book/Module Map#row-B7ETC.ASM|<code>B7ETC.ASM</code>]], the disassembly’s [[The Sonic Code Book/Symbol Cross-Reference#row-BossPlasma|<code>BossPlasma</code>]]) once fired at '''fixed positions'''. A commented table, <code>?positbl</code>, headed <code>;12 箇所</code> (“12 places”), lists four patterns A–D of four X positions each ([[The Sonic Code Book/Module Map#row-B7ETC.ASM|<code>B7ETC.ASM:509-514</code>]]). It was replaced by a random spread, <code>muls #-79,d1</code> (<code>:491</code>), with an even older <code>lsl.w #6</code> / <code>neg.w</code> beside it (<code>:492-493</code>).
+
+{| class="mw-collapsible mw-collapsed" style="width:100%; margin:1.5em 0; border:3px solid #2448d8; border-radius:14px; border-collapse:separate; border-spacing:0; background:#eef1ff; color:#1b1830; box-shadow:4px 4px 0 rgba(36,72,216,0.35);"
+! style="padding:.55em 1em; text-align:left; font-weight:700;" | <span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#2448d8; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Deep dive</span> Index arithmetic for a table that’s gone
+|-
+| style="padding:0 1.2em .4em;" |
+<pre>		add.w	index(a0),d0	;
+		andi.w	#$1e,d0		;４飛び   steps of 4
+;		lea	?positbl(pc),a2
+		adda.w	d0,a2
+		addq.w	#04,index(a0)</pre>
+
+[[The Sonic Code Book/Module Map#row-B7ETC.ASM|<code>B7ETC.ASM:463-468</code>]]. The <code>lea</code> that loaded the table is commented out, but the arithmetic that indexed it still runs, and <code>a2</code> is never read again. The disassembly keeps these lines unexplained (<code>86 FZ Plasma Ball Launcher.asm:73-76</code>). The launcher’s contact damage, <code>;		move.b	#$80+11,colino(a0)</code>, was also cut (<code>:416</code>).
+|}
+
+[[The Sonic Code Book/Cut Gameplay#Final Zone: the plasma that had a timetable|Go to Chapter 12: Cut Gameplay →]]
+</div>
+</div>
+
+The fixed-position table and its leftover index arithmetic (also [[The Sonic Code Book/Mysteries Solved#Case 14: the FZ plasma launcher’s unused arithmetic|Case 14]]).
+
+Obj84 and Obj86.
+
+; <code>B7ETC.ASM:509-514</code> · K1 · <code>?positbl</code>
+: A commented table, <code>?positbl: ;12 箇所</code> = “12 places”: patterns A–D × 4 X positions. It was loaded by <code>;		lea	?positbl(pc),a2</code> (<code>:466</code>).
+; <code>:463-468</code> · K4
+: The index arithmetic that fed it is still assembled: <code>add.w index(a0),d0 / andi.w #$1e,d0 / adda.w d0,a2 / addq.w #4,index(a0)</code>. <code>a2</code> is never read again.
+: The disasm keeps these lines unexplained (<code>86 FZ Plasma Ball Launcher.asm:73-76</code>).
+; <code>:491</code>, <code>:492-493</code> · K1
+: Replaced by a random spread (<code>muls #-79,d1</code>, <code>:491</code>). The old <code>lsl.w #6</code>/<code>neg.w</code> is at <code>:492-493</code>.
+
+{| class="wikitable"
+! Lines
+! Kind
+! What
+|-
+| <code>:91</code>
+| K1
+| <code>xposi_m</code> for the pistons
+|-
+| <code>:116</code>, <code>:436</code>
+| K1
+| fall-throughs
+|-
+| <code>:416</code>
+| K1
+| the lamp’s contact damage, <code>;		move.b	#$80+11,colino(a0)</code>, cut
+|}
+
+<code>start_scroll</code> and <code>erase_scroll</code> are unused EQUs ([[#BOSS7 and B7ETC|BOSS7 EQUs]]).
+
+== MASIN.ASM ==
+
+<div class="mw-collapsible mw-collapsed">
+'''Told in Chapter 12: Cut Gameplay'''<br>'''The prison capsule was a boss'''
+<div class="mw-collapsible-content">
+After [[The Sonic Code Book/Module Map#row-MASIN.ASM|<code>MASIN.ASM</code>]]’s <code>end</code> (<code>:283-312</code>) is <code>masincenter</code>, a '''hittable centre part''' for the prison capsule. Its height tracked its hit counter (<code>colicnt − 8</code> added to its base Y, so it shifted a pixel per hit), and being hit played <code>$AC</code>, the boss-hit sound. On the eighth hit it unlocked the right edge of the screen (<code>scralim_right = $1FBF</code>) and set [[The Sonic Code Book/The RAM Map#row-bossflag|<code>bossflag</code>]].
+
+In the shipped code, <code>masincenter</code> is just an alias of <code>masinbomb</code>. But the init code still gives subtype 2 a collision type and eight hit points:
+
+<pre>	cmpi.w	#2*4,d0			;userflagが２か？？   is userflag 2??
+	bne.b	?end
+	move.b	#$6,colino(a0)		;userflagが２の場合。 when userflag is 2
+	move.b	#8,colicnt(a0)</pre>
+
+[[The Sonic Code Book/Cut Gameplay#The prison capsule was a boss|Go to Chapter 12: Cut Gameplay →]]
+</div>
+</div>
+
+The hittable centre, and why <code>Pri_Main</code> sets a collision type (also [[The Sonic Code Book/Mysteries Solved#Case 12: Pri Main’s collision setup on subtype 2|Case 12]]).
+
+Obj3E, the prison capsule.
+
+; <code>:283-320</code> · K3 · <code>masincenter</code>, <code>masincenter2</code>
+: <code>masincenter</code> (<code>MASIN.ASM:283-312</code>) is a hittable centre part. Its Y is <code>yposi_m + colicnt - 8</code>, and <code>colicnt</code> counts down from 8, so it rises a pixel per hit. It plays <code>$ac</code> (the boss-hit sound), and on death sets <code>scralim_right</code> to <code>$1fbf</code> and <code>bossflag</code>.
+: <code>masincenter2</code> (<code>:313-320</code>) played the switch animation while <code>bossflag</code> was clear.
+; <code>MASIN.ASM:112-115</code> · the aliased labels
+: In the shipped code, <code>masincenter</code> and <code>masincenter2</code> are bare labels (<code>:112-113</code>) aliased to <code>masinbomb</code>.
+; <code>MASIN.ASM:60-63</code> · K4
+: Init still gives subtype 2 <code>colino $6</code> and <code>colicnt 8</code>: the leftover HP and collision.
+: The disasm has that collision setup with no explanation (<code>3E Prison Capsule.asm</code>, <code>Pri_Main</code> <code>.not02</code>, and three identical <code>Pri_Explosion</code> index entries).
+
+{| class="wikitable"
+! Lines
+! Kind
+! What
+|-
+| <code>:203-205</code>
+| K1
+| the clear used to wait on <code>pattim</code> and set <code>clearflag</code>; now it calls <code>goleset</code> at once
+|-
+| <code>:240</code>
+| K1
+| <code>*	dc.b	$00,$07,$20,$6d,$d0</code>: the machine body once had the M06 piece (tile <code>$6d</code>) at x−48
+|}
+
+Comments:
+
+{| class="wikitable"
+! Line
+! Comment
+! Meaning
+|-
+| <code>:77</code>, <code>:96</code>
+| <code>;恐らく、いい加減な値が入っている。</code>
+| “probably holds some sloppy value”, about reusing <code>r_no1</code> as the ride flag
+|-
+| <code>:167</code>
+| <code>;（ウサギは１羽２羽です。念のため。）</code>
+| “(rabbits are counted ‘ichi-wa, ni-wa’ [the bird counter], just in case)”, a counter-word joke on the comment “one every 8 ints”
+|}

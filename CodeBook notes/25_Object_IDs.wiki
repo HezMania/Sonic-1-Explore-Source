@@ -1,0 +1,1261 @@
+{{Sonic_Notes_AI_disclaimer}}
+
+''Appendix E''<br>''All 140, translated''
+
+Every object ID in <code>ACTEQU.LIB</code>, <code>$01</code> to <code>$8C</code>, with its original name, a translation of that name and the disassembly’s <code>id_</code> constant. The routine has the same name without the <code>id_</code>, except for the placeholders <code>$02-$07</code>, whose routine is shown in brackets.
+
+The first column is the <code>ACTEQU.LIB</code> line. “Placed” counts the object’s entries in the object-placement files ([[The Sonic Code Book/Object Placement|Object Placement]]). A blank means none.
+
+<div class="mw-collapsible mw-collapsed">
+'''Told in Chapter 18: The Dictionary'''<br>'''ACTEQU.LIB: 140 objects'''
+<div class="mw-collapsible-content">
+<code>ACTEQU.LIB</code> names every object ID, and matches the list in <code>EQU.LIB</code>. The names are romaji or English: [[The Sonic Code Book/Symbol Cross-Reference#row-hashi|<code>hashi</code>]] (橋, bridge), [[The Sonic Code Book/Symbol Cross-Reference#row-kani|<code>kani</code>]] (crab, the Crabmeat), [[The Sonic Code Book/Symbol Cross-Reference#row-hachi|<code>hachi</code>]] (bee, the Buzz Bomber), [[The Sonic Code Book/Symbol Cross-Reference#row-usa|<code>usa</code>]] (rabbit, Splats), [[The Sonic Code Book/Symbol Cross-Reference#row-imo|<code>imo</code>]] (''imomushi'', caterpillar), [[The Sonic Code Book/Symbol Cross-Reference#row-save|<code>save</code>]] (the lamppost), [[The Sonic Code Book/Symbol Cross-Reference#row-BossPlasma|<code>lamp</code>]] (the FZ plasma launcher, the disassembly’s [[The Sonic Code Book/Symbol Cross-Reference#row-BossPlasma|<code>BossPlasma</code>]]). Blank objects get their real names: <code>$10</code> is [[The Sonic Code Book/Symbol Cross-Reference#row-play02|<code>play02</code>]], <code>$19</code> is [[The Sonic Code Book/Symbol Cross-Reference#row-ball|<code>ball</code>]], <code>$4F</code> is [[The Sonic Code Book/Symbol Cross-Reference#row-usa|<code>usa</code>]], and <code>$02-$07</code> are the placeholders <code>act01…act06</code>. All of them are translated in [[The Sonic Code Book/Object IDs|Appendix E]].
+
+[[The Sonic Code Book/The Dictionary#ACTEQU.LIB: 140 objects|Go to Chapter 18: The Dictionary →]]
+</div>
+</div>
+
+The short version, with the best names. This page has all of them.
+
+== ACTEQU.LIB ==
+
+<code>ACTEQU.LIB</code> (145 lines) is <code>EQU.LIB:153-296</code> verbatim. Only the <code>;----</code> header differs.
+
+It exists because <code>ACTTBL.ASM</code> is assembled on its own (<code>ACTTBL.ASM:3</code> <code>include actequ.lib</code>). That image needs only the object IDs, not <code>EQU.LIB</code>’s sections.
+
+The IDs are written in '''decimal''': <code>hashi_act equ 17</code>.
+
+YY.BAT copies <code>actequ.lib</code> to <code>c:</code> together with <code>tbl.s28</code> and <code>acttbl.s28</code>. Y.BAT copies it to <code>c:</code> too, with the program, and sends <code>tbl</code>, <code>acttbl</code> and <code>hegbnk</code> to <code>d:</code>. Either way, whoever received a build also got the object IDs, which fits an object-placement editor on another machine (inference).
+
+<div class="mw-collapsible mw-collapsed">
+'''Told in Chapter 4: The Workbench'''<br>'''Shipping a build'''
+<div class="mw-collapsible-content">
+Four batch files move finished builds around:
+
+{| class="wikitable"
+! File
+! Date
+! Commands
+! Reading
+|-
+| <code>P.BAT</code>
+| 1991-01-06
+| <code>copy h:ac.s28 prn</code> / [[The Sonic Code Book/Symbol Cross-Reference#row-pause|<code>pause</code>]] / <code>copy tbl.s28 prn</code> / … <code>data\data0-6.s28</code> … <code>sound\hegbnk.s28</code>
+| sends every S-record to <code>prn</code>, pausing between files
+|-
+| <code>RC.BAT</code>
+| 1990-10-16
+| <code>copy h:*.obj obj</code>, <code>copy h:ac.*</code>
+| save the RAM disk
+|-
+| <code>YY.BAT</code>
+| 1991-04-22
+| copy <code>data0-6.s28</code>, <code>tbl.s28</code>, <code>acttbl.s28</code>, <code>actequ.lib</code>, <code>h:ac.*</code> to <code>c:</code>
+| hand-off of a full build, still in 7 data pieces
+|-
+| <code>Y.BAT</code>
+| 1991-04-25
+| copy <code>actequ.lib</code>, <code>data\data.s28</code> (one file), <code>h:ac.*</code> to <code>c:</code>; <code>tbl</code>, <code>acttbl</code>, <code>hegbnk</code> to <code>d:</code>
+| the same, after the data merge
+|-
+| <code>YYY.BAT</code>
+| 1991-04-29
+| <code>copy h:ac.* c:</code>, <code>copy acttbl.s28 d:</code>
+| program and placement only
+|}
+
+{| style="width:100%; margin:1.5em 0; border:3px solid #906cfc; border-radius:14px; border-collapse:separate; border-spacing:0; background:#f5f0ff; color:#1b1830; box-shadow:4px 4px 0 rgba(144,108,252,0.35);"
+! style="padding:.55em 1em; text-align:left; font-weight:700;" | <span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#906cfc; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Signpost</span> One chip per pause
+|-
+| style="padding:0 1.2em .4em;" |
+<code>P.BAT</code> plausibly fed an EPROM programmer on the parallel port, one chip per [[The Sonic Code Book/Symbol Cross-Reference#row-pause|<code>pause</code>]]. Its date is four days before the January 1991 CES, for which <code>SONIC.DOC</code> scheduled a “CES ROM” ([[The Sonic Code Book/The Calendar|Chapter 7]]).
+|}
+
+[[The Sonic Code Book/The Workbench#Shipping a build|Go to Chapter 4: The Workbench →]]
+</div>
+</div>
+
+== $01–$0F: players, placeholders, title screen ==
+
+{| class="wikitable"
+! Line
+! ID
+! Original
+! Disassembly
+! Meaning
+! Placed
+|-
+| <code>:5</code>
+| <code>$01</code>
+| <code>play00_act</code>
+| <code>id_SonicPlayer</code>
+| player 00 (Sonic)
+|
+|- id="row-NullObject"
+| <code>:6</code>
+| <code>$02</code>
+| <code>act01_act</code><sup>[[The Sonic Code Book/Press Start#ref-NullObject|1]]</sup><sup>[[The Sonic Code Book/The Prototype#ref-NullObject|8]]</sup><sup>[[The Sonic Code Book/Never Linked#ref-NullObject|11]]</sup><sup>[[The Sonic Code Book/Mysteries Solved#ref-NullObject|14]]</sup>
+| <code>id_Obj02</code> (<code>NullObject</code>)
+| placeholder
+|
+|-
+| <code>:7</code>
+| <code>$03</code>
+| <code>act02_act</code><sup>[[The Sonic Code Book/Press Start#ref-NullObject|1]]</sup><sup>[[The Sonic Code Book/The Prototype#ref-NullObject|8]]</sup><sup>[[The Sonic Code Book/Never Linked#ref-NullObject|11]]</sup><sup>[[The Sonic Code Book/Mysteries Solved#ref-NullObject|14]]</sup>
+| <code>id_Obj03</code> (<code>NullObject</code>)
+| placeholder
+|
+|-
+| <code>:8</code>
+| <code>$04</code>
+| <code>act03_act</code><sup>[[The Sonic Code Book/Press Start#ref-NullObject|1]]</sup><sup>[[The Sonic Code Book/The Prototype#ref-NullObject|8]]</sup><sup>[[The Sonic Code Book/Never Linked#ref-NullObject|11]]</sup><sup>[[The Sonic Code Book/Mysteries Solved#ref-NullObject|14]]</sup>
+| <code>id_Obj04</code> (<code>NullObject</code>)
+| placeholder
+|
+|-
+| <code>:9</code>
+| <code>$05</code>
+| <code>act04_act</code><sup>[[The Sonic Code Book/Press Start#ref-NullObject|1]]</sup><sup>[[The Sonic Code Book/The Prototype#ref-NullObject|8]]</sup><sup>[[The Sonic Code Book/Never Linked#ref-NullObject|11]]</sup><sup>[[The Sonic Code Book/Mysteries Solved#ref-NullObject|14]]</sup>
+| <code>id_Obj05</code> (<code>NullObject</code>)
+| placeholder
+|
+|-
+| <code>:10</code>
+| <code>$06</code>
+| <code>act05_act</code><sup>[[The Sonic Code Book/Press Start#ref-NullObject|1]]</sup><sup>[[The Sonic Code Book/The Prototype#ref-NullObject|8]]</sup><sup>[[The Sonic Code Book/Never Linked#ref-NullObject|11]]</sup><sup>[[The Sonic Code Book/Mysteries Solved#ref-NullObject|14]]</sup>
+| <code>id_Obj06</code> (<code>NullObject</code>)
+| placeholder
+|
+|-
+| <code>:11</code>
+| <code>$07</code>
+| <code>act06_act</code><sup>[[The Sonic Code Book/Press Start#ref-NullObject|1]]</sup><sup>[[The Sonic Code Book/The Prototype#ref-NullObject|8]]</sup><sup>[[The Sonic Code Book/Never Linked#ref-NullObject|11]]</sup><sup>[[The Sonic Code Book/Mysteries Solved#ref-NullObject|14]]</sup>
+| <code>id_Obj07</code> (<code>NullObject</code>)
+| placeholder
+|
+|-
+| <code>:12</code>
+| <code>$08</code>
+| <code>mizuhane_act</code>
+| <code>id_Splash</code>
+| mizu-hane = water splash
+|
+|-
+| <code>:13</code>
+| <code>$09</code>
+| <code>play01_act</code>
+| <code>id_SonicSpecial</code>
+| player 01 (Special Stage Sonic)
+|
+|-
+| <code>:14</code>
+| <code>$0A</code>
+| <code>plawa_act</code>
+| <code>id_DrownCount</code>
+| player awa = player bubbles (drown countdown)
+|
+|-
+| <code>:15</code>
+| <code>$0B</code>
+| <code>bou_act</code>
+| <code>id_Pole</code>
+| bou = pole/rod
+| 5
+|-
+| <code>:16</code>
+| <code>$0C</code>
+| <code>ben_act</code>
+| <code>id_FlapDoor</code>
+| ben = valve/flap
+| 3
+|-
+| <code>:17</code>
+| <code>$0D</code>
+| <code>gole_act</code>
+| <code>id_Signpost</code>
+| goal (signpost)
+| 13
+|-
+| <code>:18</code>
+| <code>$0E</code>
+| <code>advasp0_act</code>
+| <code>id_TitleSonic</code>
+| adva(rtise) sprite 0 (title screen)
+|
+|-
+| <code>:19</code>
+| <code>$0F</code>
+| <code>advasp1_act</code>
+| <code>id_PSBTM</code>
+| adva sprite 1 (title screen)
+|
+|}
+
+== $10–$1F: player 2, bridges, platforms ==
+
+{| class="wikitable"
+! Line
+! ID
+! Original
+! Disassembly
+! Meaning
+! Placed
+|- id="row-play02_act"
+| <code>:20</code>
+| <code>$10</code>
+| <code>play02_act</code><sup>[[The Sonic Code Book/Cut Engine Features#ref-play02_act|13]]</sup>
+| <code>id_Obj10</code>
+| '''player 02''': a second player object (disasm: blank)
+|
+|-
+| <code>:21</code>
+| <code>$11</code>
+| <code>hashi_act</code>
+| <code>id_Bridge</code>
+| hashi = bridge
+| 11
+|-
+| <code>:22</code>
+| <code>$12</code>
+| <code>signal_act</code>
+| <code>id_SpinningLight</code>
+| signal (traffic light)
+| 21
+|-
+| <code>:23</code>
+| <code>$13</code>
+| <code>mfire_act</code>
+| <code>id_LavaMaker</code>
+| (magma) fire maker
+| 51
+|-
+| <code>:24</code>
+| <code>$14</code>
+| <code>fire_act</code>
+| <code>id_LavaBall</code>
+| fire (lava ball)
+|
+|-
+| <code>:25</code>
+| <code>$15</code>
+| <code>buranko_act</code>
+| <code>id_SwingingPlatform</code>
+| buranko = swing
+| 26
+|-
+| <code>:26</code>
+| <code>$16</code>
+| <code>yari_act</code>
+| <code>id_Harpoon</code>
+| yari = spear
+| 30
+|-
+| <code>:27</code>
+| <code>$17</code>
+| <code>thashi_act</code>
+| <code>id_Helix</code>
+| toge-hashi = spike bridge (objpos comment <code>;toge hashi</code>)
+| 4
+|-
+| <code>:28</code>
+| <code>$18</code>
+| <code>shima_act</code>
+| <code>id_BasicPlatform</code>
+| shima = island
+| 96
+|-
+| <code>:29</code>
+| <code>$19</code>
+| <code>ball_act</code>
+| <code>id_Obj19</code>
+| '''ball''' (disasm: blank)
+|
+|-
+| <code>:30</code>
+| <code>$1A</code>
+| <code>break_act</code>
+| <code>id_CollapseLedge</code>
+| break (collapsing ledge)
+| 19
+|-
+| <code>:31</code>
+| <code>$1B</code>
+| <code>water_act</code>
+| <code>id_WaterSurface</code>
+| water (surface)
+|
+|-
+| <code>:32</code>
+| <code>$1C</code>
+| <code>bgspr_act</code>
+| <code>id_Scenery</code>
+| BG sprite (objpos comment <code>;hashi pole</code> = bridge post)
+| 41
+|-
+| <code>:33</code>
+| <code>$1D</code>
+| <code>switch_act</code>
+| <code>id_MagicSwitch</code>
+| switch
+|
+|-
+| <code>:34</code>
+| <code>$1E</code>
+| <code>buta_act</code>
+| <code>id_BallHog</code>
+| buta = pig
+| 10
+|-
+| <code>:35</code>
+| <code>$1F</code>
+| <code>kani_act</code>
+| <code>id_Crabmeat</code>
+| kani = crab
+| 43
+|}
+
+== $20–$2F: rings, monitors, the first badniks ==
+
+{| class="wikitable"
+! Line
+! ID
+! Original
+! Disassembly
+! Meaning
+! Placed
+|-
+| <code>:36</code>
+| <code>$20</code>
+| <code>bbomb_act</code>
+| <code>id_Cannonball</code>
+| buta bomb (Ball Hog’s cannonball)
+|
+|-
+| <code>:37</code>
+| <code>$21</code>
+| <code>score_act</code>
+| <code>id_HUD</code>
+| score (HUD)
+|
+|-
+| <code>:38</code>
+| <code>$22</code>
+| <code>hachi_act</code>
+| <code>id_BuzzBomber</code>
+| hachi = bee
+| 78
+|-
+| <code>:39</code>
+| <code>$23</code>
+| <code>htama_act</code>
+| <code>id_Missile</code>
+| hachi tama = bee bullet
+|
+|-
+| <code>:40</code>
+| <code>$24</code>
+| <code>bakuha_act</code>
+| <code>id_MissileDissolve</code>
+| bakuha = blast/explosion
+|
+|-
+| <code>:41</code>
+| <code>$25</code>
+| <code>ring_act</code>
+| <code>id_Rings</code>
+| ring
+| 830
+|-
+| <code>:42</code>
+| <code>$26</code>
+| <code>item_act</code>
+| <code>id_Monitor</code>
+| item (monitor)
+| 206
+|-
+| <code>:43</code>
+| <code>$27</code>
+| <code>yarare_act</code>
+| <code>id_ExplosionItem</code>
+| yarare = “got hit” (enemy explosion)
+|
+|-
+| <code>:44</code>
+| <code>$28</code>
+| <code>usagi_act</code>
+| <code>id_Animals</code>
+| usagi = rabbit (all freed animals)
+| 57
+|-
+| <code>:45</code>
+| <code>$29</code>
+| <code>tensuu_act</code>
+| <code>id_Points</code>
+| tensuu = points
+|
+|-
+| <code>:46</code>
+| <code>$2A</code>
+| <code>door_act</code>
+| <code>id_AutoDoor</code>
+| door
+| 14
+|-
+| <code>:47</code>
+| <code>$2B</code>
+| <code>fish_act</code>
+| <code>id_Chopper</code>
+| fish (Chopper)
+| 14
+|-
+| <code>:48</code>
+| <code>$2C</code>
+| <code>fish2_act</code>
+| <code>id_Jaws</code>
+| fish 2 (Jaws)
+| 34
+|-
+| <code>:49</code>
+| <code>$2D</code>
+| <code>mogura_act</code>
+| <code>id_Burrobot</code>
+| mogura = mole
+| 81
+|-
+| <code>:50</code>
+| <code>$2E</code>
+| <code>item2_act</code>
+| <code>id_PowerUp</code>
+| item 2 (monitor contents)
+|
+|-
+| <code>:51</code>
+| <code>$2F</code>
+| <code>yuka_act</code>
+| <code>id_LargeGrass</code>
+| yuka = floor
+| 37
+|}
+
+== $30–$3F: cards, spikes, the GHZ boss ==
+
+{| class="wikitable"
+! Line
+! ID
+! Original
+! Disassembly
+! Meaning
+! Placed
+|-
+| <code>:52</code>
+| <code>$30</code>
+| <code>ochi_act</code>
+| <code>id_GlassBlock</code>
+| ochi = fall(ing)
+| 14
+|-
+| <code>:53</code>
+| <code>$31</code>
+| <code>turi_act</code>
+| <code>id_ChainStomp</code>
+| tsuri = hanging
+| 23
+|-
+| <code>:54</code>
+| <code>$32</code>
+| <code>switch2_act</code>
+| <code>id_Button</code>
+| switch 2 (button)
+| 49
+|-
+| <code>:55</code>
+| <code>$33</code>
+| <code>box_act</code>
+| <code>id_PushBlock</code>
+| box (push block)
+| 6
+|-
+| <code>:56</code>
+| <code>$34</code>
+| <code>zone_act</code>
+| <code>id_TitleCard</code>
+| zone (title card)
+|
+|-
+| <code>:57</code>
+| <code>$35</code>
+| <code>yfire_act</code>
+| <code>id_GrassFire</code>
+| yuka fire = floor fire
+|
+|-
+| <code>:58</code>
+| <code>$36</code>
+| <code>toge_act</code>
+| <code>id_Spikes</code>
+| toge = spikes
+| 205
+|-
+| <code>:59</code>
+| <code>$37</code>
+| <code>flyring_act</code>
+| <code>id_RingLoss</code>
+| flying rings (ring loss)
+|
+|-
+| <code>:60</code>
+| <code>$38</code>
+| <code>baria_act</code>
+| <code>id_ShieldItem</code>
+| baria = barrier (shield)
+|
+|-
+| <code>:61</code>
+| <code>$39</code>
+| <code>gameover_act</code>
+| <code>id_GameOverCard</code>
+| game over
+|
+|- id="row-stclear_act"
+| <code>:62</code>
+| <code>$3A</code>
+| <code>stclear_act</code><sup>[[The Sonic Code Book/Cut Gameplay#ref-stclear_act|12]]</sup>
+| <code>id_GotThroughCard</code>
+| stage clear
+|
+|-
+| <code>:63</code>
+| <code>$3B</code>
+| <code>jyama_act</code>
+| <code>id_PurpleRock</code>
+| jama = obstacle
+| 25
+|-
+| <code>:64</code>
+| <code>$3C</code>
+| <code>brkabe_act</code>
+| <code>id_SmashWall</code>
+| break kabe = breakable wall
+| 26
+|-
+| <code>:65</code>
+| <code>$3D</code>
+| <code>boss1_act</code>
+| <code>id_BossGreenHill</code>
+| boss 1 (zone 1 = GHZ)
+|
+|-
+| <code>:66</code>
+| <code>$3E</code>
+| <code>masin_act</code>
+| <code>id_Prison</code>
+| mashin = machine (capsule; objpos comment <code>;masin switch</code> for subtype 1)
+| 10
+|- id="row-yarare2_act"
+| <code>:67</code>
+| <code>$3F</code>
+| <code>yarare2_act</code><sup>[[The Sonic Code Book/Cut Gameplay#ref-yarare2_act|12]]</sup>
+| <code>id_ExplosionBomb</code>
+| yarare 2 (explosion)
+|
+|}
+
+== $40–$4F: springs, bumpers, lava ==
+
+{| class="wikitable"
+! Line
+! ID
+! Original
+! Disassembly
+! Meaning
+! Placed
+|-
+| <code>:68</code>
+| <code>$40</code>
+| <code>musi_act</code>
+| <code>id_MotoBug</code>
+| mushi = insect/bug
+| 15
+|-
+| <code>:69</code>
+| <code>$41</code>
+| <code>sjump_act</code>
+| <code>id_Springs</code>
+| spring jump
+| 159
+|-
+| <code>:70</code>
+| <code>$42</code>
+| <code>kamere_act</code>
+| <code>id_Newtron</code>
+| kamereon = chameleon
+| 32
+|-
+| <code>:71</code>
+| <code>$43</code>
+| <code>aruma_act</code>
+| <code>id_Roller</code>
+| arma(dillo)
+| 4
+|-
+| <code>:72</code>
+| <code>$44</code>
+| <code>kageb_act</code>
+| <code>id_EdgeWalls</code>
+| kage block = shadow block (objpos comment <code>;kage</code>)
+| 74
+|-
+| <code>:73</code>
+| <code>$45</code>
+| <code>yturi_act</code>
+| <code>id_SideStomp</code>
+| yoko-tsuri = sideways hanging
+|
+|-
+| <code>:74</code>
+| <code>$46</code>
+| <code>fblock_act</code>
+| <code>id_MarbleBrick</code>
+| f(alling?) block
+| 99
+|-
+| <code>:75</code>
+| <code>$47</code>
+| <code>bobin_act</code>
+| <code>id_Bumper</code>
+| boin (boing) = bumper
+| 43
+|-
+| <code>:76</code>
+| <code>$48</code>
+| <code>btama_act</code>
+| <code>id_BossBall</code>
+| boss tama = boss ball
+|
+|-
+| <code>:77</code>
+| <code>$49</code>
+| <code>taki_act</code>
+| <code>id_WaterSound</code>
+| taki = waterfall
+| 11
+|-
+| <code>:78</code>
+| <code>$4A</code>
+| <code>backto_act</code>
+| <code>id_VanishSonic</code>
+| “back to”; a vanish-and-return effect, never spawned. The prototype’s giant ring spawns it ([[The Sonic Code Book/The Prototype#The giant ring warp|Chapter 8]])
+|
+|-
+| <code>:79</code>
+| <code>$4B</code>
+| <code>bigring_act</code>
+| <code>id_GiantRing</code>
+| big ring
+| 11
+|-
+| <code>:80</code>
+| <code>$4C</code>
+| <code>myogan_act</code>
+| <code>id_GeyserMaker</code>
+| (maker) yogan = lava maker
+| 4
+|-
+| <code>:81</code>
+| <code>$4D</code>
+| <code>yogan_act</code>
+| <code>id_LavaGeyser</code>
+| yogan = lava
+|
+|-
+| <code>:82</code>
+| <code>$4E</code>
+| <code>yogan2_act</code>
+| <code>id_LavaWall</code>
+| yogan 2 = lava 2
+| 1
+|-
+| <code>:83</code>
+| <code>$4F</code>
+| <code>usa_act</code>
+| <code>id_Obj4F</code>
+| '''usa(gi) = rabbit''' (disasm: blank)
+|
+|}
+
+== $50–$5F: MZ, SYZ and SLZ objects ==
+
+{| class="wikitable"
+! Line
+! ID
+! Original
+! Disassembly
+! Meaning
+! Placed
+|-
+| <code>:84</code>
+| <code>$50</code>
+| <code>yado_act</code>
+| <code>id_Yadrin</code>
+| yado(kari) = hermit crab
+| 10
+|-
+| <code>:85</code>
+| <code>$51</code>
+| <code>bryuka_act</code>
+| <code>id_SmashBlock</code>
+| break yuka = breakable floor
+| 30
+|-
+| <code>:86</code>
+| <code>$52</code>
+| <code>dai_act</code>
+| <code>id_MovingBlock</code>
+| dai = platform/stand
+| 18
+|-
+| <code>:87</code>
+| <code>$53</code>
+| <code>break2_act</code>
+| <code>id_CollapseFloor</code>
+| break 2
+| 45
+|-
+| <code>:88</code>
+| <code>$54</code>
+| <code>yoganc_act</code>
+| <code>id_LavaTag</code>
+| yogan c(ollision)
+| 48
+|-
+| <code>:89</code>
+| <code>$55</code>
+| <code>bat_act</code>
+| <code>id_Basaran</code>
+| bat
+| 37
+|-
+| <code>:90</code>
+| <code>$56</code>
+| <code>dai2_act</code>
+| <code>id_FloatingBlock</code>
+| dai 2
+| 234
+|-
+| <code>:91</code>
+| <code>$57</code>
+| <code>tekyu_act</code>
+| <code>id_SpikeBall</code>
+| tekkyuu = iron ball
+| 38
+|-
+| <code>:92</code>
+| <code>$58</code>
+| <code>fetama_act</code>
+| <code>id_BigSpikeBall</code>
+| Fe tama = iron ball (?)
+| 34
+|-
+| <code>:93</code>
+| <code>$59</code>
+| <code>elev_act</code>
+| <code>id_Elevator</code>
+| elevator
+| 16
+|-
+| <code>:94</code>
+| <code>$5A</code>
+| <code>pedal_act</code>
+| <code>id_CirclingPlatform</code>
+| pedal
+| 68
+|-
+| <code>:95</code>
+| <code>$5B</code>
+| <code>step_act</code>
+| <code>id_Staircase</code>
+| step (staircase)
+| 23
+|-
+| <code>:96</code>
+| <code>$5C</code>
+| <code>hashira_act</code>
+| <code>id_Pylon</code>
+| hashira = pillar
+| 3
+|-
+| <code>:97</code>
+| <code>$5D</code>
+| <code>fun_act</code>
+| <code>id_Fan</code>
+| fan
+| 36
+|-
+| <code>:98</code>
+| <code>$5E</code>
+| <code>sisoo_act</code>
+| <code>id_Seesaw</code>
+| seesaw
+| 16
+|-
+| <code>:99</code>
+| <code>$5F</code>
+| <code>brobo_act</code>
+| <code>id_Bomb</code>
+| b(omb) robo(t)?
+| 99
+|}
+
+== $60–$6F: LZ and SBZ objects ==
+
+{| class="wikitable"
+! Line
+! ID
+! Original
+! Disassembly
+! Meaning
+! Placed
+|-
+| <code>:100</code>
+| <code>$60</code>
+| <code>uni_act</code>
+| <code>id_Orbinaut</code>
+| uni = sea urchin
+| 39
+|-
+| <code>:101</code>
+| <code>$61</code>
+| <code>dai3_act</code>
+| <code>id_LabyrinthBlock</code>
+| dai 3
+| 58
+|-
+| <code>:102</code>
+| <code>$62</code>
+| <code>kazari_act</code>
+| <code>id_Gargoyle</code>
+| kazari = ornament
+| 21
+|-
+| <code>:103</code>
+| <code>$63</code>
+| <code>kassya_act</code>
+| <code>id_LabyrinthConvey</code>
+| kassha = pulley
+| 36
+|-
+| <code>:104</code>
+| <code>$64</code>
+| <code>awa_act</code>
+| <code>id_Bubble</code>
+| awa = bubble
+| 68
+|-
+| <code>:105</code>
+| <code>$65</code>
+| <code>mizu_act</code>
+| <code>id_Waterfall</code>
+| mizu = water
+| 60
+|-
+| <code>:106</code>
+| <code>$66</code>
+| <code>mawaru_act</code>
+| <code>id_Junction</code>
+| mawaru = to rotate
+| 2
+|-
+| <code>:107</code>
+| <code>$67</code>
+| <code>haguruma_act</code>
+| <code>id_RunningDisc</code>
+| haguruma = gear
+| 8
+|-
+| <code>:108</code>
+| <code>$68</code>
+| <code>belt_act</code>
+| <code>id_Conveyor</code>
+| (conveyor) belt
+| 20
+|-
+| <code>:109</code>
+| <code>$69</code>
+| <code>pata_act</code>
+| <code>id_SpinPlatform</code>
+| pata(pata) = flapping
+| 56
+|-
+| <code>:110</code>
+| <code>$6A</code>
+| <code>noko_act</code>
+| <code>id_Saws</code>
+| noko(giri) = saw
+| 14
+|-
+| <code>:111</code>
+| <code>$6B</code>
+| <code>dai4_act</code>
+| <code>id_ScrapStomp</code>
+| dai 4
+| 19
+|-
+| <code>:112</code>
+| <code>$6C</code>
+| <code>yukae_act</code>
+| <code>id_VanishPlatform</code>
+| yuka e (?)
+| 64
+|-
+| <code>:113</code>
+| <code>$6D</code>
+| <code>fire6_act</code>
+| <code>id_Flamethrower</code>
+| fire (zone 6)
+| 42
+|-
+| <code>:114</code>
+| <code>$6E</code>
+| <code>ele_act</code>
+| <code>id_Electro</code>
+| ele(ctric)
+| 52
+|-
+| <code>:115</code>
+| <code>$6F</code>
+| <code>beltc_act</code>
+| <code>id_SpinConvey</code>
+| belt c (?)
+| 6
+|}
+
+== $70–$7F: barriers, bosses, lampposts, results ==
+
+{| class="wikitable"
+! Line
+! ID
+! Original
+! Disassembly
+! Meaning
+! Placed
+|-
+| <code>:116</code>
+| <code>$70</code>
+| <code>yukai_act</code>
+| <code>id_Girder</code>
+| yuka i (?)
+| 12
+|-
+| <code>:117</code>
+| <code>$71</code>
+| <code>scoli_act</code>
+| <code>id_Invisibarrier</code>
+| s(croll) coli(sion) = invisible solid
+| 88
+|-
+| <code>:118</code>
+| <code>$72</code>
+| <code>shooter_act</code>
+| <code>id_Teleport</code>
+| shooter (tube)
+| 8
+|-
+| <code>:119</code>
+| <code>$73</code>
+| <code>boss3_act</code>
+| <code>id_BossMarble</code>
+| boss 3 (zone 3 = MZ)
+|
+|-
+| <code>:120</code>
+| <code>$74</code>
+| <code>b3fire_act</code>
+| <code>id_BossFire</code>
+| boss 3 fire
+|
+|-
+| <code>:121</code>
+| <code>$75</code>
+| <code>boss5_act</code>
+| <code>id_BossSpringYard</code>
+| boss 5 (zone 5 = SYZ)
+|
+|-
+| <code>:122</code>
+| <code>$76</code>
+| <code>b5blk_act</code>
+| <code>id_BossBlock</code>
+| boss 5 block
+|
+|-
+| <code>:123</code>
+| <code>$77</code>
+| <code>boss2_act</code>
+| <code>id_BossLabyrinth</code>
+| boss 2 (zone 2 = LZ)
+|
+|-
+| <code>:124</code>
+| <code>$78</code>
+| <code>imo_act</code>
+| <code>id_Caterkiller</code>
+| imo(mushi) = caterpillar
+| 37
+|-
+| <code>:125</code>
+| <code>$79</code>
+| <code>save_act</code>
+| <code>id_Lamppost</code>
+| save (lamppost)
+| 25
+|-
+| <code>:126</code>
+| <code>$7A</code>
+| <code>boss4_act</code>
+| <code>id_BossStarLight</code>
+| boss 4 (zone 4 = SLZ)
+|
+|-
+| <code>:127</code>
+| <code>$7B</code>
+| <code>b4sball_act</code>
+| <code>id_BossSpikeball</code>
+| boss 4 spike ball
+|
+|-
+| <code>:128</code>
+| <code>$7C</code>
+| <code>ebigring_act</code>
+| <code>id_RingFlash</code>
+| effect big ring (flash)
+|
+|-
+| <code>:129</code>
+| <code>$7D</code>
+| <code>bten_act</code>
+| <code>id_HiddenBonus</code>
+| bonus ten(suu) = bonus points
+| 60
+|-
+| <code>:130</code>
+| <code>$7E</code>
+| <code>spclear_act</code>
+| <code>id_SSResult</code>
+| special (stage) clear
+|
+|-
+| <code>:131</code>
+| <code>$7F</code>
+| <code>chaos_act</code>
+| <code>id_SSRChaos</code>
+| chaos (emerald)
+|
+|}
+
+== $80–$8C: continue, SBZ and FZ bosses, ending ==
+
+{| class="wikitable"
+! Line
+! ID
+! Original
+! Disassembly
+! Meaning
+! Placed
+|-
+| <code>:132</code>
+| <code>$80</code>
+| <code>cont_act</code>
+| <code>id_ContScrItem</code>
+| continue
+|
+|-
+| <code>:133</code>
+| <code>$81</code>
+| <code>contplay_act</code>
+| <code>id_ContSonic</code>
+| continue player
+|
+|-
+| <code>:134</code>
+| <code>$82</code>
+| <code>boss6_act</code>
+| <code>id_ScrapEggman</code>
+| boss 6 (zone 6 = SBZ)
+|
+|-
+| <code>:135</code>
+| <code>$83</code>
+| <code>b6blk_act</code>
+| <code>id_FalseFloor</code>
+| boss 6 block
+|
+|-
+| <code>:136</code>
+| <code>$84</code>
+| <code>piston_act</code>
+| <code>id_EggmanCylinder</code>
+| piston
+|
+|-
+| <code>:137</code>
+| <code>$85</code>
+| <code>boss7_act</code>
+| <code>id_BossFinal</code>
+| boss 7 (Final Zone)
+|
+|-
+| <code>:138</code>
+| <code>$86</code>
+| <code>lamp_act</code>
+| <code>id_BossPlasma</code>
+| '''lamp''' (FZ plasma ball)
+|
+|-
+| <code>:139</code>
+| <code>$87</code>
+| <code>endpl_act</code>
+| <code>id_EndSonic</code>
+| ending player
+|
+|-
+| <code>:140</code>
+| <code>$88</code>
+| <code>edchaos_act</code>
+| <code>id_EndChaos</code>
+| ending chaos
+|
+|-
+| <code>:141</code>
+| <code>$89</code>
+| <code>rogo_act</code>
+| <code>id_EndSTH</code>
+| rogo = logo
+|
+|-
+| <code>:142</code>
+| <code>$8A</code>
+| <code>staff_act</code>
+| <code>id_CreditsText</code>
+| staff (roll)
+|
+|-
+| <code>:143</code>
+| <code>$8B</code>
+| <code>endboss_act</code>
+| <code>id_EndEggman</code>
+| ending boss
+|
+|-
+| <code>:144</code>
+| <code>$8C</code>
+| <code>edchaos2_act</code>
+| <code>id_TryChaos</code>
+| ending chaos 2
+|
+|}
+
+== Name notes ==
+
+<div class="mw-collapsible mw-collapsed">
+'''Told in Chapter 14: Mysteries Solved'''<br>'''Case 9: the blank objects'''
+<div class="mw-collapsible-content">
+{| class="wikitable"
+! Disassembly
+! Original
+! What it was
+|-
+| [[The Sonic Code Book/Symbol Cross-Reference#row-play02|<code>Obj10</code>]]
+| [[The Sonic Code Book/Symbol Cross-Reference#row-play02|<code>play02</code>]]
+| PHOTO mode’s posable Sonic ([[The Sonic Code Book/Never Linked#PHOTO.ASM: a photo studio in a game mode|Chapter 11]])
+|-
+| [[The Sonic Code Book/Symbol Cross-Reference#row-ball|<code>Obj19</code>]]
+| [[The Sonic Code Book/Symbol Cross-Reference#row-ball|<code>ball</code>]]
+| the GHZ rolling boulder ([[The Sonic Code Book/Cut Gameplay#The GHZ rolling boulder|Chapter 12]])
+|-
+| [[The Sonic Code Book/Symbol Cross-Reference#row-usa|<code>Obj4F</code>]]
+| [[The Sonic Code Book/Symbol Cross-Reference#row-usa|<code>usa</code>]]
+| Splats ([[The Sonic Code Book/Cut Gameplay#Splats, the rabbit|Chapter 12]])
+|}
+
+[[The Sonic Code Book/Mysteries Solved#Case 9: the blank objects|Go to Chapter 14: Mysteries Solved →]]
+</div>
+</div>
+
+What <code>play02</code>, <code>ball</code> and <code>usa</code> turned out to be.
+
+; <code>$02-$07</code> · <code>act01…act06</code>
+: Reserved slots. They’re <code>NullObject</code> in the ROM.
+; <code>$01</code>, <code>$09</code>, <code>$10</code> · <code>play00</code>, <code>play01</code>, <code>play02</code>
+: Players 0, 1 (Special Stage) and 2.
+: <code>$10</code> is the disassembly’s blank <code>Obj10</code>. The unlinked PHOTO.ASM installs it: <code>move.b #play02_act,playerwk</code> (<code>PHOTO.ASM:88</code>).
+; <code>$19</code> · <code>ball</code>, <code>$4F</code> · <code>usa</code>
+: The disassembly’s other blank objects.
+: ''Usa'' is “rabbit”: the pogo-rabbit badnik Splats. Its art <code>usacg</code> is the disassembly’s <code>Nem_Splats</code> ([[The Sonic Code Book/Symbol Cross-Reference#Addresses|Appendix B]]).
+; <code>$86</code> · <code>lamp</code>
+: The disassembly’s <code>BossPlasma</code>.
+; <code>$79</code> · <code>save</code>
+: The disassembly’s <code>Lamppost</code>.
+; <code>$4A</code> · <code>backto</code>
+: The disassembly’s <code>VanishSonic</code>: “back to” the level, the sparkle object after a special stage.
+
+<div class="mw-collapsible mw-collapsed">
+'''Told in Chapter 13: Cut Engine Features'''<br>'''Two players and a window plane'''
+<div class="mw-collapsible-content">
+[[The Sonic Code Book/Module Map#row-SCROLL.ASM|<code>SCROLL.ASM:2260-2309</code>]] is a [[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-comment|<code>comment</code>]] block that draws '''lives for “player-1 & player-2”''' on the VDP’s '''window plane''' (<code>windbase $A000</code>), up to four icons each. It’s keyed on a variable whose comment asks the question directly:
+
+<pre>	tst.b	play_status			;1P or 2P &#32;?</pre>
+
+Level init once opened that window and cleared a '''dual mode''': <code>* move.w #0,dualmode</code> and <code>* move.w #$92*256+$02,(a6) ;window set</code> ([[The Sonic Code Book/Module Map#row-GAME.ASM|<code>GAME.ASM:73-75</code>]], and again at [[The Sonic Code Book/Module Map#row-ENDING.ASM|<code>ENDING.ASM:43</code>]]). In dual mode, the old VBlank DMAs a '''second sprite table''', [[The Sonic Code Book/The RAM Map#row-sprbuf2|<code>sprbuf2</code>]], to <code>$F000</code>.
+
+[[The Sonic Code Book/Cut Engine Features#Two players and a window plane|Go to Chapter 13: Cut Engine Features →]]
+</div>
+</div>
+
+The other 2-player remnants that <code>play02_act</code> was once taken for.
+
+<div class="mw-collapsible mw-collapsed">
+'''Told in Chapter 10: Who Wrote What'''<br>'''Bosses by zone number, not by play order'''
+<div class="mw-collapsible-content">
+Boss files are numbered by '''internal zone ID + 1''', not by the order you meet them. BOSS7 is the exception: Final Zone is zone ID 5 (stage <code>$0502</code>, Scrap Brain act 3), the same as BOSS6, so it simply takes the next number.
+
+{| class="wikitable"
+! File
+! Zone
+! Disassembly object
+|-
+| BOSS1
+| Green Hill
+| Obj3D, Obj48 (the ball)
+|-
+| BOSS2
+| Labyrinth
+| Obj77
+|-
+| BOSS3
+| Marble
+| Obj73, Obj74 (fire)
+|-
+| BOSS4
+| Star Light
+| Obj7A, Obj7B (spikeball)
+|-
+| BOSS5
+| Spring Yard
+| Obj75, Obj76 (blocks)
+|-
+| BOSS6
+| Scrap Brain 2 Eggman
+| Obj82, Obj83 (crumbling floor)
+|-
+| BOSS7 + B7ETC
+| Final Zone
+| Obj85; Obj84 (pistons), Obj86 (lamp and plasma)
+|}
+
+BOSS6 even calls itself “boss 1 of ZONE 6”, and BOSS7 opens with <code>最後の大ボスだーっ！！</code>, “It’s the last big boss!!”. The same 1-based zone numbering runs through <code>SONIC.DOC</code> ([[The Sonic Code Book/The Paper Trail|Appendix M]]) and the <code>ZONE1ACT.LIB</code>…<code>ZONE6ACT.LIB</code> file names.
+
+[[The Sonic Code Book/Who Wrote What#Bosses by zone number, not by play order|Go to Chapter 10: Who Wrote What →]]
+</div>
+</div>
+
+Why <code>boss1</code>…<code>boss7</code> run GHZ, LZ, MZ, SLZ, SYZ, SBZ (Eggman), FZ.

@@ -1,0 +1,5027 @@
+{{Sonic_Notes_AI_disclaimer}}
+
+''Appendix B''<br>''Every public name, matched''
+
+Every symbol in the original tree’s ICE symbol file <code>AC.EVT</code> and the table exports <code>TBL.EQU</code> / <code>ACTTBL.EQU</code>, matched to the disassembly by REV01 address. The disassembly side comes from a bit-perfect REV01 build of <code>s1disasm-AS_2026-02</code> with an AS symbol map. A label shown as <code>Label+$n</code> means no disassembly label sits exactly at that address. “Module” is the original file whose range contains the address ([[The Sonic Code Book/Module Map|Appendix A]]). Data, table and sound symbols have no disassembly ''file'' because they are <code>binclude</code>d data. Context and caveats: [[The Sonic Code Book/Reading the Symbol Files|Chapter 19]].
+
+Use the search box (or your browser’s find) to look a name up.
+
+== Public constants ==
+
+Values exported through <code>AC.EVT</code> that are not addresses (object-field offsets, tuning constants). “Defined in” is the first file that defines the name; several files define the same field.
+
+{| class="wikitable"
+! Value
+! Original
+! Defined in
+|-
+| <code>$0</code>
+| <code>sysdirec</code>
+| GAME.ASM
+|-
+| <code>$2</code>
+| <code>sysdirspd</code>
+| GAME.ASM
+|-
+| <code>$C</code>
+| <code>pladdspd</code>
+| ITEM.ASM
+|-
+| <code>$30</code>
+| <code>nocolitimer</code>
+| BALL.ASM
+|-
+| <code>$32</code>
+| <code>mutekitimer</code>
+| COLI.ASM
+|-
+| <code>$32</code>
+| <code>plawacounter</code>
+| AWA.ASM
+|-
+| <code>$34</code>
+| <code>speeduptimer</code>
+| COLI.ASM
+|-
+| <code>$36</code>
+| <code>footdir</code>
+| PLAYER.ASM
+|- id="row-fcolflag"
+| <code>$38</code>
+| <code>fcolflag</code><sup>[[The Sonic Code Book/Foot Collision#ref-fcolflag|17]]</sup>
+| BELT.ASM
+|-
+| <code>$3A</code>
+| <code>dietimer</code>
+| PLAYER.ASM
+|-
+| <code>$3C</code>
+| <code>jumpflag</code>
+| AWA.ASM
+|-
+| <code>$3D</code>
+| <code>rideactwkno</code>
+| HASHI.ASM
+|-
+| <code>$3E</code>
+| <code>falltimer</code>
+| AWA.ASM
+|-
+| <code>$80</code>
+| <code>plretspd</code>
+| ITEM.ASM
+|-
+| <code>$80</code>
+| <code>plstaspd</code>
+| PLAYER.ASM
+|-
+| <code>$380</code>
+| <code>pljump_w</code>
+| PLAYER.ASM
+|-
+| <code>$600</code>
+| <code>plmaxspd</code>
+| ITEM.ASM
+|-
+| <code>$680</code>
+| <code>pljump</code>
+| PLAYER.ASM
+|- id="row-swbuffer"
+| <code>$80000</code>
+| <code>swbuffer</code><sup>[[The Sonic Code Book/The ICE Age#ref-swbuffer|5]]</sup><sup>[[The Sonic Code Book/The Demo Recorder#ref-swbuffer|16]]</sup>
+| GAME.ASM
+|- id="row-jumpdotmax"
+| <code>-$8</code>
+| <code>jumpdotmax</code><sup>[[The Sonic Code Book/Foot Collision#ref-jumpdotmax|17]]</sup><sup>[[The Sonic Code Book/Reading the Symbol Files#ref-jumpdotmax|19]]</sup>
+| PLAYER.ASM
+|}
+
+== Addresses ==
+
+{| class="wikitable"
+! Address
+! Original
+! Module
+! Disassembly label
+! Disassembly file
+|- id="row-EntryPoint"
+| <code>000206</code>
+| <code>start</code><sup>[[The Sonic Code Book/The ICE Age#ref-EntryPoint|5]]</sup><sup>[[The Sonic Code Book/Reading the Symbol Files#ref-start|19]]</sup>
+| MAIN.ASM
+| <code>EntryPoint</code>
+| <code>sonic.asm</code>
+|-
+| <code>00043A</code>
+| <code>mdice</code>
+| MAIN.ASM
+| <code>loc_43A</code>
+| <code>sonic.asm</code>
+|-
+| <code>000462</code>
+| <code>mdice2</code>
+| MAIN.ASM
+| <code>loc_462</code>
+| <code>sonic.asm</code>
+|- id="row-mdiceret"
+| <code>000478</code>
+| <code>mdiceret</code><sup>[[The Sonic Code Book/What's in the Box#ref-mdiceret|3]]</sup><sup>[[The Sonic Code Book/The ICE Age#ref-mdiceret|5]]</sup><sup>[[The Sonic Code Book/The Demo Recorder#ref-mdiceret|16]]</sup>
+| MAIN.ASM
+| <code>loc_478</code>
+| <code>sonic.asm</code>
+|-
+| <code>0005F0</code>
+| <code>ascii</code>
+| MAIN.ASM
+| <code>Art_Text</code>
+| <code>sonic.asm</code>
+|- id="row-v_int"
+| <code>000B10</code>
+| <code>v_int</code><sup>[[The Sonic Code Book/Reading the Symbol Files#ref-v_int|19]]</sup>
+| INT.ASM
+| <code>VBlank</code>
+| <code>sonic.asm</code>
+|-
+| <code>000B64</code>
+| <code>inte</code>
+| INT.ASM
+| <code>VBla_Exit</code>
+| <code>sonic.asm</code>
+|- id="row-h_int"
+| <code>001126</code>
+| <code>h_int</code><sup>[[The Sonic Code Book/Reading the Symbol Files#ref-h_int|19]]</sup>
+| INT.ASM
+| <code>HBlank</code>
+| <code>sonic.asm</code>
+|-
+| <code>0011B6</code>
+| <code>ioinit</code>
+| IO.ASM
+| <code>JoypadInit</code>
+| <code>sonic.asm</code>
+|- id="row-swread"
+| <code>0011E6</code>
+| <code>swread</code><sup>[[The Sonic Code Book/The Prototype#ref-swread|8]]</sup><sup>[[The Sonic Code Book/Reading the Symbol Files#ref-swread|19]]</sup>
+| IO.ASM
+| <code>ReadJoypads</code>
+| <code>sonic.asm</code>
+|-
+| <code>001222</code>
+| <code>vdpinit</code>
+| IO.ASM
+| <code>VDPSetupGame</code>
+| <code>sonic.asm</code>
+|- id="row-ClearScreen"
+| <code>0012C4</code>
+| <code>scrinit</code><sup>[[The Sonic Code Book/The Calendar#ref-ClearScreen|7]]</sup>
+| IO.ASM
+| <code>ClearScreen</code>
+| <code>sonic.asm</code>
+|-
+| <code>00134A</code>
+| <code>soundinit</code><sup>[[The Sonic Code Book/Mysteries Solved#ref-DACDriverLoad|14]]</sup>
+| IO.ASM
+| <code>DACDriverLoad</code>
+| <code>sonic.asm</code>
+|-
+| <code>00138E</code>
+| <code>bgmset</code>
+| IO.ASM
+| <code>QueueSound1</code>
+| <code>_inc/Queue Sound Routines.asm</code>
+|-
+| <code>001394</code>
+| <code>soundset</code>
+| IO.ASM
+| <code>QueueSound2</code>
+| <code>_inc/Queue Sound Routines.asm</code>
+|-
+| <code>00139A</code>
+| <code>soundset2</code>
+| IO.ASM
+| <code>QueueSound3</code>
+| <code>_inc/Queue Sound Routines.asm</code>
+|- id="row-pause"
+| <code>0013A0</code>
+| <code>pause</code><sup>[[The Sonic Code Book/The Workbench#ref-pause|4]]</sup><sup>[[The Sonic Code Book/Mysteries Solved#ref-PauseGame|14]]</sup>
+| IO.ASM
+| <code>PauseGame</code>
+| <code>_inc/PauseGame.asm</code>
+|-
+| <code>001418</code>
+| <code>boxwrt</code>
+| IO.ASM
+| <code>TilemapToVRAM</code>
+| <code>sonic.asm</code>
+|- id="row-bitdev"
+| <code>001438</code>
+| <code>bitdev</code><sup>[[The Sonic Code Book/Cut Engine Features#ref-bitdev|13]]</sup><sup>[[The Sonic Code Book/The Dictionary#ref-bitdev|18]]</sup><sup>[[The Sonic Code Book/Reading the Symbol Files#ref-bitdev|19]]</sup>
+| IO.ASM
+| <code>NemDec</code>
+| <code>_inc/Nemesis Decompression.asm</code>
+|- id="row-bitdevr"
+| <code>00144A</code>
+| <code>bitdevr</code><sup>[[The Sonic Code Book/Cut Engine Features#ref-bitdevr|13]]</sup>
+| IO.ASM
+| <code>NemDecToRAM</code>
+| <code>_inc/Nemesis Decompression.asm</code>
+|- id="row-divdevset"
+| <code>001578</code>
+| <code>divdevset</code><sup>[[The Sonic Code Book/Reading the Symbol Files#ref-divdevset|19]]</sup>
+| IO.ASM
+| <code>AddPLC</code>
+| <code>sonic.asm</code>
+|-
+| <code>0015AA</code>
+| <code>divdevset2</code>
+| IO.ASM
+| <code>NewPLC</code>
+| <code>sonic.asm</code>
+|-
+| <code>0015D6</code>
+| <code>divdevwkclr</code>
+| IO.ASM
+| <code>ClearPLC</code>
+| <code>sonic.asm</code>
+|- id="row-divdevcnt"
+| <code>0015E4</code>
+| <code>divdevcnt</code><sup>[[The Sonic Code Book/Reading the Symbol Files#ref-divdevcnt|19]]</sup>
+| IO.ASM
+| <code>RunPLC</code>
+| <code>sonic.asm</code>
+|-
+| <code>00163A</code>
+| <code>bitdevi2</code>
+| IO.ASM
+| <code>ProcessDPLC_9Tiles</code>
+| <code>sonic.asm</code>
+|-
+| <code>001656</code>
+| <code>bitdevi</code>
+| IO.ASM
+| <code>ProcessDPLC_3Tiles</code>
+| <code>sonic.asm</code>
+|-
+| <code>0016E4</code>
+| <code>alldevset</code>
+| IO.ASM
+| <code>QuickPLC</code>
+| <code>sonic.asm</code>
+|- id="row-mapdevr"
+| <code>001716</code>
+| <code>mapdevr</code><sup>[[The Sonic Code Book/Cut Engine Features#ref-mapdevr|13]]</sup><sup>[[The Sonic Code Book/Reading the Symbol Files#ref-mapdevr|19]]</sup>
+| IO.ASM
+| <code>EniDec</code>
+| <code>_inc/Enigma Decompression.asm</code>
+|- id="row-unlze"
+| <code>001894</code>
+| <code>unlze</code><sup>[[The Sonic Code Book/Signed, Dated, and Slightly Sleep-Deprived#ref-unlze|9]]</sup><sup>[[The Sonic Code Book/Cut Engine Features#ref-unlze|13]]</sup><sup>[[The Sonic Code Book/Reading the Symbol Files#ref-unlze|19]]</sup>
+| IO.ASM
+| <code>KosDec</code>
+| <code>_inc/Kosinski Decompression.asm</code>
+|- id="row-clchgctr"
+| <code>001934</code>
+| <code>clchgctr</code><sup>[[The Sonic Code Book/Reading the Symbol Files#ref-clchgctr|19]]</sup>
+| COLOR.ASM
+| <code>PaletteCycle</code>
+| <code>_inc/PaletteCycle.asm</code>
+|-
+| <code>001954</code>
+| <code>clchgadva</code>
+| COLOR.ASM
+| <code>PalCycle_Title</code>
+| <code>_inc/PaletteCycle.asm</code>
+|-
+| <code>001DA4</code>
+| <code>fadein</code>
+| COLOR.ASM
+| <code>PaletteFadeIn</code>
+| <code>sonic.asm</code>
+|-
+| <code>001DAA</code>
+| <code>fadein0</code>
+| COLOR.ASM
+| <code>PalFadeIn_Alt</code>
+| <code>sonic.asm</code>
+|-
+| <code>001DDC</code>
+| <code>fadein1</code>
+| COLOR.ASM
+| <code>FadeIn_FromBlack</code>
+| <code>sonic.asm</code>
+|-
+| <code>001E4A</code>
+| <code>fadeout</code>
+| COLOR.ASM
+| <code>PaletteFadeOut</code>
+| <code>sonic.asm</code>
+|-
+| <code>001E6A</code>
+| <code>fadeout1</code>
+| COLOR.ASM
+| <code>FadeOut_ToBlack</code>
+| <code>sonic.asm</code>
+|-
+| <code>001EC8</code>
+| <code>flashin</code>
+| COLOR.ASM
+| <code>PaletteWhiteIn</code>
+| <code>sonic.asm</code>
+|-
+| <code>001F74</code>
+| <code>flashout</code>
+| COLOR.ASM
+| <code>PaletteWhiteOut</code>
+| <code>sonic.asm</code>
+|-
+| <code>001F94</code>
+| <code>flashout1</code>
+| COLOR.ASM
+| <code>WhiteOut_ToWhite</code>
+| <code>sonic.asm</code>
+|-
+| <code>002002</code>
+| <code>lclchg</code>
+| COLOR.ASM
+| <code>PalCycle_Sega</code>
+| <code>sonic.asm</code>
+|-
+| <code>0020F4</code>
+| <code>colorset</code>
+| COLOR.ASM
+| <code>PalLoad_Fade</code>
+| <code>sonic.asm</code>
+|- id="row-colorset2"
+| <code>002110</code>
+| <code>colorset2</code><sup>[[The Sonic Code Book/Reading the Symbol Files#ref-colorset2|19]]</sup>
+| COLOR.ASM
+| <code>PalLoad</code>
+| <code>sonic.asm</code>
+|-
+| <code>002128</code>
+| <code>colorset3</code>
+| COLOR.ASM
+| <code>PalLoad_Fade_Water</code>
+| <code>sonic.asm</code>
+|-
+| <code>002144</code>
+| <code>colorset4</code>
+| COLOR.ASM
+| <code>PalLoad_Water</code>
+| <code>sonic.asm</code>
+|- id="row-sync"
+| <code>0029A0</code>
+| <code>sync</code><sup>[[The Sonic Code Book/What's in the Box#ref-sync|3]]</sup><sup>[[The Sonic Code Book/Reading the Symbol Files#ref-sync|19]]</sup>
+| ETC.ASM
+| <code>WaitForVBla</code>
+| <code>sonic.asm</code>
+|- id="row-random"
+| <code>0029AC</code>
+| <code>random</code><sup>[[The Sonic Code Book/What's in the Box#ref-random|3]]</sup><sup>[[The Sonic Code Book/Reading the Symbol Files#ref-random|19]]</sup>
+| ETC.ASM
+| <code>RandomNumber</code>
+| <code>_incObj/sub RandomNumber.asm</code>
+|- id="row-sinset"
+| <code>0029D2</code>
+| <code>sinset</code><sup>[[The Sonic Code Book/Cut Gameplay#ref-sinset|12]]</sup><sup>[[The Sonic Code Book/Reading the Symbol Files#ref-sinset|19]]</sup>
+| ETC.ASM
+| <code>CalcSine</code>
+| <code>_incObj/sub CalcSine.asm</code>
+|- id="row-atan"
+| <code>002C6A</code>
+| <code>atan</code><sup>[[The Sonic Code Book/What's in the Box#ref-atan|3]]</sup><sup>[[The Sonic Code Book/Cut Gameplay#ref-atan|12]]</sup><sup>[[The Sonic Code Book/Reading the Symbol Files#ref-atan|19]]</sup>
+| ETC.ASM
+| <code>CalcAngle</code>
+| <code>_incObj/sub CalcAngle.asm</code>
+|- id="row-GM_Sega"
+| <code>002DD2</code>
+| <code>logo</code><sup>[[The Sonic Code Book/What's in the Box#ref-GM_Sega|3]]</sup><sup>[[The Sonic Code Book/The Calendar#ref-GM_Sega|7]]</sup><sup>[[The Sonic Code Book/Reading the Symbol Files#ref-logo|19]]</sup>
+| LOGO.ASM
+| <code>GM_Sega</code>
+| <code>sonic.asm</code>
+|- id="row-GM_Title"
+| <code>002EF4</code>
+| <code>adva</code><sup>[[The Sonic Code Book/What's in the Box#ref-GM_Title|3]]</sup><sup>[[The Sonic Code Book/Reading the Symbol Files#ref-adva|19]]</sup>
+| ADVA.ASM
+| <code>GM_Title</code>
+| <code>sonic.asm</code>
+|-
+| <code>003796</code>
+| <code>soundtblg</code>
+| GAME.ASM
+| <code>MusicList</code>
+| <code>sonic.asm</code>
+|- id="row-GM_Level"
+| <code>00379E</code>
+| <code>game</code><sup>[[The Sonic Code Book/What's in the Box#ref-GM_Level|3]]</sup><sup>[[The Sonic Code Book/Cut Engine Features#ref-GM_Level|13]]</sup><sup>[[The Sonic Code Book/Reading the Symbol Files#ref-game|19]]</sup>
+| GAME.ASM
+| <code>GM_Level</code>
+| <code>sonic.asm</code>
+|- id="row-Level_MainLoop"
+| <code>003ADE</code>
+| <code>gameloop</code><sup>[[The Sonic Code Book/The Calendar#ref-Level_MainLoop|7]]</sup><sup>[[The Sonic Code Book/The Demo Recorder#ref-gameloop|16]]</sup>
+| GAME.ASM
+| <code>Level_MainLoop</code>
+| <code>sonic.asm</code>
+|-
+| <code>003B6A</code>
+| <code>gameend2</code>
+| GAME.ASM
+| <code>Level_EndDemo</code>
+| <code>sonic.asm</code>
+|- id="row-gameloop2"
+| <code>003B94</code>
+| <code>gameloop2</code><sup>[[The Sonic Code Book/The Demo Recorder#ref-gameloop2|16]]</sup>
+| GAME.ASM
+| <code>Level_FDLoop</code>
+| <code>sonic.asm</code>
+|- id="row-LZWaterFeatures"
+| <code>003BCC</code>
+| <code>watercnt</code><sup>[[The Sonic Code Book/The Calendar#ref-LZWaterFeatures|7]]</sup>
+| GAME.ASM
+| <code>LZWaterFeatures</code>
+| <code>_inc/LZWaterFeatures.asm</code>
+|-
+| <code>003C2C</code>
+| <code>waterpositbl</code>
+| GAME.ASM
+| <code>WaterHeight</code>
+| <code>_inc/LZWaterFeatures.asm</code>
+|-
+| <code>003C34</code>
+| <code>watercntsub</code>
+| GAME.ASM
+| <code>LZDynamicWater</code>
+| <code>_inc/LZWaterFeatures.asm</code>
+|-
+| <code>003C5E</code>
+| <code>watertbl</code>
+| GAME.ASM
+| <code>DynWater_Index</code>
+| <code>_inc/LZWaterFeatures.asm</code>
+|-
+| <code>003C66</code>
+| <code>water1chk</code>
+| GAME.ASM
+| <code>DynWater_LZ1</code>
+| <code>_inc/LZWaterFeatures.asm</code>
+|-
+| <code>003CD2</code>
+| <code>water1chk2</code>
+| GAME.ASM
+| <code>DynWater_LZ1+$6C</code>
+| <code>_inc/LZWaterFeatures.asm</code>
+|-
+| <code>003CF6</code>
+| <code>water1chk3</code>
+| GAME.ASM
+| <code>DynWater_LZ1+$90</code>
+| <code>_inc/LZWaterFeatures.asm</code>
+|-
+| <code>003CF8</code>
+| <code>water2chk</code>
+| GAME.ASM
+| <code>DynWater_LZ2</code>
+| <code>_inc/LZWaterFeatures.asm</code>
+|-
+| <code>003D1A</code>
+| <code>water3chk</code>
+| GAME.ASM
+| <code>DynWater_LZ3</code>
+| <code>_inc/LZWaterFeatures.asm</code>
+|-
+| <code>003D60</code>
+| <code>water3chk2</code>
+| GAME.ASM
+| <code>DynWater_LZ3+$46</code>
+| <code>_inc/LZWaterFeatures.asm</code>
+|-
+| <code>003DAA</code>
+| <code>water3chk3</code>
+| GAME.ASM
+| <code>DynWater_LZ3+$90</code>
+| <code>_inc/LZWaterFeatures.asm</code>
+|-
+| <code>003DD4</code>
+| <code>water3chk4</code>
+| GAME.ASM
+| <code>DynWater_LZ3+$BA</code>
+| <code>_inc/LZWaterFeatures.asm</code>
+|-
+| <code>003E10</code>
+| <code>water3chk5</code>
+| GAME.ASM
+| <code>DynWater_LZ3+$F6</code>
+| <code>_inc/LZWaterFeatures.asm</code>
+|-
+| <code>003E1E</code>
+| <code>water4chk</code>
+| GAME.ASM
+| <code>DynWater_SBZ3</code>
+| <code>_inc/LZWaterFeatures.asm</code>
+|-
+| <code>003E34</code>
+| <code>watercoli</code>
+| GAME.ASM
+| <code>LZWindTunnels</code>
+| <code>_inc/LZWaterFeatures.asm</code>
+|-
+| <code>003F0E</code>
+| <code>watercolitbl</code>
+| GAME.ASM
+| <code>LZWind_Data</code>
+| <code>_inc/LZWaterFeatures.asm</code>
+|- id="row-mizucoli"
+| <code>003F36</code>
+| <code>mizucoli</code><sup>[[The Sonic Code Book/Mysteries Solved#ref-mizucoli|14]]</sup>
+| GAME.ASM
+| <code>LZWaterSlides</code>
+| <code>_inc/LZWaterFeatures.asm</code>
+|-
+| <code>003FC2</code>
+| <code>mizuflagtbl</code>
+| GAME.ASM
+| <code>Slide_Speeds</code>
+| <code>_inc/LZWaterFeatures.asm</code>
+|- id="row-mizutbl"
+| <code>003FCA</code>
+| <code>mizutbl</code><sup>[[The Sonic Code Book/Mysteries Solved#ref-mizutbl|14]]</sup>
+| GAME.ASM
+| <code>Slide_Chunks</code>
+| <code>_inc/LZWaterFeatures.asm</code>
+|- id="row-swbufset"
+| <code>003FD2</code>
+| <code>swbufset</code><sup>[[The Sonic Code Book/The Demo Recorder#ref-swbufset|16]]</sup><sup>[[The Sonic Code Book/Reading the Symbol Files#ref-swbufset|19]]</sup>
+| GAME.ASM
+| <code>MoveSonicInDemo</code>
+| <code>_inc/MoveSonicInDemo.asm</code>
+|- id="row-MDemo_On"
+| <code>004012</code>
+| <code>replay</code><sup>[[The Sonic Code Book/The Calendar#ref-MDemo_On|7]]</sup><sup>[[The Sonic Code Book/The Demo Recorder#ref-replay|16]]</sup><sup>[[The Sonic Code Book/Reading the Symbol Files#ref-replay|19]]</sup>
+| GAME.ASM
+| <code>MDemo_On</code>
+| <code>_inc/MoveSonicInDemo.asm</code>
+|- id="row-replaytbl"
+| <code>004082</code>
+| <code>replaytbl</code><sup>[[The Sonic Code Book/The Demo Recorder#ref-replaytbl|16]]</sup>
+| GAME.ASM
+| <code>DemoDataPtr</code>
+| <code>_inc/MoveSonicInDemo.asm</code>
+|- id="row-replaytbl2"
+| <code>0040A2</code>
+| <code>replaytbl2</code><sup>[[The Sonic Code Book/The Demo Recorder#ref-replaytbl2|16]]</sup>
+| GAME.ASM
+| <code>DemoEndDataPtr</code>
+| <code>_inc/MoveSonicInDemo.asm</code>
+|- id="row-swbufdat"
+| <code>0040C2</code>
+| <code>swbufdat</code><sup>[[The Sonic Code Book/Byte for Byte#ref-swbufdat|2]]</sup><sup>[[The Sonic Code Book/The Demo Recorder#ref-swbufdat|16]]</sup>
+| GAME.ASM
+| <code>Demo_Unused</code>
+| <code>_inc/MoveSonicInDemo.asm</code>
+|-
+| <code>0040F2</code>
+| <code>scdset</code>
+| GAME.ASM
+| <code>ColIndexLoad</code>
+| <code>sonic.asm</code>
+|-
+| <code>004102</code>
+| <code>scdsettbl</code>
+| GAME.ASM
+| <code>ColPointers</code>
+| <code>sonic.asm</code>
+|-
+| <code>00411A</code>
+| <code>sysdirinit</code>
+| GAME.ASM
+| <code>OscillateNumInit</code>
+| <code>_inc/Oscillatory Routines.asm</code>
+|-
+| <code>00412E</code>
+| <code>sysdirinittbl</code>
+| GAME.ASM
+| <code>OscillateNumInit+$14</code>
+| <code>_inc/Oscillatory Routines.asm</code>
+|-
+| <code>004170</code>
+| <code>sysdircnt</code>
+| GAME.ASM
+| <code>OscillateNumDo</code>
+| <code>_inc/Oscillatory Routines.asm</code>
+|-
+| <code>0041C8</code>
+| <code>sysdirtbl</code>
+| GAME.ASM
+| <code>OscillateNumDo+$58</code>
+| <code>_inc/Oscillatory Routines.asm</code>
+|-
+| <code>004208</code>
+| <code>syspatchg</code>
+| GAME.ASM
+| <code>Sync1</code>, <code>SynchroAnimate</code>
+| <code>sonic.asm</code>
+|-
+| <code>004276</code>
+| <code>clearcheck</code>
+| GAME.ASM
+| <code>SignpostArtLoad</code>
+| <code>sonic.asm</code>
+|- id="row-zone0demo"
+| <code>0042AE</code>
+| <code>zone0demo</code><sup>[[The Sonic Code Book/The Demo Recorder#ref-zone0demo|16]]</sup>
+| GAME.ASM
+| <code>Demo_GHZ</code>
+| <code>sonic.asm</code>
+|- id="row-zone1demo"
+| <code>00432E</code>
+| <code>zone1demo</code><sup>[[The Sonic Code Book/The Demo Recorder#ref-zone1demo|16]]</sup>
+| GAME.ASM
+| <code>Demo_MZ</code>
+| <code>sonic.asm</code>
+|- id="row-zone2demo"
+| <code>00445E</code>
+| <code>zone2demo</code><sup>[[The Sonic Code Book/The Demo Recorder#ref-zone2demo|16]]</sup>
+| GAME.ASM
+| <code>Demo_SYZ</code>
+| <code>sonic.asm</code>
+|- id="row-zone6demo"
+| <code>0044DE</code>
+| <code>zone6demo</code><sup>[[The Sonic Code Book/The Demo Recorder#ref-zone6demo|16]]</sup>
+| GAME.ASM
+| <code>Demo_SS</code>
+| <code>sonic.asm</code>
+|- id="row-GM_Special"
+| <code>0045DE</code>
+| <code>spgame</code><sup>[[The Sonic Code Book/What's in the Box#ref-GM_Special|3]]</sup><sup>[[The Sonic Code Book/Reading the Symbol Files#ref-spgame|19]]</sup>
+| SPGAME.ASM
+| <code>GM_Special</code>
+| <code>sonic.asm</code>
+|-
+| <code>00472C</code>
+| <code>spgameloop</code>
+| SPGAME.ASM
+| <code>SS_MainLoop</code>
+| <code>sonic.asm</code>
+|-
+| <code>004772</code>
+| <code>spgameend</code>
+| SPGAME.ASM
+| <code>SS_ChkEnd+$A</code>
+| <code>sonic.asm</code>
+|-
+| <code>00479C</code>
+| <code>spgameloop2</code>
+| SPGAME.ASM
+| <code>SS_FinLoop</code>
+| <code>sonic.asm</code>
+|-
+| <code>004852</code>
+| <code>loop</code>
+| SPGAME.ASM
+| <code>loc_47D4+$7C</code>
+| <code>sonic.asm</code>
+|-
+| <code>00485E</code>
+| <code>spgameloop3</code>
+| SPGAME.ASM
+| <code>SS_NormalExit</code>
+| <code>sonic.asm</code>
+|- id="row-SS_ToSegaScreen"
+| <code>004896</code>
+| <code>spgameend2</code><sup>[[The Sonic Code Book/The Calendar#ref-SS_ToSegaScreen|7]]</sup>
+| SPGAME.ASM
+| <code>SS_ToSegaScreen</code>
+| <code>sonic.asm</code>
+|-
+| <code>00489E</code>
+| <code>spgameend3</code>
+| SPGAME.ASM
+| <code>SS_ToLevel</code>
+| <code>sonic.asm</code>
+|-
+| <code>0048A8</code>
+| <code>spmapset</code>
+| SPGAME.ASM
+| <code>SS_BGLoad</code>
+| <code>sonic.asm</code>
+|-
+| <code>00496E</code>
+| <code>spbgcnt</code>
+| SPGAME.ASM
+| <code>PalCycle_SS</code>
+| <code>sonic.asm</code>
+|-
+| <code>004A48</code>
+| <code>spbgcnttbl</code>
+| SPGAME.ASM
+| <code>byte_4A3C</code>
+| <code>sonic.asm</code>
+|-
+| <code>004AC8</code>
+| <code>bgscratbl</code>
+| SPGAME.ASM
+| <code>byte_4ABC</code>
+| <code>sonic.asm</code>
+|-
+| <code>004AD6</code>
+| <code>spbgcolortbl</code>
+| SPGAME.ASM
+| <code>Pal_SSCyc1</code>
+| <code>sonic.asm</code>
+|- id="row-spbgcolortbl2"
+| <code>004B1E</code>
+| <code>spbgcolortbl2</code><sup>[[The Sonic Code Book/Mysteries Solved#ref-spbgcolortbl2|14]]</sup>
+| SPGAME.ASM
+| <code>Pal_SSCyc2</code>
+| <code>sonic.asm</code>
+|-
+| <code>004BF0</code>
+| <code>spbgscr</code>
+| SPGAME.ASM
+| <code>SS_BGAnimate</code>
+| <code>sonic.asm</code>
+|-
+| <code>004C5A</code>
+| <code>spbgscr1</code>
+| SPGAME.ASM
+| <code>loc_4C4E</code>
+| <code>sonic.asm</code>
+|-
+| <code>004C8A</code>
+| <code>spbgscr2</code>
+| SPGAME.ASM
+| <code>loc_4C7E</code>
+| <code>sonic.asm</code>
+|-
+| <code>004CC4</code>
+| <code>spbgscrtbl</code>
+| SPGAME.ASM
+| <code>byte_4CB8</code>
+| <code>sonic.asm</code>
+|-
+| <code>004CD0</code>
+| <code>spbgscrtbl2</code>
+| SPGAME.ASM
+| <code>byte_4CC4</code>
+| <code>sonic.asm</code>
+|-
+| <code>004CD8</code>
+| <code>spbgscrtbl3</code>
+| SPGAME.ASM
+| <code>byte_4CCC</code>
+| <code>sonic.asm</code>
+|-
+| <code>004CEC</code>
+| <code>continue</code>
+| CONT.ASM
+| <code>GM_Continue</code>
+| <code>sonic.asm</code>
+|-
+| <code>004E4E</code>
+| <code>cont</code>
+| CONT.ASM
+| <code>ContScrItem</code>
+| <code>_incObj/80 Continue Screen Elements.asm</code>
+|-
+| <code>004F68</code>
+| <code>contplay</code>
+| CONT.ASM
+| <code>ContSonic</code>
+| <code>_incObj/81 Continue Screen Sonic.asm</code>
+|- id="row-GM_Ending"
+| <code>0050F2</code>
+| <code>ending</code><sup>[[The Sonic Code Book/What's in the Box#ref-GM_Ending|3]]</sup>
+| ENDING.ASM
+| <code>GM_Ending</code>
+| <code>sonic.asm</code>
+|-
+| <code>0053EE</code>
+| <code>endpl</code>
+| ENDING.ASM
+| <code>EndSonic</code>
+| <code>_incObj/87 Ending Sequence Sonic.asm</code>
+|-
+| <code>005548</code>
+| <code>edchaos</code>
+| ENDING.ASM
+| <code>EndChaos</code>
+| <code>_incObj/88 Ending Sequence Emeralds.asm</code>
+|- id="row-EndSTH"
+| <code>005622</code>
+| <code>rogo</code><sup>[[The Sonic Code Book/The Calendar#ref-EndSTH|7]]</sup>
+| ENDING.ASM
+| <code>EndSTH</code>
+| <code>_incObj/89 Ending Sequence STH.asm</code>
+|-
+| <code>005788</code>
+| <code>edchaospat</code>
+| ENDING.ASM
+| <code>Map_ECha</code>
+| <code>_maps/Ending Sequence Emeralds.asm</code>
+|- id="row-GM_Credits"
+| <code>0057D2</code>
+| <code>enddemo</code><sup>[[The Sonic Code Book/What's in the Box#ref-GM_Credits|3]]</sup>
+| ENDDEMO.ASM
+| <code>GM_Credits</code>
+| <code>sonic.asm</code>
+|-
+| <code>0059F0</code>
+| <code>endboss</code>
+| ENDDEMO.ASM
+| <code>EndEggman</code>
+| <code>_incObj/8B Try Again & End Eggman.asm</code>
+|-
+| <code>005AD0</code>
+| <code>edchaos2</code>
+| ENDDEMO.ASM
+| <code>TryChaos</code>
+| <code>_incObj/8C Try Again Emeralds.asm</code>
+|-
+| <code>005D5E</code>
+| <code>end0demo</code>
+| ENDDEMO.ASM
+| <code>Demo_EndGHZ1</code>
+| <code>_maps/Try Again & End Eggman.asm</code>
+|-
+| <code>005D8C</code>
+| <code>end1demo</code>
+| ENDDEMO.ASM
+| <code>Demo_EndMZ</code>
+| <code>_maps/Try Again & End Eggman.asm</code>
+|-
+| <code>005DCC</code>
+| <code>end2demo</code>
+| ENDDEMO.ASM
+| <code>Demo_EndSYZ</code>
+| <code>_maps/Try Again & End Eggman.asm</code>
+|-
+| <code>005DFC</code>
+| <code>end3demo</code>
+| ENDDEMO.ASM
+| <code>Demo_EndLZ</code>
+| <code>_maps/Try Again & End Eggman.asm</code>
+|-
+| <code>005E2C</code>
+| <code>end4demo</code>
+| ENDDEMO.ASM
+| <code>Demo_EndSLZ</code>
+| <code>_maps/Try Again & End Eggman.asm</code>
+|-
+| <code>005E4C</code>
+| <code>end5demo</code>
+| ENDDEMO.ASM
+| <code>Demo_EndSBZ1</code>
+| <code>_maps/Try Again & End Eggman.asm</code>
+|-
+| <code>005E6C</code>
+| <code>end6demo</code>
+| ENDDEMO.ASM
+| <code>Demo_EndSBZ2</code>
+| <code>_maps/Try Again & End Eggman.asm</code>
+|-
+| <code>005E9C</code>
+| <code>end7demo</code>
+| ENDDEMO.ASM
+| <code>Demo_EndGHZ2</code>
+| <code>_maps/Try Again & End Eggman.asm</code>
+|- id="row-LevelSizeLoad"
+| <code>005ECC</code>
+| <code>scr_set</code><sup>[[The Sonic Code Book/Mysteries Solved#ref-LevelSizeLoad|14]]</sup>
+| SCROLL.ASM
+| <code>LevelSizeLoad</code>
+| <code>_inc/LevelSizeLoad & BgScrollSpeed (JP1).asm</code>
+|-
+| <code>005F2A</code>
+| <code>scr_dir_tbl</code>
+| SCROLL.ASM
+| <code>LevelSizeArray</code>
+| <code>_inc/LevelSizeLoad & BgScrollSpeed (JP1).asm</code>
+|-
+| <code>00607A</code>
+| <code>endplpositbl</code>
+| SCROLL.ASM
+| <code>EndingStLocArray</code>
+| <code>_inc/LevelSizeLoad & BgScrollSpeed (JP1).asm</code>
+|-
+| <code>00609A</code>
+| <code>playposiset</code>
+| SCROLL.ASM
+| <code>LevSz_ChkLamp</code>
+| <code>_inc/LevelSizeLoad & BgScrollSpeed (JP1).asm</code>
+|-
+| <code>00611E</code>
+| <code>playpositbl</code>
+| SCROLL.ASM
+| <code>StartLocArray</code>
+| <code>_inc/LevelSizeLoad & BgScrollSpeed (JP1).asm</code>
+|-
+| <code>00618E</code>
+| <code>playmapnotbl</code>
+| SCROLL.ASM
+| <code>LoopTileNums</code>
+| <code>_inc/LevelSizeLoad & BgScrollSpeed (JP1).asm</code>
+|-
+| <code>0061AA</code>
+| <code>scrbinit</code>
+| SCROLL.ASM
+| <code>BgScrollSpeed</code>
+| <code>_inc/LevelSizeLoad & BgScrollSpeed (JP1).asm</code>
+|-
+| <code>0061D4</code>
+| <code>scrbinittbl</code>
+| SCROLL.ASM
+| <code>BgScroll_Index</code>
+| <code>_inc/LevelSizeLoad & BgScrollSpeed (JP1).asm</code>
+|-
+| <code>0061E2</code>
+| <code>zone1init</code>
+| SCROLL.ASM
+| <code>BgScroll_GHZ</code>
+| <code>_inc/LevelSizeLoad & BgScrollSpeed (JP1).asm</code>
+|-
+| <code>0061FE</code>
+| <code>zone2init</code>
+| SCROLL.ASM
+| <code>BgScroll_LZ</code>
+| <code>_inc/LevelSizeLoad & BgScrollSpeed (JP1).asm</code>
+|-
+| <code>006206</code>
+| <code>zone3init</code>
+| SCROLL.ASM
+| <code>BgScroll_MZ</code>
+| <code>_inc/LevelSizeLoad & BgScrollSpeed (JP1).asm</code>
+|-
+| <code>006208</code>
+| <code>zone4init</code>
+| SCROLL.ASM
+| <code>BgScroll_SLZ</code>
+| <code>_inc/LevelSizeLoad & BgScrollSpeed (JP1).asm</code>
+|-
+| <code>006218</code>
+| <code>zone5init</code>
+| SCROLL.ASM
+| <code>BgScroll_SYZ</code>
+| <code>_inc/LevelSizeLoad & BgScrollSpeed (JP1).asm</code>
+|-
+| <code>00622E</code>
+| <code>zone6init</code>
+| SCROLL.ASM
+| <code>BgScroll_SBZ</code>
+| <code>_inc/LevelSizeLoad & BgScrollSpeed (JP1).asm</code>
+|-
+| <code>00623C</code>
+| <code>zone7init</code>
+| SCROLL.ASM
+| <code>BgScroll_SBZ+$E</code>
+| <code>_inc/LevelSizeLoad & BgScrollSpeed (JP1).asm</code>
+|- id="row-scroll"
+| <code>00626E</code>
+| <code>scroll</code><sup>[[The Sonic Code Book/The Prototype#ref-scroll|8]]</sup><sup>[[The Sonic Code Book/Cut Engine Features#ref-DeformLayers|13]]</sup><sup>[[The Sonic Code Book/Fossils#ref-DeformLayers|15]]</sup>
+| SCROLL.ASM
+| <code>DeformLayers</code>
+| <code>_inc/DeformLayers (JP1).asm</code>
+|-
+| <code>00628A</code>
+| <code>scroll1</code>
+| SCROLL.ASM
+| <code>DeformLayers+$1C</code>
+| <code>_inc/DeformLayers (JP1).asm</code>
+|-
+| <code>00628E</code>
+| <code>scroll2</code>
+| SCROLL.ASM
+| <code>DeformLayers+$20</code>
+| <code>_inc/DeformLayers (JP1).asm</code>
+|-
+| <code>006292</code>
+| <code>scroll_end</code>
+| SCROLL.ASM
+| <code>DeformLayers+$24</code>
+| <code>_inc/DeformLayers (JP1).asm</code>
+|-
+| <code>0062AE</code>
+| <code>scrsettbl</code>
+| SCROLL.ASM
+| <code>Deform_Index</code>
+| <code>_inc/DeformLayers (JP1).asm</code>
+|-
+| <code>0062BC</code>
+| <code>zone1set</code>
+| SCROLL.ASM
+| <code>Deform_GHZ</code>
+| <code>_inc/DeformLayers (JP1).asm</code>
+|- id="row-Deform_LZ"
+| <code>0063B6</code>
+| <code>zone2set</code><sup>[[The Sonic Code Book/Cut Engine Features#ref-Deform_LZ|13]]</sup>
+| SCROLL.ASM
+| <code>Deform_LZ</code>
+| <code>_inc/DeformLayers (JP1).asm</code>
+|-
+| <code>006448</code>
+| <code>zone2settbl</code>
+| SCROLL.ASM
+| <code>Lz_Scroll_Data</code>
+| <code>_inc/DeformLayers (JP1).asm</code>
+|-
+| <code>006548</code>
+| <code>zone3set</code>
+| SCROLL.ASM
+| <code>Deform_MZ</code>
+| <code>_inc/DeformLayers (JP1).asm</code>
+|-
+| <code>006640</code>
+| <code>zone4set</code>
+| SCROLL.ASM
+| <code>Deform_SLZ</code>
+| <code>_inc/DeformLayers (JP1).asm</code>
+|-
+| <code>0066CC</code>
+| <code>zonescrsetsub</code>
+| SCROLL.ASM
+| <code>Bg_Scroll_X</code>
+| <code>_inc/DeformLayers (JP1).asm</code>
+|-
+| <code>006710</code>
+| <code>zone5set</code>
+| SCROLL.ASM
+| <code>Deform_SYZ</code>
+| <code>_inc/DeformLayers (JP1).asm</code>
+|-
+| <code>0067BC</code>
+| <code>zone6set</code>
+| SCROLL.ASM
+| <code>Deform_SBZ</code>
+| <code>_inc/DeformLayers (JP1).asm</code>
+|-
+| <code>0068A2</code>
+| <code>zone6set_2</code>
+| SCROLL.ASM
+| <code>Deform_SBZ2</code>
+| <code>_inc/DeformLayers (JP1).asm</code>
+|-
+| <code>0068DA</code>
+| <code>scroll_h</code>
+| SCROLL.ASM
+| <code>ScrollHoriz</code>
+| <code>_inc/DeformLayers (JP1).asm</code>
+|-
+| <code>00690E</code>
+| <code>scrh_move</code>
+| SCROLL.ASM
+| <code>MoveScreenHoriz</code>
+| <code>_inc/DeformLayers (JP1).asm</code>
+|-
+| <code>006922</code>
+| <code>scrl_h_end</code>
+| SCROLL.ASM
+| <code>MoveScreenHoriz+$14</code>
+| <code>_inc/DeformLayers (JP1).asm</code>
+|-
+| <code>006928</code>
+| <code>right_check</code>
+| SCROLL.ASM
+| <code>SH_AheadOfMid</code>
+| <code>_inc/DeformLayers (JP1).asm</code>
+|-
+| <code>006940</code>
+| <code>check_ok</code>
+| SCROLL.ASM
+| <code>SH_SetScreen</code>
+| <code>_inc/DeformLayers (JP1).asm</code>
+|-
+| <code>006952</code>
+| <code>left_check</code><sup>[[The Sonic Code Book/Mysteries Solved#ref-SH_BehindMid|14]]</sup>
+| SCROLL.ASM
+| <code>SH_BehindMid</code>
+| <code>_inc/DeformLayers (JP1).asm</code>
+|- id="row-hs_move"
+| <code>006962</code>
+| <code>hs_move</code><sup>[[The Sonic Code Book/Mysteries Solved#ref-hs_move|14]]</sup>
+| SCROLL.ASM
+| <code>SH_BehindMid+$10</code>
+| <code>_inc/DeformLayers (JP1).asm</code>
+|- id="row-hs_plus"
+| <code>00696C</code>
+| <code>hs_plus</code><sup>[[The Sonic Code Book/Mysteries Solved#ref-hs_plus|14]]</sup>
+| SCROLL.ASM
+| <code>loc_6610</code>
+| <code>_inc/DeformLayers (JP1).asm</code>
+|-
+| <code>006972</code>
+| <code>scroll_v</code>
+| SCROLL.ASM
+| <code>ScrollVertical</code>
+| <code>_inc/DeformLayers (JP1).asm</code>
+|-
+| <code>0069B2</code>
+| <code>sv_end</code>
+| SCROLL.ASM
+| <code>loc_6656</code>
+| <code>_inc/DeformLayers (JP1).asm</code>
+|-
+| <code>0069B8</code>
+| <code>sv_move_main</code>
+| SCROLL.ASM
+| <code>loc_665C</code>
+| <code>_inc/DeformLayers (JP1).asm</code>
+|-
+| <code>0069E0</code>
+| <code>sv_move_main1</code>
+| SCROLL.ASM
+| <code>loc_6684</code>
+| <code>_inc/DeformLayers (JP1).asm</code>
+|-
+| <code>0069F2</code>
+| <code>sv_move_main2</code>
+| SCROLL.ASM
+| <code>loc_6696</code>
+| <code>_inc/DeformLayers (JP1).asm</code>
+|-
+| <code>006A04</code>
+| <code>sv_move_sub2</code>
+| SCROLL.ASM
+| <code>loc_66A8</code>
+| <code>_inc/DeformLayers (JP1).asm</code>
+|-
+| <code>006A0A</code>
+| <code>sv_move_sub</code>
+| SCROLL.ASM
+| <code>loc_66AE</code>
+| <code>_inc/DeformLayers (JP1).asm</code>
+|-
+| <code>006A1C</code>
+| <code>sv_move_minus</code>
+| SCROLL.ASM
+| <code>loc_66C0</code>
+| <code>_inc/DeformLayers (JP1).asm</code>
+|-
+| <code>006A28</code>
+| <code>scrv_up_ch</code>
+| SCROLL.ASM
+| <code>loc_66CC</code>
+| <code>_inc/DeformLayers (JP1).asm</code>
+|-
+| <code>006A52</code>
+| <code>sv_move_plus</code>
+| SCROLL.ASM
+| <code>loc_66F6</code>
+| <code>_inc/DeformLayers (JP1).asm</code>
+|-
+| <code>006A5C</code>
+| <code>scrv_down_ch</code>
+| SCROLL.ASM
+| <code>loc_6700</code>
+| <code>_inc/DeformLayers (JP1).asm</code>
+|-
+| <code>006A80</code>
+| <code>scrv_move</code>
+| SCROLL.ASM
+| <code>loc_6724</code>
+| <code>_inc/DeformLayers (JP1).asm</code>
+|-
+| <code>006AC4</code>
+| <code>scrollb_hv</code>
+| SCROLL.ASM
+| <code>BGScroll_XY</code>
+| <code>_inc/DeformLayers (JP1).asm</code>
+|-
+| <code>006AF8</code>
+| <code>scrollb_hvv</code>
+| SCROLL.ASM
+| <code>BGScroll_YRelative</code>
+| <code>_inc/DeformLayers (JP1).asm</code>
+|-
+| <code>006B2E</code>
+| <code>scrollb_hv2</code>
+| SCROLL.ASM
+| <code>Bg_Scroll_Y</code>
+| <code>_inc/DeformLayers (JP1).asm</code>
+|-
+| <code>006B64</code>
+| <code>scrollb_v</code>
+| SCROLL.ASM
+| <code>BGScroll_YAbsolute</code>
+| <code>_inc/DeformLayers (JP1).asm</code>
+|-
+| <code>006B94</code>
+| <code>scrollb_h</code>
+| SCROLL.ASM
+| <code>BGScroll_Block1</code>
+| <code>_inc/DeformLayers (JP1).asm</code>
+|-
+| <code>006BC8</code>
+| <code>scrollc_h</code>
+| SCROLL.ASM
+| <code>BGScroll_Block2</code>
+| <code>_inc/DeformLayers (JP1).asm</code>
+|-
+| <code>006BFC</code>
+| <code>scrollz_h</code>
+| SCROLL.ASM
+| <code>BGScroll_Block3</code>
+| <code>_inc/DeformLayers (JP1).asm</code>
+|-
+| <code>006C30</code>
+| <code>scrollwrtadva</code>
+| SCROLL.ASM
+| <code>LoadTilesAsYouMove_BGOnly</code>
+| <code>_inc/Level Drawing (JP1).asm</code>
+|-
+| <code>006C5C</code>
+| <code>scrollwrt</code>
+| SCROLL.ASM
+| <code>LoadTilesAsYouMove</code>
+| <code>_inc/Level Drawing (JP1).asm</code>
+|-
+| <code>006CA4</code>
+| <code>scrollwrt2</code>
+| SCROLL.ASM
+| <code>LoadTilesAsYouMove+$48</code>
+| <code>_inc/Level Drawing (JP1).asm</code>
+|-
+| <code>006D0A</code>
+| <code>scrollwrtb</code>
+| SCROLL.ASM
+| <code>DrawBGScrollBlock1</code>
+| <code>_inc/Level Drawing (JP1).asm</code>
+|-
+| <code>006DA6</code>
+| <code>scrollwrtc</code>
+| SCROLL.ASM
+| <code>DrawBGScrollBlock2</code>
+| <code>_inc/Level Drawing (JP1).asm</code>
+|-
+| <code>006DF4</code>
+| <code>zone6wrttbl</code>
+| SCROLL.ASM
+| <code>locj_6DF4</code>
+| <code>_inc/Level Drawing (JP1).asm</code>
+|-
+| <code>006E16</code>
+| <code>scrollwrtc2</code>
+| SCROLL.ASM
+| <code>Draw_SBz</code>
+| <code>_inc/Level Drawing (JP1).asm</code>
+|-
+| <code>006E78</code>
+| <code>scrollwrtc3</code>
+| SCROLL.ASM
+| <code>locj_6E78</code>
+| <code>_inc/Level Drawing (JP1).asm</code>
+|- id="row-scrollwrtz"
+| <code>006EA4</code>
+| <code>scrollwrtz</code><sup>[[The Sonic Code Book/Mysteries Solved#ref-scrollwrtz|14]]</sup>
+| SCROLL.ASM
+| <code>DrawBGScrollBlock3</code>
+| <code>_inc/Level Drawing (JP1).asm</code>
+|-
+| <code>006EF2</code>
+| <code>zone3wrttbl</code>
+| SCROLL.ASM
+| <code>locj_6EF2</code>
+| <code>_inc/Level Drawing (JP1).asm</code>
+|-
+| <code>006F54</code>
+| <code>scrollwrtz2</code>
+| SCROLL.ASM
+| <code>Draw_Mz</code>
+| <code>_inc/Level Drawing (JP1).asm</code>
+|-
+| <code>006FB4</code>
+| <code>scrollwrtz3</code>
+| SCROLL.ASM
+| <code>locj_6FB4</code>
+| <code>_inc/Level Drawing (JP1).asm</code>
+|-
+| <code>006FE4</code>
+| <code>vblockwrt3tbl</code>
+| SCROLL.ASM
+| <code>locj_6FE4</code>
+| <code>_inc/Level Drawing (JP1).asm</code>
+|-
+| <code>006FEC</code>
+| <code>vblockwrt3</code>
+| SCROLL.ASM
+| <code>locj_6FEC</code>
+| <code>_inc/Level Drawing (JP1).asm</code>
+|-
+| <code>007028</code>
+| <code>hblockwrt</code>
+| SCROLL.ASM
+| <code>DrawBlocks_LR</code>
+| <code>_inc/Level Drawing (JP1).asm</code>
+|-
+| <code>00702A</code>
+| <code>hblockwrt2</code>
+| SCROLL.ASM
+| <code>DrawBlocks_LR_2</code>
+| <code>_inc/Level Drawing (JP1).asm</code>
+|-
+| <code>007054</code>
+| <code>hblockwrt1</code>
+| SCROLL.ASM
+| <code>DrawBlocks_LR_3</code>
+| <code>_inc/Level Drawing (JP1).asm</code>
+|-
+| <code>00707E</code>
+| <code>vblockwrt</code>
+| SCROLL.ASM
+| <code>DrawBlocks_TB</code>
+| <code>_inc/Level Drawing (JP1).asm</code>
+|-
+| <code>007080</code>
+| <code>vblockwrt2</code>
+| SCROLL.ASM
+| <code>DrawBlocks_TB_2</code>
+| <code>_inc/Level Drawing (JP1).asm</code>
+|-
+| <code>0070AC</code>
+| <code>blockwrt</code>
+| SCROLL.ASM
+| <code>DrawBlock</code>
+| <code>_inc/Level Drawing (JP1).asm</code>
+|-
+| <code>0070B0</code>
+| <code>blkwrt_nl</code>
+| SCROLL.ASM
+| <code>DrawBlock+$4</code>
+| <code>_inc/Level Drawing (JP1).asm</code>
+|-
+| <code>0070C8</code>
+| <code>blkwrt_lr</code>
+| SCROLL.ASM
+| <code>DrawFlipX</code>
+| <code>_inc/Level Drawing (JP1).asm</code>
+|-
+| <code>0070E8</code>
+| <code>blkwrt_ud</code>
+| SCROLL.ASM
+| <code>DrawFlipY</code>
+| <code>_inc/Level Drawing (JP1).asm</code>
+|-
+| <code>00710A</code>
+| <code>blkwrt_ul</code>
+| SCROLL.ASM
+| <code>DrawFlipXY</code>
+| <code>_inc/Level Drawing (JP1).asm</code>
+|-
+| <code>00712A</code>
+| <code>mapadrset</code>
+| SCROLL.ASM
+| <code>GetBlockData</code>
+| <code>_inc/Level Drawing (JP1).asm</code>
+|-
+| <code>00712C</code>
+| <code>mapadrset1</code>
+| SCROLL.ASM
+| <code>GetBlockData_2</code>
+| <code>_inc/Level Drawing (JP1).asm</code>
+|-
+| <code>007130</code>
+| <code>mapadrset2</code>
+| SCROLL.ASM
+| <code>GetBlockData_2+$4</code>
+| <code>_inc/Level Drawing (JP1).asm</code>
+|-
+| <code>007174</code>
+| <code>vramadrset</code>
+| SCROLL.ASM
+| <code>Calc_VRAM_Pos</code>
+| <code>_inc/Level Drawing (JP1).asm</code>
+|-
+| <code>007176</code>
+| <code>vramadrset1</code>
+| SCROLL.ASM
+| <code>Calc_VRAM_Pos_2</code>
+| <code>_inc/Level Drawing (JP1).asm</code>
+|- id="row-Calc_VRAM_Pos_Unknown"
+| <code>007190</code>
+| <code>vramadrset2</code><sup>[[The Sonic Code Book/Cut Engine Features#ref-Calc_VRAM_Pos_Unknown|13]]</sup><sup>[[The Sonic Code Book/Mysteries Solved#ref-Calc_VRAM_Pos_Unknown|14]]</sup>
+| SCROLL.ASM
+| <code>Calc_VRAM_Pos_Unknown</code>
+| <code>_inc/Level Drawing (JP1).asm</code>
+|-
+| <code>0071AC</code>
+| <code>mapwrt</code>
+| SCROLL.ASM
+| <code>LoadTilesFromStart</code>
+| <code>_inc/Level Drawing (JP1).asm</code>
+|-
+| <code>0071F8</code>
+| <code>mapwrt2</code>
+| SCROLL.ASM
+| <code>DrawChunks</code>
+| <code>_inc/Level Drawing (JP1).asm</code>
+|-
+| <code>0071FC</code>
+| <code>mapwrt3</code>
+| SCROLL.ASM
+| <code>DrawChunks+$4</code>
+| <code>_inc/Level Drawing (JP1).asm</code>
+|-
+| <code>007220</code>
+| <code>mapwrt_z1</code>
+| SCROLL.ASM
+| <code>Draw_GHz_Bg</code>
+| <code>_inc/Level Drawing (JP1).asm</code>
+|-
+| <code>00724A</code>
+| <code>zone1wrttbl</code>
+| SCROLL.ASM
+| <code>locj_724a</code>
+| <code>_inc/Level Drawing (JP1).asm</code>
+|-
+| <code>00725A</code>
+| <code>mapwrt_z3</code>
+| SCROLL.ASM
+| <code>Draw_Mz_Bg</code>
+| <code>_inc/Level Drawing (JP1).asm</code>
+|-
+| <code>007288</code>
+| <code>mapwrt_z6</code>
+| SCROLL.ASM
+| <code>Draw_SBz_Bg</code>
+| <code>_inc/Level Drawing (JP1).asm</code>
+|-
+| <code>0072B2</code>
+| <code>mapwrt_tbl</code>
+| SCROLL.ASM
+| <code>locj_72B2</code>
+| <code>_inc/Level Drawing (JP1).asm</code>
+|-
+| <code>0072BA</code>
+| <code>mapwrt_sub</code>
+| SCROLL.ASM
+| <code>locj_72Ba</code>
+| <code>_inc/Level Drawing (JP1).asm</code>
+|-
+| <code>0072F0</code>
+| <code>mapinit</code>
+| SCROLL.ASM
+| <code>LevelDataLoad</code>
+| <code>sonic.asm</code>
+|-
+| <code>00735C</code>
+| <code>mapset</code>
+| SCROLL.ASM
+| <code>LevelLayoutLoad</code>
+| <code>sonic.asm</code>
+|-
+| <code>00737C</code>
+| <code>mapset2</code>
+| SCROLL.ASM
+| <code>LevelLayoutLoad2</code>
+| <code>sonic.asm</code>
+|- id="row-DynamicLevelEvents"
+| <code>0073B6</code>
+| <code>scrchk</code><sup>[[The Sonic Code Book/What's in the Box#ref-DynamicLevelEvents|3]]</sup><sup>[[The Sonic Code Book/The Calendar#ref-DynamicLevelEvents|7]]</sup><sup>[[The Sonic Code Book/Reading the Symbol Files#ref-scrchk|19]]</sup>
+| SCRCHK.ASM
+| <code>DynamicLevelEvents</code>
+| <code>_inc/DynamicLevelEvents.asm</code>
+|- id="row-hashi"
+| <code>0079A6</code>
+| <code>hashi</code><sup>[[The Sonic Code Book/The Prototype#ref-hashi|8]]</sup><sup>[[The Sonic Code Book/The Dictionary#ref-hashi|18]]</sup>
+| HASHI.ASM
+| <code>Bridge</code>
+| <code>_incObj/11 Bridge (part 1).asm</code>
+|- id="row-rideonchk2"
+| <code>007AA8</code>
+| <code>rideonchk2</code><sup>[[The Sonic Code Book/Cut Gameplay#ref-rideonchk2|12]]</sup>
+| HASHI.ASM
+| <code>Bri_Solid+$E</code>
+| <code>_incObj/11 Bridge (part 1).asm</code>
+|-
+| <code>007ACA</code>
+| <code>rideonchk</code>
+| HASHI.ASM
+| <code>PlatformObject</code>
+| <code>sonic.asm</code>
+|-
+| <code>007B2C</code>
+| <code>rideonset</code>
+| HASHI.ASM
+| <code>loc_74AE</code>
+| <code>sonic.asm</code>
+|-
+| <code>007B9E</code>
+| <code>rideonchk_t</code>
+| HASHI.ASM
+| <code>SlopeObject</code>
+| <code>sonic.asm</code>
+|-
+| <code>007BDA</code>
+| <code>rideonchk_h</code>
+| HASHI.ASM
+| <code>Swing_Solid</code>
+| <code>sonic.asm</code>
+|- id="row-ridechk"
+| <code>007C3E</code>
+| <code>ridechk</code><sup>[[The Sonic Code Book/Reading the Symbol Files#ref-ridechk|19]]</sup>
+| HASHI.ASM
+| <code>ExitPlatform</code>
+| <code>sonic.asm</code>
+|-
+| <code>007C40</code>
+| <code>ridechk2</code>
+| HASHI.ASM
+| <code>ExitPlatform2</code>
+| <code>sonic.asm</code>
+|-
+| <code>007FB2</code>
+| <code>hashipat</code>
+| HASHI.ASM
+| <code>Map_Bri</code>
+| <code>_maps/Bridge.asm</code>
+|- id="row-buranko"
+| <code>007FD0</code>
+| <code>buranko</code><sup>[[The Sonic Code Book/The Prototype#ref-buranko|8]]</sup>
+| BURANKO.ASM
+| <code>SwingingPlatform</code>
+| <code>_incObj/15 Swinging Platforms (part 1).asm</code>
+|-
+| <code>0081A0</code>
+| <code>rideplayset2</code>
+| BURANKO.ASM
+| <code>MvSonicOnPtfm</code>
+| <code>sonic.asm</code>
+|-
+| <code>0081AC</code>
+| <code>rideplayset</code>
+| BURANKO.ASM
+| <code>MvSonicOnPtfm2</code>
+| <code>sonic.asm</code>
+|-
+| <code>0081F8</code>
+| <code>burankoposiset</code>
+| BURANKO.ASM
+| <code>Obj48_Move</code>
+| <code>_incObj/15 Swinging Platforms (part 2).asm</code>
+|-
+| <code>008238</code>
+| <code>burankoposiset2</code>
+| BURANKO.ASM
+| <code>Swing_Move2</code>
+| <code>_incObj/15 Swinging Platforms (part 2).asm</code>
+|-
+| <code>0082C6</code>
+| <code>burankopat</code>
+| BURANKO.ASM
+| <code>Map_Swing_GHZ</code>
+| <code>_maps/Swinging Platforms (GHZ).asm</code>
+|- id="row-thashi"
+| <code>008320</code>
+| <code>thashi</code><sup>[[The Sonic Code Book/The Prototype#ref-thashi|8]]</sup><sup>[[The Sonic Code Book/Cut Gameplay#ref-thashi|12]]</sup>
+| THASHI.ASM
+| <code>Helix</code>
+| <code>_incObj/17 Spiked Pole Helix.asm</code>
+|- id="row-shima"
+| <code>0084B0</code>
+| <code>shima</code><sup>[[The Sonic Code Book/The Prototype#ref-shima|8]]</sup>
+| SHIMA.ASM
+| <code>BasicPlatform</code>
+| <code>_incObj/18 Platforms.asm</code>
+|-
+| <code>0087BA</code>
+| <code>shimapat2</code>
+| SHIMA.ASM
+| <code>Map_Plat_GHZ</code>
+| <code>_maps/Platforms (GHZ).asm</code>
+|-
+| <code>008806</code>
+| <code>z5daipat</code>
+| SHIMA.ASM
+| <code>Map_Plat_SYZ</code>
+| <code>_maps/Platforms (SYZ).asm</code>
+|-
+| <code>008818</code>
+| <code>z4daipat</code>
+| SHIMA.ASM
+| <code>Map_Plat_SLZ</code>
+| <code>_maps/Platforms (SLZ).asm</code>
+|- id="row-ball"
+| <code>008826</code>
+| <code>ball</code><sup>[[The Sonic Code Book/The Prototype#ref-ball|8]]</sup><sup>[[The Sonic Code Book/Mysteries Solved#ref-Obj19|14]]</sup><sup>[[The Sonic Code Book/The Dictionary#ref-ball|18]]</sup>
+| BALL.ASM
+| <code>Obj19</code>
+| <code>_incObj/19.asm</code>
+|- id="row-ballpat"
+| <code>008828</code>
+| <code>ballpat</code><sup>[[The Sonic Code Book/Cut Gameplay#ref-ballpat|12]]</sup>
+| BALL.ASM
+| <code>Map_GBall</code>
+| <code>_maps/GHZ Ball.asm</code>
+|- id="row-break"
+| <code>00888E</code>
+| <code>break</code><sup>[[The Sonic Code Book/The Prototype#ref-break|8]]</sup><sup>[[The Sonic Code Book/Who Wrote What#ref-break|10]]</sup>
+| BREAK.ASM
+| <code>CollapseLedge</code>
+| <code>_incObj/1A Collapsing Ledge (part 1).asm</code>
+|- id="row-break2"
+| <code>00899E</code>
+| <code>break2</code><sup>[[The Sonic Code Book/The Prototype#ref-break2|8]]</sup>
+| BREAK.ASM
+| <code>CollapseFloor</code>
+| <code>_incObj/53 Collapsing Floors.asm</code>
+|-
+| <code>008BA8</code>
+| <code>rideplayset_t</code>
+| BREAK.ASM
+| <code>SlopeObject2</code>
+| <code>sonic.asm</code>
+|-
+| <code>008DC4</code>
+| <code>break2pat</code>
+| BREAK.ASM
+| <code>Map_CFlo</code>
+| <code>_maps/Collapsing Floors.asm</code>
+|- id="row-bgspr"
+| <code>008E48</code>
+| <code>bgspr</code><sup>[[The Sonic Code Book/The Prototype#ref-bgspr|8]]</sup><sup>[[The Sonic Code Book/Never Linked#ref-bgspr|11]]</sup>
+| BGSPR.ASM
+| <code>Scenery</code>
+| <code>_incObj/1C Scenery.asm</code>
+|-
+| <code>008ED4</code>
+| <code>hassyapat</code>
+| BGSPR.ASM
+| <code>Map_Scen</code>
+| <code>_maps/Scenery.asm</code>
+|- id="row-switch"
+| <code>008EDC</code>
+| <code>switch</code><sup>[[The Sonic Code Book/The Prototype#ref-switch|8]]</sup><sup>[[The Sonic Code Book/Never Linked#ref-MagicSwitch|11]]</sup><sup>[[The Sonic Code Book/Cut Gameplay#ref-MagicSwitch|12]]</sup>
+| SWITCH.ASM
+| <code>MagicSwitch</code>
+| <code>_incObj/1D Unused Switch.asm</code>
+|-
+| <code>008FB2</code>
+| <code>door</code>
+| DOOR.ASM
+| <code>AutoDoor</code>
+| <code>_incObj/2A SBZ Small Door.asm</code>
+|-
+| <code>00906A</code>
+| <code>doorpat</code>
+| DOOR.ASM
+| <code>Map_ADoor</code>
+| <code>_maps/SBZ Small Door.asm</code>
+|- id="row-atarichksub"
+| <code>0090E0</code>
+| <code>atarichksub</code><sup>[[The Sonic Code Book/Cut Gameplay#ref-atarichksub|12]]</sup>
+| DOOR.ASM
+| <code>Obj44_SolidWall</code>
+| <code>sonic.asm</code>
+|- id="row-buta"
+| <code>0091CA</code>
+| <code>buta</code><sup>[[The Sonic Code Book/The Prototype#ref-buta|8]]</sup>
+| BUTA.ASM
+| <code>BallHog</code>
+| <code>_incObj/1E Ball Hog.asm</code>
+|- id="row-bbomb"
+| <code>00929A</code>
+| <code>bbomb</code><sup>[[The Sonic Code Book/The Prototype#ref-bbomb|8]]</sup>
+| BUTA.ASM
+| <code>Cannonball</code>
+| <code>_incObj/20 Cannonball.asm</code>
+|- id="row-bakuha"
+| <code>009370</code>
+| <code>bakuha</code><sup>[[The Sonic Code Book/The Prototype#ref-bakuha|8]]</sup><sup>[[The Sonic Code Book/Cut Gameplay#ref-bakuha|12]]</sup><sup>[[The Sonic Code Book/Mysteries Solved#ref-bakuha|14]]</sup>
+| BUTA.ASM
+| <code>MissileDissolve</code>
+| <code>_incObj/24, 27 & 3F Explosions.asm</code>
+|- id="row-yarare"
+| <code>0093E0</code>
+| <code>yarare</code><sup>[[The Sonic Code Book/The Prototype#ref-yarare|8]]</sup>
+| BUTA.ASM
+| <code>ExplosionItem</code>
+| <code>_incObj/24, 27 & 3F Explosions.asm</code>
+|- id="row-yarare2"
+| <code>009474</code>
+| <code>yarare2</code><sup>[[The Sonic Code Book/The Prototype#ref-yarare2|8]]</sup>
+| BUTA.ASM
+| <code>ExplosionBomb</code>
+| <code>_incObj/24, 27 & 3F Explosions.asm</code>
+|-
+| <code>0094E0</code>
+| <code>butapat</code>
+| BUTA.ASM
+| <code>Map_Hog</code>
+| <code>_maps/Ball Hog.asm</code>
+|- id="row-usagi"
+| <code>0095A0</code>
+| <code>usagi</code><sup>[[The Sonic Code Book/The Prototype#ref-usagi|8]]</sup>
+| FRIEND.ASM
+| <code>Animals</code>
+| <code>_incObj/28 Animals.asm</code>
+|-
+| <code>009A82</code>
+| <code>where_is_sonic</code>
+| FRIEND.ASM
+| <code>sub_9404</code>
+| <code>_incObj/28 Animals.asm</code>
+|- id="row-tensuu"
+| <code>009A90</code>
+| <code>tensuu</code><sup>[[The Sonic Code Book/The Prototype#ref-tensuu|8]]</sup>
+| FRIEND.ASM
+| <code>Points</code>
+| <code>_incObj/29 Points.asm</code>
+|-
+| <code>009AE4</code>
+| <code>pengpat</code>
+| FRIEND.ASM
+| <code>Map_Animal1</code>
+| <code>_maps/Animals 1.asm</code>
+|-
+| <code>009AE4</code>
+| <code>usagipat</code>
+| FRIEND.ASM
+| <code>Map_Animal1</code>
+| <code>_maps/Animals 1.asm</code>
+|-
+| <code>009AFC</code>
+| <code>azarpat</code>
+| FRIEND.ASM
+| <code>Map_Animal2</code>
+| <code>_maps/Animals 2.asm</code>
+|-
+| <code>009AFC</code>
+| <code>flicpat</code>
+| FRIEND.ASM
+| <code>Map_Animal2</code>
+| <code>_maps/Animals 2.asm</code>
+|-
+| <code>009AFC</code>
+| <code>niwapat</code>
+| FRIEND.ASM
+| <code>Map_Animal2</code>
+| <code>_maps/Animals 2.asm</code>
+|-
+| <code>009B14</code>
+| <code>fbutapat</code>
+| FRIEND.ASM
+| <code>Map_Animal3</code>
+| <code>_maps/Animals 3.asm</code>
+|-
+| <code>009B14</code>
+| <code>risupat</code>
+| FRIEND.ASM
+| <code>Map_Animal3</code>
+| <code>_maps/Animals 3.asm</code>
+|- id="row-kani"
+| <code>009B6E</code>
+| <code>kani</code><sup>[[The Sonic Code Book/The Prototype#ref-kani|8]]</sup><sup>[[The Sonic Code Book/The Dictionary#ref-kani|18]]</sup>
+| KANI.ASM
+| <code>Crabmeat</code>
+| <code>_incObj/1F Crabmeat.asm</code>
+|-
+| <code>009DCE</code>
+| <code>kanipat</code>
+| KANI.ASM
+| <code>Map_Crab</code>
+| <code>_maps/Crabmeat.asm</code>
+|- id="row-hachi"
+| <code>009E5C</code>
+| <code>hachi</code><sup>[[The Sonic Code Book/The Prototype#ref-hachi|8]]</sup><sup>[[The Sonic Code Book/The Dictionary#ref-hachi|18]]</sup>
+| HACHI.ASM
+| <code>BuzzBomber</code>
+| <code>_incObj/22 Buzz Bomber.asm</code>
+|- id="row-htama"
+| <code>009FB0</code>
+| <code>htama</code><sup>[[The Sonic Code Book/The Prototype#ref-htama|8]]</sup><sup>[[The Sonic Code Book/Mysteries Solved#ref-htama|14]]</sup>
+| HACHI.ASM
+| <code>Missile</code>
+| <code>_incObj/23 Buzz Bomber Missile.asm</code>
+|-
+| <code>00A0B4</code>
+| <code>hachipat</code>
+| HACHI.ASM
+| <code>Map_Buzz</code>
+| <code>_maps/Buzz Bomber.asm</code>
+|-
+| <code>00A184</code>
+| <code>htamapat</code>
+| HACHI.ASM
+| <code>Map_Missile</code>
+| <code>_maps/Buzz Bomber Missile.asm</code>
+|- id="row-ring"
+| <code>00A1A4</code>
+| <code>ring</code><sup>[[The Sonic Code Book/The Prototype#ref-ring|8]]</sup>
+| RING.ASM
+| <code>Rings</code>
+| <code>_incObj/25 & 37 Rings.asm</code>
+|-
+| <code>00A2F4</code>
+| <code>ringgetsub</code>
+| RING.ASM
+| <code>CollectRing</code>
+| <code>_incObj/25 & 37 Rings.asm</code>
+|- id="row-flyring"
+| <code>00A334</code>
+| <code>flyring</code><sup>[[The Sonic Code Book/The Prototype#ref-flyring|8]]</sup>
+| RING.ASM
+| <code>RingLoss</code>
+| <code>_incObj/25 & 37 Rings.asm</code>
+|- id="row-bigring"
+| <code>00A484</code>
+| <code>bigring</code><sup>[[The Sonic Code Book/The Prototype#ref-bigring|8]]</sup>
+| RING.ASM
+| <code>GiantRing</code>
+| <code>_incObj/4B Giant Ring.asm</code>
+|-
+| <code>00A554</code>
+| <code>ebigring</code>
+| RING.ASM
+| <code>RingFlash</code>
+| <code>_incObj/7C Ring Flash.asm</code>
+|- id="row-Map_Ring"
+| <code>00A610</code>
+| <code>ringpat</code><sup>[[The Sonic Code Book/The Calendar#ref-Map_Ring|7]]</sup>
+| RING.ASM
+| <code>Map_Ring</code>
+| <code>_maps/Rings (JP1).asm</code>
+|-
+| <code>00A654</code>
+| <code>bigringpat</code>
+| RING.ASM
+| <code>Map_GRing</code>
+| <code>_maps/Giant Ring.asm</code>
+|- id="row-item"
+| <code>00A79A</code>
+| <code>item</code><sup>[[The Sonic Code Book/The Prototype#ref-item|8]]</sup>
+| ITEM.ASM
+| <code>Monitor</code>
+| <code>_incObj/26 Monitor.asm</code>
+|- id="row-item2"
+| <code>00A984</code>
+| <code>item2</code><sup>[[The Sonic Code Book/The Prototype#ref-item2|8]]</sup>
+| ITEM.ASM
+| <code>PowerUp</code>
+| <code>_incObj/2E Monitor Content Power-Up.asm</code>
+|-
+| <code>00AC14</code>
+| <code>itempat</code>
+| ITEM.ASM
+| <code>Map_Monitor</code>
+| <code>_maps/Monitor.asm</code>
+|- id="row-advasp0"
+| <code>00ACA6</code>
+| <code>advasp0</code><sup>[[The Sonic Code Book/The Prototype#ref-advasp0|8]]</sup><sup>[[The Sonic Code Book/Never Linked#ref-advasp0|11]]</sup>
+| ADVASP.ASM
+| <code>TitleSonic</code>
+| <code>_incObj/0E Title Screen Sonic.asm</code>
+|- id="row-advasp1"
+| <code>00AD26</code>
+| <code>advasp1</code><sup>[[The Sonic Code Book/The Prototype#ref-advasp1|8]]</sup>
+| ADVASP.ASM
+| <code>PSBTM</code>
+| <code>_incObj/0F Press Start and TM.asm</code>
+|- id="row-AnimateSprite"
+| <code>00ADA2</code>
+| <code>patchg</code><sup>[[The Sonic Code Book/What's in the Box#ref-AnimateSprite|3]]</sup><sup>[[The Sonic Code Book/Never Linked#ref-patchg|11]]</sup><sup>[[The Sonic Code Book/Reading the Symbol Files#ref-patchg|19]]</sup>
+| ADVASP.ASM
+| <code>AnimateSprite</code>
+| <code>_incObj/sub AnimateSprite.asm</code>
+|- id="row-fish"
+| <code>00B1AA</code>
+| <code>fish</code><sup>[[The Sonic Code Book/The Prototype#ref-fish|8]]</sup>
+| FISH.ASM
+| <code>Chopper</code>
+| <code>_incObj/2B Chopper.asm</code>
+|-
+| <code>00B254</code>
+| <code>fishpat</code>
+| FISH.ASM
+| <code>Map_Chop</code>
+| <code>_maps/Chopper.asm</code>
+|- id="row-fish2"
+| <code>00B264</code>
+| <code>fish2</code><sup>[[The Sonic Code Book/The Prototype#ref-fish2|8]]</sup>
+| FISH.ASM
+| <code>Jaws</code>
+| <code>_incObj/2C Jaws.asm</code>
+|-
+| <code>00B2FA</code>
+| <code>fish2pat</code>
+| FISH.ASM
+| <code>Map_Jaws</code>
+| <code>_maps/Jaws.asm</code>
+|- id="row-mogura"
+| <code>00B32E</code>
+| <code>mogura</code><sup>[[The Sonic Code Book/The Prototype#ref-mogura|8]]</sup>
+| MOGURA.ASM
+| <code>Burrobot</code>
+| <code>_incObj/2D Burrobot.asm</code>
+|-
+| <code>00B4E6</code>
+| <code>mogurapat</code>
+| MOGURA.ASM
+| <code>Map_Burro</code>
+| <code>_maps/Burrobot.asm</code>
+|- id="row-yuka"
+| <code>00B542</code>
+| <code>yuka</code><sup>[[The Sonic Code Book/The Prototype#ref-yuka|8]]</sup>
+| YUKA.ASM
+| <code>LargeGrass</code>
+| <code>_incObj/2F MZ Large Grassy Platforms.asm</code>
+|- id="row-yfire"
+| <code>00B866</code>
+| <code>yfire</code><sup>[[The Sonic Code Book/The Prototype#ref-yfire|8]]</sup>
+| YUKA.ASM
+| <code>GrassFire</code>
+| <code>_incObj/35 Burning Grass.asm</code>
+|- id="row-firepat"
+| <code>00B9F8</code>
+| <code>firepat</code><sup>[[The Sonic Code Book/Signed, Dated, and Slightly Sleep-Deprived#ref-firepat|9]]</sup>
+| YUKA.ASM
+| <code>Map_Fire</code>
+| <code>_maps/Fireballs.asm</code>
+|- id="row-ochi"
+| <code>00BA28</code>
+| <code>ochi</code><sup>[[The Sonic Code Book/The Prototype#ref-ochi|8]]</sup>
+| OCHI.ASM
+| <code>GlassBlock</code>
+| <code>_incObj/30 MZ Large Green Glass Blocks.asm</code>
+|- id="row-turi"
+| <code>00BD06</code>
+| <code>turi</code><sup>[[The Sonic Code Book/The Prototype#ref-turi|8]]</sup>
+| TURI.ASM
+| <code>ChainStomp</code>
+| <code>_incObj/31 Chained Stompers.asm</code>
+|- id="row-yturi"
+| <code>00C024</code>
+| <code>yturi</code><sup>[[The Sonic Code Book/The Prototype#ref-yturi|8]]</sup>
+| TURI.ASM
+| <code>SideStomp</code>
+| <code>_incObj/45 Sideways Stomper.asm</code>
+|- id="row-switch2"
+| <code>00C3B8</code>
+| <code>switch2</code><sup>[[The Sonic Code Book/The Prototype#ref-switch2|8]]</sup>
+| SWITCH2.ASM
+| <code>Button</code>
+| <code>_incObj/32 Button.asm</code>
+|-
+| <code>00C52E</code>
+| <code>switch2pat</code>
+| SWITCH2.ASM
+| <code>Map_But</code>
+| <code>_maps/Button.asm</code>
+|- id="row-box"
+| <code>00C55C</code>
+| <code>box</code><sup>[[The Sonic Code Book/The Prototype#ref-box|8]]</sup>
+| BOX.ASM
+| <code>PushBlock</code>
+| <code>_incObj/33 Pushable Blocks.asm</code>
+|-
+| <code>00C970</code>
+| <code>boxpat</code>
+| BOX.ASM
+| <code>Map_Push</code>
+| <code>_maps/Pushable Blocks.asm</code>
+|- id="row-zone"
+| <code>00C990</code>
+| <code>zone</code><sup>[[The Sonic Code Book/The Prototype#ref-zone|8]]</sup>
+| ZONE.ASM
+| <code>TitleCard</code>
+| <code>_incObj/34 Title Cards.asm</code>
+|- id="row-gameover"
+| <code>00CB42</code>
+| <code>gameover</code><sup>[[The Sonic Code Book/The Prototype#ref-gameover|8]]</sup>
+| ZONE.ASM
+| <code>GameOverCard</code>
+| <code>_incObj/39 Game Over.asm</code>
+|- id="row-stclear"
+| <code>00CC00</code>
+| <code>stclear</code><sup>[[The Sonic Code Book/The Prototype#ref-stclear|8]]</sup>
+| ZONE.ASM
+| <code>GotThroughCard</code>
+|
+|-
+| <code>00CE3C</code>
+| <code>spclear</code>
+| ZONE.ASM
+| <code>SSResult</code>
+| <code>_incObj/7E Special Stage Results.asm</code>
+|-
+| <code>00CFE4</code>
+| <code>chaos</code>
+| ZONE.ASM
+| <code>SSRChaos</code>
+| <code>_incObj/7F SS Result Chaos Emeralds.asm</code>
+|- id="row-toge"
+| <code>00D4B6</code>
+| <code>toge</code><sup>[[The Sonic Code Book/The Prototype#ref-toge|8]]</sup>
+| TOGE.ASM
+| <code>Spikes</code>
+| <code>_incObj/36 Spikes.asm</code>
+|-
+| <code>00D676</code>
+| <code>togepat</code>
+| TOGE.ASM
+| <code>Map_Spike</code>
+| <code>_maps/Spikes.asm</code>
+|- id="row-jyama"
+| <code>00D6DE</code>
+| <code>jyama</code><sup>[[The Sonic Code Book/The Prototype#ref-jyama|8]]</sup>
+| JYAMA.ASM
+| <code>PurpleRock</code>
+| <code>_incObj/3B Purple Rock.asm</code>
+|- id="row-taki"
+| <code>00D74C</code>
+| <code>taki</code><sup>[[The Sonic Code Book/The Prototype#ref-taki|8]]</sup>
+| JYAMA.ASM
+| <code>WaterSound</code>
+| <code>_incObj/49 Waterfall Sound.asm</code>
+|-
+| <code>00D79C</code>
+| <code>jyamapat</code>
+| JYAMA.ASM
+| <code>Map_PRock</code>
+| <code>_maps/Purple Rock.asm</code>
+|- id="row-brkabe"
+| <code>00D7AA</code>
+| <code>brkabe</code><sup>[[The Sonic Code Book/The Prototype#ref-brkabe|8]]</sup>
+| BRKABE.ASM
+| <code>SmashWall</code>
+| <code>_incObj/3C Smashable Wall.asm</code>
+|-
+| <code>00D87C</code>
+| <code>breakgosub</code>
+| BRKABE.ASM
+| <code>SmashObject</code>
+| <code>_incObj/sub SmashObject.asm</code>
+|-
+| <code>00D944</code>
+| <code>brkabepat</code>
+| BRKABE.ASM
+| <code>Map_Smash</code>
+| <code>_maps/Smashable Walls.asm</code>
+|- id="row-action"
+| <code>00D9C6</code>
+| <code>action</code><sup>[[The Sonic Code Book/Reading the Symbol Files#ref-action|19]]</sup>
+| ACTION.ASM
+| <code>ExecuteObjects</code>
+| <code>sonic.asm</code>
+|- id="row-ObjectFall"
+| <code>00DC40</code>
+| <code>speedset</code><sup>[[The Sonic Code Book/Press Start#ref-NullObject|1]]</sup><sup>[[The Sonic Code Book/What's in the Box#ref-ObjectFall|3]]</sup><sup>[[The Sonic Code Book/The Prototype#ref-NullObject|8]]</sup><sup>[[The Sonic Code Book/Never Linked#ref-speedset|11]]</sup><sup>[[The Sonic Code Book/Cut Gameplay#ref-speedset|12]]</sup><sup>[[The Sonic Code Book/Cut Engine Features#ref-speedset|13]]</sup><sup>[[The Sonic Code Book/Mysteries Solved#ref-NullObject|14]]</sup><sup>[[The Sonic Code Book/Reading the Symbol Files#ref-speedset|19]]</sup>
+| ACTION.ASM
+| <code>NullObject</code>, <code>ObjectFall</code>
+| <code>_incObj/sub ObjectFall.asm</code>
+|- id="row-SpeedToPos"
+| <code>00DC6C</code>
+| <code>speedset2</code><sup>[[The Sonic Code Book/What's in the Box#ref-SpeedToPos|3]]</sup><sup>[[The Sonic Code Book/Cut Gameplay#ref-speedset2|12]]</sup><sup>[[The Sonic Code Book/Reading the Symbol Files#ref-speedset2|19]]</sup>
+| ACTION.ASM
+| <code>SpeedToPos</code>
+| <code>_incObj/sub SpeedToPos.asm</code>
+|- id="row-DisplaySprite"
+| <code>00DC92</code>
+| <code>actionsub</code><sup>[[The Sonic Code Book/What's in the Box#ref-DisplaySprite|3]]</sup><sup>[[The Sonic Code Book/The Prototype#ref-actionsub|8]]</sup><sup>[[The Sonic Code Book/Never Linked#ref-actionsub|11]]</sup><sup>[[The Sonic Code Book/Reading the Symbol Files#ref-actionsub|19]]</sup>
+| ACTION.ASM
+| <code>DisplaySprite</code>
+| <code>_incObj/sub DisplaySprite.asm</code>
+|-
+| <code>00DCB0</code>
+| <code>actionsub2</code>
+| ACTION.ASM
+| <code>DisplaySprite1</code>
+| <code>_incObj/sub DisplaySprite.asm</code>
+|- id="row-DeleteObject"
+| <code>00DCCE</code>
+| <code>frameout</code><sup>[[The Sonic Code Book/What's in the Box#ref-DeleteObject|3]]</sup><sup>[[The Sonic Code Book/Reading the Symbol Files#ref-frameout|19]]</sup>
+| ACTION.ASM
+| <code>DeleteObject</code>
+| <code>_incObj/sub DeleteObject.asm</code>
+|-
+| <code>00DCD0</code>
+| <code>frameout2</code>
+| ACTION.ASM
+| <code>DeleteChild</code>
+| <code>_incObj/sub DeleteObject.asm</code>
+|- id="row-BuildSprites"
+| <code>00DCEC</code>
+| <code>patset</code><sup>[[The Sonic Code Book/What's in the Box#ref-BuildSprites|3]]</sup>
+| ACTION.ASM
+| <code>BuildSprites</code>
+| <code>sonic.asm</code>
+|-
+| <code>00DDF0</code>
+| <code>spatsetsub</code>
+| ACTION.ASM
+| <code>BuildSpr_Normal</code>
+| <code>sonic.asm</code>
+|-
+| <code>00DF0C</code>
+| <code>scronchk</code>
+| ACTION.ASM
+| <code>ChkObjectVisible</code>
+| <code>_incObj/sub ChkObjectVisible.asm</code>
+|-
+| <code>00DF34</code>
+| <code>scronchk2</code>
+| ACTION.ASM
+| <code>ChkPartiallyVisible</code>
+| <code>_incObj/sub ChkObjectVisible.asm</code>
+|- id="row-ObjPosLoad"
+| <code>00DF68</code>
+| <code>actsetchk</code><sup>[[The Sonic Code Book/What's in the Box#ref-ObjPosLoad|3]]</sup>
+| ACTSET.ASM
+| <code>ObjPosLoad</code>
+| <code>sonic.asm</code>
+|- id="row-FindFreeObj"
+| <code>00E11A</code>
+| <code>actwkchk</code><sup>[[The Sonic Code Book/What's in the Box#ref-FindFreeObj|3]]</sup><sup>[[The Sonic Code Book/Reading the Symbol Files#ref-actwkchk|19]]</sup>
+| ACTSET.ASM
+| <code>FindFreeObj</code>
+| <code>_incObj/sub FindFreeObj.asm</code>
+|- id="row-actwkchk2"
+| <code>00E130</code>
+| <code>actwkchk2</code><sup>[[The Sonic Code Book/Who Wrote What#ref-actwkchk2|10]]</sup>
+| ACTSET.ASM
+| <code>FindNextFreeObj</code>
+| <code>_incObj/sub FindFreeObj.asm</code>
+|- id="row-sjump"
+| <code>00E14C</code>
+| <code>sjump</code><sup>[[The Sonic Code Book/The Prototype#ref-sjump|8]]</sup>
+| SJUMP.ASM
+| <code>Springs</code>
+| <code>_incObj/41 Springs.asm</code>
+|-
+| <code>00E3A8</code>
+| <code>sjumppat</code>
+| SJUMP.ASM
+| <code>Map_Spring</code>
+| <code>_maps/Springs.asm</code>
+|- id="row-kamere"
+| <code>00E3F6</code>
+| <code>kamere</code><sup>[[The Sonic Code Book/The Prototype#ref-kamere|8]]</sup>
+| KAMERE.ASM
+| <code>Newtron</code>
+| <code>_incObj/42 Newtron.asm</code>
+|-
+| <code>00E5D0</code>
+| <code>kamerepat</code>
+| KAMERE.ASM
+| <code>Map_Newt</code>
+| <code>_maps/Newtron.asm</code>
+|- id="row-aruma"
+| <code>00E688</code>
+| <code>aruma</code><sup>[[The Sonic Code Book/The Prototype#ref-aruma|8]]</sup>
+| ARUMA.ASM
+| <code>Roller</code>
+| <code>_incObj/43 Roller.asm</code>
+|-
+| <code>00E830</code>
+| <code>arumapat</code>
+| ARUMA.ASM
+| <code>Map_Roll</code>
+| <code>_maps/Roller.asm</code>
+|- id="row-kageb"
+| <code>00E862</code>
+| <code>kageb</code><sup>[[The Sonic Code Book/The Prototype#ref-kageb|8]]</sup>
+| KAGEB.ASM
+| <code>EdgeWalls</code>
+| <code>_incObj/44 GHZ Edge Walls.asm</code>
+|-
+| <code>00E8DE</code>
+| <code>kagebpat</code>
+| KAGEB.ASM
+| <code>Map_Edge</code>
+| <code>_maps/GHZ Edge Walls.asm</code>
+|- id="row-mfire"
+| <code>00E924</code>
+| <code>mfire</code><sup>[[The Sonic Code Book/The Prototype#ref-mfire|8]]</sup>
+| FIRE.ASM
+| <code>LavaMaker</code>
+| <code>_incObj/13 Lava Ball Maker.asm</code>
+|- id="row-fire"
+| <code>00E992</code>
+| <code>fire</code><sup>[[The Sonic Code Book/The Prototype#ref-fire|8]]</sup><sup>[[The Sonic Code Book/Never Linked#ref-fire|11]]</sup>
+| FIRE.ASM
+| <code>LavaBall</code>
+| <code>_incObj/14 Lava Ball.asm</code>
+|-
+| <code>00EB52</code>
+| <code>firechg</code>
+| FIRE.ASM
+| <code>Ani_Fire</code>
+| <code>_anim/Fireballs.asm</code>
+|-
+| <code>00EB6E</code>
+| <code>fire6</code>
+| FIRE.ASM
+| <code>Flamethrower</code>
+| <code>_incObj/6D Flamethrower.asm</code>
+|-
+| <code>00EC82</code>
+| <code>fire6pat</code>
+| FIRE.ASM
+| <code>Map_Flame</code>
+| <code>_maps/Flamethrower.asm</code>
+|- id="row-fblock"
+| <code>00EE5E</code>
+| <code>fblock</code><sup>[[The Sonic Code Book/The Prototype#ref-fblock|8]]</sup>
+| FBLOCK.ASM
+| <code>MarbleBrick</code>
+| <code>_incObj/46 MZ Bricks.asm</code>
+|-
+| <code>00EF90</code>
+| <code>fblockpat</code>
+| FBLOCK.ASM
+| <code>Map_Brick</code>
+| <code>_maps/MZ Bricks.asm</code>
+|- id="row-signal"
+| <code>00EF98</code>
+| <code>signal</code><sup>[[The Sonic Code Book/The Prototype#ref-signal|8]]</sup>
+| SIGNAL.ASM
+| <code>SpinningLight</code>
+| <code>_incObj/12 Light.asm</code>
+|-
+| <code>00F00E</code>
+| <code>signalpat</code>
+| SIGNAL.ASM
+| <code>Map_Light</code>
+| <code>_maps/Light.asm</code>
+|- id="row-bobin"
+| <code>00F05C</code>
+| <code>bobin</code><sup>[[The Sonic Code Book/The Prototype#ref-bobin|8]]</sup>
+| BOBIN.ASM
+| <code>Bumper</code>
+| <code>_incObj/47 Bumper.asm</code>
+|-
+| <code>00F18C</code>
+| <code>bobinpat</code>
+| BOBIN.ASM
+| <code>Map_Bump</code>
+| <code>_maps/Bumper.asm</code>
+|- id="row-gole"
+| <code>00F1B4</code>
+| <code>gole</code><sup>[[The Sonic Code Book/The Prototype#ref-gole|8]]</sup>
+| GOLE.ASM
+| <code>Signpost</code>
+| <code>_incObj/0D Signpost.asm</code>
+|-
+| <code>00F316</code>
+| <code>goleset</code>
+| GOLE.ASM
+| <code>GotThroughAct</code>
+| <code>_incObj/0D Signpost.asm</code>
+|-
+| <code>00F3C4</code>
+| <code>golepat</code>
+| GOLE.ASM
+| <code>Map_Sign</code>
+| <code>_maps/Signpost.asm</code>
+|- id="row-myogan"
+| <code>00F410</code>
+| <code>myogan</code><sup>[[The Sonic Code Book/The Prototype#ref-myogan|8]]</sup>
+| YOGAN.ASM
+| <code>GeyserMaker</code>
+| <code>_incObj/4C & 4D Lava Geyser Maker.asm</code>
+|- id="row-yogan"
+| <code>00F4FC</code>
+| <code>yogan</code><sup>[[The Sonic Code Book/The Prototype#ref-yogan|8]]</sup>
+| YOGAN.ASM
+| <code>LavaGeyser</code>
+| <code>_incObj/4C & 4D Lava Geyser Maker.asm</code>
+|- id="row-yogan2"
+| <code>00F6EA</code>
+| <code>yogan2</code><sup>[[The Sonic Code Book/The Prototype#ref-yogan2|8]]</sup>
+| YOGAN.ASM
+| <code>LavaWall</code>
+| <code>_incObj/4E Wall of Lava.asm</code>
+|- id="row-yoganc"
+| <code>00F844</code>
+| <code>yoganc</code><sup>[[The Sonic Code Book/The Prototype#ref-yoganc|8]]</sup>
+| YOGAN.ASM
+| <code>LavaTag</code>
+| <code>_incObj/54 Lava Tag.asm</code>
+|-
+| <code>00F89C</code>
+| <code>yogancpat</code>
+| YOGAN.ASM
+| <code>Map_LTag</code>
+| <code>_maps/Lava Tag.asm</code>
+|-
+| <code>00F8D6</code>
+| <code>yoganpat</code>
+| YOGAN.ASM
+| <code>Map_Geyser</code>
+| <code>_maps/Lava Geyser.asm</code>
+|-
+| <code>00FBBA</code>
+| <code>yogan2pat</code>
+| YOGAN.ASM
+| <code>Map_LWall</code>
+| <code>_maps/Wall of Lava.asm</code>
+|- id="row-musi"
+| <code>00FCA6</code>
+| <code>musi</code><sup>[[The Sonic Code Book/The Prototype#ref-musi|8]]</sup>
+| MUSI.ASM
+| <code>MotoBug</code>
+| <code>_incObj/40 Moto Bug.asm</code>
+|- id="row-RememberState"
+| <code>00FD38</code>
+| <code>frameoutchk</code><sup>[[The Sonic Code Book/What's in the Box#ref-RememberState|3]]</sup><sup>[[The Sonic Code Book/The Prototype#ref-frameoutchk|8]]</sup>
+| MUSI.ASM
+| <code>RememberState</code>
+| <code>_incObj/sub RememberState.asm</code>
+|-
+| <code>00FE2C</code>
+| <code>musipat</code>
+| MUSI.ASM
+| <code>Map_Moto</code>
+|
+|- id="row-usa"
+| <code>00FE92</code>
+| <code>usa</code><sup>[[The Sonic Code Book/The Prototype#ref-usa|8]]</sup><sup>[[The Sonic Code Book/Mysteries Solved#ref-Obj4F|14]]</sup><sup>[[The Sonic Code Book/The Dictionary#ref-usa|18]]</sup>
+| USA.ASM
+| <code>Obj4F</code>
+| <code>_incObj/4F.asm</code>
+|- id="row-kabecolchk"
+| <code>00FE94</code>
+| <code>kabecolchk</code><sup>[[The Sonic Code Book/Cut Gameplay#ref-kabecolchk|12]]</sup>
+| USA.ASM
+| <code>Yad_ChkWall</code>
+| <code>_incObj/50 Yadrin.asm</code>
+|- id="row-yado"
+| <code>00FEC6</code>
+| <code>yado</code><sup>[[The Sonic Code Book/The Prototype#ref-yado|8]]</sup>
+| YADO.ASM
+| <code>Yadrin</code>
+|
+|-
+| <code>00FFBA</code>
+| <code>yadopat</code>
+| YADO.ASM
+| <code>Map_Yad</code>
+| <code>_maps/Yadrin.asm</code>
+|- id="row-SolidObject"
+| <code>010062</code>
+| <code>atariridesub</code><sup>[[The Sonic Code Book/What's in the Box#ref-SolidObject|3]]</sup><sup>[[The Sonic Code Book/The Calendar#ref-SolidObject|7]]</sup><sup>[[The Sonic Code Book/Cut Gameplay#ref-atariridesub|12]]</sup>
+| RIDECHK.ASM
+| <code>SolidObject</code>
+| <code>_incObj/sub SolidObject.asm</code>
+|-
+| <code>0100A8</code>
+| <code>atariridesub2</code>
+| RIDECHK.ASM
+| <code>SolidObject71</code>
+| <code>_incObj/sub SolidObject.asm</code>
+|-
+| <code>0100EE</code>
+| <code>atariridechk_t</code>
+| RIDECHK.ASM
+| <code>SolidObject2F</code>
+| <code>_incObj/sub SolidObject.asm</code>
+|- id="row-atariridechk"
+| <code>010154</code>
+| <code>atariridechk</code><sup>[[The Sonic Code Book/Reading the Symbol Files#ref-atariridechk|19]]</sup>
+| RIDECHK.ASM
+| <code>Solid_ChkEnter</code>
+| <code>_incObj/sub SolidObject.asm</code>
+|- id="row-bryuka"
+| <code>01031E</code>
+| <code>bryuka</code><sup>[[The Sonic Code Book/The Prototype#ref-bryuka|8]]</sup>
+| BRYUKA.ASM
+| <code>SmashBlock</code>
+| <code>_incObj/51 Smashable Green Block.asm</code>
+|-
+| <code>010460</code>
+| <code>bryukapat</code>
+| BRYUKA.ASM
+| <code>Map_Smab</code>
+| <code>_maps/Smashable Green Block.asm</code>
+|- id="row-dai"
+| <code>010484</code>
+| <code>dai</code><sup>[[The Sonic Code Book/The Prototype#ref-dai|8]]</sup>
+| DAI.ASM
+| <code>MovingBlock</code>
+| <code>_incObj/52 Moving Blocks.asm</code>
+|-
+| <code>0106D6</code>
+| <code>daipat</code>
+| DAI.ASM
+| <code>Map_MBlock</code>
+| <code>_maps/Moving Blocks (MZ and SBZ).asm</code>
+|-
+| <code>01072C</code>
+| <code>udaipat</code>
+| DAI.ASM
+| <code>Map_MBlockLZ</code>
+| <code>_maps/Moving Blocks (LZ).asm</code>
+|- id="row-bat"
+| <code>010734</code>
+| <code>bat</code><sup>[[The Sonic Code Book/The Prototype#ref-bat|8]]</sup>
+| BAT.ASM
+| <code>Basaran</code>
+| <code>_incObj/55 Basaran.asm</code>
+|-
+| <code>0108CA</code>
+| <code>batpat</code>
+| BAT.ASM
+| <code>Map_Bas</code>
+| <code>_maps/Basaran.asm</code>
+|- id="row-dai2"
+| <code>010912</code>
+| <code>dai2</code><sup>[[The Sonic Code Book/The Prototype#ref-dai2|8]]</sup>
+| DAI2.ASM
+| <code>FloatingBlock</code>
+| <code>_incObj/56 Floating Blocks and Doors.asm</code>
+|-
+| <code>010DD4</code>
+| <code>dai2pat</code>
+| DAI2.ASM
+| <code>Map_FBlock</code>
+| <code>_maps/Floating Blocks and Doors.asm</code>
+|- id="row-tekyu"
+| <code>010E56</code>
+| <code>tekyu</code><sup>[[The Sonic Code Book/The Prototype#ref-tekyu|8]]</sup><sup>[[The Sonic Code Book/Fossils#ref-tekyu|15]]</sup>
+| TEKYU.ASM
+| <code>SpikeBall</code>
+| <code>_incObj/57 Spiked Ball and Chain.asm</code>
+|- id="row-fetama"
+| <code>01104A</code>
+| <code>fetama</code><sup>[[The Sonic Code Book/The Prototype#ref-fetama|8]]</sup>
+| FETAMA.ASM
+| <code>BigSpikeBall</code>
+| <code>_incObj/58 Big Spiked Ball.asm</code>
+|-
+| <code>011174</code>
+| <code>fetamapat</code>
+| FETAMA.ASM
+| <code>Map_BBall</code>
+| <code>_maps/Big Spiked Ball.asm</code>
+|- id="row-elev"
+| <code>0111A6</code>
+| <code>elev</code><sup>[[The Sonic Code Book/The Prototype#ref-elev|8]]</sup>
+| ELEV.ASM
+| <code>Elevator</code>
+| <code>_incObj/59 SLZ Elevators.asm</code>
+|-
+| <code>01141C</code>
+| <code>elevpat</code>
+| ELEV.ASM
+| <code>Map_Elev</code>
+| <code>_maps/SLZ Elevators.asm</code>
+|- id="row-pedal"
+| <code>01142E</code>
+| <code>pedal</code><sup>[[The Sonic Code Book/The Prototype#ref-pedal|8]]</sup>
+| PEDAL.ASM
+| <code>CirclingPlatform</code>
+| <code>_incObj/5A SLZ Circling Platform.asm</code>
+|-
+| <code>011556</code>
+| <code>pedalpat</code>
+| PEDAL.ASM
+| <code>Map_Circ</code>
+| <code>_maps/SLZ Circling Platform.asm</code>
+|- id="row-step"
+| <code>011564</code>
+| <code>step</code><sup>[[The Sonic Code Book/The Prototype#ref-step|8]]</sup>
+| STEP.ASM
+| <code>Staircase</code>
+| <code>_incObj/5B Staircase.asm</code>
+|-
+| <code>011710</code>
+| <code>steppat</code>
+| STEP.ASM
+| <code>Map_Stair</code>
+| <code>_maps/Staircase.asm</code>
+|- id="row-hashira"
+| <code>011718</code>
+| <code>hashira</code><sup>[[The Sonic Code Book/The Prototype#ref-hashira|8]]</sup>
+| ETCSPR.ASM
+| <code>Pylon</code>
+| <code>_incObj/5C Pylon.asm</code>
+|- id="row-water"
+| <code>01179A</code>
+| <code>water</code><sup>[[The Sonic Code Book/Never Linked#ref-water|11]]</sup>
+| ETCSPR.ASM
+| <code>WaterSurface</code>
+| <code>_incObj/1B Water Surface.asm</code>
+|-
+| <code>0118DA</code>
+| <code>bou</code>
+| ETCSPR.ASM
+| <code>Pole</code>
+| <code>_incObj/0B Pole that Breaks.asm</code>
+|-
+| <code>0119F6</code>
+| <code>boupat</code>
+| ETCSPR.ASM
+| <code>Map_Pole</code>
+| <code>_maps/Pole that Breaks.asm</code>
+|-
+| <code>011A1A</code>
+| <code>ben</code>
+| ETCSPR.ASM
+| <code>FlapDoor</code>
+| <code>_incObj/0C Flapping Door.asm</code>
+|-
+| <code>011AC6</code>
+| <code>benpat</code>
+| ETCSPR.ASM
+| <code>Map_Flap</code>
+| <code>_maps/Flapping Door.asm</code>
+|- id="row-scoli"
+| <code>011AEE</code>
+| <code>scoli</code><sup>[[The Sonic Code Book/Cut Gameplay#ref-scoli|12]]</sup>
+| ETCSPR.ASM
+| <code>Invisibarrier</code>
+| <code>_incObj/71 Invisible Barriers.asm</code>
+|-
+| <code>011B8A</code>
+| <code>scolipat</code>
+| ETCSPR.ASM
+| <code>Map_Invis</code>
+| <code>_maps/Invisible Barriers.asm</code>
+|- id="row-fun"
+| <code>011BD0</code>
+| <code>fun</code><sup>[[The Sonic Code Book/The Prototype#ref-fun|8]]</sup>
+| FUN.ASM
+| <code>Fan</code>
+| <code>_incObj/5D Fan.asm</code>
+|-
+| <code>011CE4</code>
+| <code>funpat</code>
+| FUN.ASM
+| <code>Map_Fan</code>
+| <code>_maps/Fan.asm</code>
+|- id="row-sisoo"
+| <code>011D10</code>
+| <code>sisoo</code><sup>[[The Sonic Code Book/The Prototype#ref-sisoo|8]]</sup>
+| SISOO.ASM
+| <code>Seesaw</code>
+| <code>_incObj/5E Seesaw.asm</code>
+|-
+| <code>012078</code>
+| <code>sisoopat</code>
+| SISOO.ASM
+| <code>Map_Seesaw</code>
+| <code>_maps/Seesaw.asm</code>
+|-
+| <code>0120BA</code>
+| <code>sballpat</code>
+| SISOO.ASM
+| <code>Map_SSawBall</code>
+| <code>_maps/Seesaw Ball.asm</code>
+|- id="row-brobo"
+| <code>0120CA</code>
+| <code>brobo</code><sup>[[The Sonic Code Book/The Prototype#ref-brobo|8]]</sup>
+| BROBO.ASM
+| <code>Bomb</code>
+| <code>_incObj/5F Bomb Enemy.asm</code>
+|-
+| <code>0122FC</code>
+| <code>brobopat</code>
+| BROBO.ASM
+| <code>Map_Bomb</code>
+| <code>_maps/Bomb Enemy.asm</code>
+|- id="row-uni"
+| <code>0123A2</code>
+| <code>uni</code><sup>[[The Sonic Code Book/Fossils#ref-uni|15]]</sup>
+| UNI.ASM
+| <code>Orbinaut</code>
+| <code>_incObj/60 Orbinaut.asm</code>
+|-
+| <code>0125B8</code>
+| <code>unipat</code>
+| UNI.ASM
+| <code>Map_Orb</code>
+| <code>_maps/Orbinaut.asm</code>
+|-
+| <code>0125D8</code>
+| <code>yari</code>
+| YARI.ASM
+| <code>Harpoon</code>
+| <code>_incObj/16 Harpoon.asm</code>
+|-
+| <code>01266E</code>
+| <code>yaripat</code>
+| YARI.ASM
+| <code>Map_Harp</code>
+| <code>_maps/Harpoon.asm</code>
+|-
+| <code>0126A8</code>
+| <code>dai3</code>
+| DAI3.ASM
+| <code>LabyrinthBlock</code>
+| <code>_incObj/61 LZ Blocks.asm</code>
+|-
+| <code>012896</code>
+| <code>dai3pat</code>
+| DAI3.ASM
+| <code>Map_LBlock</code>
+| <code>_maps/LZ Blocks.asm</code>
+|-
+| <code>0128BC</code>
+| <code>kazari</code>
+| KAZARI.ASM
+| <code>Gargoyle</code>
+| <code>_incObj/62 Gargoyle.asm</code>
+|-
+| <code>0129EC</code>
+| <code>kazaripat</code>
+| KAZARI.ASM
+| <code>Map_Gar</code>
+| <code>_maps/Gargoyle.asm</code>
+|-
+| <code>012A10</code>
+| <code>kassya</code>
+| KASSYA.ASM
+| <code>LabyrinthConvey</code>
+| <code>_incObj/63 LZ Conveyor.asm</code>
+|-
+| <code>012C44</code>
+| <code>kassyaspdset</code>
+| KASSYA.ASM
+| <code>LCon_ChangeDir</code>
+| <code>_incObj/63 LZ Conveyor.asm</code>
+|-
+| <code>012D50</code>
+| <code>kassyapat</code>
+| KASSYA.ASM
+| <code>Map_LConv</code>
+| <code>_maps/LZ Conveyor.asm</code>
+|- id="row-awa"
+| <code>012D78</code>
+| <code>awa</code><sup>[[The Sonic Code Book/Cut Engine Features#ref-awa|13]]</sup>
+| AWA.ASM
+| <code>Bubble</code>
+| <code>_incObj/64 Bubbles.asm</code>
+|-
+| <code>0130A0</code>
+| <code>awapat</code>
+| AWA.ASM
+| <code>Map_Bub</code>
+| <code>_maps/Bubbles.asm</code>
+|-
+| <code>013172</code>
+| <code>mizu</code>
+| MIZU.ASM
+| <code>Waterfall</code>
+| <code>_incObj/65 Waterfalls.asm</code>
+|-
+| <code>013228</code>
+| <code>mizupat</code>
+| MIZU.ASM
+| <code>Map_WFall</code>
+| <code>_maps/Waterfalls.asm</code>
+|- id="row-play00"
+| <code>0132AC</code>
+| <code>play00</code><sup>[[The Sonic Code Book/The Prototype#ref-play00|8]]</sup>
+| PLAYER.ASM
+| <code>SonicPlayer</code>
+| <code>_incObj/01 Sonic.asm</code>
+|-
+| <code>0132C6</code>
+| <code>play00_move_tbl</code>
+| PLAYER.ASM
+| <code>Sonic_Index</code>
+| <code>_incObj/01 Sonic.asm</code>
+|-
+| <code>0132D0</code>
+| <code>play00init</code>
+| PLAYER.ASM
+| <code>Sonic_Main</code>
+| <code>_incObj/01 Sonic.asm</code>
+|-
+| <code>013312</code>
+| <code>play00move</code>
+| PLAYER.ASM
+| <code>Sonic_Control</code>
+| <code>_incObj/01 Sonic.asm</code>
+|-
+| <code>013394</code>
+| <code>play00move_tbl</code>
+| PLAYER.ASM
+| <code>Sonic_Modes</code>
+| <code>_incObj/01 Sonic.asm</code>
+|-
+| <code>01339C</code>
+| <code>soundtbl</code>
+| PLAYER.ASM
+| <code>MusicList2</code>
+| <code>_incObj/01 Sonic.asm</code>
+|-
+| <code>0133A2</code>
+| <code>playpowercnt</code>
+| PLAYER.ASM
+| <code>Sonic_Display</code>
+| <code>_incObj/01 Sonic.asm</code>
+|-
+| <code>0133B6</code>
+| <code>plcnt_muteki</code>
+| PLAYER.ASM
+| <code>Sonic_Display+$14</code>
+| <code>_incObj/01 Sonic.asm</code>
+|-
+| <code>0133FC</code>
+| <code>plcnt_speedup</code>
+| PLAYER.ASM
+| <code>Sonic_Display+$5A</code>
+| <code>_incObj/01 Sonic.asm</code>
+|-
+| <code>013432</code>
+| <code>playposiwkset</code>
+| PLAYER.ASM
+| <code>Sonic_RecordPosition</code>
+| <code>_incObj/01 Sonic.asm</code>
+|-
+| <code>01344C</code>
+| <code>plwaterchk</code>
+| PLAYER.ASM
+| <code>Sonic_Water</code>
+| <code>_incObj/01 Sonic.asm</code>
+|- id="row-play00walk"
+| <code>0134EC</code>
+| <code>play00walk</code><sup>[[The Sonic Code Book/Cut Gameplay#ref-play00walk|12]]</sup>
+| PLAYER.ASM
+| <code>Sonic_MdNormal</code>
+| <code>_incObj/01 Sonic.asm</code>
+|- id="row-play00jump"
+| <code>013510</code>
+| <code>play00jump</code><sup>[[The Sonic Code Book/Cut Gameplay#ref-play00jump|12]]</sup>
+| PLAYER.ASM
+| <code>Sonic_MdJump</code>
+| <code>_incObj/01 Sonic.asm</code>
+|-
+| <code>01353A</code>
+| <code>ball00walk</code>
+| PLAYER.ASM
+| <code>Sonic_MdRoll</code>
+| <code>_incObj/01 Sonic.asm</code>
+|-
+| <code>01355A</code>
+| <code>ball00jump</code>
+| PLAYER.ASM
+| <code>Sonic_MdJump2</code>
+| <code>_incObj/01 Sonic.asm</code>
+|-
+| <code>013584</code>
+| <code>levermove</code>
+| PLAYER.ASM
+| <code>Sonic_Move</code>
+| <code>_incObj/01 Sonic.asm</code>
+|-
+| <code>0136E0</code>
+| <code>lmovecol</code>
+| PLAYER.ASM
+| <code>loc_1300C</code>
+| <code>_incObj/01 Sonic.asm</code>
+|-
+| <code>0136F8</code>
+| <code>lmovecol1</code>
+| PLAYER.ASM
+| <code>loc_13024</code>
+| <code>_incObj/01 Sonic.asm</code>
+|-
+| <code>013750</code>
+| <code>lmovecole</code>
+| PLAYER.ASM
+| <code>locret_1307C</code>
+| <code>_incObj/01 Sonic.asm</code>
+|-
+| <code>013752</code>
+| <code>plwalk_l</code>
+| PLAYER.ASM
+| <code>Sonic_MoveLeft</code>
+| <code>_incObj/01 Sonic.asm</code>
+|-
+| <code>0137BE</code>
+| <code>plwalk_r</code>
+| PLAYER.ASM
+| <code>Sonic_MoveRight</code>
+| <code>_incObj/01 Sonic.asm</code>
+|-
+| <code>013824</code>
+| <code>balllmove</code>
+| PLAYER.ASM
+| <code>Sonic_RollSpeed</code>
+| <code>_incObj/01 Sonic.asm</code>
+|-
+| <code>0138D6</code>
+| <code>ballwalk_l</code>
+| PLAYER.ASM
+| <code>Sonic_RollLeft</code>
+| <code>_incObj/01 Sonic.asm</code>
+|-
+| <code>0138FA</code>
+| <code>ballwalk_r</code>
+| PLAYER.ASM
+| <code>Sonic_RollRight</code>
+| <code>_incObj/01 Sonic.asm</code>
+|-
+| <code>01391C</code>
+| <code>jumpmove</code>
+| PLAYER.ASM
+| <code>Sonic_JumpDirection</code>
+| <code>_incObj/01 Sonic.asm</code>
+|-
+| <code>013966</code>
+| <code>jumpmove2</code>
+| PLAYER.ASM
+| <code>Obj01_ResetScr2</code>
+| <code>_incObj/01 Sonic.asm</code>
+|- id="row-Sonic_SquashUnused"
+| <code>0139A8</code>
+| <code>hedcolchk</code><sup>[[The Sonic Code Book/Cut Gameplay#ref-hedcolchk|12]]</sup><sup>[[The Sonic Code Book/Mysteries Solved#ref-Sonic_SquashUnused|14]]</sup>
+| PLAYER.ASM
+| <code>Sonic_SquashUnused</code>
+| <code>_incObj/01 Sonic.asm</code>
+|-
+| <code>0139D8</code>
+| <code>limitchk</code>
+| PLAYER.ASM
+| <code>Sonic_LevelBound</code>
+| <code>_incObj/01 Sonic.asm</code>
+|- id="row-ballchk"
+| <code>013A58</code>
+| <code>ballchk</code><sup>[[The Sonic Code Book/The Workbench#ref-ballchk|4]]</sup>
+| PLAYER.ASM
+| <code>Sonic_Roll</code>
+| <code>_incObj/01 Sonic.asm</code>
+|- id="row-ballset"
+| <code>013A80</code>
+| <code>ballset</code><sup>[[The Sonic Code Book/Cut Gameplay#ref-ballset|12]]</sup>
+| PLAYER.ASM
+| <code>Sonic_ChkRoll</code>
+| <code>_incObj/01 Sonic.asm</code>
+|- id="row-Sonic_Jump"
+| <code>013ABE</code>
+| <code>jumpchk</code><sup>[[The Sonic Code Book/Cut Gameplay#ref-Sonic_Jump|12]]</sup><sup>[[The Sonic Code Book/Mysteries Solved#ref-Sonic_Jump|14]]</sup>
+| PLAYER.ASM
+| <code>Sonic_Jump</code>
+| <code>_incObj/01 Sonic.asm</code>
+|-
+| <code>013B6C</code>
+| <code>jumpchk2</code>
+| PLAYER.ASM
+| <code>Sonic_JumpHeight</code>
+| <code>_incObj/01 Sonic.asm</code>
+|-
+| <code>013BA8</code>
+| <code>keispd</code>
+| PLAYER.ASM
+| <code>Sonic_SlopeResist</code>
+| <code>_incObj/01 Sonic.asm</code>
+|-
+| <code>013BDE</code>
+| <code>keispd2</code>
+| PLAYER.ASM
+| <code>Sonic_RollRepel</code>
+| <code>_incObj/01 Sonic.asm</code>
+|- id="row-Sonic_SlopeRepel"
+| <code>013C1A</code>
+| <code>fallchk</code><sup>[[The Sonic Code Book/Mysteries Solved#ref-Sonic_SlopeRepel|14]]</sup>
+| PLAYER.ASM
+| <code>Sonic_SlopeRepel</code>
+| <code>_incObj/01 Sonic.asm</code>
+|-
+| <code>013C5C</code>
+| <code>direcchg</code>
+| PLAYER.ASM
+| <code>Sonic_JumpAngle</code>
+| <code>_incObj/01 Sonic.asm</code>
+|- id="row-Sonic_Floor"
+| <code>013C78</code>
+| <code>jumpcolchk</code><sup>[[The Sonic Code Book/Signed, Dated, and Slightly Sleep-Deprived#ref-Sonic_Floor|9]]</sup><sup>[[The Sonic Code Book/Cut Gameplay#ref-jumpcolchk|12]]</sup>
+| PLAYER.ASM
+| <code>Sonic_Floor</code>
+| <code>_incObj/01 Sonic.asm</code>
+|-
+| <code>013CB2</code>
+| <code>jumpcol_d</code>
+| PLAYER.ASM
+| <code>Sonic_Floor+$3A</code>
+| <code>_incObj/01 Sonic.asm</code>
+|-
+| <code>013D54</code>
+| <code>jumpcol_l</code>
+| PLAYER.ASM
+| <code>loc_13680</code>
+| <code>_incObj/01 Sonic.asm</code>
+|-
+| <code>013DB6</code>
+| <code>jumpcol_u</code>
+| PLAYER.ASM
+| <code>loc_136E2</code>
+| <code>_incObj/01 Sonic.asm</code>
+|-
+| <code>013E12</code>
+| <code>jumpcol_r</code>
+| PLAYER.ASM
+| <code>loc_1373E</code>
+| <code>_incObj/01 Sonic.asm</code>
+|- id="row-Sonic_ResetOnFloor"
+| <code>013E74</code>
+| <code>jumpcolsub</code><sup>[[The Sonic Code Book/Press Start#ref-Sonic_ResetOnFloor|1]]</sup><sup>[[The Sonic Code Book/Cut Gameplay#ref-jumpcolsub|12]]</sup><sup>[[The Sonic Code Book/Mysteries Solved#ref-Sonic_ResetOnFloor|14]]</sup>
+| PLAYER.ASM
+| <code>Sonic_ResetOnFloor</code>
+| <code>_incObj/01 Sonic.asm</code>
+|- id="row-play00damage"
+| <code>013EC6</code>
+| <code>play00damage</code><sup>[[The Sonic Code Book/Cut Gameplay#ref-play00damage|12]]</sup>
+| PLAYER.ASM
+| <code>Sonic_Hurt</code>
+| <code>_incObj/01 Sonic.asm</code>
+|- id="row-play00die"
+| <code>013F36</code>
+| <code>play00die</code><sup>[[The Sonic Code Book/Cut Gameplay#ref-play00die|12]]</sup>
+| PLAYER.ASM
+| <code>Sonic_Death</code>
+| <code>_incObj/01 Sonic.asm</code>
+|- id="row-play00erase"
+| <code>013FD6</code>
+| <code>play00erase</code><sup>[[The Sonic Code Book/Cut Gameplay#ref-play00erase|12]]</sup>
+| PLAYER.ASM
+| <code>Sonic_ResetLevel</code>
+| <code>_incObj/01 Sonic.asm</code>
+|- id="row-loopchk"
+| <code>013FEA</code>
+| <code>loopchk</code><sup>[[The Sonic Code Book/Cut Gameplay#ref-loopchk|12]]</sup>
+| PLAYER.ASM
+| <code>Sonic_Loops</code>
+| <code>_incObj/01 Sonic.asm</code>
+|-
+| <code>014098</code>
+| <code>patchgmain</code>
+| PLAYER.ASM
+| <code>Sonic_Animate</code>
+| <code>_incObj/01 Sonic.asm</code>
+|-
+| <code>014098</code>
+| <code>playpatchg</code>
+| PLAYER.ASM
+| <code>Sonic_Animate</code>
+| <code>_incObj/01 Sonic.asm</code>
+|-
+| <code>0140E0</code>
+| <code>patchgmain2</code>
+| PLAYER.ASM
+| <code>Sonic_Animate+$48</code>
+| <code>_incObj/01 Sonic.asm</code>
+|-
+| <code>0140EC</code>
+| <code>patchgsubend</code>
+| PLAYER.ASM
+| <code>Sonic_Animate+$54</code>
+| <code>_incObj/01 Sonic.asm</code>
+|-
+| <code>0140F4</code>
+| <code>patchgend</code>
+| PLAYER.ASM
+| <code>Sonic_Animate+$5C</code>
+| <code>_incObj/01 Sonic.asm</code>
+|-
+| <code>0140F6</code>
+| <code>patchgsub</code>
+| PLAYER.ASM
+| <code>Sonic_Animate+$5E</code>
+| <code>_incObj/01 Sonic.asm</code>
+|-
+| <code>014126</code>
+| <code>playrunchg</code>
+| PLAYER.ASM
+| <code>Sonic_Animate+$8E</code>
+| <code>_incObj/01 Sonic.asm</code>
+|-
+| <code>0141A6</code>
+| <code>playrunchg2</code>
+| PLAYER.ASM
+| <code>Sonic_Animate+$10E</code>
+| <code>_incObj/01 Sonic.asm</code>
+|-
+| <code>0141EA</code>
+| <code>playrunchg3</code>
+| PLAYER.ASM
+| <code>Sonic_Animate+$152</code>
+| <code>_incObj/01 Sonic.asm</code>
+|-
+| <code>01421C</code>
+| <code>playchg</code>
+| PLAYER.ASM
+| <code>Ani_Sonic</code>
+| <code>_anim/Sonic.asm</code>
+|-
+| <code>01425A</code>
+| <code>plchg00</code>
+| PLAYER.ASM
+| <code>SonAni_Walk</code>
+| <code>_anim/Sonic.asm</code>
+|-
+| <code>014262</code>
+| <code>plchg01</code>
+| PLAYER.ASM
+| <code>SonAni_Run</code>
+| <code>_anim/Sonic.asm</code>
+|-
+| <code>01426A</code>
+| <code>plchg02</code>
+| PLAYER.ASM
+| <code>SonAni_Roll</code>
+| <code>_anim/Sonic.asm</code>
+|-
+| <code>014272</code>
+| <code>plchg03</code>
+| PLAYER.ASM
+| <code>SonAni_Roll2</code>
+| <code>_anim/Sonic.asm</code>
+|-
+| <code>01427A</code>
+| <code>plchg04</code>
+| PLAYER.ASM
+| <code>SonAni_Push</code>
+| <code>_anim/Sonic.asm</code>
+|-
+| <code>014282</code>
+| <code>plchg05</code>
+| PLAYER.ASM
+| <code>SonAni_Wait</code>
+| <code>_anim/Sonic.asm</code>
+|-
+| <code>014298</code>
+| <code>plchg06</code>
+| PLAYER.ASM
+| <code>SonAni_Balance</code>
+| <code>_anim/Sonic.asm</code>
+|-
+| <code>01429C</code>
+| <code>plchg07</code>
+| PLAYER.ASM
+| <code>SonAni_LookUp</code>
+| <code>_anim/Sonic.asm</code>
+|-
+| <code>0142A0</code>
+| <code>plchg08</code>
+| PLAYER.ASM
+| <code>SonAni_Duck</code>
+| <code>_anim/Sonic.asm</code>
+|- id="row-plchg09"
+| <code>0142A4</code>
+| <code>plchg09</code><sup>[[The Sonic Code Book/Cut Gameplay#ref-plchg09|12]]</sup><sup>[[The Sonic Code Book/Mysteries Solved#ref-SonAni_Warp1|14]]</sup>
+| PLAYER.ASM
+| <code>SonAni_Warp1</code>
+| <code>_anim/Sonic.asm</code>
+|-
+| <code>0142A8</code>
+| <code>plchg10</code>
+| PLAYER.ASM
+| <code>SonAni_Warp2</code>
+| <code>_anim/Sonic.asm</code>
+|-
+| <code>0142AC</code>
+| <code>plchg11</code>
+| PLAYER.ASM
+| <code>SonAni_Warp3</code>
+| <code>_anim/Sonic.asm</code>
+|- id="row-plchg12"
+| <code>0142B0</code>
+| <code>plchg12</code><sup>[[The Sonic Code Book/Cut Gameplay#ref-plchg12|12]]</sup>
+| PLAYER.ASM
+| <code>SonAni_Warp4</code>
+| <code>_anim/Sonic.asm</code>
+|-
+| <code>0142B4</code>
+| <code>plchg13</code>
+| PLAYER.ASM
+| <code>SonAni_Stop</code>
+| <code>_anim/Sonic.asm</code>
+|-
+| <code>0142B8</code>
+| <code>plchg14</code>
+| PLAYER.ASM
+| <code>SonAni_Float1</code>
+| <code>_anim/Sonic.asm</code>
+|-
+| <code>0142BC</code>
+| <code>plchg15</code>
+| PLAYER.ASM
+| <code>SonAni_Float2</code>
+| <code>_anim/Sonic.asm</code>
+|-
+| <code>0142C4</code>
+| <code>plchg16</code>
+| PLAYER.ASM
+| <code>SonAni_Spring</code>
+| <code>_anim/Sonic.asm</code>
+|-
+| <code>0142C8</code>
+| <code>plchg17</code>
+| PLAYER.ASM
+| <code>SonAni_Hang</code>
+| <code>_anim/Sonic.asm</code>
+|- id="row-SonAni_Leap1"
+| <code>0142CC</code>
+| <code>plchg18</code><sup>[[The Sonic Code Book/Mysteries Solved#ref-SonAni_Leap1|14]]</sup>
+| PLAYER.ASM
+| <code>SonAni_Leap1</code>
+| <code>_anim/Sonic.asm</code>
+|- id="row-SonAni_Leap2"
+| <code>0142D2</code>
+| <code>plchg19</code><sup>[[The Sonic Code Book/Cut Gameplay#ref-SonAni_Leap2|12]]</sup><sup>[[The Sonic Code Book/Mysteries Solved#ref-SonAni_Leap2|14]]</sup>
+| PLAYER.ASM
+| <code>SonAni_Leap2</code>
+| <code>_anim/Sonic.asm</code>
+|- id="row-SonAni_Surf"
+| <code>0142D8</code>
+| <code>plchg20</code><sup>[[The Sonic Code Book/Mysteries Solved#ref-SonAni_Surf|14]]</sup>
+| PLAYER.ASM
+| <code>SonAni_Surf</code>
+| <code>_anim/Sonic.asm</code>
+|-
+| <code>0142DC</code>
+| <code>plchg21</code>
+| PLAYER.ASM
+| <code>SonAni_GetAir</code>
+| <code>_anim/Sonic.asm</code>
+|-
+| <code>0142E4</code>
+| <code>plchg22</code>
+| PLAYER.ASM
+| <code>SonAni_Burnt</code>
+| <code>_anim/Sonic.asm</code>
+|-
+| <code>0142E8</code>
+| <code>plchg23</code>
+| PLAYER.ASM
+| <code>SonAni_Drown</code>
+| <code>_anim/Sonic.asm</code>
+|- id="row-SonAni_Death"
+| <code>0142EC</code>
+| <code>plchg24</code><sup>[[The Sonic Code Book/Mysteries Solved#ref-SonAni_Death|14]]</sup>
+| PLAYER.ASM
+| <code>SonAni_Death</code>
+| <code>_anim/Sonic.asm</code>
+|- id="row-SonAni_Shrink"
+| <code>0142F0</code>
+| <code>plchg25</code><sup>[[The Sonic Code Book/Mysteries Solved#ref-SonAni_Shrink|14]]</sup>
+| PLAYER.ASM
+| <code>SonAni_Shrink</code>
+| <code>_anim/Sonic.asm</code>
+|-
+| <code>0142FA</code>
+| <code>plchg26</code>
+| PLAYER.ASM
+| <code>SonAni_Hurt</code>
+| <code>_anim/Sonic.asm</code>
+|-
+| <code>0142FE</code>
+| <code>plchg27</code>
+| PLAYER.ASM
+| <code>SonAni_WaterSlide</code>
+| <code>_anim/Sonic.asm</code>
+|-
+| <code>014302</code>
+| <code>plchg28</code>
+| PLAYER.ASM
+| <code>SonAni_Null</code>
+| <code>_anim/Sonic.asm</code>
+|-
+| <code>014306</code>
+| <code>plchg29</code>
+| PLAYER.ASM
+| <code>SonAni_Float3</code>
+| <code>_anim/Sonic.asm</code>
+|-
+| <code>01430E</code>
+| <code>plchg30</code>
+| PLAYER.ASM
+| <code>SonAni_Float4</code>
+| <code>_anim/Sonic.asm</code>
+|-
+| <code>014312</code>
+| <code>playwrt</code>
+| PLAYER.ASM
+| <code>Sonic_LoadGfx</code>
+| <code>_incObj/01 Sonic.asm</code>
+|-
+| <code>01436A</code>
+| <code>playwrtend</code>
+| PLAYER.ASM
+| <code>Sonic_LoadGfx+$58</code>
+| <code>_incObj/01 Sonic.asm</code>
+|-
+| <code>01436C</code>
+| <code>plawa</code>
+| PLAYSUB.ASM
+| <code>DrownCount</code>
+| <code>_incObj/0A Drowning Countdown.asm</code>
+|- id="row-Drown_WobbleData"
+| <code>0144F0</code>
+| <code>awasintbl</code><sup>[[The Sonic Code Book/The Calendar#ref-Drown_WobbleData|7]]</sup>
+| PLAYSUB.ASM
+| <code>Drown_WobbleData</code>
+| <code>_incObj/0A Drowning Countdown.asm</code>
+|- id="row-ResumeMusic"
+| <code>0147E2</code>
+| <code>plairset</code><sup>[[The Sonic Code Book/The Calendar#ref-ResumeMusic|7]]</sup>
+| PLAYSUB.ASM
+| <code>ResumeMusic</code>
+| <code>sonic.asm</code>
+|- id="row-baria"
+| <code>0148C0</code>
+| <code>baria</code><sup>[[The Sonic Code Book/The Prototype#ref-baria|8]]</sup><sup>[[The Sonic Code Book/Cut Gameplay#ref-baria|12]]</sup>
+| PLAYSUB.ASM
+| <code>ShieldItem</code>
+| <code>_incObj/38 Shield and Invincibility.asm</code>
+|- id="row-backto"
+| <code>0149BC</code>
+| <code>backto</code><sup>[[The Sonic Code Book/Press Start#ref-backto|1]]</sup><sup>[[The Sonic Code Book/What's in the Box#ref-backto|3]]</sup><sup>[[The Sonic Code Book/The Prototype#ref-backto|8]]</sup><sup>[[The Sonic Code Book/Cut Gameplay#ref-backto|12]]</sup>
+| PLAYSUB.ASM
+| <code>VanishSonic</code>
+| <code>_incObj/4A Special Stage Entry (Unused).asm</code>
+|-
+| <code>014A58</code>
+| <code>mizuhane</code>
+| PLAYSUB.ASM
+| <code>Splash</code>
+| <code>_incObj/08 Water Splash.asm</code>
+|- id="row-fcol"
+| <code>014D56</code>
+| <code>fcol</code><sup>[[The Sonic Code Book/Never Linked#ref-fcol|11]]</sup><sup>[[The Sonic Code Book/Cut Gameplay#ref-Sonic_AnglePos|12]]</sup><sup>[[The Sonic Code Book/Foot Collision#ref-fcol|17]]</sup><sup>[[The Sonic Code Book/Reading the Symbol Files#ref-fcol|19]]</sup>
+| FCOL.ASM
+| <code>Sonic_AnglePos</code>
+| <code>_incObj/Sonic AnglePos.asm</code>
+|- id="row-FindFloor"
+| <code>015136</code>
+| <code>scdchk</code><sup>[[The Sonic Code Book/What's in the Box#ref-FindFloor|3]]</sup><sup>[[The Sonic Code Book/Foot Collision#ref-scdchk|17]]</sup><sup>[[The Sonic Code Book/Reading the Symbol Files#ref-scdchk|19]]</sup>
+| FCOL.ASM
+| <code>FindFloor</code>
+| <code>_incObj/sub FindFloor.asm</code>
+|- id="row-FindWall"
+| <code>015274</code>
+| <code>scdchk_r</code><sup>[[The Sonic Code Book/What's in the Box#ref-FindWall|3]]</sup><sup>[[The Sonic Code Book/Foot Collision#ref-scdchk_r|17]]</sup><sup>[[The Sonic Code Book/Reading the Symbol Files#ref-scdchk_r|19]]</sup>
+| FCOL.ASM
+| <code>FindWall</code>
+| <code>_incObj/sub FindWall.asm</code>
+|- id="row-scdcnv"
+| <code>0153B4</code>
+| <code>scdcnv</code><sup>[[The Sonic Code Book/Mysteries Solved#ref-ConvertCollisionArray|14]]</sup><sup>[[The Sonic Code Book/Foot Collision#ref-scdcnv|17]]</sup>
+| FCOL.ASM
+| <code>ConvertCollisionArray</code>
+| <code>sonic.asm</code>
+|- id="row-dircol"
+| <code>015446</code>
+| <code>dircol</code><sup>[[The Sonic Code Book/Cut Engine Features#ref-dircol|13]]</sup>
+| DIRCOL.ASM
+| <code>Sonic_WalkSpeed</code>
+| <code>sonic.asm</code>
+|- id="row-dircolm"
+| <code>015446</code>
+| <code>dircolm</code><sup>[[The Sonic Code Book/Cut Engine Features#ref-dircolm|13]]</sup>
+| DIRCOL.ASM
+| <code>Sonic_WalkSpeed</code>
+| <code>sonic.asm</code>
+|- id="row-dircol2"
+| <code>0154B0</code>
+| <code>dircol2</code><sup>[[The Sonic Code Book/Cut Gameplay#ref-dircol2|12]]</sup><sup>[[The Sonic Code Book/Cut Engine Features#ref-dircol2|13]]</sup>
+| DIRCOL.ASM
+| <code>sub_14D48</code>
+| <code>sonic.asm</code>
+|- id="row-Sonic_HitFloor"
+| <code>0154D8</code>
+| <code>dircol_d</code><sup>[[The Sonic Code Book/Signed, Dated, and Slightly Sleep-Deprived#ref-Sonic_HitFloor|9]]</sup>
+| DIRCOL.ASM
+| <code>Sonic_HitFloor</code>
+| <code>sonic.asm</code>
+|- id="row-ObjFloorDist"
+| <code>015580</code>
+| <code>emycol_d</code><sup>[[The Sonic Code Book/What's in the Box#ref-ObjFloorDist|3]]</sup><sup>[[The Sonic Code Book/Never Linked#ref-emycol_d|11]]</sup><sup>[[The Sonic Code Book/Cut Gameplay#ref-emycol_d|12]]</sup><sup>[[The Sonic Code Book/Reading the Symbol Files#ref-emycol_d|19]]</sup>
+| DIRCOL.ASM
+| <code>ObjFloorDist</code>
+| <code>_incObj/sub ObjFloorDist.asm</code>
+|-
+| <code>015584</code>
+| <code>emycol_d2</code>
+| DIRCOL.ASM
+| <code>ObjFloorDist2</code>
+| <code>_incObj/sub ObjFloorDist.asm</code>
+|-
+| <code>01561C</code>
+| <code>dircol_r2</code>
+| DIRCOL.ASM
+| <code>sub_14EB4</code>
+| <code>sonic.asm</code>
+|-
+| <code>015642</code>
+| <code>emycol_r</code>
+| DIRCOL.ASM
+| <code>ObjHitWallRight</code>
+| <code>sonic.asm</code>
+|-
+| <code>015670</code>
+| <code>dircol_u</code>
+| DIRCOL.ASM
+| <code>Sonic_DontRunOnWalls</code>
+| <code>sonic.asm</code>
+|-
+| <code>015706</code>
+| <code>emycol_u</code>
+| DIRCOL.ASM
+| <code>ObjHitCeiling</code>
+| <code>sonic.asm</code>
+|-
+| <code>0157AA</code>
+| <code>dircol_l2</code>
+| DIRCOL.ASM
+| <code>Sonic_HitWall</code>
+| <code>sonic.asm</code>
+|-
+| <code>0157D4</code>
+| <code>emycol_l</code>
+| DIRCOL.ASM
+| <code>ObjHitWallLeft</code>
+| <code>sonic.asm</code>
+|-
+| <code>015802</code>
+| <code>mawaru</code>
+| MAWARU.ASM
+| <code>Junction</code>
+| <code>_incObj/66 Rotating Junction.asm</code>
+|-
+| <code>0159FA</code>
+| <code>mawarupat</code>
+| MAWARU.ASM
+| <code>Map_Jun</code>
+| <code>_maps/Rotating Junction.asm</code>
+|-
+| <code>015C4A</code>
+| <code>haguruma</code>
+| HAGURUMA.ASM
+| <code>RunningDisc</code>
+| <code>_incObj/67 Running Disc.asm</code>
+|-
+| <code>015DEE</code>
+| <code>hagurumapat</code>
+| HAGURUMA.ASM
+| <code>Map_Disc</code>
+| <code>_maps/Running Disc.asm</code>
+|-
+| <code>015DF6</code>
+| <code>belt</code>
+| BELT.ASM
+| <code>Conveyor</code>
+| <code>_incObj/68 Conveyor Belt.asm</code>
+|-
+| <code>015E98</code>
+| <code>pata</code>
+| PATA.ASM
+| <code>SpinPlatform</code>
+| <code>_incObj/69 SBZ Spinning Platforms.asm</code>
+|-
+| <code>016048</code>
+| <code>patapat</code>
+| PATA.ASM
+| <code>Map_Trap</code>
+| <code>_maps/Trapdoor.asm</code>
+|-
+| <code>0160A2</code>
+| <code>yukafpat</code>
+| PATA.ASM
+| <code>Map_Spin</code>
+| <code>_maps/SBZ Spinning Platforms.asm</code>
+|-
+| <code>0160E4</code>
+| <code>noko</code>
+| NOKO.ASM
+| <code>Saws</code>
+| <code>_incObj/6A Saws and Pizza Cutters.asm</code>
+|-
+| <code>016300</code>
+| <code>nokopat</code>
+| NOKO.ASM
+| <code>Map_Saw</code>
+| <code>_maps/Saws and Pizza Cutters.asm</code>
+|-
+| <code>01637A</code>
+| <code>dai4</code>
+| DAI4.ASM
+| <code>ScrapStomp</code>
+| <code>_incObj/6B SBZ Stomper and Door.asm</code>
+|-
+| <code>0166D0</code>
+| <code>dai4pat</code>
+| DAI4.ASM
+| <code>Map_Stomp</code>
+| <code>_maps/SBZ Stomper and Door.asm</code>
+|-
+| <code>016760</code>
+| <code>yukae</code>
+| YUKAE.ASM
+| <code>VanishPlatform</code>
+| <code>_incObj/6C SBZ Vanishing Platforms.asm</code>
+|-
+| <code>016892</code>
+| <code>yukaepat</code>
+| YUKAE.ASM
+| <code>Map_VanP</code>
+| <code>_maps/SBZ Vanishing Platforms.asm</code>
+|-
+| <code>0168AE</code>
+| <code>ele</code>
+| ELE.ASM
+| <code>Electro</code>
+| <code>_incObj/6E Electrocuter.asm</code>
+|-
+| <code>016948</code>
+| <code>elepat</code>
+| ELE.ASM
+| <code>Map_Elec</code>
+| <code>_maps/Electrocuter.asm</code>
+|-
+| <code>0169D2</code>
+| <code>beltc</code>
+| BELTC.ASM
+| <code>SpinConvey</code>
+| <code>_incObj/6F SBZ Spin Platform Conveyor.asm</code>
+|-
+| <code>016C92</code>
+| <code>yukai</code>
+| YUKAI.ASM
+| <code>Girder</code>
+| <code>_incObj/70 Girder Block.asm</code>
+|-
+| <code>016D90</code>
+| <code>yukaipat</code>
+| YUKAI.ASM
+| <code>Map_Gird</code>
+| <code>_maps/Girder Block.asm</code>
+|-
+| <code>016DD0</code>
+| <code>shooter</code>
+| SHOOTER.ASM
+| <code>Teleport</code>
+| <code>_incObj/72 Teleporter.asm</code>
+|- id="row-imo"
+| <code>01709C</code>
+| <code>imo</code><sup>[[The Sonic Code Book/The Dictionary#ref-imo|18]]</sup>
+| IMO.ASM
+| <code>Caterkiller</code>
+| <code>_incObj/78 Caterkiller.asm</code>
+|-
+| <code>01751A</code>
+| <code>imopat</code>
+| IMO.ASM
+| <code>Map_Cat</code>
+| <code>_maps/Caterkiller.asm</code>
+|- id="row-save"
+| <code>0175DA</code>
+| <code>save</code><sup>[[The Sonic Code Book/The Dictionary#ref-save|18]]</sup>
+| SAVE.ASM
+| <code>Lamppost</code>
+| <code>_incObj/79 Lamppost.asm</code>
+|-
+| <code>01777E</code>
+| <code>playsave</code>
+| SAVE.ASM
+| <code>Lamp_StoreInfo</code>
+| <code>_incObj/79 Lamppost.asm</code>
+|-
+| <code>0177F8</code>
+| <code>playload</code>
+| SAVE.ASM
+| <code>Lamp_LoadInfo</code>
+| <code>_incObj/79 Lamppost.asm</code>
+|-
+| <code>0178A4</code>
+| <code>savepat</code>
+| SAVE.ASM
+| <code>Map_Lamp</code>
+| <code>_maps/Lamppost.asm</code>
+|-
+| <code>01790A</code>
+| <code>bten</code>
+| BTEN.ASM
+| <code>HiddenBonus</code>
+| <code>_incObj/7D Hidden Bonuses.asm</code>
+|-
+| <code>0179F4</code>
+| <code>btenpat</code>
+| BTEN.ASM
+| <code>Map_Bonus</code>
+| <code>_maps/Hidden Bonuses.asm</code>
+|-
+| <code>017A10</code>
+| <code>staff</code>
+| STAFF.ASM
+| <code>CreditsText</code>
+| <code>_incObj/8A Credits.asm</code>
+|- id="row-boss1"
+| <code>017EAC</code>
+| <code>boss1</code><sup>[[The Sonic Code Book/The Prototype#ref-boss1|8]]</sup>
+| BOSS1.ASM
+| <code>BossGreenHill</code>
+| <code>_incObj/3D Boss - Green Hill (part 1).asm</code>
+|-
+| <code>017F92</code>
+| <code>boss_ysub</code>
+| BOSS1.ASM
+| <code>loc_177E6</code>
+| <code>_incObj/3D Boss - Green Hill (part 1).asm</code>
+|-
+| <code>01800C</code>
+| <code>bossbomb</code>
+| BOSS1.ASM
+| <code>BossDefeated</code>
+| <code>sonic.asm</code>
+|-
+| <code>018050</code>
+| <code>speedset_m</code>
+| BOSS1.ASM
+| <code>BossMove</code>
+| <code>sonic.asm</code>
+|- id="row-boss1oyaji"
+| <code>0181D0</code>
+| <code>boss1oyaji</code><sup>[[The Sonic Code Book/Who Wrote What#ref-boss1oyaji|10]]</sup>
+| BOSS1.ASM
+| <code>BGHZ_FaceMain</code>
+| <code>_incObj/3D Boss - Green Hill (part 2).asm</code>
+|-
+| <code>018222</code>
+| <code>boss1fire</code>
+| BOSS1.ASM
+| <code>BGHZ_FlameMain</code>
+| <code>_incObj/3D Boss - Green Hill (part 2).asm</code>
+|- id="row-btama"
+| <code>018290</code>
+| <code>btama</code><sup>[[The Sonic Code Book/The Prototype#ref-btama|8]]</sup>
+| BOSS1.ASM
+| <code>BossBall</code>
+| <code>_incObj/48 Eggman's Swinging Ball.asm</code>
+|-
+| <code>018468</code>
+| <code>boss1chg</code>
+| BOSS1.ASM
+| <code>Ani_Eggman</code>
+| <code>_anim/Eggman.asm</code>
+|-
+| <code>0184B8</code>
+| <code>boss1pat</code>
+| BOSS1.ASM
+| <code>Map_Eggman</code>
+| <code>_maps/Eggman.asm</code>
+|-
+| <code>018507</code>
+| <code>boss1sp3</code>
+| BOSS1.ASM
+| <code>Map_Eggman+$4F</code>
+| <code>_maps/Eggman.asm</code>
+|-
+| <code>018517</code>
+| <code>boss1sp4</code>
+| BOSS1.ASM
+| <code>Map_Eggman+$5F</code>
+| <code>_maps/Eggman.asm</code>
+|-
+| <code>018580</code>
+| <code>boss2pat</code>
+| BOSS1.ASM
+| <code>Map_BossItems</code>
+| <code>_maps/Boss Items.asm</code>
+|-
+| <code>0185E2</code>
+| <code>boss2</code>
+| BOSS2.ASM
+| <code>BossLabyrinth</code>
+| <code>_incObj/77 Boss - Labyrinth.asm</code>
+|-
+| <code>0189E0</code>
+| <code>boss3</code>
+| BOSS3.ASM
+| <code>BossMarble</code>
+| <code>_incObj/73 Boss - Marble.asm</code>
+|-
+| <code>018E54</code>
+| <code>b3fire</code>
+| BOSS3.ASM
+| <code>BossFire</code>
+| <code>_incObj/74 MZ Boss Fire.asm</code>
+|-
+| <code>019068</code>
+| <code>boss4</code>
+| BOSS4.ASM
+| <code>BossStarLight</code>
+| <code>_incObj/7A Boss - Star Light.asm</code>
+|-
+| <code>0193E4</code>
+| <code>boss4fire</code>
+| BOSS4.ASM
+| <code>BossStarLight_FlameMain</code>
+| <code>_incObj/7A Boss - Star Light.asm</code>
+|-
+| <code>01947E</code>
+| <code>b4sball</code>
+| BOSS4.ASM
+| <code>BossSpikeball</code>
+| <code>_incObj/7B SLZ Boss Spikeball.asm</code>
+|-
+| <code>019860</code>
+| <code>b4sb_mini</code>
+| BOSS4.ASM
+| <code>BossSpikeball_MoveFrag</code>
+| <code>_incObj/7B SLZ Boss Spikeball.asm</code>
+|-
+| <code>01989E</code>
+| <code>boss5</code>
+| BOSS5.ASM
+| <code>BossSpringYard</code>
+| <code>_incObj/75 Boss - Spring Yard.asm</code>
+|-
+| <code>019E42</code>
+| <code>b5blk</code>
+| BOSS5.ASM
+| <code>BossBlock</code>
+| <code>_incObj/76 SYZ Boss Blocks.asm</code>
+|-
+| <code>019FE2</code>
+| <code>boss6</code>
+| BOSS6.ASM
+| <code>ScrapEggman</code>
+| <code>_incObj/82 Eggman - Scrap Brain 2.asm</code>
+|-
+| <code>01A1B2</code>
+| <code>boss7chg</code>
+| BOSS6.ASM
+| <code>Ani_SEgg</code>
+| <code>_anim/Eggman - Scrap Brain 2 & Final.asm</code>
+|-
+| <code>01A1E4</code>
+| <code>boss7pat</code>
+| BOSS6.ASM
+| <code>Map_SEgg</code>
+| <code>_maps/Eggman - Scrap Brain 2.asm</code>
+|-
+| <code>01A310</code>
+| <code>b6blk</code>
+| BOSS6.ASM
+| <code>FalseFloor</code>
+| <code>_incObj/83 SBZ Eggman's Crumbling Floor.asm</code>
+|-
+| <code>01A508</code>
+| <code>boss7</code>
+| BOSS7.ASM
+| <code>BossFinal</code>
+| <code>_incObj/85 Boss - Final.asm</code>
+|- id="row-b7oyaji"
+| <code>01AA7C</code>
+| <code>b7oyaji</code><sup>[[The Sonic Code Book/Who Wrote What#ref-b7oyaji|10]]</sup>
+| BOSS7.ASM
+| <code>loc_1A2C6</code>
+| <code>_incObj/85 Boss - Final.asm</code>
+|-
+| <code>01AC04</code>
+| <code>piston</code>
+| B7ETC.ASM
+| <code>EggmanCylinder</code>
+| <code>_incObj/84 FZ Eggman's Cylinders.asm</code>
+|-
+| <code>01AE2C</code>
+| <code>pistonpat</code>
+| B7ETC.ASM
+| <code>Map_EggCyl</code>
+| <code>_maps/FZ Eggman's Cylinders.asm</code>
+|- id="row-BossPlasma"
+| <code>01AF90</code>
+| <code>lamp</code><sup>[[The Sonic Code Book/Cut Gameplay#ref-BossPlasma|12]]</sup><sup>[[The Sonic Code Book/The Dictionary#ref-lamp|18]]</sup>
+| B7ETC.ASM
+| <code>BossPlasma</code>
+| <code>_incObj/86 FZ Plasma Ball Launcher.asm</code>
+|-
+| <code>01B060</code>
+| <code>lamp_fire</code>
+| B7ETC.ASM
+| <code>BossPlasma_MakeBalls</code>
+| <code>_incObj/86 FZ Plasma Ball Launcher.asm</code>
+|-
+| <code>01B138</code>
+| <code>onibi</code>
+| B7ETC.ASM
+| <code>loc_1A982</code>
+| <code>_incObj/86 FZ Plasma Ball Launcher.asm</code>
+|-
+| <code>01B20C</code>
+| <code>lamppat</code>
+| B7ETC.ASM
+| <code>Map_PLaunch</code>
+| <code>_maps/Plasma Ball Launcher.asm</code>
+|-
+| <code>01B22C</code>
+| <code>onibichg</code>
+| B7ETC.ASM
+| <code>Ani_Plasma</code>
+| <code>_anim/Plasma Balls.asm</code>
+|-
+| <code>01B25C</code>
+| <code>onibipat</code>
+| B7ETC.ASM
+| <code>Map_Plasma</code>
+| <code>_maps/Plasma Balls.asm</code>
+|- id="row-masin"
+| <code>01B2D8</code>
+| <code>masin</code><sup>[[The Sonic Code Book/The Prototype#ref-masin|8]]</sup>
+| MASIN.ASM
+| <code>Prison</code>
+| <code>_incObj/3E Prison Capsule.asm</code>
+|-
+| <code>01B52A</code>
+| <code>masinpat</code>
+| MASIN.ASM
+| <code>Map_Pri</code>
+| <code>_maps/Prison Capsule.asm</code>
+|- id="row-ReactToItem"
+| <code>01B59A</code>
+| <code>pcol</code><sup>[[The Sonic Code Book/What's in the Box#ref-ReactToItem|3]]</sup><sup>[[The Sonic Code Book/Mysteries Solved#ref-ReactToItem|14]]</sup>
+| COLI.ASM
+| <code>ReactToItem</code>
+| <code>_incObj/sub ReactToItem.asm</code>
+|- id="row-pcole"
+| <code>01B7A0</code>
+| <code>pcole</code><sup>[[The Sonic Code Book/Mysteries Solved#ref-pcole|14]]</sup>
+| COLI.ASM
+| <code>React_ChkHurt+$A</code>
+| <code>_incObj/sub ReactToItem.asm</code>
+|-
+| <code>01B7AA</code>
+| <code>playdamageset</code>
+| COLI.ASM
+| <code>HurtSonic</code>
+| <code>_incObj/sub ReactToItem.asm</code>
+|- id="row-KillSonic"
+| <code>01B84E</code>
+| <code>playdieset</code><sup>[[The Sonic Code Book/Cut Gameplay#ref-KillSonic|12]]</sup>
+| COLI.ASM
+| <code>KillSonic</code>
+| <code>_incObj/sub ReactToItem.asm</code>
+|-
+| <code>01B904</code>
+| <code>sprscr</code>
+| SPRSCR.ASM
+| <code>SS_ShowLayout</code>
+| <code>sonic.asm</code>
+|-
+| <code>01B998</code>
+| <code>sprscre</code>
+| SPRSCR.ASM
+| <code>loc_1B1C0+$22</code>
+| <code>sonic.asm</code>
+|-
+| <code>01BC70</code>
+| <code>scrwkchk</code>
+| SPRSCR.ASM
+| <code>SS_RemoveCollectedItem</code>
+| <code>sonic.asm</code>
+|-
+| <code>01BE32</code>
+| <code>sprmapset</code>
+| SPRSCR.ASM
+| <code>SS_Load</code>
+| <code>sonic.asm</code>
+|- id="row-play01"
+| <code>01C13A</code>
+| <code>play01</code><sup>[[The Sonic Code Book/The Prototype#ref-play01|8]]</sup>
+| SPACT.ASM
+| <code>SonicSpecial</code>
+| <code>_incObj/09 Sonic in Special Stage.asm</code>
+|- id="row-play02"
+| <code>01C7D8</code>
+| <code>play02</code><sup>[[The Sonic Code Book/The Prototype#ref-play02|8]]</sup><sup>[[The Sonic Code Book/Never Linked#ref-play02|11]]</sup><sup>[[The Sonic Code Book/Mysteries Solved#ref-Obj10|14]]</sup><sup>[[The Sonic Code Book/Fossils#ref-play02|15]]</sup><sup>[[The Sonic Code Book/The Dictionary#ref-play02|18]]</sup>
+| SPACT.ASM
+| <code>Obj10</code>
+| <code>_incObj/10.asm</code>
+|- id="row-AnimateLevelGfx"
+| <code>01C7DA</code>
+| <code>efectwrt</code><sup>[[The Sonic Code Book/What's in the Box#ref-AnimateLevelGfx|3]]</sup>
+| EFECT.ASM
+| <code>AnimateLevelGfx</code>
+| <code>_inc/AnimateLevelGfx.asm</code>
+|-
+| <code>01CCFE</code>
+| <code>score</code>
+| SCORE.ASM
+| <code>HUD</code>
+| <code>_incObj/21 HUD.asm</code>
+|- id="row-AddPoints"
+| <code>01CE42</code>
+| <code>scoreup</code><sup>[[The Sonic Code Book/The Calendar#ref-AddPoints|7]]</sup><sup>[[The Sonic Code Book/Mysteries Solved#ref-scoreup|14]]</sup><sup>[[The Sonic Code Book/Reading the Symbol Files#ref-scoreup|19]]</sup>
+| SCORE.ASM
+| <code>AddPoints</code>
+| <code>sonic.asm</code>
+|-
+| <code>01CE84</code>
+| <code>scoreset</code>
+| SCORE.ASM
+| <code>HUD_Update</code>
+| <code>_inc/HUD_Update.asm</code>
+|-
+| <code>01CFEE</code>
+| <code>scoreinit</code>
+| SCORE.ASM
+| <code>Hud_Base</code>
+| <code>_inc/HUD_Update.asm</code>
+|-
+| <code>01D104</code>
+| <code>contwrt</code>
+| SCORE.ASM
+| <code>ContScrCounter</code>
+| <code>sonic.asm</code>
+|- id="row-edit"
+| <code>01D6E6</code>
+| <code>edit</code><sup>[[The Sonic Code Book/Reading the Symbol Files#ref-edit|19]]</sup>
+| EDIT.ASM
+| <code>DebugMode</code>
+| <code>_incObj/DebugMode.asm</code>
+|-
+| <code>01DD16</code>
+| <code>mapinittbl</code>
+| DEVTBL.ASM
+| <code>LevelHeaders</code>
+| <code>_inc/LevelHeaders.asm</code>
+|-
+| <code>01DD86</code>
+| <code>divdevtbl</code>
+| DEVTBL.ASM
+| <code>ArtLoadCues</code>
+| <code>_inc/Pattern Load Cues.asm</code>
+|- id="row-Nem_SegaLogo"
+| <code>01E700</code>
+| <code>logocg</code><sup>[[The Sonic Code Book/Five Images, One Cartridge#ref-Nem_SegaLogo|6]]</sup><sup>[[The Sonic Code Book/Mysteries Solved#ref-Nem_SegaLogo|14]]</sup><sup>[[The Sonic Code Book/Reading the Symbol Files#ref-logocg|19]]</sup>
+| <code>data\data</code> (absent)
+| <code>Nem_SegaLogo</code>
+|
+|-
+| <code>01EB70</code>
+| <code>logomap</code>
+| <code>data\data</code> (absent)
+| <code>Eni_SegaLogo</code>
+|
+|-
+| <code>01EC6C</code>
+| <code>titlemap</code>
+| <code>data\data</code> (absent)
+| <code>Eni_Title</code>
+|
+|-
+| <code>01ED80</code>
+| <code>titlecg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_TitleFg</code>
+|
+|-
+| <code>01FD8C</code>
+| <code>titlesp</code>
+| <code>data\data</code> (absent)
+| <code>Nem_TitleSonic</code>
+|
+|-
+| <code>02175A</code>
+| <code>tmcg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_TitleTM</code>
+|
+|-
+| <code>02178E</code>
+| <code>tonderumap</code>
+| <code>data\data</code> (absent)
+| <code>Eni_JapNames</code>
+|
+|-
+| <code>02184C</code>
+| <code>tonderucg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_JapNames</code>
+|
+|-
+| <code>021CF4</code>
+| <code>playpat</code>
+| <code>data\data</code> (absent)
+| <code>Map_Sonic</code>
+|
+|-
+| <code>022310</code>
+| <code>playwrtpat</code>
+| <code>data\data</code> (absent)
+| <code>SonicDynPLC</code>
+|
+|- id="row-playcg"
+| <code>022610</code>
+| <code>playcg</code><sup>[[The Sonic Code Book/Five Images, One Cartridge#ref-playcg|6]]</sup>
+| <code>data\data</code> (absent)
+| <code>Art_Sonic</code>
+|
+|- id="row-bariacg"
+| <code>02C730</code>
+| <code>bariacg</code><sup>[[The Sonic Code Book/Cut Gameplay#ref-bariacg|12]]</sup>
+| <code>data\data</code> (absent)
+| <code>Nem_Shield</code>
+|
+|- id="row-mutekicg"
+| <code>02C8C6</code>
+| <code>mutekicg</code><sup>[[The Sonic Code Book/Cut Gameplay#ref-mutekicg|12]]</sup>
+| <code>data\data</code> (absent)
+| <code>Nem_Stars</code>
+|
+|-
+| <code>02CA0E</code>
+| <code>metpat</code>
+| <code>data\data</code> (absent)
+| <code>Map_SSWalls</code>
+|
+|-
+| <code>02CA8E</code>
+| <code>metalcg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_SSWalls</code>
+|
+|-
+| <code>02D3C6</code>
+| <code>tilemap</code>
+| <code>data\data</code> (absent)
+| <code>Eni_SSBg1</code>
+|
+|-
+| <code>02D4FA</code>
+| <code>tilecg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_SSBgFish</code>
+|
+|-
+| <code>02E18A</code>
+| <code>spawamap</code>
+| <code>data\data</code> (absent)
+| <code>Eni_SSBg2</code>
+|
+|-
+| <code>02E48A</code>
+| <code>spawacg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_SSBgCloud</code>
+|
+|-
+| <code>02E97E</code>
+| <code>spgolecg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_SSGOAL</code>
+|
+|-
+| <code>02EA6C</code>
+| <code>sprevcg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_SSRBlock</code>
+|
+|-
+| <code>02EB3C</code>
+| <code>sp1upcg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_SS1UpBlock</code>
+|
+|-
+| <code>02EC32</code>
+| <code>spefeccg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_SSEmStars</code>
+|
+|-
+| <code>02EC90</code>
+| <code>sphashcg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_SSRedWhite</code>
+|
+|-
+| <code>02ED22</code>
+| <code>spzon1cg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_SSZone1</code>
+|
+|-
+| <code>02EDE4</code>
+| <code>spzon2cg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_SSZone2</code>
+|
+|-
+| <code>02EEB2</code>
+| <code>spzon3cg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_SSZone3</code>
+|
+|-
+| <code>02EF7E</code>
+| <code>spzon4cg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_SSZone4</code>
+|
+|-
+| <code>02F046</code>
+| <code>spzon5cg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_SSZone5</code>
+|
+|-
+| <code>02F110</code>
+| <code>spzon6cg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_SSZone6</code>
+|
+|-
+| <code>02F1E0</code>
+| <code>spupcg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_SSUpDown</code>
+|
+|-
+| <code>02F3D4</code>
+| <code>sphouscg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_SSEmerald</code>
+|
+|-
+| <code>02F53C</code>
+| <code>derucg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_SSGhost</code>
+|
+|-
+| <code>02F5EC</code>
+| <code>warpcg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_SSWBlock</code>
+|
+|-
+| <code>02F6C6</code>
+| <code>breakcg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_SSGlass</code>
+|
+|-
+| <code>02F74A</code>
+| <code>chaoscg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_ResultEm</code>
+|
+|-
+| <code>02F8C8</code>
+| <code>greencg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_Stalk</code>
+|
+|-
+| <code>02F912</code>
+| <code>burankocg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_Swing</code>
+|
+|-
+| <code>02FA2C</code>
+| <code>hashicg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_Bridge</code>
+|
+|-
+| <code>02FB18</code>
+| <code>movecg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_GhzUnkBlock</code>
+|
+|-
+| <code>02FB60</code>
+| <code>tamacg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_Ball</code>
+|
+|-
+| <code>02FCFE</code>
+| <code>togecg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_Spikes</code>
+|
+|- id="row-togehcg"
+| <code>02FD7A</code>
+| <code>togehcg</code><sup>[[The Sonic Code Book/Cut Gameplay#ref-togehcg|12]]</sup><sup>[[The Sonic Code Book/Mysteries Solved#ref-togehcg|14]]</sup>
+| <code>data\data</code> (absent)
+| <code>Nem_GhzLog</code>
+|
+|-
+| <code>02FF8E</code>
+| <code>togehcg2</code>
+| <code>data\data</code> (absent)
+| <code>Nem_SpikePole</code>
+|
+|-
+| <code>0300BA</code>
+| <code>jyamacg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_PplRock</code>
+|
+|-
+| <code>0301E8</code>
+| <code>brkabecg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_GhzWall1</code>
+|
+|-
+| <code>030286</code>
+| <code>kagebcg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_GhzWall2</code>
+|
+|-
+| <code>0302E6</code>
+| <code>suimencg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_Water</code>
+|
+|-
+| <code>03040A</code>
+| <code>mizucg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_Splash</code>
+|
+|-
+| <code>030BFE</code>
+| <code>tetsukyucg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_LzSpikeBall</code>
+|
+|-
+| <code>030D7E</code>
+| <code>bencg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_FlapDoor</code>
+|
+|-
+| <code>030EE8</code>
+| <code>awacg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_Bubbles</code>
+|
+|-
+| <code>03153E</code>
+| <code>ugokudaicg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_LzBlock3</code>
+|
+|-
+| <code>0315F4</code>
+| <code>tobiracg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_LzDoor1</code>
+|
+|-
+| <code>031696</code>
+| <code>yacg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_Harpoon</code>
+|
+|-
+| <code>0317F2</code>
+| <code>boucg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_LzPole</code>
+|
+|-
+| <code>031856</code>
+| <code>yukabcg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_LzDoor2</code>
+|
+|-
+| <code>0319A8</code>
+| <code>kassyacg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_LzWheel</code>
+|
+|-
+| <code>031E8A</code>
+| <code>kazaricg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_Gargoyle</code>
+|
+|-
+| <code>031FFA</code>
+| <code>sekichyucg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_LzBlock2</code>
+|
+|-
+| <code>0322B2</code>
+| <code>ukabuiwacg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_LzPlatfm</code>
+|
+|-
+| <code>0323EA</code>
+| <code>ukuishicg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_Cork</code>
+|
+|-
+| <code>032514</code>
+| <code>iwacg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_LzBlock1</code>
+|
+|-
+| <code>032624</code>
+| <code>fecg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_MzMetal</code>
+|
+|- id="row-swichcg"
+| <code>0328B2</code>
+| <code>swichcg</code><sup>[[The Sonic Code Book/Mysteries Solved#ref-swichcg|14]]</sup>
+| <code>data\data</code> (absent)
+| <code>Nem_MzSwitch</code>
+|
+|-
+| <code>032970</code>
+| <code>ochicg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_MzGlass</code>
+|
+|-
+| <code>032A28</code>
+| <code>kusacg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_UnkGrass</code>
+|
+|-
+| <code>032A7C</code>
+| <code>firecg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_MzFire</code>
+|
+|-
+| <code>032D5A</code>
+| <code>yogancg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_Lava</code>
+|
+|-
+| <code>033670</code>
+| <code>blockcg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_MzBlock</code>
+|
+|-
+| <code>03385C</code>
+| <code>sisoocg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_Seesaw</code>
+|
+|-
+| <code>033A98</code>
+| <code>sballcg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_SlzSpike</code>
+|
+|-
+| <code>033BDE</code>
+| <code>senpukicg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_Fan</code>
+|
+|-
+| <code>033E22</code>
+| <code>kowarecg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_SlzWall</code>
+|
+|-
+| <code>033E84</code>
+| <code>hashiracg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_Pylon</code>
+|
+|-
+| <code>033F66</code>
+| <code>burancocg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_SlzSwing</code>
+|
+|-
+| <code>034148</code>
+| <code>break4</code>
+| <code>data\data</code> (absent)
+| <code>Nem_SlzBlock</code>
+|
+|-
+| <code>034254</code>
+| <code>hassyacg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_SlzCannon</code>
+|
+|-
+| <code>0342F8</code>
+| <code>bobincg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_Bumper</code>
+|
+|-
+| <code>034462</code>
+| <code>tekyucg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_SyzSpike2</code>
+|
+|- id="row-switchcg"
+| <code>0344C4</code>
+| <code>switchcg</code><sup>[[The Sonic Code Book/Mysteries Solved#ref-switchcg|14]]</sup>
+| <code>data\data</code> (absent)
+| <code>Nem_LzSwitch</code>
+|
+|-
+| <code>0345A6</code>
+| <code>fetamacg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_SyzSpike1</code>
+|
+|-
+| <code>034834</code>
+| <code>rkagecg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_SbzWheel1</code>
+|
+|-
+| <code>034888</code>
+| <code>mawaricg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_SbzWheel2</code>
+|
+|-
+| <code>034B24</code>
+| <code>nokocg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_Cutter</code>
+|
+|-
+| <code>034D28</code>
+| <code>spcg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_Stomper</code>
+|
+|-
+| <code>034EC6</code>
+| <code>yukafcg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_SpinPform</code>
+|
+|-
+| <code>0351F6</code>
+| <code>pyukacg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_TrapDoor</code>
+|
+|-
+| <code>0353D4</code>
+| <code>dai6cg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_SbzFloor</code>
+|
+|-
+| <code>03542C</code>
+| <code>elecg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_Electric</code>
+|
+|-
+| <code>0355AC</code>
+| <code>yukaecg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_SbzBlock</code>
+|
+|-
+| <code>0356AA</code>
+| <code>fire6cg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_FlamePipe</code>
+|
+|-
+| <code>035836</code>
+| <code>door6cg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_SbzDoor1</code>
+|
+|-
+| <code>035886</code>
+| <code>yukagcg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_SlideFloor</code>
+|
+|-
+| <code>0358DE</code>
+| <code>yukahcg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_SbzDoor2</code>
+|
+|-
+| <code>0359DA</code>
+| <code>yukaicg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_Girder</code>
+|
+|-
+| <code>035AF0</code>
+| <code>butacg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_BallHog</code>
+|
+|-
+| <code>035EB0</code>
+| <code>kanicg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_Crabmeat</code>
+|
+|-
+| <code>03639E</code>
+| <code>hachicg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_Buzz</code>
+|
+|- id="row-bakuhacg"
+| <code>036744</code>
+| <code>bakuhacg</code><sup>[[The Sonic Code Book/Cut Gameplay#ref-bakuhacg|12]]</sup><sup>[[The Sonic Code Book/Mysteries Solved#ref-bakuhacg|14]]</sup>
+| <code>data\data</code> (absent)
+| <code>Nem_UnkExplode</code>
+|
+|-
+| <code>03692C</code>
+| <code>moguracg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_Burrobot</code>
+|
+|-
+| <code>037016</code>
+| <code>fishcg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_Chopper</code>
+|
+|-
+| <code>03727E</code>
+| <code>fish2cg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_Jaws</code>
+|
+|-
+| <code>037508</code>
+| <code>arumacg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_Roller</code>
+|
+|-
+| <code>037A2C</code>
+| <code>musicg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_Motobug</code>
+|
+|-
+| <code>037CB6</code>
+| <code>kamerecg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_Newtron</code>
+|
+|-
+| <code>0382D4</code>
+| <code>yadocg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_Yadrin</code>
+|
+|-
+| <code>0386BC</code>
+| <code>batcg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_Basaran</code>
+|
+|- id="row-usacg"
+| <code>0389B8</code>
+| <code>usacg</code><sup>[[The Sonic Code Book/Cut Gameplay#ref-usacg|12]]</sup><sup>[[The Sonic Code Book/Mysteries Solved#ref-Nem_Splats|14]]</sup>
+| <code>data\data</code> (absent)
+| <code>Nem_Splats</code>
+|
+|-
+| <code>038C00</code>
+| <code>brobocg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_Bomb</code>
+|
+|-
+| <code>038E98</code>
+| <code>unicg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_Orbinaut</code>
+|
+|-
+| <code>039076</code>
+| <code>imocg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_Cater</code>
+|
+|-
+| <code>039204</code>
+| <code>zonecg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_TitleCard</code>
+|
+|-
+| <code>039812</code>
+| <code>scorecg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_Hud</code>
+|
+|-
+| <code>039908</code>
+| <code>playnocg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_Lives</code>
+|
+|-
+| <code>039A0E</code>
+| <code>ringcg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_Ring</code>
+|
+|-
+| <code>039B02</code>
+| <code>itemcg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_Monitors</code>
+|
+|-
+| <code>039F62</code>
+| <code>yararecg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_Explode</code>
+|
+|-
+| <code>03A5C8</code>
+| <code>tencg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_Points</code>
+|
+|-
+| <code>03A678</code>
+| <code>overcg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_GameOver</code>
+|
+|-
+| <code>03A80A</code>
+| <code>jumpcg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_HSpring</code>
+|
+|-
+| <code>03A90C</code>
+| <code>jump2cg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_VSpring</code>
+|
+|-
+| <code>03A9E8</code>
+| <code>golecg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_SignPost</code>
+|
+|-
+| <code>03AE64</code>
+| <code>savecg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_Lamp</code>
+|
+|-
+| <code>03AF24</code>
+| <code>ebigringcg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_BigFlash</code>
+|
+|-
+| <code>03B098</code>
+| <code>btencg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_Bonus</code>
+|
+|-
+| <code>03B39A</code>
+| <code>contcg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_ContSonic</code>
+|
+|-
+| <code>03B64A</code>
+| <code>sdsoniccg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_MiniSonic</code>
+|
+|-
+| <code>03B884</code>
+| <code>usagicg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_Rabbit</code>
+|
+|-
+| <code>03B9DC</code>
+| <code>niwacg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_Chicken</code>
+|
+|-
+| <code>03BB38</code>
+| <code>pengcg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_Penguin</code>
+|
+|-
+| <code>03BCB4</code>
+| <code>azarcg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_Seal</code>
+|
+|-
+| <code>03BDD0</code>
+| <code>fbutacg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_Pig</code>
+|
+|-
+| <code>03BF06</code>
+| <code>fliccg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_Flicky</code>
+|
+|-
+| <code>03C040</code>
+| <code>risucg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_Squirrel</code>
+|
+|-
+| <code>03C19C</code>
+| <code>zone1blk</code>
+| <code>data\data</code> (absent)
+| <code>Blk16_GHZ</code>
+|
+|-
+| <code>03CB3C</code>
+| <code>enkeicg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_GHZ_1st</code>
+|
+|-
+| <code>03E19C</code>
+| <code>zone1cg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_GHZ_2nd</code>
+|
+|- id="row-zone1map"
+| <code>03F544</code>
+| <code>zone1map</code><sup>[[The Sonic Code Book/Five Images, One Cartridge#ref-zone1map|6]]</sup>
+| <code>data\data</code> (absent)
+| <code>Blk256_GHZ</code>
+|
+|-
+| <code>041654</code>
+| <code>zone2blk</code>
+| <code>data\data</code> (absent)
+| <code>Blk16_LZ</code>
+|
+|-
+| <code>04197E</code>
+| <code>zone2cg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_LZ</code>
+|
+|-
+| <code>0434C6</code>
+| <code>zone2map</code>
+| <code>data\data</code> (absent)
+| <code>Blk256_LZ</code>
+|
+|-
+| <code>045CB6</code>
+| <code>zone3blk</code>
+| <code>data\data</code> (absent)
+| <code>Blk16_MZ</code>
+|
+|-
+| <code>0464C0</code>
+| <code>zone3cg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_MZ</code>
+|
+|-
+| <code>048D04</code>
+| <code>zone3map</code>
+| <code>data\data</code> (absent)
+| <code>Blk256_MZ</code>
+|
+|-
+| <code>04A4A4</code>
+| <code>zone4blk</code>
+| <code>data\data</code> (absent)
+| <code>Blk16_SLZ</code>
+|
+|-
+| <code>04AC88</code>
+| <code>zone4cg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_SLZ</code>
+|
+|-
+| <code>04E7DC</code>
+| <code>zone4map</code>
+| <code>data\data</code> (absent)
+| <code>Blk256_SLZ</code>
+|
+|-
+| <code>050C0C</code>
+| <code>zone5blk</code>
+| <code>data\data</code> (absent)
+| <code>Blk16_SYZ</code>
+|
+|-
+| <code>05157A</code>
+| <code>zone5cg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_SYZ</code>
+|
+|-
+| <code>054CA6</code>
+| <code>zone5map</code>
+| <code>data\data</code> (absent)
+| <code>Blk256_SYZ</code>
+|
+|-
+| <code>057056</code>
+| <code>zone6blk</code>
+| <code>data\data</code> (absent)
+| <code>Blk16_SBZ</code>
+|
+|-
+| <code>057EF0</code>
+| <code>zone6cg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_SBZ</code>
+|
+|- id="row-zone6map"
+| <code>05A69C</code>
+| <code>zone6map</code><sup>[[The Sonic Code Book/Reading the Symbol Files#ref-zone6map|19]]</sup>
+| <code>data\data</code> (absent)
+| <code>Blk256_SBZ</code>
+|
+|-
+| <code>05D0FC</code>
+| <code>boss1cg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_Eggman</code>
+|
+|-
+| <code>05D960</code>
+| <code>boss2cg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_Weapons</code>
+|
+|-
+| <code>05DC4A</code>
+| <code>masincg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_Prison</code>
+|
+|-
+| <code>05E4CE</code>
+| <code>boss7cg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_Sbz2Eggman</code>
+|
+|-
+| <code>05ECFA</code>
+| <code>pistoncg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_FzBoss</code>
+|
+|-
+| <code>05F462</code>
+| <code>b7legcg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_FzEggman</code>
+|
+|-
+| <code>05F9E2</code>
+| <code>bfirecg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_Exhaust</code>
+|
+|-
+| <code>05FB02</code>
+| <code>edchaoscg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_EndEm</code>
+|
+|-
+| <code>05FD00</code>
+| <code>endplaycg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_EndSonic</code>
+|
+|- id="row-endbosscg"
+| <code>060EDE</code>
+| <code>endbosscg</code><sup>[[The Sonic Code Book/Reading the Symbol Files#ref-endbosscg|19]]</sup>
+| <code>data\data</code> (absent)
+| <code>Nem_TryAgain</code>
+|
+|-
+| <code>061822</code>
+| <code>endhanacg</code>
+| <code>data\data</code> (absent)
+| <code>Kos_EndFlowers</code>
+|
+|-
+| <code>061DB2</code>
+| <code>endblkcg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_EndFlower</code>
+|
+|-
+| <code>06203A</code>
+| <code>staffcg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_CreditText</code>
+|
+|-
+| <code>062638</code>
+| <code>rogocg</code>
+| <code>data\data</code> (absent)
+| <code>Nem_EndStH</code>
+|
+|- id="row-TBL.EQU"
+| <code>062900</code>
+| <code>scddirtbl</code> (also in <code>TBL.EQU</code>)<sup>[[The Sonic Code Book/Byte for Byte#ref-TBL.EQU|2]]</sup><sup>[[The Sonic Code Book/What's in the Box#ref-TBL.EQU|3]]</sup><sup>[[The Sonic Code Book/The Workbench#ref-TBL.EQU|4]]</sup><sup>[[The Sonic Code Book/Five Images, One Cartridge#ref-TBL.EQU|6]]</sup><sup>[[The Sonic Code Book/Foot Collision#ref-scddirtbl|17]]</sup><sup>[[The Sonic Code Book/Reading the Symbol Files#ref-TBL.EQU|19]]</sup>
+| TBL.ASM
+| <code>AngleMap</code>
+|
+|-
+| <code>062A00</code>
+| <code>scdtbl</code> (also in <code>TBL.EQU</code>)<sup>[[The Sonic Code Book/Byte for Byte#ref-TBL.EQU|2]]</sup><sup>[[The Sonic Code Book/What's in the Box#ref-TBL.EQU|3]]</sup><sup>[[The Sonic Code Book/The Workbench#ref-TBL.EQU|4]]</sup><sup>[[The Sonic Code Book/Five Images, One Cartridge#ref-TBL.EQU|6]]</sup><sup>[[The Sonic Code Book/Foot Collision#ref-scdtbl|17]]</sup><sup>[[The Sonic Code Book/Reading the Symbol Files#ref-TBL.EQU|19]]</sup>
+| TBL.ASM
+| <code>CollArray1</code>
+|
+|-
+| <code>062A00</code>
+| <code>scdtblwk</code> (also in <code>TBL.EQU</code>)<sup>[[The Sonic Code Book/Byte for Byte#ref-TBL.EQU|2]]</sup><sup>[[The Sonic Code Book/What's in the Box#ref-TBL.EQU|3]]</sup><sup>[[The Sonic Code Book/The Workbench#ref-TBL.EQU|4]]</sup><sup>[[The Sonic Code Book/Five Images, One Cartridge#ref-TBL.EQU|6]]</sup><sup>[[The Sonic Code Book/Foot Collision#ref-scdtblwk|17]]</sup><sup>[[The Sonic Code Book/Reading the Symbol Files#ref-TBL.EQU|19]]</sup>
+| TBL.ASM
+| <code>CollArray1</code>
+|
+|-
+| <code>063A00</code>
+| <code>scdtblwk2</code> (also in <code>TBL.EQU</code>)<sup>[[The Sonic Code Book/Byte for Byte#ref-TBL.EQU|2]]</sup><sup>[[The Sonic Code Book/What's in the Box#ref-TBL.EQU|3]]</sup><sup>[[The Sonic Code Book/The Workbench#ref-TBL.EQU|4]]</sup><sup>[[The Sonic Code Book/Five Images, One Cartridge#ref-TBL.EQU|6]]</sup><sup>[[The Sonic Code Book/Foot Collision#ref-scdtblwk2|17]]</sup><sup>[[The Sonic Code Book/Reading the Symbol Files#ref-TBL.EQU|19]]</sup>
+| TBL.ASM
+| <code>CollArray2</code>
+|
+|-
+| <code>064A00</code>
+| <code>zone1scd</code> (also in <code>TBL.EQU</code>)<sup>[[The Sonic Code Book/Byte for Byte#ref-TBL.EQU|2]]</sup><sup>[[The Sonic Code Book/What's in the Box#ref-TBL.EQU|3]]</sup><sup>[[The Sonic Code Book/The Workbench#ref-TBL.EQU|4]]</sup><sup>[[The Sonic Code Book/Five Images, One Cartridge#ref-TBL.EQU|6]]</sup><sup>[[The Sonic Code Book/Foot Collision#ref-zone1scd|17]]</sup><sup>[[The Sonic Code Book/Reading the Symbol Files#ref-TBL.EQU|19]]</sup>
+| TBL.ASM
+| <code>Col_GHZ</code>
+|
+|-
+| <code>064B9A</code>
+| <code>zone2scd</code> (also in <code>TBL.EQU</code>)<sup>[[The Sonic Code Book/Byte for Byte#ref-TBL.EQU|2]]</sup><sup>[[The Sonic Code Book/What's in the Box#ref-TBL.EQU|3]]</sup><sup>[[The Sonic Code Book/The Workbench#ref-TBL.EQU|4]]</sup><sup>[[The Sonic Code Book/Five Images, One Cartridge#ref-TBL.EQU|6]]</sup><sup>[[The Sonic Code Book/Foot Collision#ref-TBL.EQU|17]]</sup><sup>[[The Sonic Code Book/Reading the Symbol Files#ref-TBL.EQU|19]]</sup>
+| TBL.ASM
+| <code>Col_LZ</code>
+|
+|-
+| <code>064C62</code>
+| <code>zone3scd</code> (also in <code>TBL.EQU</code>)<sup>[[The Sonic Code Book/Byte for Byte#ref-TBL.EQU|2]]</sup><sup>[[The Sonic Code Book/What's in the Box#ref-TBL.EQU|3]]</sup><sup>[[The Sonic Code Book/The Workbench#ref-TBL.EQU|4]]</sup><sup>[[The Sonic Code Book/Five Images, One Cartridge#ref-TBL.EQU|6]]</sup><sup>[[The Sonic Code Book/Foot Collision#ref-TBL.EQU|17]]</sup><sup>[[The Sonic Code Book/Reading the Symbol Files#ref-TBL.EQU|19]]</sup>
+| TBL.ASM
+| <code>Col_MZ</code>
+|
+|-
+| <code>064DF2</code>
+| <code>zone4scd</code> (also in <code>TBL.EQU</code>)<sup>[[The Sonic Code Book/Byte for Byte#ref-TBL.EQU|2]]</sup><sup>[[The Sonic Code Book/What's in the Box#ref-TBL.EQU|3]]</sup><sup>[[The Sonic Code Book/The Workbench#ref-TBL.EQU|4]]</sup><sup>[[The Sonic Code Book/Five Images, One Cartridge#ref-TBL.EQU|6]]</sup><sup>[[The Sonic Code Book/Foot Collision#ref-TBL.EQU|17]]</sup><sup>[[The Sonic Code Book/Reading the Symbol Files#ref-TBL.EQU|19]]</sup>
+| TBL.ASM
+| <code>Col_SLZ</code>
+|
+|-
+| <code>064FE6</code>
+| <code>zone5scd</code> (also in <code>TBL.EQU</code>)<sup>[[The Sonic Code Book/Byte for Byte#ref-TBL.EQU|2]]</sup><sup>[[The Sonic Code Book/What's in the Box#ref-TBL.EQU|3]]</sup><sup>[[The Sonic Code Book/The Workbench#ref-TBL.EQU|4]]</sup><sup>[[The Sonic Code Book/Five Images, One Cartridge#ref-TBL.EQU|6]]</sup><sup>[[The Sonic Code Book/Foot Collision#ref-TBL.EQU|17]]</sup><sup>[[The Sonic Code Book/Reading the Symbol Files#ref-TBL.EQU|19]]</sup>
+| TBL.ASM
+| <code>Col_SYZ</code>
+|
+|-
+| <code>0651DA</code>
+| <code>zone6scd</code> (also in <code>TBL.EQU</code>)<sup>[[The Sonic Code Book/Byte for Byte#ref-TBL.EQU|2]]</sup><sup>[[The Sonic Code Book/What's in the Box#ref-TBL.EQU|3]]</sup><sup>[[The Sonic Code Book/The Workbench#ref-TBL.EQU|4]]</sup><sup>[[The Sonic Code Book/Five Images, One Cartridge#ref-TBL.EQU|6]]</sup><sup>[[The Sonic Code Book/Foot Collision#ref-zone6scd|17]]</sup><sup>[[The Sonic Code Book/Reading the Symbol Files#ref-TBL.EQU|19]]</sup>
+| TBL.ASM
+| <code>Col_SBZ</code>
+|
+|-
+| <code>065432</code>
+| <code>rotmaptbl0</code> (also in <code>TBL.EQU</code>)<sup>[[The Sonic Code Book/Byte for Byte#ref-TBL.EQU|2]]</sup><sup>[[The Sonic Code Book/What's in the Box#ref-TBL.EQU|3]]</sup><sup>[[The Sonic Code Book/The Workbench#ref-TBL.EQU|4]]</sup><sup>[[The Sonic Code Book/Five Images, One Cartridge#ref-TBL.EQU|6]]</sup><sup>[[The Sonic Code Book/Never Linked#ref-rotmaptbl0|11]]</sup><sup>[[The Sonic Code Book/Foot Collision#ref-TBL.EQU|17]]</sup><sup>[[The Sonic Code Book/Reading the Symbol Files#ref-TBL.EQU|19]]</sup>
+| TBL.ASM
+| <code>SS_1</code>
+|
+|-
+| <code>0656AC</code>
+| <code>rotmaptbl1</code> (also in <code>TBL.EQU</code>)<sup>[[The Sonic Code Book/Byte for Byte#ref-TBL.EQU|2]]</sup><sup>[[The Sonic Code Book/What's in the Box#ref-TBL.EQU|3]]</sup><sup>[[The Sonic Code Book/The Workbench#ref-TBL.EQU|4]]</sup><sup>[[The Sonic Code Book/Five Images, One Cartridge#ref-TBL.EQU|6]]</sup><sup>[[The Sonic Code Book/Foot Collision#ref-TBL.EQU|17]]</sup><sup>[[The Sonic Code Book/Reading the Symbol Files#ref-TBL.EQU|19]]</sup>
+| TBL.ASM
+| <code>SS_2</code>
+|
+|-
+| <code>065ABE</code>
+| <code>rotmaptbl2</code> (also in <code>TBL.EQU</code>)<sup>[[The Sonic Code Book/Byte for Byte#ref-TBL.EQU|2]]</sup><sup>[[The Sonic Code Book/What's in the Box#ref-TBL.EQU|3]]</sup><sup>[[The Sonic Code Book/The Workbench#ref-TBL.EQU|4]]</sup><sup>[[The Sonic Code Book/Five Images, One Cartridge#ref-TBL.EQU|6]]</sup><sup>[[The Sonic Code Book/Foot Collision#ref-TBL.EQU|17]]</sup><sup>[[The Sonic Code Book/Reading the Symbol Files#ref-TBL.EQU|19]]</sup>
+| TBL.ASM
+| <code>SS_3</code>
+|
+|-
+| <code>065E1A</code>
+| <code>rotmaptbl3</code> (also in <code>TBL.EQU</code>)<sup>[[The Sonic Code Book/Byte for Byte#ref-TBL.EQU|2]]</sup><sup>[[The Sonic Code Book/What's in the Box#ref-TBL.EQU|3]]</sup><sup>[[The Sonic Code Book/The Workbench#ref-TBL.EQU|4]]</sup><sup>[[The Sonic Code Book/Five Images, One Cartridge#ref-TBL.EQU|6]]</sup><sup>[[The Sonic Code Book/Foot Collision#ref-TBL.EQU|17]]</sup><sup>[[The Sonic Code Book/Reading the Symbol Files#ref-TBL.EQU|19]]</sup>
+| TBL.ASM
+| <code>SS_4</code>
+|
+|-
+| <code>0662F4</code>
+| <code>rotmaptbl4</code> (also in <code>TBL.EQU</code>)<sup>[[The Sonic Code Book/Byte for Byte#ref-TBL.EQU|2]]</sup><sup>[[The Sonic Code Book/What's in the Box#ref-TBL.EQU|3]]</sup><sup>[[The Sonic Code Book/The Workbench#ref-TBL.EQU|4]]</sup><sup>[[The Sonic Code Book/Five Images, One Cartridge#ref-TBL.EQU|6]]</sup><sup>[[The Sonic Code Book/Foot Collision#ref-TBL.EQU|17]]</sup><sup>[[The Sonic Code Book/Reading the Symbol Files#ref-TBL.EQU|19]]</sup>
+| TBL.ASM
+| <code>SS_5</code>
+|
+|-
+| <code>0667A4</code>
+| <code>rotmaptbl5</code> (also in <code>TBL.EQU</code>)<sup>[[The Sonic Code Book/Byte for Byte#ref-TBL.EQU|2]]</sup><sup>[[The Sonic Code Book/What's in the Box#ref-TBL.EQU|3]]</sup><sup>[[The Sonic Code Book/The Workbench#ref-TBL.EQU|4]]</sup><sup>[[The Sonic Code Book/Five Images, One Cartridge#ref-TBL.EQU|6]]</sup><sup>[[The Sonic Code Book/Never Linked#ref-rotmaptbl5|11]]</sup><sup>[[The Sonic Code Book/Foot Collision#ref-TBL.EQU|17]]</sup><sup>[[The Sonic Code Book/The Dictionary#ref-rotmaptbl5|18]]</sup><sup>[[The Sonic Code Book/Reading the Symbol Files#ref-TBL.EQU|19]]</sup>
+| TBL.ASM
+| <code>SS_6</code>
+|
+|-
+| <code>066A96</code>
+| <code>takicg</code> (also in <code>TBL.EQU</code>)<sup>[[The Sonic Code Book/Byte for Byte#ref-TBL.EQU|2]]</sup><sup>[[The Sonic Code Book/What's in the Box#ref-TBL.EQU|3]]</sup><sup>[[The Sonic Code Book/The Workbench#ref-TBL.EQU|4]]</sup><sup>[[The Sonic Code Book/Five Images, One Cartridge#ref-TBL.EQU|6]]</sup><sup>[[The Sonic Code Book/Foot Collision#ref-TBL.EQU|17]]</sup><sup>[[The Sonic Code Book/Reading the Symbol Files#ref-TBL.EQU|19]]</sup>
+| TBL.ASM
+| <code>Art_GhzWater</code>
+|
+|-
+| <code>066C96</code>
+| <code>himawaricg</code> (also in <code>TBL.EQU</code>)<sup>[[The Sonic Code Book/Byte for Byte#ref-TBL.EQU|2]]</sup><sup>[[The Sonic Code Book/What's in the Box#ref-TBL.EQU|3]]</sup><sup>[[The Sonic Code Book/The Workbench#ref-TBL.EQU|4]]</sup><sup>[[The Sonic Code Book/Five Images, One Cartridge#ref-TBL.EQU|6]]</sup><sup>[[The Sonic Code Book/Foot Collision#ref-TBL.EQU|17]]</sup><sup>[[The Sonic Code Book/Reading the Symbol Files#ref-TBL.EQU|19]]</sup>
+| TBL.ASM
+| <code>Art_GhzFlower1</code>
+|
+|-
+| <code>067096</code>
+| <code>hanacg</code> (also in <code>TBL.EQU</code>)<sup>[[The Sonic Code Book/Byte for Byte#ref-TBL.EQU|2]]</sup><sup>[[The Sonic Code Book/What's in the Box#ref-TBL.EQU|3]]</sup><sup>[[The Sonic Code Book/The Workbench#ref-TBL.EQU|4]]</sup><sup>[[The Sonic Code Book/Five Images, One Cartridge#ref-TBL.EQU|6]]</sup><sup>[[The Sonic Code Book/Foot Collision#ref-TBL.EQU|17]]</sup><sup>[[The Sonic Code Book/Reading the Symbol Files#ref-TBL.EQU|19]]</sup>
+| TBL.ASM
+| <code>Art_GhzFlower2</code>
+|
+|-
+| <code>067516</code>
+| <code>yogancg1</code> (also in <code>TBL.EQU</code>)<sup>[[The Sonic Code Book/Byte for Byte#ref-TBL.EQU|2]]</sup><sup>[[The Sonic Code Book/What's in the Box#ref-TBL.EQU|3]]</sup><sup>[[The Sonic Code Book/The Workbench#ref-TBL.EQU|4]]</sup><sup>[[The Sonic Code Book/Five Images, One Cartridge#ref-TBL.EQU|6]]</sup><sup>[[The Sonic Code Book/Foot Collision#ref-TBL.EQU|17]]</sup><sup>[[The Sonic Code Book/Reading the Symbol Files#ref-TBL.EQU|19]]</sup>
+| TBL.ASM
+| <code>Art_MzLava1</code>
+|
+|-
+| <code>067816</code>
+| <code>yogancg2</code> (also in <code>TBL.EQU</code>)<sup>[[The Sonic Code Book/Byte for Byte#ref-TBL.EQU|2]]</sup><sup>[[The Sonic Code Book/What's in the Box#ref-TBL.EQU|3]]</sup><sup>[[The Sonic Code Book/The Workbench#ref-TBL.EQU|4]]</sup><sup>[[The Sonic Code Book/Five Images, One Cartridge#ref-TBL.EQU|6]]</sup><sup>[[The Sonic Code Book/Foot Collision#ref-TBL.EQU|17]]</sup><sup>[[The Sonic Code Book/Reading the Symbol Files#ref-TBL.EQU|19]]</sup>
+| TBL.ASM
+| <code>Art_MzLava2</code>
+|
+|-
+| <code>067E16</code>
+| <code>efirecg</code> (also in <code>TBL.EQU</code>)<sup>[[The Sonic Code Book/Byte for Byte#ref-TBL.EQU|2]]</sup><sup>[[The Sonic Code Book/What's in the Box#ref-TBL.EQU|3]]</sup><sup>[[The Sonic Code Book/The Workbench#ref-TBL.EQU|4]]</sup><sup>[[The Sonic Code Book/Five Images, One Cartridge#ref-TBL.EQU|6]]</sup><sup>[[The Sonic Code Book/Foot Collision#ref-TBL.EQU|17]]</sup><sup>[[The Sonic Code Book/Reading the Symbol Files#ref-TBL.EQU|19]]</sup>
+| TBL.ASM
+| <code>Art_MzTorch</code>
+|
+|-
+| <code>068116</code>
+| <code>bomcg</code> (also in <code>TBL.EQU</code>)<sup>[[The Sonic Code Book/Byte for Byte#ref-TBL.EQU|2]]</sup><sup>[[The Sonic Code Book/What's in the Box#ref-TBL.EQU|3]]</sup><sup>[[The Sonic Code Book/The Workbench#ref-TBL.EQU|4]]</sup><sup>[[The Sonic Code Book/Five Images, One Cartridge#ref-TBL.EQU|6]]</sup><sup>[[The Sonic Code Book/Foot Collision#ref-TBL.EQU|17]]</sup><sup>[[The Sonic Code Book/Reading the Symbol Files#ref-TBL.EQU|19]]</sup>
+| TBL.ASM
+| <code>Art_SbzSmoke</code>
+|
+|-
+| <code>068B96</code>
+| <code>zonemaptbl</code> (also in <code>TBL.EQU</code>)<sup>[[The Sonic Code Book/Byte for Byte#ref-TBL.EQU|2]]</sup><sup>[[The Sonic Code Book/What's in the Box#ref-TBL.EQU|3]]</sup><sup>[[The Sonic Code Book/The Workbench#ref-TBL.EQU|4]]</sup><sup>[[The Sonic Code Book/Five Images, One Cartridge#ref-TBL.EQU|6]]</sup><sup>[[The Sonic Code Book/Cut Engine Features#ref-Level_Index|13]]</sup><sup>[[The Sonic Code Book/Foot Collision#ref-TBL.EQU|17]]</sup><sup>[[The Sonic Code Book/Reading the Symbol Files#ref-TBL.EQU|19]]</sup>
+| TBL.ASM
+| <code>Level_Index</code>
+|
+|-
+| <code>06A2E4</code>
+| <code>bigringcg</code> (also in <code>TBL.EQU</code>)<sup>[[The Sonic Code Book/Byte for Byte#ref-TBL.EQU|2]]</sup><sup>[[The Sonic Code Book/What's in the Box#ref-TBL.EQU|3]]</sup><sup>[[The Sonic Code Book/The Workbench#ref-TBL.EQU|4]]</sup><sup>[[The Sonic Code Book/Five Images, One Cartridge#ref-TBL.EQU|6]]</sup><sup>[[The Sonic Code Book/Foot Collision#ref-TBL.EQU|17]]</sup><sup>[[The Sonic Code Book/Reading the Symbol Files#ref-TBL.EQU|19]]</sup>
+| TBL.ASM
+| <code>Art_BigRing</code>
+|
+|- id="row-ACTTBL.EQU"
+| <code>06B000</code>
+| <code>asettbl</code> (also in <code>ACTTBL.EQU</code>)<sup>[[The Sonic Code Book/Byte for Byte#ref-ACTTBL.EQU|2]]</sup><sup>[[The Sonic Code Book/What's in the Box#ref-ACTTBL.EQU|3]]</sup><sup>[[The Sonic Code Book/The Workbench#ref-ACTTBL.EQU|4]]</sup><sup>[[The Sonic Code Book/Five Images, One Cartridge#ref-ObjPos_Index|6]]</sup><sup>[[The Sonic Code Book/Cut Engine Features#ref-ObjPos_Index|13]]</sup><sup>[[The Sonic Code Book/Reading the Symbol Files#ref-ACTTBL.EQU|19]]</sup>
+| ACTTBL.ASM
+| <code>ObjPos_Index</code>
+|
+|-
+| <code>071B4C</code>
+| <code>sound</code><sup>[[The Sonic Code Book/Five Images, One Cartridge#ref-sound|6]]</sup><sup>[[The Sonic Code Book/The Calendar#ref-sound|7]]</sup><sup>[[The Sonic Code Book/The Dictionary#ref-sound|18]]</sup><sup>[[The Sonic Code Book/Reading the Symbol Files#ref-sound|19]]</sup>
+| <code>sound\hegbnk</code> (absent)
+| <code>UpdateMusic</code>
+|
+|-
+| <code>072E7C</code>
+| <code>pcm_top</code><sup>[[The Sonic Code Book/Five Images, One Cartridge#ref-pcm_top|6]]</sup><sup>[[The Sonic Code Book/Reading the Symbol Files#ref-pcm_top|19]]</sup>
+| <code>sound\hegbnk</code> (absent)
+| <code>DACDriver</code>
+|
+|-
+| <code>0745DC</code>
+| <code>pcm_end</code><sup>[[The Sonic Code Book/Five Images, One Cartridge#ref-pcm_end|6]]</sup><sup>[[The Sonic Code Book/Reading the Symbol Files#ref-pcm_end|19]]</sup>
+| <code>sound\hegbnk</code> (absent)
+| <code>Mus81_GHZ_Header</code>, <code>Music81</code>
+|
+|}

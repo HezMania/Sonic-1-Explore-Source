@@ -1,0 +1,355 @@
+{{Sonic_Notes_AI_disclaimer}}
+
+''Chapter 16''<br>''One rts from switched on''
+
+Every Sonic 1 player has watched the attract demos: Sonic bombing through Green Hill, Marble and Spring Yard, and spinning through a special stage, until someone presses Start. Those runs were played by a person, captured by a routine in the game itself, and pasted into the source as bytes.
+
+The recorder is still in the retail ROM. It’s switched off by one <code>rts</code>. The disassembly calls it dead code and calls its buffer a mystery address. The original tree has the routine with its real name, the line that disables it, the debugger script that mapped RAM for it, its earlier homes, and the captured demos with the recorder’s fingerprints still on them.
+
+== Where it lives ==
+
+{| class="wikitable"
+! Thing
+! Location
+|-
+| Recorder
+| [[The Sonic Code Book/Module Map#row-GAME.ASM|<code id="ref-GAME.ASM">GAME.ASM:722</code>]], [[The Sonic Code Book/Symbol Cross-Reference#row-swbufset|<code id="ref-swbufset">swbufset</code>]]
+|-
+| Buffer address
+| [[The Sonic Code Book/Module Map#row-GAME.ASM|<code>GAME.ASM:721</code>]], [[The Sonic Code Book/Symbol Cross-Reference#row-swbuffer|<code id="ref-swbuffer">swbuffer equ $80000</code>]] (a literal EQU, not a symbolic end-of-ROM)
+|-
+| Player
+| [[The Sonic Code Book/Module Map#row-GAME.ASM|<code>GAME.ASM:746</code>]], [[The Sonic Code Book/Symbol Cross-Reference#row-MDemo_On|<code id="ref-replay">replay</code>]]
+|-
+| Demo pointer tables
+| [[The Sonic Code Book/Module Map#row-GAME.ASM|<code>GAME.ASM:791</code>]] [[The Sonic Code Book/Symbol Cross-Reference#row-replaytbl|<code id="ref-replaytbl">replaytbl</code>]], [[The Sonic Code Book/Module Map#row-GAME.ASM|<code>GAME.ASM:801</code>]] [[The Sonic Code Book/Symbol Cross-Reference#row-replaytbl2|<code id="ref-replaytbl2">replaytbl2</code>]]
+|-
+| The “unused” demo
+| [[The Sonic Code Book/Module Map#row-GAME.ASM|<code>GAME.ASM:813</code>]], [[The Sonic Code Book/Symbol Cross-Reference#row-swbufdat|<code id="ref-swbufdat">swbufdat</code>]]
+|-
+| Live demo data
+| <code>GAME.ASM:967+</code>: [[The Sonic Code Book/Symbol Cross-Reference#row-zone0demo|<code id="ref-zone0demo">zone0demo</code>]], [[The Sonic Code Book/Symbol Cross-Reference#row-zone1demo|<code id="ref-zone1demo">zone1demo</code>]], [[The Sonic Code Book/Symbol Cross-Reference#row-zone2demo|<code id="ref-zone2demo">zone2demo</code>]], [[The Sonic Code Book/Symbol Cross-Reference#row-zone6demo|<code id="ref-zone6demo">zone6demo</code>]]
+|-
+| Counters
+| <code>EQU.LIB:653</code> [[The Sonic Code Book/The RAM Map#row-swbufcnt|<code id="ref-swbufcnt">swbufcnt</code>]], <code>EQU.LIB:654</code> [[The Sonic Code Book/The RAM Map#row-replaycnt|<code id="ref-replaycnt">replaycnt</code>]]
+|-
+| Joypad state
+| <code>EQU.LIB:516</code>, [[The Sonic Code Book/The RAM Map#row-swdata1|<code id="ref-swdata1">swdata1 equ ramf6+$04 ;2: joy_stick 1 switch data (+1 edge)</code>]]
+|}
+
+<code>sw</code> is “switch”, the original’s word for joypad buttons. [[The Sonic Code Book/Symbol Cross-Reference#row-swbufset|<code>swbufset</code>]] is “switch-buffer set” and [[The Sonic Code Book/Symbol Cross-Reference#row-swbufdat|<code>swbufdat</code>]] “switch-buffer data”. The disassembly knows the pair as [[The Sonic Code Book/Symbol Cross-Reference#row-swbufset|<code id="ref-MoveSonicInDemo">MoveSonicInDemo</code>]] and [[The Sonic Code Book/Symbol Cross-Reference#row-MDemo_On|<code id="ref-MDemo_On">MDemo_On</code>]].
+
+The routine is called from four places: twice in the level loop, at [[The Sonic Code Book/Module Map#row-GAME.ASM|<code>GAME.ASM:275</code>]] ([[The Sonic Code Book/Symbol Cross-Reference#row-Level_MainLoop|<code id="ref-gameloop">gameloop</code>]]) and [[The Sonic Code Book/Module Map#row-GAME.ASM|<code>GAME.ASM:326</code>]] ([[The Sonic Code Book/Symbol Cross-Reference#row-gameloop2|<code id="ref-gameloop2">gameloop2</code>]], the fade-out loop), and at the same two spots in the special stage ([[The Sonic Code Book/Module Map#row-SPGAME.ASM|<code id="ref-SPGAME.ASM">SPGAME.ASM:97</code>]], [[The Sonic Code Book/Module Map#row-SPGAME.ASM|<code>SPGAME.ASM:126</code>]]). Remember the fade-out loop. It explains a riddle further down.
+
+== The disabling <code>rts</code> ==
+
+Here’s the top of the routine, exactly as written:
+
+<pre>swbufset:
+	tst.w	demoflag
+	bne.b	replay
+*	cmpi.b	#demomd,gmmode
+*	beq.b	replay
+	rts
+	lea	swbuffer,a1
+	...</pre>
+
+The <code>rts</code> at [[The Sonic Code Book/Module Map#row-GAME.ASM|<code>GAME.ASM:727</code>]] sits between the demo-mode test and the recorder body. Delete that one line and the game records while you play. Put it back and it ships. From the retail ROM alone this was an inference. The original shows it’s literally how the source was written.
+
+The two commented lines above it are an alternative dispatch: test the game mode ([[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-demomd|<code id="ref-demomd">demomd</code>]]) instead of [[The Sonic Code Book/The RAM Map#row-demoflag|<code id="ref-demoflag">demoflag</code>]].
+
+== The format ==
+
+One entry is two bytes:
+
+{| class="wikitable"
+! Offset
+! Meaning
+|-
+| <code>+0</code>
+| held-button byte ([[The Sonic Code Book/The RAM Map#row-swdata1|<code>swdata1</code>]]: bit 0 Up, 1 Down, 2 Left, 3 Right, 4 B, 5 C, 6 A, 7 Start)
+|-
+| <code>+1</code>
+| repeat count
+|}
+
+A few details that matter if you ever write a player:
+
+* [[The Sonic Code Book/The RAM Map#row-swbufcnt|<code>swbufcnt</code>]] (the disassembly’s [[The Sonic Code Book/The RAM Map#row-swbufcnt|<code id="ref-v_btnpushtime1">v_btnpushtime1</code>]]) is a '''byte offset''', not a frame counter. It advances by 2 per entry. [[The Sonic Code Book/The RAM Map#row-replaycnt|<code>replaycnt</code>]] ([[The Sonic Code Book/The RAM Map#row-replaycnt|<code id="ref-v_btnpushtime2">v_btnpushtime2</code>]]) is the live countdown.
+* The player reloads [[The Sonic Code Book/The RAM Map#row-replaycnt|<code>replaycnt</code>]] from <code>3(a1)</code>, the ''next'' entry’s count, and advances on borrow, so an entry lasts <code>count + 1</code> frames.
+* The recorder writes <code>0</code> into a fresh entry and does <code>addq.b #1</code> for each repeated frame, so it stores <code>frames − 1</code>. Recorder and player agree exactly.
+* Level init loads entry 0’s count and then does <code>subq.b #1</code>, which the in-loop reload doesn’t. So entry 0 runs one frame short. That’s in the original ([[The Sonic Code Book/Module Map#row-GAME.ASM|<code>GAME.ASM:226</code>]]), not a disassembly artefact.
+
+The recorder stores only the '''held''' byte. The press-edge byte is derived at playback, which is where REV00 and REV01 part company (below).
+
+The buffer is a '''1 KB ring of 512 entries''' based at <code>$80000</code> (<code>andi.w #$3ff,swbufcnt</code>). A run is capped at 256 frames by <code>cmp.b #$ff,1(a1)</code>: when the count is full, a new entry starts with the same button byte.
+
+== Two quirks ==
+
+'''Entry 0 depends on a zeroed buffer.''' The new-entry path (<code>?jump</code>) writes to <code>2(a1)</code> / <code>3(a1)</code>, so it never writes entry 0. Entry 0 only comes out right if the buffer starts zero-filled and recording opens with no buttons held. The original shows they did exactly that, in the commented-out record/replay init at [[The Sonic Code Book/Module Map#row-GAME.ASM|<code>GAME.ASM:206-211</code>]]:
+
+<pre>	move.w	#0,swbufcnt
+*	move.b	swbuffer+1,replaycnt
+*	subq.b	#1,replaycnt
+*	cmpi.b	#demomd,gmmode
+*	beq.b	?demo
+*	move.w	#0,swbuffer
+*?demo:</pre>
+
+In demo mode it takes [[The Sonic Code Book/The RAM Map#row-replaycnt|<code>replaycnt</code>]] from <code>swbuffer+1</code>, to replay what was just recorded. Otherwise it zeroes word 0 of [[The Sonic Code Book/Symbol Cross-Reference#row-swbuffer|<code>swbuffer</code>]] before the run. [[The Sonic Code Book/Module Map#row-SPGAME.ASM|<code>SPGAME.ASM:75-78</code>]] carries the same block, and a full 1 KB clear survives in the scrap after <code>end</code> (see [[#The inventory|the inventory]] below).
+
+{| style="width:100%; margin:1.5em 0; border:3px solid #d80000; border-radius:14px; border-collapse:separate; border-spacing:0; background:#fff0ec; color:#1b1830; box-shadow:4px 4px 0 rgba(216,0,0,0.35);"
+! style="padding:.55em 1em; text-align:left; font-weight:700;" | <span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#d80000; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Spikes</span> The ring-wrap bug
+|-
+| style="padding:0 1.2em .4em;" |
+At offset <code>$3FE</code>, <code>?jump</code> writes the new entry to <code>swbuffer+$400</code>, two bytes past the end of the ring, then wraps to 0 and compares against a stale entry 0. You can’t reach it at real demo lengths (the longest shipped demo uses 290 of 1,024 bytes), but it’s a genuine bug, and nothing in the source remarks on it.
+|}
+
+== The shipped demos are recorder output ==
+
+[[The Sonic Code Book/Symbol Cross-Reference#row-zone0demo|<code>zone0demo</code>]] ([[The Sonic Code Book/Module Map#row-GAME.ASM|<code>GAME.ASM:968</code>]]) begins <code>$00,$4A,$08,$61,$28,$0B,$08,$47,…</code>, '''byte-identical''' to the disassembly’s <code>demodata/Intro - GHZ.bin</code>. [[The Sonic Code Book/Symbol Cross-Reference#row-swbufdat|<code>swbufdat</code>]] ([[The Sonic Code Book/Module Map#row-GAME.ASM|<code>GAME.ASM:814</code>]]) is byte-identical to <code>Unused Demo.bin</code>. The demos are inline <code>dc.b</code> in [[The Sonic Code Book/Module Map#row-GAME.ASM|<code>GAME.ASM</code>]], pasted in as captured bytes.
+
+And they carry a fingerprint. The 256-frame cap splits a long hold into two ''adjacent'' entries with the same button byte, something nobody writing a demo by hand would ever do:
+
+{| class="wikitable"
+! File
+! Entries
+! Frames
+! <code>$FF</code> split
+|-
+| <code>Intro - GHZ.bin</code> ([[The Sonic Code Book/Symbol Cross-Reference#row-zone0demo|<code>zone0demo</code>]])
+| 61
+| 2043
+| <code>08 FF</code> → <code>08 56</code>, and <code>00 FF</code> → <code>00 3F</code>
+|-
+| <code>Intro - MZ.bin</code> ([[The Sonic Code Book/Symbol Cross-Reference#row-zone1demo|<code>zone1demo</code>]])
+| 145
+| 2075
+| —
+|-
+| <code>Intro - SYZ.bin</code> ([[The Sonic Code Book/Symbol Cross-Reference#row-zone2demo|<code>zone2demo</code>]])
+| 59
+| 2042
+| —
+|-
+| <code>Intro - Special Stage.bin</code> ([[The Sonic Code Book/Symbol Cross-Reference#row-zone6demo|<code>zone6demo</code>]])
+| 120
+| 2002
+| —
+|-
+| <code>Unused Demo.bin</code> ([[The Sonic Code Book/Symbol Cross-Reference#row-swbufdat|<code>swbufdat</code>]])
+| 19
+| 1389
+| <code>08 FF</code> → <code>08 CA</code>
+|}
+
+{| style="width:100%; margin:1.5em 0; border:3px solid #fc9000; border-radius:14px; border-collapse:separate; border-spacing:0; background:#fffbe0; color:#1b1830; box-shadow:4px 4px 0 rgba(252,144,0,0.35);"
+! style="padding:.55em 1em; text-align:left; font-weight:700;" | <span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#fc9000; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Ring bonus</span> Why the demos are longer than 30 seconds
+|-
+| style="padding:0 1.2em .4em;" |
+The demos run about 2,040–2,075 frames, but the demo cuts off after <code>move.w #30*60,waittimer&#32;; 30 sec</code> ([[The Sonic Code Book/Module Map#row-GAME.ASM|<code>GAME.ASM:228</code>]]), which is 1,800 frames. The overshoot is the fade-out: [[The Sonic Code Book/Symbol Cross-Reference#row-swbufset|<code>swbufset</code>]] is called from '''both''' the main loop and the fade-out loop, so a capture keeps recording while the screen fades. That accounts for all of it.
+|}
+
+'''Zones with no demo.''' [[The Sonic Code Book/Module Map#row-GAME.ASM|<code>GAME.ASM:18</code>]] carries a commented-out extern:
+
+<pre>*	.extern	zone4demo,zone3demo,zone5demo,zone7demo</pre>
+
+So demos for four more zones existed as external symbols at some point and were dropped. [[The Sonic Code Book/Symbol Cross-Reference#row-replaytbl|<code>replaytbl</code>]] ships with GHZ, MZ, SYZ and the special stage only, each listed twice.
+
+== The REV00 → REV01 playback change was an edit ==
+
+[[The Sonic Code Book/Module Map#row-GAME.ASM|<code>GAME.ASM:778-779</code>]]:
+
+<pre>*	move.b	(a0),d2			; switch data read (old)
+	moveq	#0,d2</pre>
+
+The REV00 line is commented out, labelled <code>(old)</code>, and replaced by <code>moveq #0,d2</code>. That’s the origin of the well-known difference in demo playback between the two revisions. It isn’t drift or a compiler accident: someone edited the line and kept the old one beside it. The source doesn’t say why.
+
+{| style="width:100%; margin:1.5em 0; border:3px solid #d80000; border-radius:14px; border-collapse:separate; border-spacing:0; background:#fff0ec; color:#1b1830; box-shadow:4px 4px 0 rgba(216,0,0,0.35);"
+! style="padding:.55em 1em; text-align:left; font-weight:700;" | <span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#d80000; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Spikes</span> Neither version is right
+|-
+| style="padding:0 1.2em .4em;" |
+The press-edge byte should come from the previous frame’s ''demo'' held state, [[The Sonic Code Book/The RAM Map#row-v_jpadhold2|<code id="ref-v_jpadhold2">v_jpadhold2</code>]] in the disassembly, the copy Sonic’s object code reads. REV00’s <code>(a0)</code> is [[The Sonic Code Book/The RAM Map#row-swdata1|<code>swdata1</code>]], which the joypad reader has already overwritten with the '''physical controller''' this frame. REV01’s <code>0</code> makes every held button look newly pressed on every frame. The fix is documented in [https://info.sonicretro.org/SCHG_How-to:Fix_demo_playback SCHG How-to: Fix demo playback], and it’s what the disassembly’s <code>FixBugs</code> branch implements.
+|}
+
+== The hardware it wrote to ==
+
+Where does a cartridge game write a recording? Not to its own ROM. The answer is in the debugger scripts, and [[The Sonic Code Book/The ICE Age|Chapter 5]] tells the whole story of the in-circuit emulator. The short version:
+
+<code>AL.BAT</code> assembles with <code>x68k -q</code> and then runs '''<code>erx68k</code>''' with a script name, which runs the matching <code>.CMD</code> file. Every script maps the console’s address space for the session, and <code>BH.CMD:4</code> is the only one that maps '''cartridge space''' read/write:
+
+<pre>ma 0080000,009ffff=rw</pre>
+
+That’s 128 KB of the ICE’s emulation memory at <code>$080000-$09FFFF</code>, based exactly at [[The Sonic Code Book/Symbol Cross-Reference#row-swbuffer|<code>swbuffer equ $80000</code>]]. The recorder’s target was configured in the debugger, and the script is in the tree.
+
+The ROM header in [[The Sonic Code Book/Module Map#row-MAIN.ASM|<code id="ref-MAIN.ASM">MAIN.ASM:28-42</code>]] declares the cartridge as <code>$000000-$07FFFF</code>:
+
+<pre>	dc.b	'(C)SEGA 1991.APR'	;110
+*	dc.b	'GM 00001009-00',$26,$4a	;180 good number &amp; check sum
+	dc.b	'GM 00004049-01',$af,$c7	;180 good number &amp; check sum
+	dc.b	'J               '		;190 controller
+	dc.l	$00000000,$0007ffff,$00ff0000,$00ffffff		;1a0</pre>
+
+So [[The Sonic Code Book/Symbol Cross-Reference#row-swbuffer|<code>swbuffer</code>]] is '''the very next byte after the ROM’s own declared end'''. The recorder writes to the first address the cartridge tells the console it doesn’t occupy.
+
+The rest of the rig lives in the same tree: <code>MDICE.ASM</code>, an on-target exception handler that parks at [[The Sonic Code Book/Symbol Cross-Reference#row-mdiceret|<code id="ref-mdiceret">mdiceret</code>]] (where every script sets a breakpoint), <code>ICD_BLK4.PRG</code>, the boot-time hardware init <code>include</code>d at [[The Sonic Code Book/Module Map#row-MAIN.ASM|<code>MAIN.ASM:51</code>]], and <code>AC.EVT</code>, the symbol table the ICE loads with <code>l ac.evt</code>.
+
+{| style="width:100%; margin:1.5em 0; border:3px solid #906cfc; border-radius:14px; border-collapse:separate; border-spacing:0; background:#f5f0ff; color:#1b1830; box-shadow:4px 4px 0 rgba(144,108,252,0.35);"
+! style="padding:.55em 1em; text-align:left; font-weight:700;" | <span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#906cfc; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Signpost</span> Matching the hardware
+|-
+| style="padding:0 1.2em .4em;" |
+Externally this matches the '''ZAX ERX 318P''' in-circuit emulator, supplied in Mega Drive SDKs. Secondary accounts describe Sega’s setup as a NEC PC-98 running the X68K assembler and the ERX68K environment driving a ZAX ICD-series ICE. <code>x68k</code> is 2500AD Software’s MS-DOS cross-assembler, '''not''' the Sharp X68000, and that agrees with Clownacy’s independent conclusion. Other dev hardware with writable cartridge-space RAM (Western Technologies’ SEGADEV 2 MB SRAM cart, Cross Products SNASM, SN Systems Psy-Q, EA’s SPROBE) is useful context, but it isn’t what this tree used.
+|}
+
+== Which revision this is ==
+
+<code>AC.EVT</code> gives the assembled addresses:
+
+<pre> swbufset  0003fd2h
+ replay    0004012h
+ replaytbl 0004082h
+ replaytbl2 00040a2h
+ swbufdat  00040c2h
+ zone0demo 00042aeh
+ swbuffer  0080000h</pre>
+
+The Cutting Room Floor places the unused demo data at <code>0x40C0</code> in REV00 and <code>0x40C2</code> in REV01. [[The Sonic Code Book/Symbol Cross-Reference#row-swbufdat|<code>swbufdat</code>]] here is <code>$40C2</code>, so this tree is REV01. That agrees with the live <code>moveq #0,d2</code>, and with the header above, which carries the revision bump in the same commented-out-old-line style. This was the first evidence that the tree is REV01. [[The Sonic Code Book/Byte for Byte|Chapter 2]] closes the case byte for byte.
+
+== The inventory ==
+
+[[The Sonic Code Book/Module Map#row-GAME.ASM|<code>GAME.ASM</code>]]’s <code>end</code> directive is at '''line 1030'''. Roughly 500 lines of scrap follow it and are never assembled, so keep the two halves apart when citing.
+
+'''Before <code>end</code>''' (in the live file, commented out):
+
+{| class="wikitable"
+! Location
+! Fragment
+! Reading
+|-
+| [[The Sonic Code Book/Module Map#row-GAME.ASM|<code>GAME.ASM:18</code>]]
+| <code>* .extern zone4demo,zone3demo,zone5demo,zone7demo</code>
+| demos for four more zones, dropped
+|-
+| [[The Sonic Code Book/Module Map#row-GAME.ASM|<code>GAME.ASM:206-211</code>]]
+| record/replay init, <code>move.w #0,swbuffer</code>
+| the zero-init that makes entry 0 valid
+|-
+| [[The Sonic Code Book/Module Map#row-GAME.ASM|<code>GAME.ASM:725-726</code>]]
+| <code>* cmpi.b #demomd,gmmode</code> / <code>* beq.b replay</code>
+| alternative dispatch on game mode instead of [[The Sonic Code Book/The RAM Map#row-demoflag|<code>demoflag</code>]]
+|-
+| [[The Sonic Code Book/Module Map#row-GAME.ASM|<code>GAME.ASM:753-754</code>]]
+| <code>* lea swbuffer,a1</code> / <code>* lea swbufdat,a1</code>
+| '''the replay source selector''': play back the live capture at <code>$80000</code>, or the stored [[The Sonic Code Book/Symbol Cross-Reference#row-swbufdat|<code>swbufdat</code>]]
+|-
+| [[The Sonic Code Book/Module Map#row-GAME.ASM|<code>GAME.ASM:778</code>]]
+| <code>* move.b (a0),d2&#32;; switch data read (old)</code>
+| the REV00 line
+|-
+| [[The Sonic Code Book/Module Map#row-GAME.ASM|<code>GAME.ASM:801</code>]]
+| <code>* dc.l swbuffer</code>
+| a 9th [[The Sonic Code Book/Symbol Cross-Reference#row-replaytbl|<code>replaytbl</code>]] entry pointing at the live buffer
+|-
+| [[The Sonic Code Book/Module Map#row-ADVA.ASM|<code id="ref-ADVA.ASM">ADVA.ASM:81</code>]]
+| <code>* move.w #1,demoflag</code>
+| force demo mode from the title screen
+|-
+| [[The Sonic Code Book/Module Map#row-ADVA.ASM|<code>ADVA.ASM:316-320</code>]]
+| <code>* lea $80000,a1</code> + a '''<code>$1000</code>-byte''' clear loop, on the title→game transition
+| an earlier, 4 KB buffer, wiped when you pressed Start
+|-
+| <code>EQU.LIB:374</code>
+| [[The Sonic Code Book/The RAM Map#row--swbuffer|<code id="ref--swbuffer">*swbuffer equ rama0+$000&#32;;$400:</code>]] under a <code>; switch buffer</code> heading
+| the buffer once lived in '''work RAM''', already <code>$400</code> bytes
+|-
+| [[The Sonic Code Book/Module Map#row-SPGAME.ASM|<code>SPGAME.ASM:68-78</code>]]
+| the same init block as [[The Sonic Code Book/Module Map#row-GAME.ASM|<code>GAME.ASM:206</code>]]
+| the special stage carried its own copy
+|}
+
+Together these trace the buffer’s history: work RAM (<code>$400</code>) → cartridge-space RAM at <code>$80000</code> (<code>$1000</code>) → cartridge-space RAM as a <code>$400</code> ring.
+
+'''After <code>end</code>''' (scrap, never assembled), [[The Sonic Code Book/Module Map#row-GAME.ASM|<code>GAME.ASM:1520-1543</code>]]:
+
+<pre>	comment				@
+	cmpi.b	#demomd,gmmode
+	beq.b	?jump3
+	move.w	#0,swbufcnt
+	lea	swbuffer,a1
+	move.w	#$400/2-1,d0
+?loop:
+	move.w	#0,(a1)+
+	dbra	d0,?loop
+	bra.w	?jump4
+?jump3:
+	move.b	swbuffer+1,replaycnt
+					@
+	...
+	move.b	swbufdat+1,replaycnt
+	move.w	#18*60,waittimer	; 18 sec</pre>
+
+That’s the full 1 KB clear (<code>$400/2-1</code> words) and, in the orphaned tail, a replay primed from [[The Sonic Code Book/Symbol Cross-Reference#row-swbufdat|<code>swbufdat</code>]] with an 18-second timer. The file ends on a DOS EOF byte (<code>$1A</code>) in the middle of the fragment.
+
+'''No Japanese here.''' [[The Sonic Code Book/Module Map#row-GAME.ASM|<code>GAME.ASM</code>]], [[The Sonic Code Book/Module Map#row-ADVA.ASM|<code>ADVA.ASM</code>]] and [[The Sonic Code Book/Module Map#row-INT.ASM|<code id="ref-INT.ASM">INT.ASM</code>]] are pure ASCII: every comment around the recorder is English or symbolic. The tree’s Japanese documents (<code>SONIC.DOC</code>, <code>PLAY.TST</code>, <code>68K.LIB</code>, <code>A.BAT</code>) are translated in [[The Sonic Code Book/The Paper Trail|Appendix M]].
+
+== Fact or speculation? ==
+
+{| class="wikitable"
+! Claim
+! Status
+|-
+| Format, ring size, <code>$FF</code> split, <code>$80000</code> target, <code>count+1</code> semantics
+| '''Fact''': the original source and the disassembly agree
+|-
+| Enabled by deleting the <code>rts</code>
+| '''Fact''': [[The Sonic Code Book/Module Map#row-GAME.ASM|<code>GAME.ASM:727</code>]] (previously inference)
+|-
+| Entry 0 needs a zero-filled buffer
+| '''Fact''': [[The Sonic Code Book/Module Map#row-GAME.ASM|<code>GAME.ASM:211</code>]] and the post-<code>end</code> clear loop (previously inference)
+|-
+| The shipped demos are recorder captures
+| '''Fact''': [[The Sonic Code Book/Symbol Cross-Reference#row-zone0demo|<code>zone0demo</code>]] and [[The Sonic Code Book/Symbol Cross-Reference#row-swbufdat|<code>swbufdat</code>]] are inline <code>dc.b</code>, byte-identical to the shipped demos, and carry the <code>$FF</code> fingerprint
+|-
+| It targeted RAM mapped over cartridge space
+| '''Fact''': <code>BH.CMD:4</code> maps <code>$080000-$09FFFF</code> read/write
+|-
+| The rig was a ZAX ERX 318P-class ICE driven by <code>erx68k</code>
+| '''Strong, primary-sourced''': <code>AL.BAT</code> runs <code>erx68k</code>, <code>MDICE.ASM</code> and <code>ICD_BLK4.PRG</code> are ICE-side support, and external accounts name the same family
+|-
+| Assembled with 2500AD <code>x68k</code> on MS-DOS
+| '''Strong''': <code>AL.BAT</code> calls <code>x68k -q</code>, which matches Clownacy’s independent conclusion
+|-
+| This tree is REV01
+| '''Strong''' here ([[The Sonic Code Book/Symbol Cross-Reference#row-swbufdat|<code>swbufdat</code>]] at <code>$40C2</code>); '''proven''' byte for byte in [[The Sonic Code Book/Byte for Byte|Chapter 2]]
+|-
+| The REV00→REV01 press-edge change was a deliberate edit
+| '''Fact''': the old line is kept and labelled <code>(old)</code>. The ''reason'' isn’t recorded
+|-
+| The buffer moved work RAM → <code>$80000</code>, and <code>$1000</code> → <code>$400</code>
+| '''Reasonable inference''' from the commented remnants. No dated record
+|-
+| [[The Sonic Code Book/Symbol Cross-Reference#row-swbufdat|<code>swbufdat</code>]] “lines up with our knowledge of the fabled Tokyo Game Show prototype” (a disassembly comment, [[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-_inc|<code id="ref-_inc">_inc/MoveSonicInDemo.asm:117-120</code>]]; the 1990 show was the Tokyo ''Toy'' Show)
+| '''Weakened.''' [[The Sonic Code Book/Symbol Cross-Reference#row-swbufdat|<code>swbufdat</code>]] is a recorder capture kept in the source as a replay default, with a matching 18-second replay fragment in the scrap. It’s a captured test run. Nothing ties it to the 1990 build, whose ROM is lost, so the claim can’t be tested either way
+|-
+| The ring-wrap bug at offset <code>$3FE</code>
+| '''Fact''', derived from the code. The source doesn’t mention it
+|}
+
+{| style="width:100%; margin:1.5em 0; border:3px solid #fc9000; border-radius:14px; border-collapse:separate; border-spacing:0; background:#fffbe0; color:#1b1830; box-shadow:4px 4px 0 rgba(252,144,0,0.35);"
+! style="padding:.55em 1em; text-align:left; font-weight:700;" | <span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#fc9000; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Ring bonus</span> What TCRF actually says
+|-
+| style="padding:0 1.2em .4em;" |
+The link to the 1990 Tokyo Toy Show prototype (which the disassembly’s comment calls the “Tokyo Game Show prototype”) appears only in that comment. The Cutting Room Floor’s Unused Demo section ([[The Sonic Code Book/Sources|Appendix P]]) says only that the data sits “at 0x40C0 in REV00, and 0x40C2 in REV01”, shows Sonic walking right, jumping once and running, and also appears in the prototype, Sonic 2 and the Sonic 3 prototype. The recorder itself gets one line in a list: “Code to record the demo inputs.”
+|}
+
+The secondary sources for this chapter (Sega Retro and VGCollect on ZAX, the SMS Power thread on ZAX devkits, RetroReversing and Exodus on Mega Drive dev hardware, Clownacy’s write-up, TCRF, and the Lost Media Wiki page on the Tokyo Toy Show prototype) are listed in [[The Sonic Code Book/Sources|Appendix P]].
+
+{| style="width:100%; margin:1.5em 0; border:3px solid #904800; border-radius:14px; border-collapse:separate; border-spacing:0; background:#fff4e6; color:#1b1830; box-shadow:4px 4px 0 rgba(144,72,0,0.35);"
+! style="padding:.55em 1em; text-align:left; font-weight:700;" | <span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#904800; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Checkpoint</span>
+|-
+| style="padding:0 1.2em .4em;" |
+* [[The Sonic Code Book/Symbol Cross-Reference#row-swbufset|<code>swbufset</code>]] records the held joypad byte with a repeat count into a 1 KB ring at <code>$80000</code>, and one <code>rts</code> at [[The Sonic Code Book/Module Map#row-GAME.ASM|<code>GAME.ASM:727</code>]] switches it off.
+* <code>BH.CMD</code> mapped ICE memory at exactly that address. It’s the first byte past the cartridge’s declared end.
+* The shipped demos are captures, and the <code>$FF</code> split and the fade-out overshoot prove it.
+* The REV01 playback change was a deliberate one-line edit, with the old line kept and labelled <code>(old)</code>.
+|}

@@ -1,0 +1,458 @@
+{{Sonic_Notes_AI_disclaimer}}
+
+''Chapter 14''<br>''The case files''
+
+Every disassembly has its shrugs. A <code>nop</code> nobody can explain. A RAM variable written and never read. A label called <code>Unknown</code> or a comment that says “perhaps unintentionally”. The Sonic Retro disassembly is careful about these: it marks them honestly and moves on.
+
+The original source closes most of them. Here are the case files, grouped by where in the game they live. Each one gives the disassembly’s question first, then the answer the original gives.
+
+== Sonic’s code ==
+
+=== Case 1: three <code>nop</code>s in <code id="ref-Sonic_ResetOnFloor">Sonic_ResetOnFloor</code> ===
+
+'''The disassembly:''' three <code>nop</code>s, commented “Unknown removed code”.
+
+'''The original''' ([[The Sonic Code Book/Module Map#row-PLAYER.ASM|<code id="ref-PLAYER.ASM">PLAYER.ASM:1254-1258</code>]]):
+
+<pre>	btst.b	#cd_ballj,cddat(a0)
+	beq.b	?jump0
+	nop
+	nop
+	nop
+*	move.w	#0,xspeed(a0)
+*	asr.w	xspeed(a0)
+?jump0:</pre>
+
+Landing from a roll-jump once '''stopped''' Sonic’s X speed, and at another point '''halved''' it. Three <code>nop</code>s are six bytes, exactly the size of the removed <code>move.w #0,xspeed(a0)</code>. Someone patched it out without moving a byte of code around it.
+
+=== Case 2: <code id="ref-Sonic_SquashUnused">Sonic_SquashUnused</code> ===
+
+'''The original:''' [[The Sonic Code Book/Symbol Cross-Reference#row-Sonic_SquashUnused|<code id="ref-hedcolchk">hedcolchk</code>]], a '''head-bump''' check: “check whether the player’s head is blocked”. It was called from the walk routine until the call was commented out ([[The Sonic Code Book/Module Map#row-PLAYER.ASM|<code>PLAYER.ASM:233</code>]]). Full story in [[The Sonic Code Book/Cut Gameplay#The head-bump that the disassembly calls a squash|Chapter 12]].
+
+=== Case 3: <code id="ref-SonAni_Warp1">SonAni_Warp1</code>–<code>Warp4</code> ===
+
+'''The original:''' <code>回転バウンド</code>, “'''rolling bounce'''”, one animation per 45° of surface angle. By name they belong to the cut ball-bounce physics, though the bounce code never sets them; the only setter is the head-bump check of Case 2 ([[The Sonic Code Book/Cut Gameplay#The ball bounce, and the “Warp” animations|Chapter 12]]). Nothing to do with warping.
+
+=== Case 4: the other guessed animation names ===
+
+{| class="wikitable"
+! Disassembly
+! Original label comment
+! Meaning
+|-
+| [[The Sonic Code Book/Symbol Cross-Reference#row-SonAni_Leap1|<code id="ref-SonAni_Leap1">SonAni_Leap1</code>]]
+| item get
+| collecting an item
+|-
+| [[The Sonic Code Book/Symbol Cross-Reference#row-SonAni_Leap2|<code id="ref-SonAni_Leap2">SonAni_Leap2</code>]]
+| zone clear
+| the cut victory jump
+|-
+| [[The Sonic Code Book/Symbol Cross-Reference#row-SonAni_Surf|<code id="ref-SonAni_Surf">SonAni_Surf</code>]]
+| <code>sukebo</code>
+| '''skateboard''' (スケボー)
+|-
+| [[The Sonic Code Book/Symbol Cross-Reference#row-SonAni_Death|<code id="ref-SonAni_Death">SonAni_Death</code>]]
+| normal damage
+| the hurt pose
+|-
+| [[The Sonic Code Book/Symbol Cross-Reference#row-SonAni_Shrink|<code id="ref-SonAni_Shrink">SonAni_Shrink</code>]]
+| the death animation
+| frames 78–82
+|}
+
+<code>PLAY.TST</code>, October 1990, already lists a one-frame skateboard animation, ID 20, frame 73 ([[The Sonic Code Book/The Paper Trail|Appendix M]]).
+
+<gallery>
+File:Sonic_Source_Code_Notes_sonic_leap1.png|alt=Sonic, item get pose|Leap1 · item get
+File:Sonic_Source_Code_Notes_sonic_leap2.png|alt=Sonic, zone clear pose|Leap2 · zone clear
+File:Sonic_Source_Code_Notes_sonic_surf.png|alt=Sonic, skateboard pose|Surf · sukebo
+</gallery>
+
+'''The three poses, by their original names.''' "Surf" is a skateboarding stance. The board itself isn't in the frame. Drawn from the disassembly's <code>Map_Sonic</code> and <code>SonicDynPLC</code> (the original keeps both in the absent data image) over <code>Art_Sonic</code>.
+
+=== Case 5: “a leftover from the victory animation in prototypes” ===
+
+'''The disassembly''' puts this note on [[The Sonic Code Book/Symbol Cross-Reference#row-Sonic_Jump|<code id="ref-Sonic_Jump">Sonic_Jump</code>]]’s <code>move.b #$13,obHeight(a0)</code>.
+
+'''The original''' shows the victory jump itself, commented out right below that line ([[The Sonic Code Book/Module Map#row-PLAYER.ASM|<code>PLAYER.ASM:864-877</code>]]): with the act-clear card in slot <code>actwk17</code>, a jump played animation 19, “zone clear”, and kept the standing hitbox. The hitbox line stayed when the test went.
+
+=== Case 6: <code id="ref-v_unused3">v_unused3</code>–<code>v_unused6</code> ===
+
+'''The original:''' [[The Sonic Code Book/The RAM Map#row-debugwork|<code id="ref-debugwork">debugwork</code>]], a long that the jump-collision code filled with debug values ([[The Sonic Code Book/Module Map#row-PLAYER.ASM|<code>PLAYER.ASM:1051-1079</code>]]), so the on-screen readouts could show them. [[The Sonic Code Book/Module Map#row-SCORE.ASM|<code id="ref-SCORE.ASM">SCORE.ASM:307-320</code>]] has a commented-out debug HUD source that reads it.
+
+=== Case 7: <code>.trail_unused</code>, “unused older trailing code” ===
+
+'''The disassembly:''' a block in the invincibility stars marked “unused older trailing code that makes a much shorter trail”.
+
+'''The original''' (<code>mutekimove</code>, [[The Sonic Code Book/Module Map#row-PLAYSUB.ASM|<code id="ref-PLAYSUB.ASM">PLAYSUB.ASM:470-512</code>]]): right, and it was never deleted. It’s still assembled, skipped by one <code>bra.b ?jump0</code> (<code>:476</code>):
+
+{| class="wikitable"
+! Lines
+! Version
+! The trailing stars lag Sonic by about
+|-
+| <code>:478-486</code>
+| old: <code>lsl.b #4,d1</code> … <code>andi.b #4*4-1,d1</code>
+| 4, 8 and 12 frames
+|-
+| <code>:487-501</code>
+| new: ×24 … <code>cmpi.b #6*4,d1</code>
+| 6, 12 and 18 frames
+|}
+
+Sonic’s position history holds 4 bytes per frame ([[The Sonic Code Book/Module Map#row-PLAYER.ASM|<code>PLAYER.ASM:180-182</code>]]), so a step of 16 bytes is 4 frames. Deleting the one <code>bra</code> would bring the old trail back: the same patch-in-place habit as Case 36’s <code>nop</code>s.
+
+== Objects ==
+
+=== Case 8: <code id="ref-NullObject">NullObject</code>, IDs 02–07 ===
+
+'''The original:''' <code>act01</code>–<code>act06</code>, test objects in the unlinked <code>ACT.ASM</code>. Their six labels sit empty directly above [[The Sonic Code Book/Symbol Cross-Reference#row-ObjectFall|<code id="ref-speedset">speedset</code>]] ([[The Sonic Code Book/Symbol Cross-Reference#row-ObjectFall|<code id="ref-ObjectFall">ObjectFall</code>]]) in [[The Sonic Code Book/Module Map#row-ACTION.ASM|<code id="ref-ACTION.ASM">ACTION.ASM:215-220</code>]], so they fall through into it ([[The Sonic Code Book/Never Linked#ACT.ASM: the objects behind NullObject|Chapter 11]]).
+
+=== Case 9: the blank objects ===
+
+{| class="wikitable"
+! Disassembly
+! Original
+! What it was
+|-
+| [[The Sonic Code Book/Symbol Cross-Reference#row-play02|<code id="ref-Obj10">Obj10</code>]]
+| [[The Sonic Code Book/Symbol Cross-Reference#row-play02|<code id="ref-play02">play02</code>]]
+| PHOTO mode’s posable Sonic ([[The Sonic Code Book/Never Linked#PHOTO.ASM: a photo studio in a game mode|Chapter 11]])
+|-
+| [[The Sonic Code Book/Symbol Cross-Reference#row-ball|<code id="ref-Obj19">Obj19</code>]]
+| [[The Sonic Code Book/Symbol Cross-Reference#row-ball|<code id="ref-ball">ball</code>]]
+| the GHZ rolling boulder ([[The Sonic Code Book/Cut Gameplay#The GHZ rolling boulder|Chapter 12]])
+|-
+| [[The Sonic Code Book/Symbol Cross-Reference#row-usa|<code id="ref-Obj4F">Obj4F</code>]]
+| [[The Sonic Code Book/Symbol Cross-Reference#row-usa|<code id="ref-usa">usa</code>]]
+| Splats ([[The Sonic Code Book/Cut Gameplay#Splats, the rabbit|Chapter 12]])
+|}
+
+=== Case 10: “Platforms (unused)” mappings ===
+
+'''The original:''' <code>shimapat</code>, the '''GHZ-only''' platform frames, once chosen by <code>tst.b stageno</code>. The test went, the mapping stayed assembled.
+
+=== Case 11: the unused art files ===
+
+{| class="wikitable"
+! Disassembly
+! Original
+! What it was for
+|-
+| [[The Sonic Code Book/Symbol Cross-Reference#row-usacg|<code id="ref-Nem_Splats">Nem_Splats</code>]]
+| [[The Sonic Code Book/Symbol Cross-Reference#row-usacg|<code id="ref-usacg">usacg</code>]]
+| Splats (still at <code>$389B8</code>, 29 tiles; no PLC loads it, though the prototype’s Marble Zone PLC does)
+|-
+| “Unused - GHZ Log”
+| [[The Sonic Code Book/Symbol Cross-Reference#row-togehcg|<code id="ref-togehcg">togehcg</code>]]
+| the '''spike bridge''', the helix’s first art (44 tiles)
+|-
+| “Unused - Explosion”
+| [[The Sonic Code Book/Symbol Cross-Reference#row-bakuhacg|<code id="ref-bakuhacg">bakuhacg</code>]]
+| [[The Sonic Code Book/Symbol Cross-Reference#row-bakuha|<code id="ref-bakuha">bakuha</code>]], the Ball Hog cannonball’s blast
+|-
+| “Unused - Goggles” (<code>Nem_Goggle</code>, REV00 only)
+| <code>akuacg</code>
+| the '''aqualung''': matched through a Nemesis header in [[The Sonic Code Book/Module Map#row-GAME.ASM|<code id="ref-GAME.ASM">GAME.ASM</code>]]’s scrap ([[The Sonic Code Book/Cut Gameplay#The aqualung|Chapter 12]])
+|-
+| “Unused - LZ Sonic”, “SStage Flash”, “Smoke”, “SYZ Sparkles”, “Fireball” (REV00 only)
+| <code>mogakicg</code>, <code>backtocg</code>, <code>kemuricg</code>, <code>kiraricg</code>, <code>diefirecg</code>
+| the same stand-in list names them all
+|}
+
+=== Case 12: <code>Pri_Main</code>’s collision setup on subtype 2 ===
+
+'''The disassembly''' shows the prison capsule giving subtype 2 a collision type and a hit counter, with no reason.
+
+'''The original:''' the capsule’s cut '''hittable centre''', an eight-hit boss target whose code survives after [[The Sonic Code Book/Module Map#row-MASIN.ASM|<code id="ref-MASIN.ASM">MASIN.ASM</code>]]’s <code>end</code> (<code>:283-312</code>) ([[The Sonic Code Book/Cut Gameplay#The prison capsule was a boss|Chapter 12]]).
+
+=== Case 13: the “nonsensical” <code>moveq #63-1</code> slot scans ===
+
+'''The disassembly''' flags every one of them: “Nonsensical length, it only covers the first half of object RAM”, in the prison capsule (<code>Pri_EndAct</code>), the Star Light boss and its spikeball, the Spring Yard boss and the SBZ2 Eggman. Why would six scans stop at slot 63 of a 128-slot table?
+
+'''The original''' shows it was a belief, not a slip. The same idiom, commented <code>;ワーク数</code> (“number of work slots”), appears in [[The Sonic Code Book/Module Map#row-BOSS4.ASM|<code id="ref-BOSS4.ASM">BOSS4.ASM:135</code>]], <code>:314</code>, <code>:696</code>, [[The Sonic Code Book/Module Map#row-BOSS5.ASM|<code id="ref-BOSS5.ASM">BOSS5.ASM:395</code>]], [[The Sonic Code Book/Module Map#row-BOSS6.ASM|<code id="ref-BOSS6.ASM">BOSS6.ASM:169</code>]] and [[The Sonic Code Book/Module Map#row-MASIN.ASM|<code>MASIN.ASM:194</code>]]. And <code>EQU.LIB:78</code> still defines [[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-actcnt|<code id="ref-actcnt">actcnt equ 64</code>]], referenced nowhere, while the RAM map at <code>EQU.LIB:430</code> says <code>(128 action)</code>.
+
+{| style="width:100%; margin:1.5em 0; border:3px solid #906cfc; border-radius:14px; border-collapse:separate; border-spacing:0; background:#f5f0ff; color:#1b1830; box-shadow:4px 4px 0 rgba(144,108,252,0.35);"
+! style="padding:.55em 1em; text-align:left; font-weight:700;" | <span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#906cfc; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Signpost</span> Sixty-four slots
+|-
+| style="padding:0 1.2em .4em;" |
+A consistent idiom plus a stale constant: the boss author was working from a 64-slot object table that had since doubled.
+|}
+
+=== Case 14: the FZ plasma launcher’s unused arithmetic ===
+
+'''The disassembly''' keeps index arithmetic whose result is never read (<code>86 FZ Plasma Ball Launcher.asm:73-76</code>).
+
+'''The original:''' it indexed a '''fixed-position table''', <code>?positbl ;12 箇所</code> (“12 places”), now commented out ([[The Sonic Code Book/Module Map#row-B7ETC.ASM|<code id="ref-B7ETC.ASM">B7ETC.ASM:463-514</code>]]). The <code>lea</code> that loaded the table went; the arithmetic stayed.
+
+=== Case 15: hidden bonus, “wrong number of points” ===
+
+'''The original''' ([[The Sonic Code Book/Module Map#row-BTEN.ASM|<code id="ref-BTEN.ASM">BTEN.ASM:73</code>]]):
+
+<pre>btentbl:	dc.w	0,10000/10,1000/10,10/10</pre>
+
+[[The Sonic Code Book/Symbol Cross-Reference#row-AddPoints|<code id="ref-scoreup">scoreup</code>]] takes points divided by ten, and the frame this entry pairs with is labelled <code>; 100</code> (<code>:121</code>). It should be <code>100/10</code>. A '''dropped zero''': the 100-point bonus pays 10.
+
+=== Case 16: the two <code>nop</code>s in Obj09 ===
+
+'''The original''' ([[The Sonic Code Book/Module Map#row-SPACT.ASM|<code id="ref-SPACT.ASM">SPACT.ASM:226</code>]], <code>:247</code>): each <code>nop</code> replaces <code>move.w #∓plstaspd,d0</code>. When special-stage Sonic reversed direction, his speed once '''snapped''' to a start speed. Removing that left a <code>nop</code> where each move had been.
+
+=== Case 17: the helix’s <code>move.b #7,obStatus(a0)</code> ===
+
+'''The disassembly:''' <code>Hel_Main</code> writes 7 to the spiked helix’s status byte, which nothing reads.
+
+'''The original''' ([[The Sonic Code Book/Module Map#row-THASHI.ASM|<code id="ref-THASHI.ASM">THASHI.ASM:36</code>]]):
+
+<pre>	move.b	#cd_die,cddat(a0)</pre>
+
+[[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-cd_die|<code id="ref-cd_die">cd_die</code>]] is the ''number'' of bit 7, so <code>move</code> writes the value 7 (bits 0–2) where <code>bset</code> would have set bit 7. It’s the only <code>move.b #cd_…,cddat</code> in the tree ''(a slip: inference)''.
+
+Why bit 7? The only general reader of another object’s bit 7 is Sonic’s balance check: standing on an object whose [[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-cddat|<code id="ref-cddat">cddat</code>]] is negative skips the teeter test ([[The Sonic Code Book/Module Map#row-PLAYER.ASM|<code>PLAYER.ASM:319</code>]], <code>Sonic_Balance</code>). The helix was once rideable (<code>:89-97</code>, commented out), and its own width is only 16 pixels, so Sonic would have teetered all along it ''(inference)''. With riding cut, the write does nothing either way.
+
+=== Case 18: <code>Msl_FromBuzz</code>’s <code>btst #7,obStatus(a0)</code> ===
+
+'''The disassembly:''' the Buzz Bomber’s missile turns into [[The Sonic Code Book/Symbol Cross-Reference#row-bakuha|<code id="ref-MissileDissolve">MissileDissolve</code>]] if bit 7 of its status is set, and nothing sets it.
+
+'''The original:''' bit 7 is [[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-cd_die|<code>cd_die</code>]]. The missile ([[The Sonic Code Book/Symbol Cross-Reference#row-htama|<code id="ref-htama">htama</code>]], [[The Sonic Code Book/Module Map#row-HACHI.ASM|<code id="ref-HACHI.ASM">HACHI.ASM:157-174</code>]]) tests it and branches to [[The Sonic Code Book/Symbol Cross-Reference#row-bakuha|<code>bakuha</code>]]. [[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-cd_die|<code>cd_die</code>]] is set only when an object runs out of hit points ([[The Sonic Code Book/Module Map#row-COLI.ASM|<code id="ref-COLI.ASM">COLI.ASM:182</code>]]), when an enemy is destroyed (<code>:186</code>, which also replaces the object), on the Caterkiller’s special path (<code>:222</code>, [[The Sonic Code Book/Module Map#row-IMO.ASM|<code id="ref-IMO.ASM">IMO.ASM:333</code>]]) and on the SLZ boss ([[The Sonic Code Book/Module Map#row-BOSS4.ASM|<code>BOSS4.ASM:752</code>]]). The missile’s collision type <code>$87</code> is plain “hurts Sonic”, which goes through none of them.
+
+“An object watches its own [[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-cd_die|<code>cd_die</code>]] and explodes” is still live in the bosses ([[The Sonic Code Book/Module Map#row-BOSS1.ASM|<code id="ref-BOSS1.ASM">BOSS1.ASM:495-498</code>]], “if dead, explode”) and in the capsule’s old centre. So the missile was once shootable ''(inference)''. The prototype doesn’t show it working: its missile is identical, and just as unreachable ([[The Sonic Code Book/The Prototype#The objects|Chapter 8]]).
+
+=== Case 19: the button’s subtype bit 5 ===
+
+'''The disassembly:''' set bit 5 of a button’s subtype and it flashes, but no button has it.
+
+'''The original''' ([[The Sonic Code Book/Module Map#row-SWITCH2.ASM|<code id="ref-SWITCH2.ASM">SWITCH2.ASM:69-74</code>]]) toggles bit 1 of the frame every 8 frames. With the frame table <code>sp0, sp1, sp2, sp1</code>, an unpressed button blinks between frames 0 and 2, and a pressed one stays on frame 1: it stops blinking once pressed. A “press me” blink is the natural reading ''(inference)''. No comment explains it.
+
+Frame 2 uses tiles 4 below the button’s base. That’s why LZ, SYZ and SBZ load the 12-tile [[The Sonic Code Book/Symbol Cross-Reference#row-switchcg|<code id="ref-switchcg">switchcg</code>]] four tiles early, at <code>$50F</code> ([[The Sonic Code Book/Module Map#row-DEVTBL.ASM|<code id="ref-DEVTBL.ASM">DEVTBL.ASM:215</code>]], <code>:292</code>, <code>:331</code>). The frame would draw correctly in SYZ and SBZ. In LZ, the cork’s art (<code>ukuishicg ,$500&#32;;$10</code>, <code>:216</code>) is loaded after it and overwrites tile <code>$50F</code>, and MZ’s own [[The Sonic Code Book/Symbol Cross-Reference#row-swichcg|<code id="ref-swichcg">swichcg</code>]] (<code>:241</code>) has no flash tiles. No placement in any <code>ZONEnACT.LIB</code>, and no debug-list entry, sets bit 5.
+
+=== Case 20: <code>Brick_Main</code>’s <code>$5C0</code> ===
+
+'''The disassembly:''' <code>move.w #$5C0,objoff_32(a0)</code>, never read.
+
+'''The original''' names the field <code>yposi_mm</code> ([[The Sonic Code Book/Module Map#row-FBLOCK.ASM|<code id="ref-FBLOCK.ASM">FBLOCK.ASM:12</code>]]), a lowest Y. Its only reader is commented out, in the falling routine (<code>:114-118</code>): after landing, the brick was clamped to no lower than Y <code>$5C0</code>. The shipped brick stops on lava blocks instead (<code>:120-122</code>). MZ1’s falling bricks start at Y <code>$530</code>, so <code>$5C0</code> was 144 pixels below them, plausibly their room’s floor before the block test replaced the fixed height ''(inference)''.
+
+=== Case 21: Basaran’s “unused crap” ===
+
+'''The disassembly:''' after <code>.chkdistance</code>, a block marked <code>; unused crap</code> (<code>55 Basaran.asm:164</code>) that moves, displays and deletes off-screen.
+
+'''The original:''' <code>batdie</code> ([[The Sonic Code Book/Module Map#row-BAT.ASM|<code id="ref-BAT.ASM">BAT.ASM:140-145</code>]]). In this tree a <code>*die</code> routine is an object’s “leave and delete” state (<code>hachidie</code>, <code>switchdie</code>, <code>balldie</code>). The Buzz Bomber’s table still lists its <code>hachidie</code>; the bat’s table (<code>:22-24</code>) has lost <code>batdie</code>. So it was the bat’s old last routine, probably dropped when flying back to the ceiling was added ''(inference)''.
+
+=== Case 22: the junction’s <code>objoff_30</code> ===
+
+'''The disassembly:''' <code>Jun_Main</code> sets <code>objoff_30</code> to <code>$3C</code> (60), and nothing reads it.
+
+'''The original:''' <code>mawaru_timer</code> ([[The Sonic Code Book/Module Map#row-MAWARU.ASM|<code id="ref-MAWARU.ASM">MAWARU.ASM:9</code>]]), set to <code>1*60</code> at <code>:50</code> and never read. A grab cooldown or timed release is a guess ''(inference)''. The original field names correct one disassembly name:
+
+{| class="wikitable"
+! Offset
+! Original
+! Disassembly
+! Use
+|-
+| <code>$30</code>
+| <code>mawaru_timer</code>
+| <code>objoff_30</code>
+| the dead timer
+|-
+| <code>$32</code>
+| <code>mawaru_patno</code>
+| <code>objoff_32</code>
+| the frame Sonic was grabbed at
+|-
+| <code>$34</code>
+| <code>mawaru_direc</code>
+| <code>jun_frame</code>
+| the rotation '''direction''', ±1, not the current frame
+|-
+| <code>$36</code>
+| <code>mawaru_flag</code>
+| <code>jun_reverse</code>
+|
+|-
+| <code>$38</code>
+| <code>switchno</code>
+| <code>jun_switch</code>
+|
+|}
+
+== RAM ==
+
+=== Case 23: <code id="ref-v_unused1">v_unused1</code> “(Goggles?)” ===
+
+'''The original:''' [[The Sonic Code Book/The RAM Map#row-v_unused1|<code id="ref-plpower_a">plpower_a</code>]], “player power '''akuarangu'''”: the '''aqualung''' power-up flag ([[The Sonic Code Book/Cut Gameplay#The aqualung|Chapter 12]]). The disassembly’s “goggles” art, REV00’s <code>Nem_Goggle</code>, is the aqualung’s art, <code>akuacg</code>.
+
+=== Case 24: <code id="ref-v_unused2">v_unused2</code> ===
+
+'''The original:''' [[The Sonic Code Book/The RAM Map#row-yu2|<code id="ref-yu2">yu2</code>]]. It’s only ever cleared. '''YU2''' is Yuji Naka’s credit name in the staff roll mappings ([[The Sonic Code Book/Module Map#row-STAFF.ASM|<code id="ref-STAFF.ASM">STAFF.ASM</code>]]). What the variable was for is still unknown.
+
+=== Case 25: <code id="ref-v_unused7">v_unused7</code>–<code id="ref-v_unused11">v_unused11</code> ===
+
+'''The original:''' [[The Sonic Code Book/The RAM Map#row-scrh_flag|<code id="ref-scrh_flag">scrh_flag</code>]], [[The Sonic Code Book/The RAM Map#row-scrv_flag|<code id="ref-scrv_flag">scrv_flag</code>]], [[The Sonic Code Book/The RAM Map#row-scr_die|<code id="ref-scr_die">scr_die</code>]], [[The Sonic Code Book/The RAM Map#row-scr_timer|<code id="ref-scr_timer">scr_timer</code>]] and [[The Sonic Code Book/The RAM Map#row-scrar_no|<code id="ref-scrar_no">scrar_no</code>]]: flags for a '''locked-scroll''' mode. The shipped [[The Sonic Code Book/Symbol Cross-Reference#row-LevelSizeLoad|<code id="ref-LevelSizeLoad">LevelSizeLoad</code>]] only clears them ([[The Sonic Code Book/Module Map#row-SCROLL.ASM|<code id="ref-SCROLL.ASM">SCROLL.ASM:21-25</code>]]). The code that set them when a boundary pair was equal is commented out (<code>:41-50</code>), and so is the code that consumed them (<code>:318-323</code>, and <code>:1128-1157</code> in a [[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-comment|<code id="ref-comment">comment</code>]] block): a camera that eased one pixel per frame towards a boundary. [[The Sonic Code Book/The RAM Map#row-scr_die|<code>scr_die</code>]] and [[The Sonic Code Book/The RAM Map#row-scr_timer|<code>scr_timer</code>]] are only ever cleared, so their part in it is inference. The column of the level-size table the disassembly calls “Unused” is the scroll '''direction mode''', headed <code>direction 3 + 1 / 4 = no check</code> ([[The Sonic Code Book/Module Map#row-SCROLL.ASM|<code>SCROLL.ASM:62-64</code>]]).
+
+=== Case 26: twelve unused bytes at <code>$FFF784-$FFF78F</code> ===
+
+'''The original:''' [[The Sonic Code Book/The RAM Map#row-zoomsize|<code id="ref-zoomsize">zoomsize</code>]], [[The Sonic Code Book/The RAM Map#row-screenx|<code id="ref-screenx">screenx</code>]], [[The Sonic Code Book/The RAM Map#row-screeny|<code id="ref-screeny">screeny</code>]] and [[The Sonic Code Book/The RAM Map#row-rottimer|<code id="ref-rottimer">rottimer</code>]], the variables of <code>ROT.ASM</code>, the software rotate-and-zoom renderer of April 1990 ([[The Sonic Code Book/Never Linked|Chapter 11]]).
+
+=== Case 27: <code id="ref-f_water">f_water</code>, “flag set for water” ===
+
+'''The original:''' [[The Sonic Code Book/The RAM Map#row-waterspeed|<code id="ref-waterspeed">waterspeed</code>]]. It isn’t a flag: it’s the '''step size''' the water level moves by.
+
+=== Case 28: <code id="ref-v_lifecount">v_lifecount</code> ===
+
+'''The original:''' [[The Sonic Code Book/The RAM Map#row-plring_f2|<code id="ref-plring_f2">plring_f2</code>]], “player ring flag 1up check flag”. It’s not a lives counter but the '''100- and 200-ring extra-life bits'''. Bit 0 was for the cut 50-ring life. [[The Sonic Code Book/The RAM Map#row-v_lamp_lives|<code id="ref-v_lamp_lives">v_lamp_lives</code>]] is its lamppost copy, [[The Sonic Code Book/The RAM Map#row-v_lamp_lives|<code id="ref-plring_f2_s">plring_f2_s</code>]].
+
+=== Case 29: <code id="ref-v_chunk0collision">v_chunk0collision</code>, “perhaps unintentionally” ===
+
+'''The original:''' [[The Sonic Code Book/The RAM Map#row-mapcheck|<code id="ref-mapcheck">mapcheck</code>]], commented “'''$0000 only'''”. It’s a deliberately reserved zero word.
+
+=== Case 30: <code id="ref-v_vbla_0e_counter">v_vbla_0e_counter</code>, “unused besides this one write” ===
+
+'''The original:''' [[The Sonic Code Book/The RAM Map#row-intcnt|<code id="ref-intcnt">intcnt</code>]], a '''CPU-load meter'''. <code>gameint4</code> adds one to it every VBlank it runs, and re-arms itself; that it was armed while a frame’s work ran, so the count was the lag, is inference, since no setter survives. The reader, after [[The Sonic Code Book/Module Map#row-INT.ASM|<code id="ref-INT.ASM">INT.ASM</code>]]’s second <code>end</code> (<code>:491-505</code>), keeps the peak in <code>intcnt+1</code> and shows it as a tile on plane A in debug mode. Only the counting survived. In the prototype the reader is live, and <code>gameint4</code> still runs the objects too, but nothing arms it there either ([[The Sonic Code Book/The Prototype#The comments were live code|Chapter 8]]).
+
+=== Case 31: <code id="ref-v_palss_index">v_palss_index</code>, “Doesn’t seem to ever be modified…” ===
+
+'''The disassembly:''' the special stage’s background palette code reads [[The Sonic Code Book/The RAM Map#row-v_palss_index|<code>v_palss_index</code>]], with that comment.
+
+'''The original:''' [[The Sonic Code Book/The RAM Map#row-v_palss_index|<code id="ref-spbgcol">spbgcol</code>]] (<code>EQU.LIB:661</code>). It’s right: nothing in the tree writes it. It picks one of '''five''' 21-word “fish & bird” palette sets in [[The Sonic Code Book/Symbol Cross-Reference#row-spbgcolortbl2|<code id="ref-spbgcolortbl2">spbgcolortbl2</code>]] ([[The Sonic Code Book/Module Map#row-SPGAME.ASM|<code id="ref-SPGAME.ASM">SPGAME.ASM:461-</code>]]), and the code adds one more when the frame’s ID is <code>$8A</code> or above (<code>:362-368</code>). With [[The Sonic Code Book/The RAM Map#row-v_palss_index|<code>spbgcol</code>]] stuck at 0, only sets 0 and 1 are ever used. Sets 2–4 are the unused special-stage background palettes.
+
+[[File:Sonic_Source_Code_Notes_ss_palettes.svg|frame|center|alt=Five rows of colour swatches: each set's six fixed colours and five three-colour animation frames. Sets 0 and 1 are marked used, sets 2 to 4 unused|'''The five "fish & bird" sets.''' Each set is six fixed colours plus five frames of three. Sets 0 and 1 (cyans and greens) are the ones the game shows. Sets 2–4 (violet, olive, slate) need <code>spbgcol</code> to be 1 or more, and nothing sets it. Read from <code>SPGAME.ASM:461-497</code>.]]
+
+== Engine code ==
+
+=== Case 32: <code>VBla_06</code> “(unused)” ===
+
+'''The original:''' [[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-demoint_fl|<code id="ref-demoint_fl">demoint_fl</code>]], the '''demo mode’s''' VBlank routine.
+
+=== Case 33: the lone <code>rts</code> after <code>GameModeArray</code> ===
+
+'''The original''' ([[The Sonic Code Book/Module Map#row-MAIN.ASM|<code id="ref-MAIN.ASM">MAIN.ASM:105</code>]], <code>:112-113</code>): the game-mode table’s demo entry once read <code>*	bra.w	demo</code>, and its target is still there:
+
+<pre>demo:
+	rts</pre>
+
+The entry was changed to <code>bra.w game</code>, and the routine it used to call stayed behind, unreferenced.
+
+=== Case 34: the unlabelled code after <code id="ref-SH_BehindMid">SH_BehindMid</code> ===
+
+'''The original''' ([[The Sonic Code Book/Module Map#row-SCROLL.ASM|<code>SCROLL.ASM:987-994</code>]]): [[The Sonic Code Book/Symbol Cross-Reference#row-hs_move|<code id="ref-hs_move">hs_move</code>]] and [[The Sonic Code Book/Symbol Cross-Reference#row-hs_plus|<code id="ref-hs_plus">hs_plus</code>]], a constant '''±2 pixels per frame auto-scroll''', stranded after an unconditional <code>bra.b check_ok</code>.
+
+=== Case 35: the double <code>rts</code> at <code>DLE_SLZ3end</code> ===
+
+'''The original''' ([[The Sonic Code Book/Module Map#row-SCRCHK.ASM|<code id="ref-SCRCHK.ASM">SCRCHK.ASM:422-431</code>]]): the second <code>rts</code> is the surviving tail of a commented-out copy of a boundary tweak. Every line between the two <code>rts</code>s became a comment except the last.
+
+=== Case 36: the leading <code>nop</code> in <code id="ref-DACDriverLoad">DACDriverLoad</code> and <code id="ref-PauseGame">PauseGame</code> ===
+
+'''The original''' ([[The Sonic Code Book/Module Map#row-IO.ASM|<code id="ref-IO.ASM">IO.ASM:151-153</code>]], <code>:234-236</code>): both routines were once stubbed out with an <code>rts</code> on their first line. When they were switched back on, the <code>rts</code> became a <code>nop</code> instead of being deleted, so nothing below it moved:
+
+<pre>;	rts
+	nop</pre>
+
+=== Case 37: <code>@ERO DIVIDE</code>, and Y and Z before A ===
+
+The error handler’s font has Y and Z ''in front of'' A–X, and the disassembly spells the zero-divide message <code>@ERO DIVIDE</code> to land on the right tile.
+
+'''The original''' (<code>MDICE.ASM:268-271</code>): Y and Z were once at <code>$29</code>/<code>$2A</code>, after X. They were commented out there and re-added at <code>$0F</code>/<code>$10</code>. The source’s own comment spells the message <code>*ZERO DIVIDE</code>. The disassembly’s <code>@</code> is simply the character that maps to tile <code>$10</code>.
+
+=== Case 38: <code id="ref-Calc_VRAM_Pos_Unknown">Calc_VRAM_Pos_Unknown</code>, “not used” ===
+
+'''The original:''' [[The Sonic Code Book/Symbol Cross-Reference#row-Calc_VRAM_Pos_Unknown|<code id="ref-vramadrset2">vramadrset2</code>]]. Its only caller, <code>mapwrt4</code>, drew three block rows of '''plane z''' into the name table at <code>$A000</code> ([[The Sonic Code Book/Module Map#row-SCROLL.ASM|<code>SCROLL.ASM:2151-2173</code>]], commented out). [[The Sonic Code Book/Symbol Cross-Reference#row-Calc_VRAM_Pos_Unknown|<code>vramadrset2</code>]] supplies the <code>$8000</code> base, and <code>mapwrt4</code>’s <code>move.w #$6000,d2</code> adds the <code>$2000</code> ([[The Sonic Code Book/Cut Engine Features#Plane “z”: a third scroll layer|Chapter 13]]).
+
+{| style="width:100%; margin:1.5em 0; border:3px solid #906cfc; border-radius:14px; border-collapse:separate; border-spacing:0; background:#f5f0ff; color:#1b1830; box-shadow:4px 4px 0 rgba(144,108,252,0.35);"
+! style="padding:.55em 1em; text-align:left; font-weight:700;" | <span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#906cfc; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Signpost</span> The special stage at <code>$8000</code>
+|-
+| style="padding:0 1.2em .4em;" |
+[[The Sonic Code Book/Module Map#row-SPGAME.ASM|<code>SPGAME.ASM:25-30</code>]] keeps an older special-stage VRAM layout, commented out, with plane A at <code>$8000</code>. The disassembly calls an address calculation “starting at $8000” senseless; for a while it wasn’t.
+|}
+
+=== Case 39: “could this be a repurposed version of the above unused code?” ===
+
+'''The disassembly''' asks this at <code>Level Drawing (JP1).asm:192</code>, about a routine that draws three rows of background.
+
+'''The original''' labels the strip <code>*ＺＯＮＥ１　山２</code>, “ZONE1 mountain 2”: GHZ’s '''second mountain band''' ([[The Sonic Code Book/Module Map#row-SCROLL.ASM|<code>SCROLL.ASM:1526-1528</code>]]). Its partner, three rows at Y=<code>$40</code> in [[The Sonic Code Book/Symbol Cross-Reference#row-scrollwrtz|<code id="ref-scrollwrtz">scrollwrtz</code>]], is “ZONE1 山１”, mountain 1 (<code>:1674</code>).
+
+=== Case 40: <code id="ref-AddPoints">AddPoints</code>: <code>bmi</code> “branch if Mega Drive is Japanese” ===
+
+'''The original''' ([[The Sonic Code Book/Module Map#row-SCORE.ASM|<code>SCORE.ASM:141-147</code>]]):
+
+<pre>	tst.b	mdstatus		; mega drive status (Japan or Us)
+	bmi.b	?jumpus
+	addq.b	#1,pl_suu              &#32;; extra life
+	...
+?jumpus:</pre>
+
+{| style="width:100%; margin:1.5em 0; border:3px solid #d80000; border-radius:14px; border-collapse:separate; border-spacing:0; background:#fff0ec; color:#1b1830; box-shadow:4px 4px 0 rgba(216,0,0,0.35);"
+! style="padding:.55em 1em; text-align:left; font-weight:700;" | <span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#d80000; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Spikes</span> The disassembly’s comment is backwards
+|-
+| style="padding:0 1.2em .4em;" |
+The branch target is <code>?jumpus</code>, “jump if US”. Bit 7 of the version register is set on '''overseas''' consoles, so they skip the extra life. The 50,000-point extra life is '''Japan-only'''.
+|}
+
+=== Case 41: the <code>nop</code> in <code>LZSlide_Move</code> ===
+
+'''The disassembly:''' <code>cmpi.w #3,d1</code> / <code>bhs.s</code> jumps over a lone <code>nop</code>, a check that does nothing.
+
+'''The original''' is [[The Sonic Code Book/Symbol Cross-Reference#row-mizucoli|<code id="ref-mizucoli">mizucoli</code>]] ([[The Sonic Code Book/Module Map#row-GAME.ASM|<code>GAME.ASM:664-709</code>]]), with no comment:
+
+<pre>?jump:
+	cmpi.w	#3,d1
+	bcc.b	?jump2
+	nop
+?jump2:</pre>
+
+<code>d1</code> is the index into the slide-chunk table [[The Sonic Code Book/Symbol Cross-Reference#row-mizutbl|<code id="ref-mizutbl">mizutbl</code>]], so indices 0–2 are chunks <code>$02</code>, <code>$07</code> and <code>$03</code>. Older tables are commented out under it (<code>:712-718</code>), one with eight entries and chunk <code>$4D</code> at index 2. So when the table lost an entry, “the first three” changed meaning. The <code>nop</code> is most likely a swapped-out <code>rts</code> that once kept the first three chunks from steering Sonic ''(inference: no commented line survives)''.
+
+=== Case 42: the leading <code>nop</code>s in <code id="ref-ReactToItem">ReactToItem</code> and <code id="ref-Sonic_SlopeRepel">Sonic_SlopeRepel</code> ===
+
+'''The disassembly:''' three routines start with a <code>nop</code>, and nobody knows why.
+
+'''The original''' shows the same, with no comment and no commented alternative:
+
+{| class="wikitable"
+! Disassembly
+! Original
+! Turned into an <code>rts</code>, it would switch off
+|-
+| [[The Sonic Code Book/Symbol Cross-Reference#row-ReactToItem|<code>ReactToItem</code>]]
+| [[The Sonic Code Book/Symbol Cross-Reference#row-ReactToItem|<code id="ref-pcol">pcol</code>]], [[The Sonic Code Book/Module Map#row-COLI.ASM|<code>COLI.ASM:17</code>]]
+| touching objects
+|-
+| [[The Sonic Code Book/Symbol Cross-Reference#row-ReactToItem|<code>ReactToItem</code>]] <code>.notinvincible</code>
+| [[The Sonic Code Book/Symbol Cross-Reference#row-pcole|<code id="ref-pcole">pcole</code>]], [[The Sonic Code Book/Module Map#row-COLI.ASM|<code>COLI.ASM:230</code>]]
+| getting hurt ([[The Sonic Code Book/Symbol Cross-Reference#row-pcole|<code>pcole</code>]] is public; [[The Sonic Code Book/Module Map#row-BALL.ASM|<code id="ref-BALL.ASM">BALL.ASM:99</code>]] has <code>*bsr.w pcole</code>)
+|-
+| [[The Sonic Code Book/Symbol Cross-Reference#row-Sonic_SlopeRepel|<code>Sonic_SlopeRepel</code>]]
+| [[The Sonic Code Book/Symbol Cross-Reference#row-Sonic_SlopeRepel|<code id="ref-fallchk">fallchk</code>]], [[The Sonic Code Book/Module Map#row-PLAYER.ASM|<code>PLAYER.ASM:974</code>]]
+| slipping off steep slopes
+|}
+
+The tree has '''no build flags''': the only conditional assembly anywhere is <code>ifntrue (nn=2)</code> inside eight DMA macros in <code>MACRO.LIB</code>. Debug variants were made by hand, and Case 36 shows the method: a two-byte <code>rts</code> swapped for a two-byte <code>nop</code> in place, with the <code>rts</code> kept as a comment. These three are the same swap with the comment gone ''(inference)''.
+
+=== Case 43: <code>Tit_ResetCheat</code>’s <code>cmpi.w #9</code> ===
+
+'''The disassembly:''' a wrong button press resets the title screen’s cheat counter, unless the counter is 9. Neither cheat sequence is nine presses long.
+
+'''The original''' ([[The Sonic Code Book/Module Map#row-ADVA.ASM|<code id="ref-ADVA.ASM">ADVA.ASM:207</code>]]) keeps the sequence it was written for, commented out under the live table (<code>:331-333</code>):
+
+<pre>kakuretable:
+	dc.b	$01,$02,$02,$02,$04,$08,$00,$ff
+*	dc.b	$01,$01,$02,$02,$04,$08,$04,$08,$00,$ff</pre>
+
+Up, Up, Down, Down, Left, Right, Left, Right: eight presses, then the <code>$00</code> that completes the code leaves the counter at '''9'''. The guard stopped a finished code from being reset. The live codes complete at 7 (Japan) and 5 (overseas), so the guard never fires, and a code can be entered again straight after a success.
+
+== Data and the ROM ==
+
+=== Case 44: <code id="ref-ConvertCollisionArray">ConvertCollisionArray</code> with source equal to destination ===
+
+'''The original:''' the converter’s real source, a 1-bit-per-pixel bitmap of every collision block, is still in <code>SCDTBL.LIB</code>, commented out. Its label sits directly in front of the baked output, so both resolve to one address. Run the bitmap through the converter and you get both shipped height arrays byte for byte ([[The Sonic Code Book/Foot Collision|Chapter 17]]).
+
+=== Case 45: the padding before <code id="ref-Nem_SegaLogo">Nem_SegaLogo</code> “serves no purpose” ===
+
+'''The original:''' it’s the unused end of the '''program image’s''' slot. The ROM was five separately built images at fixed addresses, and the art image starts at <code>$1E700</code> whether the program fills the space before it or not ([[The Sonic Code Book/Five Images, One Cartridge|Chapter 6]]).
+
+{| style="width:100%; margin:1.5em 0; border:3px solid #904800; border-radius:14px; border-collapse:separate; border-spacing:0; background:#fff4e6; color:#1b1830; box-shadow:4px 4px 0 rgba(144,72,0,0.35);"
+! style="padding:.55em 1em; text-align:left; font-weight:700;" | <span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#904800; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Checkpoint</span>
+|-
+| style="padding:0 1.2em .4em;" |
+Forty-five cases, and the pattern is the same in nearly all of them. The disassembly found a fossil: a stub, a <code>nop</code>, a stray write, a spare slot. The original still has the animal it came from, usually one <code>*</code> away.
+|}

@@ -1,0 +1,711 @@
+{{Sonic_Notes_AI_disclaimer}}
+
+''Chapter 12''<br>''Badniks, gadgets and moves that didn't ship''
+
+Most of what Sonic Team cut is still in the tree. Some of it is commented out line by line, with a <code>*</code> in column 1. Some is wrapped in <code>comment @ … @</code> blocks. A good deal sits after a file’s <code>end</code> directive, where the assembler never looks. ([[The Sonic Code Book/Fossils#Four kinds of unused code|Chapter 15]] explains why those differences matter when you cite them.)
+
+This chapter covers the parts you could have ''played'': Sonic’s moves, the monitors, the badniks, the gadgets and the bosses. The engine-side cuts (a third scroll plane, two players, a test stage) are in [[The Sonic Code Book/Cut Engine Features|Chapter 13]]. The full per-file list is in [[The Sonic Code Book/Unused Code: Engine Files|the unused-code inventory]].
+
+== Sonic himself ==
+
+=== He used to curl up at the top of the jump ===
+
+In the shipped game, pressing jump turns Sonic into a ball straight away ([[The Sonic Code Book/Symbol Cross-Reference#row-Sonic_Jump|<code id="ref-Sonic_Jump">Sonic_Jump</code>]]). The original once worked differently. [[The Sonic Code Book/Symbol Cross-Reference#row-play00jump|<code id="ref-play00jump">play00jump</code>]] called a routine named <code>rollatackchk</code> (<code>*	bsr.w	rollatackchk</code>, [[The Sonic Code Book/Module Map#row-PLAYER.ASM|<code id="ref-PLAYER.ASM">PLAYER.ASM:252</code>]]), now inside a [[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-comment|<code id="ref-comment">comment</code>]] block at [[The Sonic Code Book/Module Map#row-PLAYER.ASM|<code>PLAYER.ASM:1025-1043</code>]]:
+
+{| style="width:100%; margin:1.5em 0; border:3px solid #006c00; border-radius:14px; border-collapse:separate; border-spacing:0; background:#effae6; color:#1b1830; box-shadow:4px 4px 0 rgba(0,108,0,0.35);"
+! style="padding:.55em 1em; text-align:left; font-weight:700;" | <span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#006c00; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">In the original</span> PLAYER.ASM:1025
+|-
+| style="padding:0 1.2em .4em;" |
+<code>ジャンプ時の回転アタックチェック</code>: “rolling-attack check during a jump”.
+|}
+
+Sonic took off upright, and '''curled into the spin attack only near the apex''', once his rising speed had decayed past <code>-$400</code>. Two more clues back this up. The old animation table after <code>end</code> has a <code>;stand jump</code> animation (frames 08,10,10,10,10). And jumping ''out of'' a roll used to '''un-curl''' him: the commented-out block at [[The Sonic Code Book/Module Map#row-PLAYER.ASM|<code>PLAYER.ASM:853-861</code>]] cleared [[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-cd_ball|<code id="ref-cd_ball">cd_ball</code>]], set the roll-jump flag, restored standing size and set animation 0.
+
+{| class="mw-collapsible mw-collapsed" style="width:100%; margin:1.5em 0; border:3px solid #2448d8; border-radius:14px; border-collapse:separate; border-spacing:0; background:#eef1ff; color:#1b1830; box-shadow:4px 4px 0 rgba(36,72,216,0.35);"
+! style="padding:.55em 1em; text-align:left; font-weight:700;" | <span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#2448d8; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Deep dive</span> The unsigned compare that makes it apex-only
+|-
+| style="padding:0 1.2em .4em;" |
+<pre>rollatackchk:
+	cmpi.w	#$fc00,yspeed(a0)
+	bcs.b	?end                   &#32;; unsigned: skip if yspeed &lt; $FC00
+	btst.b	#cd_ball,cddat(a0)
+	bne.b	?end
+	bset.b	#cd_ball,cddat(a0)
+	move.b	#14,sprvs(a0)          &#32;; ball height
+	move.b	#07,sprhs(a0)		;05
+	move.b	#2,mstno(a0)           &#32;; rolling animation
+	addq.w	#19-14,yposi(a0)
+*	move.w	#$a1,d0                &#32;; roll sound, commented out
+*	jsr	soundset
+?end:
+	rts</pre>
+
+<code>bcs</code> after <code>cmpi.w #$fc00</code> is an '''unsigned''' test. Upward speeds are negative, so <code>-$680</code> is <code>$F980</code>, below <code>$FC00</code>: skip. Falling speeds are small positive numbers, also below <code>$FC00</code>: skip. The only window that passes is <code>$FC00</code>–<code>$FFFF</code>, i.e. '''rising between −$400 and 0'''. Every jump passes through it on the way up, so Sonic curls just before the top of the arc and never on the way down.
+|}
+
+With the shipped jump speed, that window opens 12 frames after take-off, 64 pixels up, about two-thirds of the way to the top. The old table’s <code>;stand jump</code> shows frame 08 for nine frames and then holds frame 10: two of the walk frames. Put the two together and a standing jump looks like this:
+
+[[File:Sonic_Source_Code_Notes_sonic_jump_apex.svg|frame|center|alt=Two Sonics jump side by side. The left one rises upright, legs apart, and curls into a ball as he passes a dashed line two-thirds of the way up. The right one is a ball from take-off|'''A standing jump, both ways.''' Left: upright on the old table's <code>;stand jump</code> (<code>PLAYER.ASM:2422-2424</code>) until the rising speed passes <code>−$400</code> (the dashed line) and <code>rollatackchk</code> curls him up. Right: the shipped jump, a ball from take-off. Both are stepped frame by frame with the live physics: <code>pljump</code> <code>$680</code>, gravity <code>$38</code> a frame (<code>speedset</code>), button held. The ball is animation 2, the one <code>rollatackchk</code> sets, at its zero-speed rate of 5 frames per sprite frame. <code>;stand jump</code> comes from the older table and <code>rollatackchk</code> numbers its animation for the later one, so pairing them is ''(inference)''. Frames: <code>Map_Sonic</code> and its DPLCs over <code>Art_Sonic</code>.]]
+
+=== The ball bounce, and the “Warp” animations ===
+
+The biggest cut physics in the player is a <code>comment \</code> block, [[The Sonic Code Book/Module Map#row-PLAYER.ASM|<code>PLAYER.ASM:1277-1488</code>]], with an older draft after <code>end</code> (<code>:2183-2214</code>). It resolved air collisions by '''reflecting the velocity vector''': take the surface angle ([[The Sonic Code Book/Symbol Cross-Reference#row-atan|<code id="ref-atan">atan</code>]]), the speed’s magnitude (<code>sqr</code>), and recompose. The ball version, <code>jumpcolchk2</code> (labelled <code>*ball</code>), halves the normal component (<code>asr.l #1,d0</code>, <code>:1415</code>), giving a bounce with a '''restitution of ½'''. An even earlier stage was a perfectly elastic mirror bounce.
+
+The symbol file proves the block was really switched off. [[The Sonic Code Book/Symbol Cross-Reference#row-Sonic_ResetOnFloor|<code id="ref-jumpcolsub">jumpcolsub</code>]] (<code>$13E74</code>) is followed directly by [[The Sonic Code Book/Symbol Cross-Reference#row-play00damage|<code id="ref-play00damage">play00damage</code>]] (<code>$13EC6</code>), and <code>jumpcolchk2</code> doesn’t appear in <code>AC.EVT</code> at all.
+
+What survived are, by their names, its animations. The shipped table still has four entries, [[The Sonic Code Book/Symbol Cross-Reference#row-plchg09|<code id="ref-plchg09">plchg09</code>]]–[[The Sonic Code Book/Symbol Cross-Reference#row-plchg12|<code id="ref-plchg12">plchg12</code>]], labelled <code>回転バウンド</code> (“rolling bounce”) at 0°, 45°, 90° and 135° ([[The Sonic Code Book/Module Map#row-PLAYER.ASM|<code>PLAYER.ASM:2032-2047</code>]]). The disassembly, with no other clue, calls them '''[[The Sonic Code Book/Symbol Cross-Reference#row-plchg09|<code id="ref-SonAni_Warp1">SonAni_Warp1</code>]]–<code>Warp4</code>'''. <code>PLAY.TST</code>, the animation spec of October 1990, lists the same “spin bounce” pattern with one frame per angle, IDs 9–12 ([[The Sonic Code Book/The Paper Trail|Appendix M]]).
+
+{| style="width:100%; margin:1.5em 0; border:3px solid #906cfc; border-radius:14px; border-collapse:separate; border-spacing:0; background:#f5f0ff; color:#1b1830; box-shadow:4px 4px 0 rgba(144,108,252,0.35);"
+! style="padding:.55em 1em; text-align:left; font-weight:700;" | <span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#906cfc; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Signpost</span> Matched by name
+|-
+| style="padding:0 1.2em .4em;" |
+The bounce block itself sets no animation, so the link between it and IDs 9–12 is their name and nothing more. The only code in the tree that sets one of them is the head-bump check below, which picks ID 11.
+|}
+
+<gallery>
+File:Sonic_Source_Code_Notes_sonic_warp1.png|alt=Rolling bounce at 0 degrees|0°
+File:Sonic_Source_Code_Notes_sonic_warp2.png|alt=Rolling bounce at 45 degrees|45°
+File:Sonic_Source_Code_Notes_sonic_warp3.png|alt=Rolling bounce at 90 degrees|90°
+File:Sonic_Source_Code_Notes_sonic_warp4.png|alt=Rolling bounce at 135 degrees|135°
+</gallery>
+
+'''The "rolling bounce" frames''' (the disassembly's <code>SonAni_Warp1-4</code>): a ball squashed against a surface at four angles, which is what a bounce off a slope needs. Sonic's mappings and DPLCs live in the data image, which isn't in the tree, so these are drawn from the disassembly's <code>Map_Sonic</code> and <code>SonicDynPLC</code> over <code>Art_Sonic</code>.
+
+=== Down while rolling used to stand him up ===
+
+A [[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-comment|<code>comment</code>]] block in [[The Sonic Code Book/Symbol Cross-Reference#row-ballset|<code id="ref-ballset">ballset</code>]] ([[The Sonic Code Book/Symbol Cross-Reference#row-ballset|<code id="ref-Sonic_ChkRoll">Sonic_ChkRoll</code>]], [[The Sonic Code Book/Module Map#row-PLAYER.ASM|<code>PLAYER.ASM:776-789</code>]]) let Sonic '''un-roll by pressing down''': it probed the ceiling ([[The Sonic Code Book/Symbol Cross-Reference#row-dircol2|<code id="ref-dircol2">dircol2</code>]] with the angle flipped by <code>$80</code>), and if there were at least 6 pixels of headroom it cleared the ball flag and restored his standing size. The shipped routine is a plain <code>rts</code>.
+
+=== The head-bump that the disassembly calls a squash ===
+
+The disassembly has an uncalled routine it names '''[[The Sonic Code Book/Symbol Cross-Reference#row-Sonic_SquashUnused|<code id="ref-Sonic_SquashUnused">Sonic_SquashUnused</code>]]'''. Its real name is [[The Sonic Code Book/Symbol Cross-Reference#row-Sonic_SquashUnused|<code id="ref-hedcolchk">hedcolchk</code>]], and its header ([[The Sonic Code Book/Module Map#row-PLAYER.ASM|<code>PLAYER.ASM:692</code>]]) says what it was for:
+
+{| style="width:100%; margin:1.5em 0; border:3px solid #006c00; border-radius:14px; border-collapse:separate; border-spacing:0; background:#effae6; color:#1b1830; box-shadow:4px 4px 0 rgba(0,108,0,0.35);"
+! style="padding:.55em 1em; text-align:left; font-weight:700;" | <span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#006c00; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">In the original</span> PLAYER.ASM:692
+|-
+| style="padding:0 1.2em .4em;" |
+<code>プレイヤーの頭がつっかえるかどうかのチェック</code>: “check whether the player’s head is blocked”.
+|}
+
+It was called from [[The Sonic Code Book/Symbol Cross-Reference#row-play00walk|<code id="ref-play00walk">play00walk</code>]] until the call was commented out (<code>*	bsr.w	hedcolchk</code>, [[The Sonic Code Book/Module Map#row-PLAYER.ASM|<code>PLAYER.ASM:233</code>]]). On a hit it stops Sonic dead and sets animation 11, which in the shipped table is the 90° “rolling bounce” (<code>plchg11 ;ball baund</code>). The old animation table after <code>end</code> has a <code>;hed col stop</code> pose, but as ID 16 (<code>:2430</code>), not 11. The routine itself is still assembled, which is why the disassembly found it.
+
+=== The victory jump ===
+
+[[The Sonic Code Book/Module Map#row-PLAYER.ASM|<code>PLAYER.ASM:864-877</code>]] once checked object slot <code>actwk17</code>, which holds [[The Sonic Code Book/Object IDs#row-stclear_act|<code id="ref-stclear_act">stclear_act</code>]], the act-clear card ([[The Sonic Code Book/Module Map#row-GAME.ASM|<code id="ref-GAME.ASM">GAME.ASM:1437</code>]], [[The Sonic Code Book/Module Map#row-GOLE.ASM|<code id="ref-GOLE.ASM">GOLE.ASM:128</code>]]). Jumping while that card was up played animation 19, <code>;zone clear</code> (the disassembly’s [[The Sonic Code Book/Symbol Cross-Reference#row-SonAni_Leap2|<code id="ref-SonAni_Leap2">SonAni_Leap2</code>]]), instead of curling into a ball.
+
+The test is commented out, but the line in front of it isn’t: <code>move.b #19,sprvs(a0)</code> sets the standing hitbox height before every jump. That’s the line the disassembly annotates “a leftover from the victory animation in prototypes” (<code>_incObj/01 Sonic.asm:974</code>). The source shows exactly what it was left over from.
+
+=== A two-stage death, and a debug revive ===
+
+The death sequence was longer once ([[The Sonic Code Book/Module Map#row-PLAYER.ASM|<code>PLAYER.ASM:1608-1612</code>]], <code>:1654-1668</code>, and post-<code>end</code> <code>:2463-2507</code>). Sonic hopped, fell, and '''hopped again''' when he dropped back to the height he died at, saved in a field called <code>yposi_m</code> (offset <code>$38</code>). Then the game waited for a button: '''A''' went back to the title screen, and '''B or C revived him''' with two seconds of invulnerability.
+
+The second hop had its own animation. The post-<code>end</code> [[The Sonic Code Book/Symbol Cross-Reference#row-play00die|<code id="ref-play00die">play00die</code>]] sets animation 25, labelled <code>死にパターン</code> (“death pattern”) in the live table: frames 78–82, then frame 0, which draws nothing. Those are the five frames the disassembly calls <code>Shrink1</code>–<code>Shrink5</code>. So Sonic didn’t fall off the screen. He shrank away in mid-air. The old table’s <code>;die</code> runs the death pose and all five as one animation (<code>:2434-2436</code>).
+
+[[File:Sonic_Source_Code_Notes_sonic_death_shrink.svg|frame|center|alt=Two dying Sonics side by side. The left one hops, falls back to a dashed line, hops again and shrinks to nothing. The right one hops once and falls off the bottom|'''Sonic's death, both ways.''' Left: the post-<code>end</code> <code>play00die</code> and <code>play00erase</code> (<code>PLAYER.ASM:2463-2507</code>), stepped frame by frame. He hops at <code>−$700</code> in the death pose (animation 24, frame 77), falls back to <code>yposi_m</code> (the dashed line), then hops again at <code>−$800</code> and shrinks away in 20 frames (animation 25, 4 frames per sprite frame). Right: the shipped death, one hop and off the bottom. Frames: <code>Map_Sonic</code> and its DPLCs over <code>Art_Sonic</code>, each looked up by number as the game does. The disassembly's two tables label frame 77 differently (<code>MS_Death</code>, <code>SonPLC_Burnt</code>).]]
+
+{| class="mw-collapsible mw-collapsed" style="width:100%; margin:1.5em 0; border:3px solid #2448d8; border-radius:14px; border-collapse:separate; border-spacing:0; background:#eef1ff; color:#1b1830; box-shadow:4px 4px 0 rgba(36,72,216,0.35);"
+! style="padding:.55em 1em; text-align:left; font-weight:700;" | <span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#2448d8; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Deep dive</span> Two dead stores, explained
+|-
+| style="padding:0 1.2em .4em;" |
+<pre>*	move.b	swdata+1,d0
+*	andi.b	#$70,d0			; abc button check
+*	beq.b	?end
+*	andi.b	#$40,d0			; a button check
+*	bne.b	?jump2
+*	move.b	#00,mstno(a0)
+*	subq.b	#word*2,r_no0(a0)
+*	move.w	yposi_m(a0),yposi(a0)   &#32;; back to where he died
+*	move.w	#2*60,nocolitimer(a0)   &#32;; 2 s of invulnerability</pre>
+
+The revive is gone, but its inputs still run. [[The Sonic Code Book/Symbol Cross-Reference#row-KillSonic|<code id="ref-KillSonic">KillSonic</code>]] still writes [[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-obY|<code id="ref-obY">obY</code>]] to <code>objoff_38</code> ([[The Sonic Code Book/Module Map#row-COLI.ASM|<code id="ref-COLI.ASM">COLI.ASM:295</code>]], <code>move.w yposi(a0),$38(a0) ;yposi_m</code>), and [[The Sonic Code Book/Symbol Cross-Reference#row-play00die|<code id="ref-Sonic_Death">Sonic_Death</code>]] still sets a Y speed of <code>-$38</code> that [[The Sonic Code Book/Symbol Cross-Reference#row-play00erase|<code id="ref-play00erase">play00erase</code>]] ([[The Sonic Code Book/Symbol Cross-Reference#row-play00erase|<code id="ref-Sonic_ResetLevel">Sonic_ResetLevel</code>]]) never applies. The disassembly reproduces both without comment.
+|}
+
+=== The old loops rewrote the level ===
+
+How does Sonic run round a GHZ loop? In the shipped game, a render flag ([[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-af_loop|<code id="ref-af_loop">af_loop</code>]]) and per-zone [[The Sonic Code Book/The RAM Map#row-loopmapno|<code id="ref-loopmapno">loopmapno</code>]] variables pick between two chunks. The first version was blunter. The old [[The Sonic Code Book/Symbol Cross-Reference#row-loopchk|<code id="ref-loopchk">loopchk</code>]] ([[The Sonic Code Book/Module Map#row-PLAYER.ASM|<code>PLAYER.ASM:1752-1814</code>]], in a [[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-comment|<code>comment</code>]] block) '''rewrote the level layout in RAM''', swapping chunk IDs 71 and 79 directly in [[The Sonic Code Book/The RAM Map#row-mapwka|<code id="ref-mapwka">mapwka</code>]] as Sonic passed. Trailing comments keep the even older pair, <code>$29</code> and <code>$51</code>. It ran in stages 0 and 1; the shipped mechanism covers stages 0 and 3 (GHZ and SLZ). [[The Sonic Code Book/Module Map#row-FCOL.ASM|<code id="ref-FCOL.ASM">FCOL.ASM</code>]] keeps a third generation of the same idea, a single hard-coded loop pair <code>$35</code>/<code>$36</code> ([[The Sonic Code Book/Foot Collision|Chapter 17]]).
+
+=== Animations by slope ===
+
+After [[The Sonic Code Book/Module Map#row-PLAYER.ASM|<code>PLAYER.ASM</code>]]’s first <code>end</code> is an '''entire older animation engine''' (<code>:2216-2437</code>): separate walk and run animations for every 45° of slope, a “slow” walk, a skid that loops four times and then returns to standing, a <code>spdpattbl</code> speed-to-animation table, and acceleration lookup tables <code>plspdtbl</code> and <code>plspdtblb</code> that ramp speed up to <code>$400</code> and <code>$800</code> (<code>:2444-2460</code>). <code>PLAY.TST</code> (October 1990) describes exactly this design, with a frame set per slope quadrant.
+
+=== The drowning countdown that never shows ===
+
+The drowning-countdown master object ([[The Sonic Code Book/Module Map#row-PLAYSUB.ASM|<code id="ref-PLAYSUB.ASM">PLAYSUB.ASM:329-338</code>]]) once displayed '''its own sprite''' on Sonic whenever [[The Sonic Code Book/The RAM Map#row-pl_air|<code id="ref-pl_air">pl_air</code>]] was below 30. Air starts at 30 and drops once a second underwater, so that meant from his first second underwater until he took a breath. It never displays in the retail game, but its mappings, <code>plawapat</code> (frame <code>S01</code>), are still assembled. That’s the piece in <code>Map_Drown</code> that the disassembly doesn’t flag. [[The Sonic Code Book/Module Map#row-PLAYSUB.ASM|<code>PLAYSUB.ASM:236-255</code>]] also keeps three generations of drown-death code, the earliest of which restarted the level directly.
+
+== Monitors and rings ==
+
+=== Monitors used to be random ===
+
+The shipped monitor takes its contents from its subtype. The original rolled the dice ([[The Sonic Code Book/Module Map#row-ITEM.ASM|<code id="ref-ITEM.ASM">ITEM.ASM:53-60</code>]]):
+
+<pre>*	move.b	systemtimer+3,d0
+*	andi.b	#7,d0
+*	cmpi.b	#6,d0
+*	bcs.b	?jump2
+*	move.b	#5,d0
+*?jump2:
+*	addq.b	#1,d0
+*	move.b	d0,mstno(a0)</pre>
+
+Timer values 0–5 give types 1–6 and values 6 and 7 are clamped to 5, so type 6 comes up '''three times in eight''' and every other type once in eight. Type 6 is <code>kane</code>, money: the ring monitor. The ‘S’ and aqualung monitors were never in the pool.
+
+=== What the monitors were called ===
+
+[[The Sonic Code Book/Module Map#row-ITEM.ASM|<code>ITEM.ASM:359-369</code>]] names every monitor type:
+
+{| class="wikitable"
+! Type
+! Original
+! Meaning
+! Shipped as
+|-
+| 0
+| <code>kara</code>
+| empty
+| static
+|-
+| 1
+| <code>hazure</code>
+| dud, a “miss”
+| '''the Eggman monitor'''
+|-
+| 2
+| <code>1up</code>
+|
+| extra life
+|-
+| 3
+| <code>speed up</code>
+|
+| speed shoes
+|-
+| 4
+| [[The Sonic Code Book/Symbol Cross-Reference#row-baria|<code id="ref-baria">baria</code>]]
+| barrier
+| shield
+|-
+| 5
+| <code>muteki</code>
+| invincible
+| invincibility
+|-
+| 6
+| <code>kane</code>
+| money
+| 10 rings
+|-
+| 7
+| <code>super</code>
+|
+| ‘S’ (the stub is a <code>nop</code>, [[The Sonic Code Book/Module Map#row-ITEM.ASM|<code>ITEM.ASM:292-293</code>]])
+|-
+| 8
+| <code>akuarangu</code>
+| aqualung
+| the “goggles” monitor that does nothing
+|-
+| 9
+| <code>kowareru</code>
+| “breaks”
+| broken monitor
+|}
+
+<gallery>
+File:Sonic_Source_Code_Notes_monitor_hazure.png|alt=HAZURE monitor: Eggman's face|HAZURE
+File:Sonic_Source_Code_Notes_monitor_1up.png|alt=1UP monitor: Sonic's face|1UP
+File:Sonic_Source_Code_Notes_monitor_sped.png|alt=SPED monitor: a shoe|SPED
+File:Sonic_Source_Code_Notes_monitor_baria.png|alt=BARIA monitor: a shield bubble|BARIA
+File:Sonic_Source_Code_Notes_monitor_muteki.png|alt=MUTEKI monitor: stars|MUTEKI
+File:Sonic_Source_Code_Notes_monitor_kane.png|alt=KANE monitor: a ring|KANE
+File:Sonic_Source_Code_Notes_monitor_super.png|alt=SUPER monitor: an S|SUPER
+File:Sonic_Source_Code_Notes_monitor_mizu.png|alt=MIZU monitor: goggles|MIZU
+</gallery>
+
+'''Every monitor face, under its sprite-tool name.''' These are <code>itempat</code> frames 3–10, assembled and live in <code>ITEM.ASM</code>, with the names from their size lines (<code>; HAZURE</code>, <code>; SPED</code>, <code>; MIZU</code>…). The last one, the aqualung's, is called "water", and its icon is a pair of goggles. Art: <code>itemcg</code> (<code>Nem_Monitors</code>), palette line 0.
+
+{| style="width:100%; margin:1.5em 0; border:3px solid #fc9000; border-radius:14px; border-collapse:separate; border-spacing:0; background:#fffbe0; color:#1b1830; box-shadow:4px 4px 0 rgba(252,144,0,0.35);"
+! style="padding:.55em 1em; text-align:left; font-weight:700;" | <span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#fc9000; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Ring bonus</span> The Eggman monitor was a blank
+|-
+| style="padding:0 1.2em .4em;" |
+<code>hazure</code> is what you call a losing lottery ticket. Type 1 was designed as a dud, not as a trap.
+|}
+
+=== The aqualung ===
+
+<code>SONIC.DOC</code> (November 1990) lists four power-ups to implement: invincibility, barrier, speed-up and '''aqualung''' ([[The Sonic Code Book/The Paper Trail|Appendix M]]). The code got as far as:
+
+* a flag, <code>plpower_a ;1: player power akuarangu</code> (<code>EQU.LIB:792</code>; commented out in [[The Sonic Code Book/Module Map#row-PLAYER.ASM|<code>PLAYER.ASM:127</code>]]);
+* a monitor type, <code>itemchg8 *akuarangu</code> ([[The Sonic Code Book/Module Map#row-ITEM.ASM|<code>ITEM.ASM:394</code>]]), with a sprite frame labelled <code>MIZU</code>, “water” (<code>:485</code>);
+* a power-up routine that is a bare <code>rts</code> ([[The Sonic Code Book/Module Map#row-ITEM.ASM|<code>ITEM.ASM:295</code>]]).
+
+The flag is the disassembly’s '''[[The Sonic Code Book/The RAM Map#row-v_unused1|<code id="ref-v_unused1">v_unused1</code>]] “(Goggles?)”''' at <code>$FE2F</code>. It’s cleared at level start ([[The Sonic Code Book/Module Map#row-GAME.ASM|<code>GAME.ASM:194</code>]], [[The Sonic Code Book/Module Map#row-ENDING.ASM|<code id="ref-ENDING.ASM">ENDING.ASM:97</code>]]) and never set or tested. The guess was close: the monitor’s icon is the goggles, and the item was an aqualung.
+
+'''The aqualung had its own art, and it’s still in REV00.''' After [[The Sonic Code Book/Module Map#row-GAME.ASM|<code>GAME.ASM</code>]]’s <code>end</code> is a list of one-word stand-ins for art files ([[The Sonic Code Book/Module Map#row-GAME.ASM|<code>GAME.ASM:1505-1515</code>]]), each named by its original label. Their externs are live ([[The Sonic Code Book/Module Map#row-GAME.ASM|<code>GAME.ASM:16-17</code>]]). Each word is exactly what the real file would start with: a Nemesis header (bit 15 = XOR mode, low 15 bits = tile count). Lined up against the disassembly’s REV00-only “Unused” art, they match one for one:
+
+{| class="wikitable"
+! Stand-in
+! Header
+! Disassembly file (REV00 only)
+! Confirmed by
+|-
+| <code>kemuricg</code> (煙 “smoke”)
+| <code>$0010</code>
+| <code>Unused - Smoke.nem</code>
+| the only <code>$0010</code> file in the block
+|-
+| <code>kiraricg</code> (キラリ “sparkle”)
+| <code>$0003</code>
+| <code>Unused - SYZ Sparkles.nem</code>
+| two <code>$0003</code> files: told apart by the names
+|-
+| <code>diefirecg</code> (“die fire”)
+| <code>$0003</code>
+| <code>Unused - Fireball.nem</code>
+| the same
+|-
+| <code>mogakicg</code> (もがき “struggling”)
+| <code>$800F</code>
+| <code>Unused - LZ Sonic.nem</code> (Sonic holding his breath)
+| [[The Sonic Code Book/Module Map#row-DEVTBL.ASM|<code id="ref-DEVTBL.ASM">DEVTBL.ASM:210</code>]], REV00 PLC, <code>;$0f</code>
+|-
+| <code>backtocg</code>
+| <code>$003B</code>
+| <code>Unused - SStage Flash.nem</code>
+| [[The Sonic Code Book/Module Map#row-DEVTBL.ASM|<code>DEVTBL.ASM:364</code>]], REV00 PLC, <code>;$3b</code>
+|-
+| '''<code>akuacg</code>'''
+| '''<code>$0024</code>'''
+| '''<code>Unused - Goggles.nem</code>'''
+| the only <code>$0024</code> file left once [[The Sonic Code Book/Symbol Cross-Reference#row-mutekicg|<code id="ref-mutekicg">mutekicg</code>]] is the stars
+|}
+
+So the disassembly’s “unused goggles” art, <code>Nem_Goggle</code>, is '''<code>akuacg</code>: the aqualung’s own art''', 36 tiles that REV00 carries and REV01 dropped. No mapping for it survives in either tree.
+
+[[File:Sonic_Source_Code_Notes_akuacg_pieces.png|frame|center|alt=Nine red goggle shapes at different angles|'''<code>akuacg</code>, as nine 2×2 sprite pieces.''' Read the way the VDP reads sprite tiles (down each column, then across), the 36 tiles form nine whole shapes: goggles seen from different angles. That's what you'd expect if they were drawn on Sonic's face as he turned. The palette line is a guess. Line 0, Sonic's, gives red rims.]]
+
+{| style="width:100%; margin:1.5em 0; border:3px solid #906cfc; border-radius:14px; border-collapse:separate; border-spacing:0; background:#f5f0ff; color:#1b1830; box-shadow:4px 4px 0 rgba(144,108,252,0.35);"
+! style="padding:.55em 1em; text-align:left; font-weight:700;" | <span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#906cfc; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Signpost</span> What the stand-ins were for
+|-
+| style="padding:0 1.2em .4em;" |
+The stand-ins sit in a [[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-comment|<code>comment</code>]] block after <code>end</code>, so they were never assembled in this tree. One reading: a build without the data image linked against one-word placeholders, so that every art symbol resolved. Each would also tell a loader the art’s real size. The header match doesn’t depend on that reading. Two other stand-ins, [[The Sonic Code Book/Symbol Cross-Reference#row-bariacg|<code id="ref-bariacg">bariacg</code>]] (<code>$0020</code>) and [[The Sonic Code Book/Symbol Cross-Reference#row-mutekicg|<code>mutekicg</code>]] (<code>$0012</code>), ''don’t'' match the shipped shield (<code>$801B</code>) and stars (<code>$0024</code>), so the list predates their final art.
+|}
+
+=== An extra life at 50 rings ===
+
+Both places that award a ring extra life carry a commented-out <code>*	cmpi.w	#50,plring</code> ([[The Sonic Code Book/Module Map#row-RING.ASM|<code id="ref-RING.ASM">RING.ASM:148-151</code>]], [[The Sonic Code Book/Module Map#row-ITEM.ASM|<code>ITEM.ASM:274-277</code>]]). The shipped game pays out at 100 and 200 only. The 1-up check flags live in [[The Sonic Code Book/The RAM Map#row-plring_f2|<code id="ref-plring_f2">plring_f2</code>]] (the disassembly’s [[The Sonic Code Book/The RAM Map#row-plring_f2|<code id="ref-v_lifecount">v_lifecount</code>]]), and '''bit 0, the 50-ring bit, is never used''' as a result.
+
+=== The giant ring came back ===
+
+When you touched a giant ring, the flash object once waited 120 frames and then '''re-created the giant ring''' at the same spot ([[The Sonic Code Book/Module Map#row-RING.ASM|<code>RING.ASM:394</code>]], <code>:400-412</code>). The shipped flash just deletes itself.
+
+<div class="mw-collapsible mw-collapsed">
+'''Told in Chapter 8: The Prototype'''<br>'''The giant ring warp'''
+<div class="mw-collapsible-content">
+The prototype’s giant ring makes Sonic vanish and reappear, and fans have long wondered whether that was an early special-stage entry. It isn’t. On touch, the ring (<code>$7F3C</code>) does this:
+
+<pre>	move.b	#1,$19(a0)		; sprpri: the commented RING.ASM:326
+	move.b	#$4A,$D1C0.w		; object $4A into slot 7
+	moveq	#$13,d0
+	bsr.w	divdevset		; PLC $13: backtocg
+	bra.w	frameout</pre>
+
+Object <code>$4A</code> is [[The Sonic Code Book/Symbol Cross-Reference#row-backto|<code>backto</code>]], identical to [[The Sonic Code Book/Module Map#row-PLAYSUB.ASM|<code>PLAYSUB.ASM:514-557</code>]]. It sits on Sonic and plays its own animation (<code>backtochg0</code>, <code>:696-698</code>). On its second frame it deletes Sonic and plays sound <code>$A8</code>. 120 frames later it puts him back where he was. The ring cleared its own respawn bit when it loaded, so it’s there again next time. No special stage, no [[The Sonic Code Book/The RAM Map#row-specflag|<code>specflag</code>]].
+
+[[The Sonic Code Book/The Prototype#The giant ring warp|Go to Chapter 8: The Prototype →]]
+</div>
+</div>
+
+Before both, the prototype’s ring spawned [[The Sonic Code Book/Symbol Cross-Reference#row-backto|<code id="ref-backto">backto</code>]]: Sonic vanished and came back two seconds later.
+
+== Badniks ==
+
+=== Splats, the rabbit ===
+
+<code>usa:</code> in [[The Sonic Code Book/Module Map#row-USA.ASM|<code id="ref-USA.ASM">USA.ASM</code>]] is a bare <code>rts</code>, and that’s the disassembly’s blank '''Obj4F'''. Directly underneath, in two <code>comment @</code> blocks, is an entire badnik: code at [[The Sonic Code Book/Module Map#row-USA.ASM|<code>USA.ASM:16-89</code>]] and mappings at <code>:116-135</code>. ''Usa'' (兎) is “rabbit”. This is the pogo-bouncing rabbit the community calls Splats.
+
+How it behaved:
+
+* '''Wake-up.''' It waits until Sonic is within <code>$E0</code> pixels (<code>$300</code> if its subtype is non-zero), turns to face him, and sets [[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-xspeed|<code id="ref-xspeed">xspeed</code>]] to ±<code>$100</code>.
+* '''Bounce.''' Under gravity ([[The Sonic Code Book/Symbol Cross-Reference#row-ObjectFall|<code id="ref-speedset">speedset</code>]]), it hops with <code>yspeed -$400</code> each time it lands, showing frame 1 while rising and frame 0 while falling. It bounces in place even before it wakes.
+* '''Walls.''' It turns round at walls, flipping its sprite.
+* '''Sinking.''' If the 16×16 block under it has an ID of <code>$2D2</code> or above, it switches to <code>usadie</code>, stops bouncing and '''falls through the floor''' and off the screen.
+
+In the tree its art sits at VRAM tile <code>$0448</code> in palette line 0, in two 24×40 frames, <code>U01</code> and <code>U02</code>. The prototype puts it somewhere else, in Marble Zone (below).
+
+<gallery>
+File:Sonic_Source_Code_Notes_splats_0.png|alt=Splats, frame U01: a blue rabbit on a coiled spring|U01
+File:Sonic_Source_Code_Notes_splats_1.png|alt=Splats, frame U02: the same rabbit with its spring compressed|U02
+</gallery>
+
+'''Splats, drawn from the original's own mappings.''' The frame layout is <code>usapat</code>, inside a <code>comment @</code> block at <code>USA.ASM:116-135</code>. The pixels are the art still in the ROM, <code>usacg</code> (the disassembly's <code>Nem_Splats</code>, 29 tiles), in palette line 0. Neither retail revision ever puts these frames on screen. The prototype can, from Marble Zone's debug list.
+
+[[File:Sonic_Source_Code_Notes_splats_hop.svg|frame|center|alt=Splats bouncing on its spring between two walls: twice in place, then across to the right wall, back to the left, and so on|'''Splats, running.''' <code>usawait</code> and <code>usamove</code> (<code>USA.ASM:40-82</code>), stepped frame by frame on flat ground between two walls. It bounces at <code>−$400</code> under gravity <code>$38</code>, showing <code>U02</code> while rising and <code>U01</code> while falling. It hops twice in place, facing Sonic, then sets off at <code>$100</code> (a pixel a frame) as if he had come within range. It turns at the walls, which <code>kabecolchk</code> tests every fourth frame.]]
+
+{| class="mw-collapsible mw-collapsed" style="width:100%; margin:1.5em 0; border:3px solid #2448d8; border-radius:14px; border-collapse:separate; border-spacing:0; background:#eef1ff; color:#1b1830; box-shadow:4px 4px 0 rgba(36,72,216,0.35);"
+! style="padding:.55em 1em; text-align:left; font-weight:700;" | <span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#2448d8; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Deep dive</span> The block-ID test and where Splats was going to live
+|-
+| style="padding:0 1.2em .4em;" |
+<pre>	move.w	(a1),d0         &#32;; the block word under Splats
+	andi.w	#$3ff,d0
+	cmpi.w	#$2d2,d0
+	bcs.b	?jump0          &#32;; below $2D2: bounce
+	addq.b	#word,r_no0(a0) &#32;; else: usadie</pre>
+
+The same “read the block ID under the object” idiom appears for MZ lava in [[The Sonic Code Book/Module Map#row-BOX.ASM|<code id="ref-BOX.ASM">BOX.ASM:151-153</code>]] and [[The Sonic Code Book/Module Map#row-FBLOCK.ASM|<code id="ref-FBLOCK.ASM">FBLOCK.ASM:120-122</code>]] (<code>#$16a</code>). <code>usadie</code> has the same shape as Basaran’s dead <code>batdie</code> ([[The Sonic Code Book/Module Map#row-BAT.ASM|<code id="ref-BAT.ASM">BAT.ASM:140-145</code>]]), the code the disassembly calls “unused crap”, except that <code>batdie</code> moves without gravity ([[The Sonic Code Book/Symbol Cross-Reference#row-SpeedToPos|<code id="ref-speedset2">speedset2</code>]] for [[The Sonic Code Book/Symbol Cross-Reference#row-ObjectFall|<code>speedset</code>]]).
+
+'''The art is still in the ROM.''' [[The Sonic Code Book/Symbol Cross-Reference#row-usacg|<code id="ref-usacg">usacg</code>]] is at <code>$0389B8</code> (the disassembly’s [[The Sonic Code Book/Symbol Cross-Reference#row-usacg|<code id="ref-Nem_Splats">Nem_Splats</code>]]). Its Nemesis header says <code>$801D</code> = 29 tiles, exactly the tiles <code>$00</code>–<code>$1C</code> the dead mappings use. But '''no PLC loads it''': it is only <code>.extern</code>ed ([[The Sonic Code Book/Module Map#row-DEVTBL.ASM|<code>DEVTBL.ASM:21</code>]]). The debug-list entry <code>*	dcblw	usa_act,usapat,$0448,0,$00	;5:</code> is commented out at the end of the SBZ list ([[The Sonic Code Book/Module Map#row-EDIT.ASM|<code id="ref-EDIT.ASM">EDIT.ASM:347</code>]]), and the SLZ and SBZ object PLCs both leave a bare <code>*$448</code> hole right after the Bomb and Orbinaut art.
+|}
+
+'''Where Splats hopped: Marble Zone.''' The prototype ROM ([[The Sonic Code Book/The Prototype|Chapter 8]]) says so three ways:
+
+* Marble Zone’s object PLC (list 8, <code>$012364</code>) loads [[The Sonic Code Book/Symbol Cross-Reference#row-usacg|<code>usacg</code>]] to VRAM tile <code>$4E4</code>.
+* The prototype’s Splats sets [[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-sproffset|<code id="ref-sproffset">sproffset</code>]] to <code>$24E4</code> (<code>$00D216</code>): that tile, in palette line 1.
+* Marble Zone’s debug list (<code>$01207A</code>) has a Splats entry with the same tile, between the pushable block and Yadrin.
+
+The same Marble Zone PLC also loads Yadrin, which shipped only in Spring Yard.
+
+{| style="width:100%; margin:1.5em 0; border:3px solid #906cfc; border-radius:14px; border-collapse:separate; border-spacing:0; background:#f5f0ff; color:#1b1830; box-shadow:4px 4px 0 rgba(144,108,252,0.35);"
+! style="padding:.55em 1em; text-align:left; font-weight:700;" | <span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#906cfc; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Signpost</span> And then Star Light or Scrap Brain?
+|-
+| style="padding:0 1.2em .4em;" |
+The tree is weeks later than the prototype, and by then Marble Zone no longer loads Splats. Its SLZ and SBZ object PLCs leave a VRAM hole at <code>$448</code> beside the Bomb/Orbinaut set, and its SBZ debug list has a commented Splats line in slot 5, which the Caterkiller now holds. So Splats seems to have been moving to one of those zones when it was cut ''(inference)''.
+|}
+
+One piece of Splats shipped. Its wall check, [[The Sonic Code Book/Symbol Cross-Reference#row-kabecolchk|<code id="ref-kabecolchk">kabecolchk</code>]] (“kabe” = wall), was too useful to delete, because '''Yadrin borrowed it'''. The disassembly’s [[The Sonic Code Book/Symbol Cross-Reference#row-kabecolchk|<code id="ref-Yad_ChkWall">Yad_ChkWall</code>]] sits before Yadrin’s own code for exactly this reason: it lives in [[The Sonic Code Book/Module Map#row-USA.ASM|<code>USA.ASM</code>]]’s address range, left behind when the rabbit was cut.
+
+=== The Ball Hog walked ===
+
+After [[The Sonic Code Book/Module Map#row-BUTA.ASM|<code id="ref-BUTA.ASM">BUTA.ASM</code>]]’s <code>end</code> (<code>:394-462</code>) is a Ball Hog that '''walked back and forth''', at <code>$40</code> per frame, dropping bombs while it paused. The shipped one stands and hops. Its timer field, <code>buta_time</code>, is still defined and unused.
+
+The cannonball changed too. Its fuse was once a fixed eight seconds (<code>*	move.w	#60*8,bbomb_time(a0)</code>, [[The Sonic Code Book/Module Map#row-BUTA.ASM|<code>BUTA.ASM:101</code>]]); now the subtype sets the seconds. And it used to explode into [[The Sonic Code Book/Symbol Cross-Reference#row-bakuha|<code id="ref-bakuha">bakuha</code>]] (爆破, “blast”, object $24), not the shared bomb explosion.
+
+{| class="mw-collapsible mw-collapsed" style="width:100%; margin:1.5em 0; border:3px solid #2448d8; border-radius:14px; border-collapse:separate; border-spacing:0; background:#eef1ff; color:#1b1830; box-shadow:4px 4px 0 rgba(36,72,216,0.35);"
+! style="padding:.55em 1em; text-align:left; font-weight:700;" | <span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#2448d8; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Deep dive</span> A dead store and an unused art file
+|-
+| style="padding:0 1.2em .4em;" |
+<pre>	move.b	#bakuha_act,actno(a0)   &#32;; still assembled...
+*	move.b	#$00,r_no0(a0)
+*	bra.w	bakuha
+	move.b	#yarare2_act,actno(a0)  &#32;; ...and overwritten at once</pre>
+
+[[The Sonic Code Book/Module Map#row-BUTA.ASM|<code>BUTA.ASM:126</code>]] is assembled and immediately overwritten. [[The Sonic Code Book/Symbol Cross-Reference#row-bakuha|<code>bakuha</code>]]’s art, [[The Sonic Code Book/Symbol Cross-Reference#row-bakuhacg|<code id="ref-bakuhacg">bakuhacg</code>]], is the disassembly’s '''“Unused - Explosion.nem”''' ([[The Sonic Code Book/Symbol Cross-Reference#row-bakuhacg|<code id="ref-Nem_UnkExplode">Nem_UnkExplode</code>]], <code>$8024</code> = 36 tiles). The old Ball Hog PLC that loaded it (<code>*	dco	bakuhacg ,$41c*$20</code>, [[The Sonic Code Book/Module Map#row-DEVTBL.ASM|<code>DEVTBL.ASM:505-507</code>]]) sits after [[The Sonic Code Book/Module Map#row-DEVTBL.ASM|<code>DEVTBL.ASM</code>]]’s own <code>end</code> (<code>:499</code>), in the post-<code>end</code> scrap. Object $24 is still created by the Buzz Bomber missile’s unreachable [[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-cd_die|<code id="ref-cd_die">cd_die</code>]] branch ([[The Sonic Code Book/Module Map#row-HACHI.ASM|<code id="ref-HACHI.ASM">HACHI.ASM:171-174</code>]]), which the disassembly marks “unused?”.
+|}
+
+=== Caterkiller on a sine wave ===
+
+After [[The Sonic Code Book/Module Map#row-IMO.ASM|<code id="ref-IMO.ASM">IMO.ASM</code>]]’s <code>end</code> (<code>:556-569</code>) the Caterkiller '''bobbed on a sine wave''': <code>yposi = yposi_m + sin>>6</code>. The same fragment writes the curve into RAM at <code>$FFA000</code>, which looks like a tuning dump read out through the ICE. The shipped Caterkiller is a segment chain following its head.
+
+=== Enemies on Sonic’s legs ===
+
+Before enemies had their own floor routine, they borrowed the player’s. The Crabmeat once landed via [[The Sonic Code Book/Symbol Cross-Reference#row-Sonic_Floor|<code id="ref-jumpcolchk">jumpcolchk</code>]], which is [[The Sonic Code Book/Symbol Cross-Reference#row-Sonic_Floor|<code id="ref-Sonic_Floor">Sonic_Floor</code>]] ([[The Sonic Code Book/Module Map#row-KANI.ASM|<code id="ref-KANI.ASM">KANI.ASM:35</code>]], <code>:43-45</code>, commented out), and so did the walking Ball Hog (<code>*	bsr.w	fcol</code>, [[The Sonic Code Book/Module Map#row-BUTA.ASM|<code>BUTA.ASM:437</code>]]). [[The Sonic Code Book/Never Linked|Chapter 11]] shows the same trick in <code>ENEMY.ASM</code>. The rolling boulder, below, took it furthest.
+
+== Gadgets and level objects ==
+
+=== The GHZ rolling boulder ===
+
+Obj19 is a blank <code>rts</code> in the disassembly, and its mappings are known only as the GHZ boss’s swinging ball. [[The Sonic Code Book/Module Map#row-BALL.ASM|<code id="ref-BALL.ASM">BALL.ASM</code>]] keeps '''three successive versions''' of what it really was: a rolling boulder for Green Hill.
+
+{| class="wikitable"
+! Version
+! Where
+! Behaviour
+|-
+| A, simplest (oldest, by inference)
+| post-<code>end</code>, <code>:438-532</code>
+| waits until Sonic has just passed it, then chases him at <code>$400</code>, following the floor with [[The Sonic Code Book/Symbol Cross-Reference#row-ObjFloorDist|<code id="ref-emycol_d">emycol_d</code>]] and jumping off ledges. Its own 4-frame, 90-tile art. Collision commented out
+|-
+| B, physics
+| post-<code>end</code>, <code>:295-432</code>
+| a 40×40 hazard (<code>colino 1</code>, <code>;1: ball</code>) that runs '''Sonic’s own terrain code''': <code>jsr fcol</code> ([[The Sonic Code Book/Symbol Cross-Reference#row-fcol|<code id="ref-Sonic_AnglePos">Sonic_AnglePos</code>]]) to follow slopes, <code>jsr jumpcolchk</code> ([[The Sonic Code Book/Symbol Cross-Reference#row-Sonic_Floor|<code>Sonic_Floor</code>]]) in the air, slope acceleration <code>muls #$002a</code> × sin(angle)
+|-
+| C, latest
+| <code>comment @</code>, <code>:18-219</code>
+| adds a <code>ballwait</code> state in which the ball is a '''solid object''' ([[The Sonic Code Book/Symbol Cross-Reference#row-SolidObject|<code id="ref-atariridesub">atariridesub</code>]] = [[The Sonic Code Book/Symbol Cross-Reference#row-SolidObject|<code id="ref-SolidObject">SolidObject</code>]]). Sonic can '''stand on it and push it'''. It starts rolling when pushed, or once Sonic is to its right. Its hurt collision is commented out
+|}
+
+Version C uses the shipped [[The Sonic Code Book/Symbol Cross-Reference#row-ballpat|<code id="ref-ballpat">ballpat</code>]] mappings (frames <code>Q0</code>+<code>TERI</code> “shine”, <code>Q1</code>–<code>Q3</code>). So the boulder was cut after its final art was drawn. The art and mappings were recycled for the swinging-ball platforms ([[The Sonic Code Book/Module Map#row-BURANKO.ASM|<code id="ref-BURANKO.ASM">BURANKO.ASM:119-123</code>]]) and the GHZ boss’s wrecking ball, and Obj19 is still in the GHZ debug list ([[The Sonic Code Book/Module Map#row-EDIT.ASM|<code>EDIT.ASM:227</code>]]). <code>SONIC.DOC</code>’s ZONE 1 gimmick list starts with <code>ボールの動き</code>, “ball movement”.
+
+=== The spike bridge ===
+
+The spiked helix, Obj17, is called [[The Sonic Code Book/Symbol Cross-Reference#row-thashi|<code id="ref-thashi">thashi</code>]] in the original: ''toge-hashi'', “spike bridge”. In GHZ it was once '''rideable''', calling the bridge’s own [[The Sonic Code Book/Symbol Cross-Reference#row-rideonchk2|<code id="ref-rideonchk2">rideonchk2</code>]] ([[The Sonic Code Book/Module Map#row-THASHI.ASM|<code id="ref-THASHI.ASM">THASHI.ASM:89-97</code>]], commented out; [[The Sonic Code Book/Module Map#row-HASHI.ASM|<code id="ref-HASHI.ASM">HASHI.ASM:104</code>]] exports the entry point just for it). An old <code>thashiride</code> routine survives in a comment block (<code>:103-118</code>), as does an older self-timed spike animation (<code>:130-142</code>).
+
+Its first art survives too. The commented-out 8-frame mapping set <code>thashipat</code> (<code>:176-234</code>, frames <code>TOGE_H1</code>…<code>H8</code>) uses exactly 44 tiles, and [[The Sonic Code Book/Symbol Cross-Reference#row-togehcg|<code id="ref-togehcg">togehcg</code>]] at <code>$2FD7A</code> has a Nemesis header of <code>$802C</code>, 44 tiles. That art file is the disassembly’s '''“Unused - GHZ Log”'''. It isn’t a loose log: it’s the spike bridge’s segment, a bridge log with a spike turning round it.
+
+<gallery>
+File:Sonic_Source_Code_Notes_spike_bridge_0.png|alt=Spike bridge frame 1|H1
+File:Sonic_Source_Code_Notes_spike_bridge_1.png|alt=Spike bridge frame 2|H2
+File:Sonic_Source_Code_Notes_spike_bridge_2.png|alt=Spike bridge frame 3|H3
+File:Sonic_Source_Code_Notes_spike_bridge_3.png|alt=Spike bridge frame 4|H4
+File:Sonic_Source_Code_Notes_spike_bridge_4.png|alt=Spike bridge frame 5|H5
+File:Sonic_Source_Code_Notes_spike_bridge_5.png|alt=Spike bridge frame 6|H6
+File:Sonic_Source_Code_Notes_spike_bridge_6.png|alt=Spike bridge frame 7|H7
+File:Sonic_Source_Code_Notes_spike_bridge_7.png|alt=Spike bridge frame 8|H8
+</gallery>
+
+<gallery>
+File:Sonic_Source_Code_Notes_spike_helix_0.png|alt=Shipped helix frame 1|0
+File:Sonic_Source_Code_Notes_spike_helix_1.png|alt=Shipped helix frame 2|1
+File:Sonic_Source_Code_Notes_spike_helix_2.png|alt=Shipped helix frame 3|2
+File:Sonic_Source_Code_Notes_spike_helix_3.png|alt=Shipped helix frame 4|3
+File:Sonic_Source_Code_Notes_spike_helix_4.png|alt=Shipped helix frame 5|4
+File:Sonic_Source_Code_Notes_spike_helix_5.png|alt=Shipped helix frame 6|5
+File:Sonic_Source_Code_Notes_spike_helix_6.png|alt=Shipped helix frame 7: empty|6
+File:Sonic_Source_Code_Notes_spike_helix_7.png|alt=Shipped helix frame 8|7
+</gallery>
+
+'''Top: the spike bridge''', the eight frames of the commented-out <code>thashipat</code> (<code>THASHI.ASM:176-234</code>) over the "Unused - GHZ Log" art. '''Bottom: what shipped''', <code>thashipat2</code> over the 18-tile spiked-log art, in table order. Frame 6 is the empty one that shares its bytes with frame 7. Both sets use palette line 2 (<code>sproffset $4398</code>), shown with Green Hill's colours.
+
+[[File:Sonic_Source_Code_Notes_spike_bridge_turning.svg|frame|center|alt=Two rows of ten logs. In each, a spike turns round the logs in sequence, so a wave runs along the row. The top row is a solid log bridge, the bottom row only the spikes|'''Both bridges, turning.''' Ten logs, each showing frame (<code>sys_patno</code> + its place in the row) & 7 (<code>thashipatchg</code>, <code>THASHI.ASM:119-128</code>). <code>sys_patno</code> steps back one every 12 frames (<code>GAME.ASM:910-914</code>), so the spike runs along the bridge. Top: <code>thashipat</code>, the set the commented-out <code>tst.b stageno</code> picked in Green Hill. Bottom: the shipped <code>thashipat2</code>. The cut bridge's riding and sag aren't modelled.]]
+
+{| style="width:100%; margin:1.5em 0; border:3px solid #fc9000; border-radius:14px; border-collapse:separate; border-spacing:0; background:#fffbe0; color:#1b1830; box-shadow:4px 4px 0 rgba(252,144,0,0.35);"
+! style="padding:.55em 1em; text-align:left; font-weight:700;" | <span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#fc9000; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Ring bonus</span> The “nasty hack” was on purpose
+|-
+| style="padding:0 1.2em .4em;" |
+The disassembly describes the helix’s invisible frame as “a nasty hack … pointing at a random 00 byte”. The source shows a deliberate overlap, with one sprite piece split across two lines so that frame 6’s count byte ''is'' frame 7’s size byte:
+
+<pre>thashisp7	equ	$
+	dc.b	$01
+	dc.b	$f0+4		*,$00,$00,$11,$f8+5
+thashisp6	equ	$
+	dc.b	$00,$00,$11,$f8+5</pre>
+|}
+
+=== GHZ-only mappings ===
+
+Three objects once picked their mappings with <code>tst.b stageno</code>: one set for GHZ (stage 0), one for everyone else. The test was removed and the “everyone else” set shipped.
+
+{| class="wikitable"
+! Object
+! GHZ set
+! Fate
+|-
+| Platforms ([[The Sonic Code Book/Module Map#row-SHIMA.ASM|<code id="ref-SHIMA.ASM">SHIMA.ASM</code>]], Obj18)
+| <code>shimapat</code>: 48-px <code>UKISHIMA</code> (浮島, floating island) and <code>YUKA_A</code>
+| still assembled, unreferenced: the disassembly’s '''“Platforms (unused)”'''
+|-
+| Collapsing ledge ([[The Sonic Code Book/Module Map#row-BREAK.ASM|<code id="ref-BREAK.ASM">BREAK.ASM</code>]])
+| <code>breakpat</code>
+| in a comment block; the shipped set is the same layout, tiles shifted by −9
+|-
+| Spiked helix ([[The Sonic Code Book/Module Map#row-THASHI.ASM|<code>THASHI.ASM</code>]])
+| <code>thashipat</code>
+| in a comment block (above)
+|}
+
+[[The Sonic Code Book/Module Map#row-SHIMA.ASM|<code>SHIMA.ASM</code>]] lost more than a mapping. Two diagonal-motion subtypes, <code>shima_ul</code> and <code>shima_ur</code>, survive in a comment block (<code>:245-275</code>), driving X and Y together from <code>direc−$40</code>. Neither is in the shipped subtype table (<code>:117-131</code>).
+
+=== The first switch and door ===
+
+The unused switch, Obj1D ([[The Sonic Code Book/Module Map#row-SWITCH.ASM|<code id="ref-SWITCH.ASM">SWITCH.ASM</code>]], the disassembly’s [[The Sonic Code Book/Symbol Cross-Reference#row-switch|<code id="ref-MagicSwitch">MagicSwitch</code>]]), writes a single '''word''', [[The Sonic Code Book/The RAM Map#row-switchflag|<code id="ref-switchflag">switchflag</code>]]. Its partner door is after [[The Sonic Code Book/Module Map#row-DOOR.ASM|<code id="ref-DOOR.ASM">DOOR.ASM</code>]]’s <code>end</code> (<code>:269-321</code>): it rises up to <code>$20</code> pixels while [[The Sonic Code Book/The RAM Map#row-switchflag|<code>switchflag</code>]] is non-zero. Later switches use sixteen per-switch flag bytes instead. [[The Sonic Code Book/Module Map#row-TURI.ASM|<code id="ref-TURI.ASM">TURI.ASM:181</code>]] shows the transition, keeping <code>*	tst.w	switchflag</code> as the old line above the indexed byte test.
+
+The old solid-wall routine in [[The Sonic Code Book/Module Map#row-DOOR.ASM|<code>DOOR.ASM</code>]] ([[The Sonic Code Book/Symbol Cross-Reference#row-atarichksub|<code id="ref-atarichksub">atarichksub</code>]], the disassembly’s [[The Sonic Code Book/Symbol Cross-Reference#row-atarichksub|<code id="ref-Obj44_SolidWall">Obj44_SolidWall</code>]]) also '''crush-killed Sonic''': pushed more than 22 pixels inside a wall, or pinned vertically with zero Y speed, he went to [[The Sonic Code Book/Symbol Cross-Reference#row-KillSonic|<code id="ref-playdieset">playdieset</code>]] ([[The Sonic Code Book/Symbol Cross-Reference#row-KillSonic|<code>KillSonic</code>]]). Those lines are commented out ([[The Sonic Code Book/Module Map#row-DOOR.ASM|<code>DOOR.ASM:156-159</code>]], <code>:195</code>, <code>:204-209</code>).
+
+=== The bridge-sag generator ===
+
+After [[The Sonic Code Book/Module Map#row-HASHI.ASM|<code>HASHI.ASM</code>]]’s <code>end</code> (<code>:483-508</code>) sits <code>haship</code>, a little program that computes the bridge’s bend table with [[The Sonic Code Book/Symbol Cross-Reference#row-sinset|<code id="ref-sinset">sinset</code>]] (the disassembly’s [[The Sonic Code Book/Symbol Cross-Reference#row-sinset|<code id="ref-CalcSine">CalcSine</code>]]), writes it to <code>$FF0000</code>/<code>$FF0200</code>, and then '''loops forever''' (<code>?jump: nop / bra ?jump</code>). It’s a run-once tool: run it on the ICE, read the table out of RAM. Its output matches the assembled <code>hashitbl2</code>, the disassembly’s <code>Obj11_BendData2</code>.
+
+=== The teleporter was a launcher ===
+
+[[The Sonic Code Book/Module Map#row-SHOOTER.ASM|<code id="ref-SHOOTER.ASM">SHOOTER.ASM</code>]] is the SBZ tube teleporter (Obj72), and its name gives away its past: it was a '''shooter'''. The commented-out ending of <code>shootermove2</code> (<code>:104-110</code>) fires Sonic straight up (<code>yspeed $800</code>, or <code>-$C00</code>) and lets go. A commented timer ending (<code>:166-170</code>) pushes him left at <code>-$200</code>. After <code>end</code> (<code>:304-392</code>) are three earlier attempts at the speed routine, and all eight route tables keep their old start coordinates as <code>*</code> comments (<code>:248-298</code>).
+
+=== The conveyor hum ===
+
+In a [[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-comment|<code>comment</code>]] block in [[The Sonic Code Book/Module Map#row-BELTC.ASM|<code id="ref-BELTC.ASM">BELTC.ASM</code>]] (<code>:148-159</code>), every SBZ spin-conveyor platform played sound <code>$BF</code> every eight frames. The LZ conveyor platforms did the same ([[The Sonic Code Book/Module Map#row-KASSYA.ASM|<code id="ref-KASSYA.ASM">KASSYA.ASM:181-192</code>]]). Both are silent in the shipped game, and in the final sound list <code>$BF</code> is <code>sfx_Continue</code>.
+
+{| style="width:100%; margin:1.5em 0; border:3px solid #906cfc; border-radius:14px; border-collapse:separate; border-spacing:0; background:#f5f0ff; color:#1b1830; box-shadow:4px 4px 0 rgba(144,108,252,0.35);"
+! style="padding:.55em 1em; text-align:left; font-weight:700;" | <span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#906cfc; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Signpost</span> A renumbered sound
+|-
+| style="padding:0 1.2em .4em;" |
+A continue jingle every eight frames would have been unbearable, so <code>$BF</code> was presumably a machine hum before the sound IDs were reassigned. The roll sound shows the same renumbering ([[The Sonic Code Book/Fossils#Tuning history|Chapter 15]]).
+|}
+
+=== Smaller object changes ===
+
+{| class="wikitable"
+! Object
+! What changed
+! Where
+|-
+| Rotating junction (<code>MAWARU</code>)
+| turned every 2 frames, now every 8: '''four times slower''' than first written
+| [[The Sonic Code Book/Module Map#row-MAWARU.ASM|<code id="ref-MAWARU.ASM">MAWARU.ASM:133</code>]], <code>move.b #08-1,pattim(a0) *#2-1</code>
+|-
+| Vanishing platform (<code>YUKAE</code>)
+| was a '''solid block''' ([[The Sonic Code Book/Symbol Cross-Reference#row-SolidObject|<code>atariridesub</code>]], width <code>($20+22)/2</code>) before it became a top-only platform
+| post-<code>end</code>, [[The Sonic Code Book/Module Map#row-YUKAE.ASM|<code id="ref-YUKAE.ASM">YUKAE.ASM:155-160</code>]]
+|-
+| Lamppost (<code>SAVE</code>)
+| once counted lampposts up (<code>*	addq.b #1,plflag</code>), now stores its subtype
+| [[The Sonic Code Book/Module Map#row-SAVE.ASM|<code id="ref-SAVE.ASM">SAVE.ASM:151</code>]]
+|-
+| Lamppost (<code>SAVE</code>)
+| restores the ring count and 1-up flags, then '''clears both at once''': an assembled dead store the disassembly keeps
+| [[The Sonic Code Book/Module Map#row-SAVE.ASM|<code>SAVE.ASM:177-179</code>]]
+|-
+| Spikes (<code>TOGE</code>)
+| once deleted on spawn (<code>*	bra.w frameout</code>), and once used touch collision instead of being solid
+| [[The Sonic Code Book/Module Map#row-TOGE.ASM|<code id="ref-TOGE.ASM">TOGE.ASM:19</code>]], <code>:28-33</code>
+|-
+| Lava Tag (<code>YOGAN</code>, Obj54)
+| drew '''4 corner markers''' in debug mode; the shipped mapping is empty
+| [[The Sonic Code Book/Module Map#row-YOGAN.ASM|<code id="ref-YOGAN.ASM">YOGAN.ASM:376-391</code>]], <code>:409-431</code>
+|}
+
+== Bosses ==
+
+=== The prison capsule was a boss ===
+
+After [[The Sonic Code Book/Module Map#row-MASIN.ASM|<code id="ref-MASIN.ASM">MASIN.ASM</code>]]’s <code>end</code> (<code>:283-312</code>) is <code>masincenter</code>, a '''hittable centre part''' for the prison capsule. Its height tracked its hit counter (<code>colicnt − 8</code> added to its base Y, so it shifted a pixel per hit), and being hit played <code>$AC</code>, the boss-hit sound. On the eighth hit it unlocked the right edge of the screen (<code>scralim_right = $1FBF</code>) and set [[The Sonic Code Book/The RAM Map#row-bossflag|<code id="ref-bossflag">bossflag</code>]].
+
+In the shipped code, <code>masincenter</code> is just an alias of <code>masinbomb</code>. But the init code still gives subtype 2 a collision type and eight hit points:
+
+<pre>	cmpi.w	#2*4,d0			;userflagが２か？？   is userflag 2??
+	bne.b	?end
+	move.b	#$6,colino(a0)		;userflagが２の場合。 when userflag is 2
+	move.b	#8,colicnt(a0)</pre>
+
+That’s [[The Sonic Code Book/Module Map#row-MASIN.ASM|<code>MASIN.ASM:60-63</code>]], and it’s the collision setup the disassembly shows on <code>Pri_Main</code> without explanation, along with three identical <code>Pri_Explosion</code> index entries.
+
+{| style="width:100%; margin:1.5em 0; border:3px solid #006c00; border-radius:14px; border-collapse:separate; border-spacing:0; background:#effae6; color:#1b1830; box-shadow:4px 4px 0 rgba(0,108,0,0.35);"
+! style="padding:.55em 1em; text-align:left; font-weight:700;" | <span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#006c00; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">In the original</span> MASIN.ASM:68
+|-
+| style="padding:0 1.2em .4em;" |
+The capsule’s own description: <code>エネミー製造機</code>, “enemy-making machine”.
+|}
+
+=== The afterburner ===
+
+Every Eggmobile boss, BOSS1 to BOSS5, carries the same seven commented-out lines at its re-ignition point ([[The Sonic Code Book/Module Map#row-BOSS1.ASM|<code id="ref-BOSS1.ASM">BOSS1.ASM:271-277</code>]] and the matching block in each of BOSS2–5):
+
+<pre>;		jsr	actwkchk		;アフターバーナー   afterburner</pre>
+
+They spawned a separate [[The Sonic Code Book/Object IDs#row-yarare2_act|<code id="ref-yarare2_act">yarare2_act</code>]] explosion at −34,+7 as an afterburner. It was replaced by flame frames on the ship itself, labelled <code>;追加のバックファイア</code>, “additional backfire” ([[The Sonic Code Book/Module Map#row-BOSS1.ASM|<code>BOSS1.ASM:677-689</code>]], the disassembly’s <code>.escapeflame</code>). [[The Sonic Code Book/Module Map#row-BOSS1.ASM|<code>BOSS1.ASM:596-597</code>]] also shows that ship and pilot were once one sprite: the ship mapping still has Eggman’s two head pieces, commented out.
+
+=== Labyrinth: a flame you never see, a face that never chars ===
+
+Two code slips in [[The Sonic Code Book/Module Map#row-BOSS2.ASM|<code id="ref-BOSS2.ASM">BOSS2.ASM</code>]] survive into the ROM.
+
+{| style="width:100%; margin:1.5em 0; border:3px solid #d80000; border-radius:14px; border-collapse:separate; border-spacing:0; background:#fff0ec; color:#1b1830; box-shadow:4px 4px 0 rgba(216,0,0,0.35);"
+! style="padding:.55em 1em; text-align:left; font-weight:700;" | <span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#d80000; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Spikes</span> BOSS2’s unreachable flame and blind face
+|-
+| style="padding:0 1.2em .4em;" |
+<ul>
+<li>
+'''The flame.''' In <code>bossfire</code>, the “show the moving flame” block sits behind a <code>?pass</code> label that nothing branches to ([[The Sonic Code Book/Module Map#row-BOSS2.ASM|<code>BOSS2.ASM:429-432</code>]]):
+<pre>	bra.s	?jump
+?pass:
+	tst.w	xspeed(a1)	;横に移動しないときは、  when not moving sideways,
+	beq.b	?jump		;出さない。              don't show it.
+	move.b	#08,mstno(a0)</pre>
+So the LZ ship never shows its moving flame. The disassembly keeps the bytes, unlabelled, after <code>BossLabyrinth_FlameMain</code>.
+</li>
+<li>
+'''The face.''' <code>bossoyaji</code> picks Eggman’s expression from the body’s state (<code>r_no1(a1)</code>), but tests <code>bomb_flag(a0)</code>, the ''face'' object’s own field ([[The Sonic Code Book/Module Map#row-BOSS2.ASM|<code>BOSS2.ASM:385</code>]]). Only the body sets that flag, so the charred-Eggman face (<code>;黒こげエッグマン</code>, <code>:387</code>) can never appear on this boss. The disassembly has it as <code>tst.b objoff_3D(a0)</code>, unflagged.
+</li>
+</ul>
+|}
+
+[[The Sonic Code Book/Module Map#row-BOSS3.ASM|<code id="ref-BOSS3.ASM">BOSS3.ASM:256</code>]] has a smaller one: <code>lsr.b #07,d1 ;get 00 or 01</code> computes a random bit for the MZ boss’s lava fireballs and throws it away, because the next line writes <code>$00FF</code> to <code>userflag(a1)</code>.
+
+=== Final Zone: the plasma that had a timetable ===
+
+The FZ plasma launcher ([[The Sonic Code Book/Module Map#row-B7ETC.ASM|<code id="ref-B7ETC.ASM">B7ETC.ASM</code>]], the disassembly’s [[The Sonic Code Book/Symbol Cross-Reference#row-BossPlasma|<code id="ref-BossPlasma">BossPlasma</code>]]) once fired at '''fixed positions'''. A commented table, <code>?positbl</code>, headed <code>;12 箇所</code> (“12 places”), lists four patterns A–D of four X positions each ([[The Sonic Code Book/Module Map#row-B7ETC.ASM|<code>B7ETC.ASM:509-514</code>]]). It was replaced by a random spread, <code>muls #-79,d1</code> (<code>:491</code>), with an even older <code>lsl.w #6</code> / <code>neg.w</code> beside it (<code>:492-493</code>).
+
+{| class="mw-collapsible mw-collapsed" style="width:100%; margin:1.5em 0; border:3px solid #2448d8; border-radius:14px; border-collapse:separate; border-spacing:0; background:#eef1ff; color:#1b1830; box-shadow:4px 4px 0 rgba(36,72,216,0.35);"
+! style="padding:.55em 1em; text-align:left; font-weight:700;" | <span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#2448d8; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Deep dive</span> Index arithmetic for a table that’s gone
+|-
+| style="padding:0 1.2em .4em;" |
+<pre>		add.w	index(a0),d0	;
+		andi.w	#$1e,d0		;４飛び   steps of 4
+;		lea	?positbl(pc),a2
+		adda.w	d0,a2
+		addq.w	#04,index(a0)</pre>
+
+[[The Sonic Code Book/Module Map#row-B7ETC.ASM|<code>B7ETC.ASM:463-468</code>]]. The <code>lea</code> that loaded the table is commented out, but the arithmetic that indexed it still runs, and <code>a2</code> is never read again. The disassembly keeps these lines unexplained (<code>86 FZ Plasma Ball Launcher.asm:73-76</code>). The launcher’s contact damage, <code>;		move.b	#$80+11,colino(a0)</code>, was also cut (<code>:416</code>).
+|}
+
+[[The Sonic Code Book/Module Map#row-BOSS7.ASM|<code id="ref-BOSS7.ASM">BOSS7.ASM:499</code>]] has one more small cut: <code>*	move.b	#07,mstno+actwk00	;上を見る</code>, “look up”, which made Sonic look up at the end of the fight. It was replaced by a simulated Up press.
+
+=== Magic words: “SP”, “SW”, “GO” ===
+
+The bosses talk to their parts by writing two ASCII characters into [[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-userflag|<code id="ref-userflag">userflag</code>]]:
+
+{| class="wikitable"
+! Word
+! Where
+! Meaning
+|-
+| <code>"SP"</code>
+| [[The Sonic Code Book/Module Map#row-BOSS4.ASM|<code id="ref-BOSS4.ASM">BOSS4.ASM:639</code>]], <code>:668</code>, <code>:842</code>
+| split: a SLZ spikeball should burst into four mini-balls
+|-
+| <code>"SW"</code>
+| [[The Sonic Code Book/Module Map#row-BOSS6.ASM|<code id="ref-BOSS6.ASM">BOSS6.ASM:158</code>]]
+| <code>;スイッチにスイッチ（？？）</code>, “switch to the switch (??)”: Eggman has jumped onto the SBZ2 switch
+|-
+| <code>"GO"</code>
+| BOSS6
+| <code>;落ちろ！！</code>, “fall!!”: tells the floor to crumble
+|}
+
+<code>"SW"</code> and <code>"GO"</code> assemble as expected, to <code>$5357</code> and <code>$474F</code>.
+
+{| style="width:100%; margin:1.5em 0; border:3px solid #d80000; border-radius:14px; border-collapse:separate; border-spacing:0; background:#fff0ec; color:#1b1830; box-shadow:4px 4px 0 rgba(216,0,0,0.35);"
+! style="padding:.55em 1em; text-align:left; font-weight:700;" | <span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#d80000; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Spikes</span> “SP” isn’t “SP”
+|-
+| style="padding:0 1.2em .4em;" |
+In the REV01 ROM, the <code>"SP"</code> write assembles to '''<code>$0020</code>''' (<code>317C 0020 0028</code> at <code>$195CC</code>; the tree’s own <code>AC.S28</code> agrees). Nothing in the tree defines a symbol <code>SP</code>. It’s harmless, because the writer and the tester use the same expression and agree on the value.
+|}
+
+{| style="width:100%; margin:1.5em 0; border:3px solid #906cfc; border-radius:14px; border-collapse:separate; border-spacing:0; background:#f5f0ff; color:#1b1830; box-shadow:4px 4px 0 rgba(144,108,252,0.35);"
+! style="padding:.55em 1em; text-align:left; font-weight:700;" | <span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#906cfc; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Signpost</span> Why <code>$0020</code>?
+|-
+| style="padding:0 1.2em .4em;" |
+The likeliest explanation is that x68k parses <code>SP</code> (the stack-pointer register name) as something other than two characters inside a string constant. There’s no documentation in the tree to confirm it.
+|}
+
+== Placements that were cut ==
+
+The object-placement files keep a few entries commented out, absent from both retail revisions:
+
+{| class="wikitable"
+! Zone
+! What
+! Where
+|-
+| SBZ1
+| a '''Giant Ring after the goal'''
+| <code>ZONE6ACT.LIB:935-937</code>
+|-
+| SBZ2
+| a '''Giant Ring and five hidden bonuses''' around the signpost (the signpost itself stays)
+| <code>ZONE6ACT.LIB:1829-1849</code>
+|-
+| GHZ2
+| two platforms
+| <code>ZONE1ACT.LIB:1330-1347</code>
+|-
+| LZ1
+| a spike
+| <code>ZONE2ACT.LIB:307</code>
+|}
+
+=== Ten monitors that should be walls ===
+
+<code>ZONE6ACT.LIB:1093-1371</code> has ten SBZ2 entries commented <code>;scoli</code> (the invisible solid barrier) but coded <code>item_act+sflag,$11..$17</code>. Those subtypes are exactly [[The Sonic Code Book/Symbol Cross-Reference#row-scoli|<code id="ref-scoli">scoli</code>]]’s size codes, <code>$11</code>, <code>$13</code>, <code>$15</code> and <code>$17</code>, and far beyond <code>Ani_Monitor</code>’s ten entries. They’re in the retail placement, too: <code>objpos/sbz2.bin</code> has <code>04f0 03d0 a6 15</code> and friends.
+
+{| style="width:100%; margin:1.5em 0; border:3px solid #906cfc; border-radius:14px; border-collapse:separate; border-spacing:0; background:#f5f0ff; color:#1b1830; box-shadow:4px 4px 0 rgba(144,108,252,0.35);"
+! style="padding:.55em 1em; text-align:left; font-weight:700;" | <span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#906cfc; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Signpost</span> Untested
+|-
+| style="padding:0 1.2em .4em;" |
+Barrier size codes typed onto a monitor ID look like a copy-and-edit slip. What these ten objects actually do in-game hasn’t been checked.
+|}
+
+{| style="width:100%; margin:1.5em 0; border:3px solid #904800; border-radius:14px; border-collapse:separate; border-spacing:0; background:#fff4e6; color:#1b1830; box-shadow:4px 4px 0 rgba(144,72,0,0.35);"
+! style="padding:.55em 1em; text-align:left; font-weight:700;" | <span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#904800; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Checkpoint</span>
+|-
+| style="padding:0 1.2em .4em;" |
+* Sonic once curled only near the jump apex, bounced off walls with restitution ½ (the <code>SonAni_Warp</code> animations), un-rolled with Down, had a victory jump and a revivable death.
+* Monitors were once random. The Eggman monitor was a “dud”. [[The Sonic Code Book/The RAM Map#row-v_unused1|<code>v_unused1</code>]] is the aqualung.
+* Splats is complete in comments; its wall check became Yadrin’s. Obj19 was a rideable, pushable boulder on Sonic’s own physics. The “unused GHZ log” is the spike bridge’s art.
+* The prison capsule was an eight-hit boss, the teleporter a launcher, and the FZ plasma had a timetable whose index arithmetic still runs.
+|}

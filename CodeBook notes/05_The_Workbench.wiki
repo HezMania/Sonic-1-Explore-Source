@@ -1,0 +1,272 @@
+{{Sonic_Notes_AI_disclaimer}}
+
+''Chapter 4''<br>''Toolchain''
+
+The disassembly tells you what the game does. The tree also tells you how it was '''made''', down to the command lines. Seven batch files, a link file and nine debugger scripts are enough to rebuild a developer’s day in 1991: edit on a PC, assemble to a RAM disk, link, and push the result into an in-circuit emulator plugged into a Mega Drive.
+
+[[File:Sonic_Source_Code_Notes_build_pipeline.svg|frame|center|alt=Build pipeline: ASM files through x68k to the h: RAM disk, linked by l68 into ac.s28; the table image linked separately and exported as TBL.EQU back into the program link; data and sound images joined in the ICE|'''A build, end to end''', from <code>AL.BAT</code>, <code>AL.LNK</code>, <code>RC.BAT</code>, <code>P.BAT</code> and <code>S.CMD</code>. Three lanes produce five S-records, and only the program lane and the table lane are in the tree. The red arrow is the trick that ties them together: the table image exports its addresses as <code>EQU</code>s, and the program links against them.]]
+
+== The programs ==
+
+{| class="wikitable"
+! Program
+! Used as
+! Role
+|-
+| <code>x68k</code>
+| <code>x68k -q main h:main</code>
+| 2500AD’s 68000 cross-assembler for MS-DOS. <code>-q</code> = quiet. Source from the current directory, object to <code>h:</code>
+|-
+| <code>l68</code>
+| <code>l68 al</code>, <code>l68 -q al</code>, <code>l68 -c tbl -s</code>
+| the matching linker. <code>al</code> is the response file <code>AL.LNK</code>. <code>-c … -s</code> links one module to an S-record plus a symbol file
+|-
+| <code>cf</code>
+| <code>cf -zb h:ac.sym h:ac.evt</code>, <code>cf -eb tbl.sym tbl.equ</code>
+| symbol-file converter. <code>-zb</code> writes the ICE’s symbol table (<code>.evt</code>). <code>-eb</code> writes an assembler <code>EQU</code> file
+|-
+| <code>erx68k</code>
+| <code>erx68k bh</code>
+| the ICE host program. Runs <code>&lt;name>.CMD</code> ([[The Sonic Code Book/The ICE Age|Chapter 5]])
+|-
+| <code>batkey</code>
+| <code>A.BAT</code>
+| keypress-to-ERRORLEVEL utility, used only in a test
+|}
+
+{| style="width:100%; margin:1.5em 0; border:3px solid #d80000; border-radius:14px; border-collapse:separate; border-spacing:0; background:#fff0ec; color:#1b1830; box-shadow:4px 4px 0 rgba(216,0,0,0.35);"
+! style="padding:.55em 1em; text-align:left; font-weight:700;" | <span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#d80000; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Spikes</span> Not that X68000
+|-
+| style="padding:0 1.2em .4em;" |
+<code>x68k</code> is 2500AD Software’s MS-DOS 68000 cross-assembler. It has nothing to do with Sharp’s X68000 computer, which is the easy misreading of the name. This matches Clownacy’s independent conclusion that the game was assembled with 2500AD tools.
+|}
+
+== AL.BAT: a 1989 batch file runs the show ==
+
+<code>AL.BAT</code> introduces itself as a general “assemble-link batch program '''Ver1.0 (1989.7.14)'''”. It’s a tool from an earlier project and older than Sonic. Its one Japanese line sits above the module list:
+
+{| style="width:100%; margin:1.5em 0; border:3px solid #006c00; border-radius:14px; border-collapse:separate; border-spacing:0; background:#effae6; color:#1b1830; box-shadow:4px 4px 0 rgba(0,108,0,0.35);"
+! style="padding:.55em 1em; text-align:left; font-weight:700;" | <span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#006c00; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">In the original</span> AL.BAT:82
+|-
+| style="padding:0 1.2em .4em;" |
+<code>rem 以下にＡＳＭファイルを追加してください。</code>
+
+“Please add ASM files below.”
+|}
+
+So the full-rebuild list was maintained by hand, by whoever added a module. The modes:
+
+{| class="wikitable"
+! Invocation
+! What it does
+|-
+| <code>al main game …</code>
+| assemble the named modules to <code>h:</code>, link everything (<code>l68 -q al</code>), make <code>ac.evt</code>, start the ICE with <code>BH.CMD</code>
+|-
+| <code>al all</code>
+| assemble all 112 modules (the list in <code>AL.BAT</code>), then <code>goto data</code> (<code>AL.BAT:196</code>)
+|-
+| <code>al data</code>
+| assemble <code>data\data</code> and link, start the ICE with <code>SH.CMD</code>
+|-
+| <code>al tbl</code> / <code>al acttbl</code>
+| build the table image on its own (<code>l68 -c tbl -s</code>), export its symbols as [[The Sonic Code Book/Symbol Cross-Reference#row-TBL.EQU|<code id="ref-TBL.EQU">TBL.EQU</code>]]/[[The Sonic Code Book/Symbol Cross-Reference#row-ACTTBL.EQU|<code id="ref-ACTTBL.EQU">ACTTBL.EQU</code>]], relink the program, start the ICE with <code>BT.CMD</code>
+|-
+| <code>al - name</code>
+| build any module on its own and export an <code>EQU</code> file
+|-
+| <code>al l</code>
+| link only, start the ICE with <code>BH.CMD</code>
+|-
+| <code>al d</code>
+| <code>dir *.asm</code>
+|}
+
+Note the shape of a normal day: <code>al game player</code> reassembles two files and drops you straight into the debugger.
+
+== h: is a RAM disk ==
+
+Objects, the linked <code>ac.*</code> files and the symbol file all go to <code>h:</code>. The very first thing <code>AL.BAT</code> does is:
+
+<pre>if exist h:main.obj goto start
+copy obj\*.obj h:</pre>
+
+In other words, if the drive has come up empty, restore it. That’s what a RAM disk does after a reboot. <code>RC.BAT</code> (<code>copy h:*.obj obj</code>, <code>copy h:ac.*</code>) saves it back, and <code>SH.CMD</code> ends with <code>exec rc</code>, so a debugging session started from it saves its results automatically. The <code>AC.S28</code>/<code>AC.EVT</code> in the tree are such saved copies.
+
+{| style="width:100%; margin:1.5em 0; border:3px solid #fc9000; border-radius:14px; border-collapse:separate; border-spacing:0; background:#fffbe0; color:#1b1830; box-shadow:4px 4px 0 rgba(252,144,0,0.35);"
+! style="padding:.55em 1em; text-align:left; font-weight:700;" | <span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#fc9000; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Ring bonus</span> Why a RAM disk?
+|-
+| style="padding:0 1.2em .4em;" |
+Fifty thousand lines of assembly over 112 modules, on a 1990 hard disk. Keeping every object file in RAM makes the assemble-link-debug loop fast.
+|}
+
+== Separate images, joined by EQU files ==
+
+<code>TBL.ASM</code> (<code>org $62900</code>) and <code>ACTTBL.ASM</code> (<code>org $6B000</code>) aren’t linked into the program. Each is linked as its own S-record, and its public symbols are exported with <code>cf -eb</code> into [[The Sonic Code Book/Symbol Cross-Reference#row-TBL.EQU|<code>TBL.EQU</code>]]/[[The Sonic Code Book/Symbol Cross-Reference#row-ACTTBL.EQU|<code>ACTTBL.EQU</code>]]. Those files hold absolute <code>equ</code> lines that the program picks up through <code>.extern</code>.
+
+That one fact explains two things you can see in the disassembly:
+
+* why [[The Sonic Code Book/Symbol Cross-Reference#row-TBL.EQU|<code>TBL.EQU</code>]] lists [[The Sonic Code Book/The Table Image#row-scdtbl|<code id="ref-scdtbl">scdtbl</code>]] and [[The Sonic Code Book/The Table Image#row-scdtblwk|<code id="ref-scdtblwk">scdtblwk</code>]] at the same address ([[The Sonic Code Book/Foot Collision|Chapter 17]]);
+* why the disassembly has “padding” between the program, the data and the tables ([[The Sonic Code Book/Five Images, One Cartridge|Chapter 6]]).
+
+'''<code>AL.LNK</code>''' is <code>l68</code>’s response file: each object (<code>h:main</code> … <code>h:devtbl</code>, then <code>h:data</code>) followed by <code>_</code> lines, then the output name <code>h:ac</code> and <code>s</code>.
+
+{| style="width:100%; margin:1.5em 0; border:3px solid #906cfc; border-radius:14px; border-collapse:separate; border-spacing:0; background:#f5f0ff; color:#1b1830; box-shadow:4px 4px 0 rgba(144,108,252,0.35);"
+! style="padding:.55em 1em; text-align:left; font-weight:700;" | <span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#906cfc; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Signpost</span> Reading AL.LNK
+|-
+| style="padding:0 1.2em .4em;" |
+The layout looks like answers to the linker’s interactive prompts, with <code>s</code> choosing S-record output. There’s no <code>l68</code> documentation in the tree to confirm it.
+|}
+
+== Shipping a build ==
+
+Four batch files move finished builds around:
+
+{| class="wikitable"
+! File
+! Date
+! Commands
+! Reading
+|-
+| <code>P.BAT</code>
+| 1991-01-06
+| <code>copy h:ac.s28 prn</code> / [[The Sonic Code Book/Symbol Cross-Reference#row-pause|<code id="ref-pause">pause</code>]] / <code>copy tbl.s28 prn</code> / … <code>data\data0-6.s28</code> … <code>sound\hegbnk.s28</code>
+| sends every S-record to <code>prn</code>, pausing between files
+|-
+| <code>RC.BAT</code>
+| 1990-10-16
+| <code>copy h:*.obj obj</code>, <code>copy h:ac.*</code>
+| save the RAM disk
+|-
+| <code>YY.BAT</code>
+| 1991-04-22
+| copy <code>data0-6.s28</code>, <code>tbl.s28</code>, <code>acttbl.s28</code>, <code>actequ.lib</code>, <code>h:ac.*</code> to <code>c:</code>
+| hand-off of a full build, still in 7 data pieces
+|-
+| <code>Y.BAT</code>
+| 1991-04-25
+| copy <code>actequ.lib</code>, <code>data\data.s28</code> (one file), <code>h:ac.*</code> to <code>c:</code>; <code>tbl</code>, <code>acttbl</code>, <code>hegbnk</code> to <code>d:</code>
+| the same, after the data merge
+|-
+| <code>YYY.BAT</code>
+| 1991-04-29
+| <code>copy h:ac.* c:</code>, <code>copy acttbl.s28 d:</code>
+| program and placement only
+|}
+
+{| style="width:100%; margin:1.5em 0; border:3px solid #906cfc; border-radius:14px; border-collapse:separate; border-spacing:0; background:#f5f0ff; color:#1b1830; box-shadow:4px 4px 0 rgba(144,108,252,0.35);"
+! style="padding:.55em 1em; text-align:left; font-weight:700;" | <span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#906cfc; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Signpost</span> One chip per pause
+|-
+| style="padding:0 1.2em .4em;" |
+<code>P.BAT</code> plausibly fed an EPROM programmer on the parallel port, one chip per [[The Sonic Code Book/Symbol Cross-Reference#row-pause|<code>pause</code>]]. Its date is four days before the January 1991 CES, for which <code>SONIC.DOC</code> scheduled a “CES ROM” ([[The Sonic Code Book/The Calendar|Chapter 7]]).
+|}
+
+<code>ACTEQU.LIB</code>, the object-ID equates, travels with both full hand-offs. Whoever received the build also needed the object IDs, which fits an object-placement editor on another machine (inference).
+
+== The assembler dialect ==
+
+If you’ve only read the AS disassembly, the original’s syntax takes a few minutes to get used to:
+
+{| class="wikitable"
+! Feature
+! Example
+! Note
+|-
+| Comment line
+| <code>*</code> in column 1
+| most commented-out code uses it
+|-
+| Comment
+| <code>;</code> anywhere
+|
+|-
+| Block comment
+| <code>comment @</code> … <code>@</code>
+| any delimiter character works. Here it’s nearly always <code>@</code>
+|-
+| Local label
+| <code>?loop</code>, <code>?jump2</code>, <code>?end</code>
+| scoped between ordinary labels, like the disassembly’s <code>.loop</code>
+|-
+| Module linkage
+| <code>.public</code>, <code>.extern</code>, <code>.xref</code>, <code>.PUBLIC</code>
+| <code>.xref</code> and upper case appear only in the boss files (BOSS2–7, B7ETC), [[The Sonic Code Book/Module Map#row-EDIT.ASM|<code id="ref-EDIT.ASM">EDIT.ASM</code>]] and [[The Sonic Code Book/Module Map#row-FRIEND.ASM|<code id="ref-FRIEND.ASM">FRIEND.ASM</code>]]
+|-
+| Listing control
+| <code>list off</code> / <code>list on</code>
+| around the two standard includes in every module
+|-
+| Fill
+| <code>blkl 13,error_pro</code>, <code>blkb $40,' '</code>
+| [[The Sonic Code Book/Module Map#row-MAIN.ASM|<code id="ref-MAIN.ASM">MAIN.ASM</code>]] calls <code>blkl</code> “assembler’s macro (size,value)”
+|-
+| Data
+| <code>dc.b/w/l</code>, and <code>db/dw/dl</code>
+| <code>db/dw/dl</code> only in <code>ICD_BLK4.PRG</code>, Sega’s shared file
+|-
+| Location
+| <code>usasp0 equ $</code>
+| <code>$</code> = current location, used for mapping-frame labels
+|-
+| Binary literal
+| <code>0000000000011100b</code>
+| suffix form (the game-mode mask in [[The Sonic Code Book/Module Map#row-MAIN.ASM|<code>MAIN.ASM</code>]])
+|-
+| Origin
+| <code>org $62900</code>
+| <code>TBL.ASM</code> only
+|-
+| Export all
+| <code>globals on</code>
+| live in <code>GAME</code>, <code>PLAYER</code>, <code>SCROLL</code> and [[The Sonic Code Book/Module Map#row-SPGAME.ASM|<code id="ref-SPGAME.ASM">SPGAME.ASM</code>]], which is why private labels such as [[The Sonic Code Book/Symbol Cross-Reference#row-ballchk|<code id="ref-ballchk">ballchk</code>]] reach <code>AC.EVT</code>; commented out (<code>* globals on</code>) everywhere else
+|-
+| End
+| <code>end</code>
+| nothing after it is assembled ([[The Sonic Code Book/Fossils|Chapter 15]])
+|}
+
+{| class="mw-collapsible mw-collapsed" style="width:100%; margin:1.5em 0; border:3px solid #2448d8; border-radius:14px; border-collapse:separate; border-spacing:0; background:#eef1ff; color:#1b1830; box-shadow:4px 4px 0 rgba(36,72,216,0.35);"
+! style="padding:.55em 1em; text-align:left; font-weight:700;" | <span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#2448d8; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Deep dive</span> Even addresses for free
+|-
+| style="padding:0 1.2em .4em;" |
+When <code>TBL.ASM</code> and <code>ACTTBL.ASM</code> are reassembled with a small throwaway assembler, both images match REV01 byte for byte, but only if '''every label is aligned to an even address'''. x68k must do that silently. The disassembly’s scattered <code>even</code> directives stand in for it. Details in [[The Sonic Code Book/The Dictionary|Chapter 18]].
+|}
+
+== The development machine ==
+
+Two details point at a '''NEC PC-98''' rather than a generic DOS PC:
+
+* '''PC-98 box-drawing codes.''' [[The Sonic Code Book/Module Map#row-BOSS4.ASM|<code id="ref-BOSS4.ASM">BOSS4.ASM</code>]], [[The Sonic Code Book/Module Map#row-BOSS6.ASM|<code id="ref-BOSS6.ASM">BOSS6.ASM</code>]], [[The Sonic Code Book/Module Map#row-BOSS7.ASM|<code id="ref-BOSS7.ASM">BOSS7.ASM</code>]] and [[The Sonic Code Book/Module Map#row-B7ETC.ASM|<code id="ref-B7ETC.ASM">B7ETC.ASM</code>]] draw boxes round <code>ＥＸＩＴ</code> and <code>ＥＮＴＲＡＮＣＥ</code> using the bytes <code>$86 $A2/$A4/$AE/$B2/$B6/$BA</code>. Those are NEC’s half-width line-drawing characters. They aren’t valid CP932, so strict decoders fail on those files (<code>iconv</code> stops at [[The Sonic Code Book/Module Map#row-BOSS4.ASM|<code>BOSS4.ASM:68</code>]]. Use <code>iconv -c</code>).
+* '''Full-width Shift-JIS everywhere''', and half-width katakana in comments.
+
+Secondary accounts already describe a PC-98 driving Sega’s ZAX ICE ([[The Sonic Code Book/The ICE Age|Chapter 5]]). The box characters are first-hand evidence from the files themselves.
+
+<pre>┌────┐
+│ＥＸＩＴ│      erase_status:  jmp  frameout
+└────┘</pre>
+
+== The crib sheet ==
+
+The working directory also holds <code>68K.LIB</code>, dated 21 August 1990. Despite the extension it isn’t an include file: nothing includes it, and feeding it to the assembler would fail. It’s a one-page reference card for choosing the right <code>Bcc</code> after a <code>CMP</code>. Its whole point is one parenthesis: <code>CMP X,Y</code> computes '''Y − X'''.
+
+<pre>CMP  X,Y      (computes Y − X)
+
+Condition     Unsigned   Signed
+X &lt;  Y        HI         GT
+X &lt;= Y        CC         GE
+X =  Y        EQ         EQ
+X&#32;!= Y        NE         NE
+X >  Y        CS         LT
+X >= Y        LS         LE</pre>
+
+The table is correct, and somebody still needed it: [[The Sonic Code Book/Module Map#row-FCOL.ASM|<code id="ref-FCOL.ASM">FCOL.ASM:167</code>]] carries a <code>ble.b ?jump *>=</code> comment from a programmer checking which way a comparison goes. The full card, its Japanese and the translator’s notes are in [[The Sonic Code Book/The Paper Trail#68K.LIB: the Bcc crib sheet|Appendix M]].
+
+{| style="width:100%; margin:1.5em 0; border:3px solid #904800; border-radius:14px; border-collapse:separate; border-spacing:0; background:#fff4e6; color:#1b1830; box-shadow:4px 4px 0 rgba(144,72,0,0.35);"
+! style="padding:.55em 1em; text-align:left; font-weight:700;" | <span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#904800; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Checkpoint</span>
+|-
+| style="padding:0 1.2em .4em;" |
+* The toolchain was 2500AD <code>x68k</code>/<code>l68</code>, a symbol converter <code>cf</code>, and the ICE host <code>erx68k</code>, driven by a 1989 batch file.
+* Builds lived on a RAM disk, <code>h:</code>, backed up to <code>obj\</code> by <code>RC.BAT</code>.
+* The table images were built separately and linked to the program through exported <code>EQU</code> files.
+* PC-98 box-drawing bytes in four boss files show the machine was a NEC PC-98.
+|}

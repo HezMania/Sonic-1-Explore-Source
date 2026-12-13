@@ -1,0 +1,1039 @@
+{{Sonic_Notes_AI_disclaimer}}
+
+''Appendix F''<br>''TBL.ASM, byte by byte''
+
+<code>TBL.ASM</code> builds the table image at <code>$62900</code>: collision, the special-stage layouts, the animated level art, the level layouts and the giant-ring art. This page maps every label in it, then walks the six include files one by one, then checks <code>TBL.EQU</code> against the ROM.
+
+Line numbers are original-tree lines (the UTF-8 copies keep them). Under a file’s heading, <code>:n</code> is a line of that file, and <code>SCDTBL:4</code> is short for <code>SCDTBL.LIB:4</code>.
+
+<div class="mw-collapsible mw-collapsed">
+'''Told in Chapter 18: The Dictionary'''<br>'''TBL and ACTTBL: two images that rebuild byte for byte'''
+<div class="mw-collapsible-content">
+<code>TBL.ASM</code> (<code>org $62900</code>) holds collision, the special-stage layouts, the animated level art, the level layouts and the giant-ring art. <code>ACTTBL.ASM</code> (<code>$6B000</code>) holds all object placement. Both are built as images of their own ([[The Sonic Code Book/Five Images, One Cartridge|Chapter 6]]).
+
+Assembled from the source with a small data assembler, '''both reproduce REV01 byte for byte''', provided every label is aligned to an even address. That’s how x68k behaves, and it’s what the disassembly’s <code>even</code> directives stand in for.
+
+{| class="mw-collapsible mw-collapsed" style="width:100%; margin:1.5em 0; border:3px solid #2448d8; border-radius:14px; border-collapse:separate; border-spacing:0; background:#eef1ff; color:#1b1830; box-shadow:4px 4px 0 rgba(36,72,216,0.35);"
+! style="padding:.55em 1em; text-align:left; font-weight:700;" | <span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#2448d8; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">Deep dive</span> The alignment rule
+|-
+| style="padding:0 1.2em .4em;" |
+The throwaway assembler handled <code>dc.b/w/l</code>, <code>equ</code>, <code>include</code>, <code>comment @…@</code> and labels. <code>TBL</code> came out as 34,340 bytes at <code>$62900-$6AF23</code> and <code>ACTTBL</code> as 25,428 bytes at <code>$6B000-$71353</code>, with 0 mismatches against REV01, but only once labels were word-aligned. Example: [[#row-rotmaptbl5|<code>rotmaptbl5</code>]] (<code>SPRSCR.LIB:341</code>) follows an odd-length table and lands on <code>$667A4</code>, and the ROM has a <code>00</code> pad byte in front of it.
+|}
+
+[[The Sonic Code Book/The Dictionary#TBL and ACTTBL: two images that rebuild byte for byte|Go to Chapter 18: The Dictionary →]]
+</div>
+</div>
+
+What the data files add, in brief. This page has the per-label detail.
+
+== The reassembly ==
+
+A small 2500AD-syntax data assembler was written for the job: a throwaway script that handles <code>dc.b/w/l</code>, <code>equ</code>, <code>include</code>, <code>comment @…@</code> and labels. It was run on both table images.
+
+{| class="wikitable"
+! Image
+! <code>org</code>
+! Bytes
+! Range
+! Mismatches against REV01
+|-
+| <code>TBL.ASM</code>
+| <code>$62900</code>
+| 34,340
+| <code>$62900-$6AF23</code>
+| 0
+|-
+| <code>ACTTBL.ASM</code>
+| <code>$6B000</code>
+| 25,428
+| <code>$6B000-$71353</code>
+| 0
+|}
+
+Both reproduce the REV01 build '''byte for byte''', but only if '''every label is aligned to an even address'''. So that is how x68k behaves.
+
+Example: <code>rotmaptbl5</code> (<code>SPRSCR.LIB:341</code>) follows an odd-length table and lands on <code>$667A4</code>. The ROM has a <code>00</code> pad byte in front of it. The disassembly reproduces these pads with <code>even</code>.
+
+== TBL.ASM: the map ==
+
+<code>TBL.ASM</code> is 9 lines: <code>org $62900</code>, then an <code>include</code> each for SCDTBL, ZONESCD, SPRSCR, EFECTTBL, MAPTBL and RINGCG.
+
+It’s built by AL.BAT’s <code>:tbl</code> target (<code>AL.BAT:43-50</code>):
+
+<pre>x68k -q tbl
+l68 -c tbl -s
+cf -eb tbl.sym tbl.equ</pre>
+
+Then <code>data\data.asm</code> (not in the tree) is assembled and the main program re-linked ([[The Sonic Code Book/The Workbench#AL.BAT: a 1989 batch file runs the show|AL.BAT]]).
+
+{| class="wikitable"
+! Line
+! Label
+! Address
+! Size
+! Disassembly label / file
+! Content
+|- id="row-scddirtbl"
+| <code>SCDTBL:4</code>
+| <code>scddirtbl</code><sup>[[The Sonic Code Book/Foot Collision#ref-scddirtbl|17]]</sup><sup>[[The Sonic Code Book/Reading the Symbol Files#ref-scddirtbl|19]]</sup>
+| <code>$62900</code>
+| <code>$100</code>
+| <code>AngleMap</code> / <code>collide/Angle Map.bin</code>
+| angle per collision tile
+|- id="row-scdtbl"
+| <code>SCDTBL:78</code>
+| <code>scdtbl</code><sup>[[The Sonic Code Book/The Workbench#ref-scdtbl|4]]</sup><sup>[[The Sonic Code Book/Foot Collision#ref-scdtbl|17]]</sup><sup>[[The Sonic Code Book/Reading the Symbol Files#ref-scdtbl|19]]</sup>
+| <code>$62A00</code>
+| (alias)
+| <code>CollArray1</code>
+| label of the commented bitmap; now aliases <code>scdtblwk</code>
+|- id="row-scdtblwk"
+| <code>SCDTBL:598</code>
+| <code>scdtblwk</code><sup>[[The Sonic Code Book/The Workbench#ref-scdtblwk|4]]</sup><sup>[[The Sonic Code Book/Foot Collision#ref-scdtblwk|17]]</sup><sup>[[The Sonic Code Book/Reading the Symbol Files#ref-CollArray1|19]]</sup>
+| <code>$62A00</code>
+| <code>$1000</code>
+| <code>CollArray1</code> / <code>Collision Array (Normal).bin</code>
+| heights
+|- id="row-scdtblwk2"
+| <code>SCDTBL:872</code>
+| <code>scdtblwk2</code><sup>[[The Sonic Code Book/Foot Collision#ref-scdtblwk2|17]]</sup>
+| <code>$63A00</code>
+| <code>$1000</code>
+| <code>CollArray2</code> / <code>Collision Array (Rotated).bin</code>
+| widths
+|- id="row-zone1scd"
+| <code>ZONESCD:4</code>
+| <code>zone1scd</code><sup>[[The Sonic Code Book/Foot Collision#ref-zone1scd|17]]</sup>
+| <code>$64A00</code>
+| <code>$19A</code>
+| <code>Col_GHZ</code> / <code>collide/GHZ.bin</code>
+| block → collision tile
+|-
+| <code>ZONESCD:52</code>
+| <code>zone2scd</code>
+| <code>$64B9A</code>
+| <code>$C8</code>
+| <code>Col_LZ</code>
+|
+|-
+| <code>ZONESCD:76</code>
+| <code>zone3scd</code>
+| <code>$64C62</code>
+| <code>$190</code>
+| <code>Col_MZ</code>
+|
+|-
+| <code>ZONESCD:122</code>
+| <code>zone4scd</code>
+| <code>$64DF2</code>
+| <code>$1F4</code>
+| <code>Col_SLZ</code>
+|
+|-
+| <code>ZONESCD:179</code>
+| <code>zone5scd</code>
+| <code>$64FE6</code>
+| <code>$1F4</code>
+| <code>Col_SYZ</code>
+|
+|- id="row-zone6scd"
+| <code>ZONESCD:236</code>
+| <code>zone6scd</code><sup>[[The Sonic Code Book/Foot Collision#ref-zone6scd|17]]</sup>
+| <code>$651DA</code>
+| <code>$258</code>
+| <code>Col_SBZ</code>
+|
+|- id="row-rotmaptbl0"
+| <code>SPRSCR:4</code>
+| <code>rotmaptbl0</code><sup>[[The Sonic Code Book/Never Linked#ref-rotmaptbl0|11]]</sup>
+| <code>$65432</code>
+| <code>$27A</code>
+| <code>SS_1</code> / <code>sslayout/*.eni</code>
+| Enigma-compressed SS layout
+|-
+| <code>SPRSCR:49</code>
+| <code>rotmaptbl1</code>
+| <code>$656AC</code>
+| <code>$412</code>
+| <code>SS_2</code>
+|
+|-
+| <code>SPRSCR:119</code>
+| <code>rotmaptbl2</code>
+| <code>$65ABE</code>
+| <code>$35C</code>
+| <code>SS_3</code>
+|
+|-
+| <code>SPRSCR:178</code>
+| <code>rotmaptbl3</code>
+| <code>$65E1A</code>
+| <code>$4DA</code>
+| <code>SS_4</code>
+|
+|-
+| <code>SPRSCR:261</code>
+| <code>rotmaptbl4</code>
+| <code>$662F4</code>
+| <code>$4B0</code>
+| <code>SS_5</code> (REV01 = <code>5 (JP1)</code>)
+|
+|- id="row-rotmaptbl5"
+| <code>SPRSCR:341</code>
+| <code>rotmaptbl5</code><sup>[[The Sonic Code Book/Never Linked#ref-rotmaptbl5|11]]</sup><sup>[[The Sonic Code Book/The Dictionary#ref-rotmaptbl5|18]]</sup>
+| <code>$667A4</code>
+| <code>$2F2</code>
+| <code>SS_6</code> (REV01 = <code>6 (JP1)</code>)
+|
+|-
+| <code>EFECTTBL:4</code>
+| <code>takicg</code>
+| <code>$66A96</code>
+| <code>$200</code>
+| <code>Art_GhzWater</code>
+| taki = waterfall
+|-
+| <code>EFECTTBL:40</code>
+| <code>himawaricg</code>
+| <code>$66C96</code>
+| <code>$400</code>
+| <code>Art_GhzFlower1</code>
+| himawari = sunflower
+|-
+| <code>EFECTTBL:106</code>
+| <code>hanacg</code>
+| <code>$67096</code>
+| <code>$480</code>
+| <code>Art_GhzFlower2</code>
+| hana = flower
+|-
+| <code>EFECTTBL:180</code>
+| <code>yogancg1</code>
+| <code>$67516</code>
+| <code>$300</code>
+| <code>Art_MzLava1</code>
+| yogan = lava (surface)
+|-
+| <code>EFECTTBL:232</code>
+| <code>yogancg2</code>
+| <code>$67816</code>
+| <code>$600</code>
+| <code>Art_MzLava2</code>
+| lava
+|-
+| <code>EFECTTBL:546</code>
+| <code>efirecg</code>
+| <code>$67E16</code>
+| <code>$300</code>
+| <code>Art_MzTorch</code>
+| “e-fire” (BG torch)
+|-
+| <code>EFECTTBL:596</code>
+| <code>bomcg</code>
+| <code>$68116</code>
+| <code>$A80</code>
+| <code>Art_SbzSmoke</code>
+| “bom” (SBZ BG smoke)
+|- id="row-zonemaptbl"
+| <code>MAPTBL:5</code>
+| <code>zonemaptbl</code><sup>[[The Sonic Code Book/Cut Engine Features#ref-Level_Index|13]]</sup><sup>[[The Sonic Code Book/Reading the Symbol Files#ref-zonemaptbl|19]]</sup>
+| <code>$68B96</code>
+| <code>$C0</code>
+| <code>Level_Index</code>
+| layout index
+|-
+| <code>MAPTBL</code>
+| <code>zone1_1a</code> … <code>zone7_4z</code>
+| <code>$68C3E…</code>
+|
+| <code>Level_*</code> / <code>levels/*.bin</code>, <code>byte_6xxxx</code>
+| layouts
+|-
+| <code>RINGCG:3</code>
+| <code>bigringcg</code>
+| <code>$6A2E4</code>
+| <code>$C40</code>
+| <code>Art_BigRing</code> / <code>artunc/Giant Ring.bin</code>
+| giant ring art
+|}
+
+The six <code>zoneNscd</code> are in internal zone order: '''GHZ, LZ, MZ, SLZ, SYZ, SBZ''' (zone4 = SLZ, zone5 = SYZ). That matches <code>id_*</code> in <code>Constants.asm</code>.
+
+The block after <code>bigringcg</code>, up to <code>$6B000</code>, is not part of <code>TBL.S28</code>. The disassembly has it as <code>align $100</code>, “$DC bytes of padding for rev01”.
+
+== SCDTBL.LIB: angles and collision arrays ==
+
+<div class="mw-collapsible mw-collapsed">
+'''Told in Chapter 17: Foot Collision'''<br>'''2. The collision arrays used to be generated at boot'''
+<div class="mw-collapsible-content">
+[[The Sonic Code Book/Symbol Cross-Reference#row-scdcnv|<code>scdcnv</code>]] is [[The Sonic Code Book/Symbol Cross-Reference#row-scdcnv|<code>ConvertCollisionArray</code>]], which ships as <code>rts</code> followed by the converter. The original shows how it got that way ([[The Sonic Code Book/Module Map#row-FCOL.ASM|<code>FCOL.ASM:691-715</code>]]):
+
+<pre>scdcnv:
+*	nop
+	rts
+	lea	scdtbl,a1
+	lea	scdtblwk,a2
+	...
+*	rts
+scdcnv2:</pre>
+
+The <code>*	nop</code> is the line the <code>rts</code> replaced, and the <code>*	rts</code> at the end of stage 1 is an older stopping point. <code>scdcnv2</code> (stage 2, “count solid pixels per column”) is a label of its own in the original. The disassembly folds it into <code>.convertArray</code>.
+
+[[The Sonic Code Book/Foot Collision#2. The collision arrays used to be generated at boot|Go to Chapter 17: Foot Collision →]]
+</div>
+</div>
+
+The converter, the old RAM homes and the byte-for-byte check (4096/4096 bytes in each array).
+
+{| class="wikitable"
+! Line
+! What
+! Note
+|-
+| <code>:2</code>
+| <code>.public</code>
+| <code>scdtbl</code> stays public, so <code>FCOL.ASM:694</code>/<code>:719</code> still assemble against it
+|-
+| <code>:4-39</code>
+| active angle map <code>scddirtbl</code>
+| <code>dc.b</code>, 8 per line, lower-case, each line commented with its index (<code>;$00</code>, <code>;$08</code> …): hand-maintained
+|-
+| <code>:41-76</code>
+| older angle map (<code>comment @</code>)
+| same layout; 76 of 256 entries differ; not in the ROM
+|-
+| <code>:78</code>
+| <code>scdtbl</code> label
+| now resolves to the same address as <code>scdtblwk</code>
+|-
+| <code>:79-596</code>
+| old 1-bpp collision master (<code>comment @</code>)
+| preceded by <code>* scroll colition data table</code>
+|-
+| <code>:594-595</code>
+| old RAM EQUs, inside the comment
+| <code>scdtblwk equ $ff8000 *ram80+$000&#32;;$2000</code>, <code>scdtblwk2 equ $ffa000 *rama0+$000&#32;;$2000</code>
+|-
+| <code>:597</code>
+| <code>*	end</code>
+|
+|-
+| <code>:598</code>
+| <code>scdtblwk:</code>
+| the height array
+|-
+| <code>:872</code>
+| <code>scdtblwk2:</code>
+| the rotated (width) array
+|}
+
+=== The older angle map ===
+
+<div class="mw-collapsible mw-collapsed">
+'''Told in Chapter 17: Foot Collision'''<br>'''3. An older angle map'''
+<div class="mw-collapsible-content">
+<code>SCDTBL.LIB:41-76</code> keeps a second, commented-out [[#row-scddirtbl|<code>scddirtbl</code>]] beside the live one. 76 of its 256 entries differ. The old map leaves blocks <code>$02-$07</code>, <code>$0C</code>, <code>$E2-$F6</code> and <code>$FB-$FE</code> at angle <code>$00</code>, and has <code>$FF</code> (the “flat, use the quadrant” marker) at <code>$40-$44</code>, <code>$56</code> and <code>$5C-$5F</code>. The live map gives those blocks real slopes, so the old map predates those block shapes. The shipped angle map is byte-identical to the disassembly’s [[#row-scddirtbl|<code>collide/Angle Map.bin</code>]].
+
+[[The Sonic Code Book/Foot Collision#3. An older angle map|Go to Chapter 17: Foot Collision →]]
+</div>
+</div>
+
+In the old table, tiles <code>$02-$07</code>, <code>$0C</code> and '''<code>$E2-$FE</code> are 0''' (no angle), and <code>$40-$44</code>, <code>$56</code> and <code>$5C-$5F</code> are <code>$FF</code>.
+
+So the tile set later grew past <code>$E1</code>, and several tiles were re-angled.
+
+=== The 1-bpp master and its converter ===
+
+The master <code>scdtbl</code> is 256 tiles × 16 <code>dc.w</code>. Each word is one column, bit 0 = the bottom pixel.
+
+; <code>FCOL.ASM:690</code>
+: <code>;　ｓｃｄを９０度回転させたデータの作成</code>, “make the scd data rotated by 90°”, heads <code>scdcnv</code>.
+; <code>FCOL.ASM:691-714</code> · <code>scdcnv</code>
+: Rotates each tile into <code>scdtblwk</code>.
+; <code>FCOL.ASM:715</code> onward · <code>scdcnv2</code> / <code>scdcnv2sub</code>
+: Count the set bits per word. Words with bit 15 set count downward, as negative. <code>$FFFF</code> → <code>$10</code>.
+
+Run through that algorithm, this data gives <code>CollArray1</code> and <code>CollArray2</code> exactly.
+
+=== The active arrays ===
+
+<code>scdtblwk:</code> and <code>scdtblwk2:</code> (<code>:598</code>, <code>:872</code>) are <code>dc.w</code> of byte pairs in UPPER-case hex (<code>$FEFE,$FEFE…</code>). They run 16 words a line, with a blank line every 16 lines: a hex dump of the converter’s output.
+
+== ZONESCD.LIB: block → collision index ==
+
+The header is SCDTBL-style: <code>.public zone1scd…zone6scd</code>, then a comment line.
+
+{| style="width:100%; margin:1.5em 0; border:3px solid #006c00; border-radius:14px; border-collapse:separate; border-spacing:0; background:#effae6; color:#1b1830; box-shadow:4px 4px 0 rgba(0,108,0,0.35);"
+! style="padding:.55em 1em; text-align:left; font-weight:700;" | <span style="display:inline-block; margin-right:.35em; padding:.2em .55em; border-radius:999px; background:#006c00; color:#fcfcfc; font-size:.72em; font-weight:900; letter-spacing:.12em; text-transform:uppercase; white-space:nowrap; vertical-align:middle;">In the original</span> ZONESCD.LIB:3
+|-
+| style="padding:0 1.2em .4em;" |
+<code>;ブロックナンバーに対するｓｃｄナンバーテーブル</code>
+
+“Table of scd [collision] numbers per block number.”
+|}
+
+Each zone starts <code>;blockcol	;$300: block coltion</code>. That’s an older label, <code>blockcol</code>, sized for <code>$300</code> = 768 blocks. Compare <code>blockwk&#32;;$1800: block map work (768 block max)</code> (<code>EQU.LIB:416</code>).
+
+The data runs 10 bytes per line, with a '''decimal''' index every 100 (<code>;000</code>, <code>;100</code> …). That matches neither the hex dumps nor the 16-wide MAPTBL style. It was probably hand-typed from a block list (inference).
+
+zone6 (SBZ) has an UPPER-case run, indices ~454-536 (<code>ZONESCD:287-296</code>), inside lower-case data: entries added later, by a different method.
+
+There is no commented-out data.
+
+== SPRSCR.LIB: special-stage layouts ==
+
+<code>rotmaptbl0..5</code> (“rot(ating) map table”) are <code>dc.b $0b,$0f / dc.w / dc.w / dc.b …</code>: the Enigma header (inline-bit count, flag mask, incremental word, literal word), then the bitstream. They run 16 bytes a line in lower-case hex: a mechanical dump of compressed files.
+
+SPRSCR.ASM (the special stage) uses them. Its RAM names share the “rot/scr” vocabulary:
+
+{| class="wikitable"
+! Original
+! Disassembly
+|-
+| <code>scractwk</code>
+| <code>v_ssblocktypes</code>
+|-
+| <code>scrcntwk</code>
+| <code>v_ssitembuffer</code>
+|-
+| <code>rotdir</code><sup>[[The Sonic Code Book/Never Linked#ref-rotdir|11]]</sup>
+| <code>v_ssangle</code>
+|-
+| <code>rotspd</code><sup>[[The Sonic Code Book/Never Linked#ref-rotspd|11]]</sup>
+| <code>v_ssrotate</code>
+|}
+
+=== The cut layouts ===
+
+Both sit in one <code>comment @</code> block, <code>:394-637</code>.
+
+; <code>:395-503</code> · <code>*	.public	rotmaptbl</code> / <code>rotmaptbl:</code>
+: '''36×36 bytes, uncompressed, decimal''', as two 18-value lines per row.
+: Values 1-22, in a numbering unlike the final one. The final layouts use <code>$25+</code> for bumpers, GOAL, 1UP, emeralds and so on.
+: <code>5,6,7,8</code>, and <code>9,10,11,12</code> / <code>13,14,15,16</code>, appear as runs (colour-cycled wall pieces? inference). <code>17</code> forms 3×3 and 5×5 squares.
+; <code>:505-636</code> · <code>.public rotmaptbl</code> / <code>rotmaptbl:</code>
+: '''64×64''' bytes of <code>0/1</code>, with a 1-0-1 border: a test field.
+: Its <code>.public</code> is not starred, so this one was once live.
+
+<div class="mw-collapsible mw-collapsed">
+'''Told in Chapter 13: Cut Engine Features'''<br>'''The special stage'''
+<div class="mw-collapsible-content">
+<code>SPRSCR.LIB:394-637</code> keeps '''two cut special-stage layouts''' in a [[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-comment|<code>comment</code>]] block:
+
+* an early '''36×36''' layout written in '''decimal''', with a block numbering of its own. The shipped layouts are 64×64 grids, with mazes up to 58 cells across;
+* a '''64×64''' field of 0s and 1s: a test pattern the size of a shipped layout.
+
+[[File:Sonic_Source_Code_Notes_ss_early_layout.svg|frame|center|alt=A 36 by 36 grid with coloured runs of walls, two 2 by 2 red blocks and a red square ring|'''The early 36×36 layout, as a schematic.''' Its numbers don't match the final block set, so it's drawn one colour per value, not with guessed art. The runs that step 5-6-7-8 (and 9–12, 13–16) are shaded within one hue. What each value meant isn't recorded. <code>SPRSCR.LIB:396-503</code>.]]
+
+[[The Sonic Code Book/Cut Engine Features#The special stage|Go to Chapter 13: Cut Engine Features →]]
+</div>
+</div>
+
+Below: both layouts as pictures (click to zoom), then as text.
+
+[[File:Sonic_Source_Code_Notes_ss_early_layout.svg|frame|center|alt=The early 36 by 36 layout as a coloured schematic, one colour per value|'''The early 36×36 layout''', one colour per value. Its numbering predates the final block set, so no block art is guessed.]]
+
+[[File:Sonic_Source_Code_Notes_ss_test_field.png|frame|center|alt=The 64 by 64 test field drawn with the shipped blue wall block|'''The 64×64 test field''', drawn with the shipped special-stage block art at angle 0. Value 1 is shown as the shipped blue wall block.]]
+
+=== The 36×36 layout as text ===
+
+<code>SPRSCR.LIB:396-503</code>. The decimal values are shown in base 36: <code>.</code> = 0, <code>A</code> = 10 … <code>M</code> = 22.
+
+<pre>.........5678.......................
+........8....5678...................
+........7........5.........7856.....
+........6HH..HH..6........6....7....
+5678....5HH..HH..7........5....8....
+J...5678.........8....5678.....5....
+J.................5678.........6....
+J...HHH.......................7.....
+1...HHH...1111................8.....
+1...HHH..4....1111............5.....
+1........4........1...........6.....
+1........4........1............78...
+.L1M1....4.........1111..........5..
+.....4I4I........................6..
+....D............................7..
+....E............................8..
+....F..............2222.........2...
+....G...HHHHH...222....2........2...
+...D....H...H..........2........2...
+...E....H.4.H..........2....2222....
+...F....H...H...........2222...K....
+...G....HHHHH..................K....
+....DEFG.......................K....
+........3......9...............K....
+........3......A....BC9A.......K....
+........3.......BC9A....B......K....
+........3...............C......K....
+.......3................9ABC...K....
+.......3................3...9ABC....
+.......3...............3............
+.......3....333........3............
+........3333...3.......3............
+...............3.......3............
+...............3....333.............
+................3333................
+....................................</pre>
+
+Values used (0 is the empty cell):
+
+{| class="wikitable"
+! Value
+! Shown as
+! Cells
+|-
+| 1
+| <code>1</code>
+| 20
+|-
+| 2
+| <code>2</code>
+| 21
+|-
+| 3
+| <code>3</code>
+| 30
+|-
+| 4
+| <code>4</code>
+| 7
+|-
+| 5, 6, 7, 8
+| <code>5</code> <code>6</code> <code>7</code> <code>8</code>
+| 13 each
+|-
+| 9, 10, 11, 12
+| <code>9</code> <code>A</code> <code>B</code> <code>C</code>
+| 5 each
+|-
+| 13, 14, 15, 16
+| <code>D</code> <code>E</code> <code>F</code> <code>G</code>
+| 3 each
+|-
+| 17
+| <code>H</code>
+| 33
+|-
+| 18
+| <code>I</code>
+| 2
+|-
+| 19
+| <code>J</code>
+| 3
+|-
+| 20
+| <code>K</code>
+| 8
+|-
+| 21
+| <code>L</code>
+| 1
+|-
+| 22
+| <code>M</code>
+| 1
+|}
+
+=== The 64×64 test field as text ===
+
+<code>SPRSCR.LIB:507-636</code>. <code>#</code> = 1.
+
+<pre>.#.#.#.#.#.#.#.#.#.#.#.#.#.#.#.#.#.#.#.#.#.#.#.#.#.#.#.#.#.#.#.#
+#.......#.......#.....#........#........#...................#...
+........#.......#.....#........#........#......#.#..........#..#
+#.....###..#.#........###.#...##.#.#.....###...#....#.......#...
+......#............#......#..............#.....#....#..#.###...#
+#...###....#.#............##...#......#.......#....##...........
+.........#.#.#.#.#.#..##...#...##..####......#.................#
+#........#............##...#....#.....##....##.....#.#.#.#......
+...##....#....#....####....##......#..............#............#
+#...#..##.....#..............#.....#...###.......#..........###.
+....#.#......................##.###.......#..#.##.......#......#
+####..#.......###.....###.................#.##.#.....#..##......
+.......###.#.#...##..#..##....#..#...#.#.......#....#....#.....#
+#........#...........#...#.##....#.............#...#......#.....
+.........#.#......#...........#......#.#.......###.#.##...#...##
+#.............##..#..............#......####..........##..#.....
+....###...........#......#.#.##..##.......#.#..............#...#
+#...#..##.#...#...#.###..#........##......#..#...#..........###.
+....#.....#...........#............#.###.....#...#.####........#
+#..#......##..#....................#......#...###.......#.......
+...........#..........#.##.##.##...#..#.................#.##...#
+#.....#.......#................#...#..#..##.............#.......
+......#....#.............#.#......................####..#..#...#
+#.###.#....##.#.#.###.........##......#...##.........#......##..
+......##..........#.#....#.#....####...#......#.#.#..#.......###
+#......#..........#.#............#.....#..............#.........
+.......#............###......................##........#.......#
+#.....##.#.#.#.#.........#...#......##.##...#...........#.......
+.....#.........#.......#.#.###.#........#..#........#.......####
+#..###.........##....##..#.....##.##....#..#.....#......#.......
+..........#.#....#.................#.....##......####..........#
+#................#.................#....................#...#...
+......##..#.#....##.#.#.#.#.#......#................#......##..#
+####...#..............#......##.........................####....
+...#...#..#.#.........#...........##........#....##.#..........#
+#..##..#...........#..#..#.......##....###..#..###..............
+...................#.....#.......#....#.....#..#....#.##....####
+#......##.#........#.....#.##..#.#.#..#..#..#..#.......#........
+......#...#.....##.#.#.###...#.....#..#........#.........#.....#
+#..###.....##.##.......#.....#......##...#..####..#......###....
+.....#........#......................................##....#..##
+#.......#.....#..........................#...........##..#..#...
+.#......#...........#....................###......#......#.....#
+#...#.#.##...###....#..#..........................#......#......
+....#....#..#..#...#...##....##....##......##.#...#.#.#.##..#..#
+#...#.......#...#..#.....#..#..#..#..#..#.....#.....#.......#...
+.....#............#......#..#..#..#..#..#..#..#.....#.......#..#
+#.##.####........#......##..#..#..#..#..#......##..##......#....
+........#..###...#......#.##....##....##...#....#........##....#
+#.......#..#.........#..#.......................#......##.......
+...........#....##...#..##................##....###.##.#.......#
+##..##.....#.##......##...#...........#####..........#.......##.
+.....#..####...............#..........#..............#.....##..#
+#....#.....................#..........#...................#.....
+..#..#...........###......##.....####.#...#......#.###...#.....#
+#....###........#........#................#..#..#....#..........
+..#.........####........#.....#..#........#...###....#.........#
+#......................#............###..#............##........
+...#......###.......###.......#..#..#...........#..............#
+#..###...#..#..........#.............#...#..#..##..#........#...
+...#....#...#...........###...#..#....#.....###....##.......####
+#.......#..........#......#...#..........#...........#..........
+......#.#..........#......#...#..........#...........#.........#
+#.#.#.#.#.#.#.#.#.#.#.#.#.#.#.#.#.#.#.#.#.#.#.#.#.#.#.#.#.#.#.#.</pre>
+
+== EFECTTBL.LIB: animated level art ==
+
+The tiles are <code>dc.w</code> data, 8 words a line, with a blank line between tiles. The hex is lower-case, so this is a different converter from the upper-case dumps.
+
+<code>takicg</code> opens with a tile-order note (<code>EFECTTBL:5-6</code>), the 2-row cell arrangement of the waterfall frames:
+
+<pre>;	00 01 04 05	08 09 0c 0d
+;	02 03 06 07	0a 0b 0e 0f</pre>
+
+<div class="mw-collapsible mw-collapsed">
+'''Told in Chapter 13: Cut Engine Features'''<br>'''Scrolling, deformation and level art'''
+<div class="mw-collapsible-content">
+* '''LZ’s ripple once covered the whole screen.''' The old [[The Sonic Code Book/Symbol Cross-Reference#row-Deform_LZ|<code>Deform_LZ</code>]] ([[The Sonic Code Book/Module Map#row-SCROLL.ASM|<code>SCROLL.ASM:518-538</code>]], in a [[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-comment|<code>comment</code>]] block) applies the wobble table to every line with no water-line test. The shipped ripple starts at [[The Sonic Code Book/The RAM Map#row-waterposi|<code>waterposi</code>]].
+* '''The camera had no dead zone.''' [[The Sonic Code Book/Module Map#row-SCROLL.ASM|<code>SCROLL.ASM:954</code>]] and <code>:962-964</code> keep the original horizontal follow: subtract 160 (<code>$A0</code>) and scroll by whatever’s left, keeping Sonic dead centre. The shipped camera lets him drift between 144 and 160 pixels, and a trailing comment (<code>*$20</code>) shows that window was once twice as wide.
+* '''MZ had a “UFO” animation.''' [[The Sonic Code Book/Module Map#row-EFECT.ASM|<code>EFECT.ASM:148-163</code>]] (in a [[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-comment|<code>comment</code>]] block) cycled 48 tiles of <code>ufocg</code> (<code>EFECTTBL.LIB:447-545</code>, not in the ROM) in five frames, driven by [[The Sonic Code Book/The RAM Map#row-bakyuracnt|<code>bakyuracnt</code>]]. Its timer is the one the shipped MZ torch uses, the disassembly’s [[The Sonic Code Book/The RAM Map#row-v_lani2_time|<code>v_lani2_time</code>]]. A second, different 48-tile lava block (<code>EFECTTBL.LIB:335-445</code>) didn’t ship either.
+
+[[The Sonic Code Book/Cut Engine Features#Scrolling, deformation and level art|Go to Chapter 13: Cut Engine Features →]]
+</div>
+</div>
+
+The MZ “UFO” animation that used <code>ufocg</code>.
+
+Cut data, both in <code>comment @</code> blocks and neither in the ROM:
+
+{| class="wikitable"
+! Line
+! What
+! Note
+|-
+| <code>:335-445</code>
+| '''another 48 tiles (<code>$600</code>) of lava''', directly after <code>yogancg2</code>’s 48 tiles
+| same palette range (<code>$4-$7</code>), different pixels: an alternative or older lava animation (inference)
+|-
+| <code>:447-545</code>
+| '''<code>ufocg:</code>''', 48 tiles (<code>$600</code>)
+| colours <code>$1,$8-$F</code>: UFO graphics placed among the MZ animated art (inference: the UFOs of the MZ background, removed before release)
+|}
+
+== MAPTBL.LIB: level layouts ==
+
+<code>zonemaptbl</code> (<code>:5-38</code>) is 7 zones × 4 acts × three words, <code>a</code>, <code>b</code> and <code>z</code>: <code>dc.w zone1_1a-zonemaptbl,…</code>.
+
+Each layout is <code>dc.b W-1,H-1 ;h & v</code>, with '''decimal''' sizes. Then come 16 bytes a line, one 256×256 chunk ID per byte, with a blank line between layout rows.
+
+<div class="mw-collapsible mw-collapsed">
+'''Told in Chapter 13: Cut Engine Features'''<br>'''Plane “z”: a third scroll layer'''
+<div class="mw-collapsible-content">
+The Mega Drive has two scroll planes. Sonic Team planned for a third.
+
+In the original, scroll positions come in four sets: <code>scra</code>, <code>scrb</code>, <code>scrc</code> and '''<code>scrz</code>''', for the foreground, BG1, BG2 and '''BG3'''. <code>scrz</code> is the disassembly’s <code>bg3</code>. Layer z had its own everything:
+
+* '''Its own layouts.''' <code>MAPTBL.LIB</code> defines every act’s layout as a triple, <code>zoneN_Ma</code>, <code>zoneN_Mb</code>, <code>zoneN_Mz</code>. A third layout buffer, [[The Sonic Code Book/The RAM Map#row--mapwkz|<code>*mapwkz equ rama0+$800 ;128*8 gamen</code>]], is commented out of <code>EQU.LIB:381</code>, and [[The Sonic Code Book/Module Map#row-SCROLL.ASM|<code>SCROLL.ASM:2324-2326</code>]] keeps the commented-out code that loaded it.
+* '''Its own object lists.''' <code>ACTTBL.ASM</code> pairs every act’s list <code>asettblNM</code> with an <code>asettblNz</code>. The loader for them, <code>actsetz</code> ([[The Sonic Code Book/Module Map#row-ACTSET.ASM|<code>ACTSET.ASM:169-182</code>]], in a [[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-comment|<code>comment</code>]] block), spawns objects from layer z’s scroll position (<code>scrz_h_posit + $200</code>) rather than the camera’s.
+* '''Its own render mode.''' An object’s “scroll ride mode” (render-flag bits 2–3) can be screen, FG, BG, or [[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-af_scrz|<code>af_scrz equ 12 ;3_scrollz</code>]] (<code>EQU.LIB:147</code>): an object that scrolls with plane z.
+* '''Its own raster split.''' After [[The Sonic Code Book/Module Map#row-INT.ASM|<code>INT.ASM</code>]]’s first <code>end</code> is <code>h_int2</code> (<code>:422-443</code>), an HBlank handler that '''moves plane B to <code>$A000</code> and swaps the sprite table at a chosen scan line'''. Above the line you see one background; below it, another, with its own sprites.
+* '''A test tool.''' <code>zscrtestmv</code> (“z-scroll test move”, [[The Sonic Code Book/Module Map#row-GAME.ASM|<code>GAME.ASM:1156</code>]]) moves the split line up and down with the D-pad.
+
+[[The Sonic Code Book/Cut Engine Features#Plane “z”: a third scroll layer|Go to Chapter 13: Cut Engine Features →]]
+</div>
+</div>
+
+What the <code>z</code> layouts were for.
+
+=== Dimensions ===
+
+W×H, from the headers:
+
+{| class="wikitable"
+! Act
+! <code>a</code> (FG)
+! <code>b</code> (BG)
+! <code>z</code>
+|-
+| GHZ1/2/3
+| 48×5 / 33×6 / 48×6
+| shared 32×1 (also the ending’s BG)
+| 1×1 dummies
+|-
+| LZ1/2/3/4 (SBZ3)
+| 32×8 / 19×8 / 35×8 / 23×8
+| shared 32×8
+| dummies
+|-
+| MZ1/2/3
+| 26×6 / 27×6 / 28×8
+| 20×6 / 24×6 / 23×7
+| MZ1: '''= <code>zone3_1a</code>''' (label on the same line, <code>:337-338</code>); MZ2/3 dummies
+|-
+| SLZ1/2/3
+| 34×8 / 34×7 / 35×8
+| shared 24×5
+| one shared dummy (<code>:613-618</code>)
+|-
+| SYZ1/2/3
+| 37×5 / 43×6 / 49×7
+| shared 28×2
+| dummies
+|-
+| SBZ1/2/FZ
+| 36×8 / 40×8 / = SBZ2
+| 30×2 / 60×6 / = SBZ2 BG
+| SBZ1 <code>z</code> = its BG (<code>:785-786</code>), SBZ2 <code>z</code> = its BG (<code>:834</code>); FZ dummy
+|-
+| ending
+| 15×3 (header)
+| = GHZ BG
+| dummy
+|}
+
+This matches the disassembly’s <code>Level_Index</code>. Its third word is MZ1’s FG, the SBZ BGs, or else a 4-byte zero block.
+
+=== Commented-out layout data ===
+
+None of the <code>*</code>-commented data is in REV01. Only the SYZ rows are in REV00.
+
+{| class="wikitable"
+! Line
+! What
+! Note
+|-
+| <code>:64-68</code>
+| <code>*zone1_1b:</code> 32×1, chunks <code>$3d,$3f,$40,$42,$43,…</code>
+| GHZ1 once had its own BG row
+|-
+| <code>:102-106</code>
+| <code>*zone1_2b:</code> 32×1, <code>$40,$43,$3d,$41,…</code>
+| GHZ2’s own BG
+|-
+| <code>:150-154</code>
+| two more 32-wide rows under the shared GHZ BG
+| alternative BG rows (the header says 1 row)
+|-
+| <code>:257</code>, <code>:298</code>, <code>:331</code>
+| <code>*zone2_2b:</code>, <code>*zone2_3b:</code>, <code>*zone2_4b:</code> (labels only)
+| LZ acts once had separate BG labels; now all on <code>:195-198</code>
+|-
+| <code>:656-659</code>
+| 2 rows (<code>$3F,$3D,$3E…</code> / <code>$3B,$41,$3C…</code>) under the SYZ BG
+| '''= REV00 <code>levels/syzbg.bin</code>'''; REV01 replaced them with the regular <code>$3f,$3e</code> / <code>$41,$3b</code> rows (<code>:651-654</code>, = <code>syzbg (JP1).bin</code>)
+|-
+| <code>:693</code>, <code>:737</code>
+| <code>*zone5_2b:</code>, <code>*zone5_3b:</code> (labels)
+| SYZ acts once had separate BG labels
+|-
+| <code>:885</code>
+| 3rd row of the ending FG (<code>$2e,$2f,$2a,…</code>)
+| the header (<code>:881</code>) still says 3 rows; row 2 (<code>:884</code>) differs only in its first two chunks (<code>$28,$29</code>)
+|-
+| <code>:887-900</code>
+| <code>*zone7_1b:</code> header <code>02-1,01-1</code> + four 32-byte rows (the GHZ BG rows from <code>:64-68</code>/<code>:102-106</code>/<code>:150-154</code>)
+| the ending once had its own BG; now <code>zone7_1b</code> = GHZ BG (<code>:143</code>)
+|}
+
+<div class="mw-collapsible mw-collapsed">
+'''Told in Chapter 15: Fossils'''<br>'''REV00 kept as comments'''
+<div class="mw-collapsible-content">
+The tree is REV01 ([[The Sonic Code Book/Byte for Byte|Chapter 2]]). But when the team made the REV01 changes in May 1991, they often commented out the REV00 line rather than deleting it. Every one of these matches an <code>if Revision=0</code> block in the disassembly:
+
+{| class="wikitable"
+! Original
+! REV00 content
+|-
+| [[The Sonic Code Book/Module Map#row-MAIN.ASM|<code>MAIN.ASM:36</code>]]
+| the header <code>GM 00001009-00</code> and checksum <code>$264A</code>
+|-
+| [[The Sonic Code Book/Module Map#row-SCROLL.ASM|<code>SCROLL.ASM:328-333</code>]]
+| the four <code>…_vdp</code> scroll copies REV01 removed from [[The Sonic Code Book/Symbol Cross-Reference#row-scroll|<code>DeformLayers</code>]] (two of them are plane z’s: [[The Sonic Code Book/Cut Engine Features#Plane “z”: a third scroll layer|Chapter 13]])
+|-
+| [[The Sonic Code Book/Module Map#row-ETC.ASM|<code>ETC.ASM:272-305</code>]] ([[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-comment|<code>comment</code>]]), <code>:6</code>
+| <code>CalcSqrt</code>, REV00 only. <code>PLAYER</code>, <code>ADVA</code> and <code>ENDDEMO</code> still <code>.extern sqr</code>
+|-
+| [[The Sonic Code Book/Module Map#row-GAME.ASM|<code>GAME.ASM:778</code>]]
+| the demo input read marked <code>(old)</code> ([[The Sonic Code Book/The Demo Recorder|Chapter 16]])
+|-
+| [[The Sonic Code Book/Module Map#row-PLAYSUB.ASM|<code>PLAYSUB.ASM:159</code>]], <code>:169</code>
+| the drowning wobble row with its stray <code>$04</code>
+|-
+| [[The Sonic Code Book/Module Map#row-DEVTBL.ASM|<code>DEVTBL.ASM:210</code>]], <code>:362-364</code>, <code>:464</code>
+| PLC entries <code>Nem_LzSonic</code> (<code>mogakicg</code>, “struggling”), <code>Nem_Warp</code> (<code>backtocg</code>), <code>Nem_EndEggman</code> (<code>lboss</code>, “last boss”)
+|-
+| [[The Sonic Code Book/Module Map#row-EDIT.ASM|<code>EDIT.ASM:351-365</code>]]
+| the REV00 ending debug list: a bumper and 11 animals (<code>dc.w 02 *13</code>)
+|-
+| [[The Sonic Code Book/Module Map#row-ADVA.ASM|<code>ADVA.ASM:581-603</code>]] (after <code>end</code>)
+| the level-select text in REV00 order
+|-
+| <code>MAPTBL.LIB:656-659</code>
+| the REV00 SYZ background layout
+|-
+| <code>ZONE2ACT.LIB:1446</code>, <code>:1524</code>
+| LZ3’s REV00-only [[The Sonic Code Book/Symbol Cross-Reference#row-tekyu|<code>tekyu</code>]] and [[The Sonic Code Book/Symbol Cross-Reference#row-uni|<code>uni</code>]] placements
+|}
+
+[[The Sonic Code Book/Fossils#REV00 kept as comments|Go to Chapter 15: Fossils →]]
+</div>
+</div>
+
+=== The ending’s missing third row ===
+
+The ending header is <code>15-1,03-1</code> (<code>:881</code>), but row 3 (<code>:885</code>) is <code>*</code>-commented out.
+
+The game reads the third row from the following bytes: the <code>zone7_1z</code> dummy and the start of <code>bigringcg</code>, all zeros. So it’s harmless.
+
+The disassembly’s <code>levels/ending.bin</code> has the header <code>0E 02</code>, with only 2 rows of data.
+
+=== Fingerprints ===
+
+<code>:1</code> is the editor-macro line, a recorded keyboard macro that turns hex-dump lines into <code>dc.b</code> lines.
+
+<div class="mw-collapsible mw-collapsed">
+'''Told in Chapter 15: Fossils'''<br>'''Debug and test hooks'''
+<div class="mw-collapsible-content">
+The tree is full of switches the developers flipped while they worked. All of these are commented out or after an <code>end</code>:
+
+* '''Pad 2 moves the LZ water level''': Left and Right on controller 2 lower and raise it ([[The Sonic Code Book/Module Map#row-GAME.ASM|<code>GAME.ASM:401-412</code>]]).
+* '''Ten seconds of invulnerability''' after a hit, marked <code>;*** no dummy ***</code> ([[The Sonic Code Book/Module Map#row-COLI.ASM|<code>COLI.ASM:269</code>]]). It shipped as two.
+* '''Infinite invincibility''' (<code>*	bra.b	?end</code> skipping the countdown, [[The Sonic Code Book/Module Map#row-PLAYER.ASM|<code>PLAYER.ASM:141</code>]]), and a '''shield at level start''' ([[The Sonic Code Book/Module Map#row-GAME.ASM|<code>GAME.ASM:160</code>]], <code>*	move.b	#baria_act,actwk06</code>).
+* '''Hold A to switch off slope physics''' ([[The Sonic Code Book/Module Map#row-PLAYER.ASM|<code>PLAYER.ASM:910</code>]]).
+* '''Revive after death''': B or C revives Sonic, A goes back to the title ([[The Sonic Code Book/Module Map#row-PLAYER.ASM|<code>PLAYER.ASM:1654-1668</code>]]).
+* '''Special-stage rotation on A/B, stopped by Start''' ([[The Sonic Code Book/Module Map#row-SPACT.ASM|<code>SPACT.ASM:130-144</code>]]).
+* '''A pause-mode background stepper''': while paused, Up/Down moves a background layer by one pixel and advances a single frame ([[The Sonic Code Book/Module Map#row-IO.ASM|<code>IO.ASM:267-282</code>]]).
+* '''On-screen hex readouts''' of X, Y, speeds, angle and status, built from <code>act04</code> digit sprites, including a scrolling history ([[The Sonic Code Book/Module Map#row-PLAYER.ASM|<code>PLAYER.ASM:1489-1571</code>]], [[The Sonic Code Book/Module Map#row-GAME.ASM|<code>GAME.ASM:1173-1265</code>]], <code>:1395-1426</code>).
+* '''Alternative debug-HUD sources''' for <code>HudDebug</code>: Sonic’s speeds, the BG scroll, the boundaries and the free [[The Sonic Code Book/The RAM Map#row-debugwork|<code>debugwork</code>]] long ([[The Sonic Code Book/Module Map#row-SCORE.ASM|<code>SCORE.ASM:307-320</code>]]).
+* '''A frame viewer''': an animation that steps through all 82 of Sonic’s frames, listed <code>01</code> to <code>82</code> ([[The Sonic Code Book/Module Map#row-PLAYER.ASM|<code>PLAYER.ASM:2123-2128</code>]]). [[The Sonic Code Book/Symbol Cross-Reference#row-play02|<code>play02</code>]] (Obj10) is a free-moving pose tool on top ([[The Sonic Code Book/Never Linked#PHOTO.ASM: a photo studio in a game mode|Chapter 11]]).
+* '''Object-capacity tests''' that fill 40–80 slots with <code>act06</code> in grids and rings ([[The Sonic Code Book/Module Map#row-GAME.ASM|<code>GAME.ASM:1266-1330</code>]]), and the CPU-load meter ([[The Sonic Code Book/Mysteries Solved|Chapter 14]]).
+* '''Exception test cases''' that trigger every 68000 exception, after <code>MDICE.ASM</code>’s <code>end</code> (<code>:274-293</code>).
+* '''One still assembled''': [[The Sonic Code Book/Module Map#row-GOLE.ASM|<code>GOLE.ASM:126</code>]] clears invincibility at the goal with <code>clr.b plpower_m ************TEST</code>, and the tag shipped with it.
+
+[[The Sonic Code Book/Fossils#Debug and test hooks|Go to Chapter 15: Fossils →]]
+</div>
+</div>
+
+The macro decoded, keystroke by keystroke.
+
+FG layouts are UPPER-case hex. Every chunk byte with bit 7 set, the loop flag, is typed in lower case, plus a few lower-case retouches:
+
+{| class="wikitable"
+! Chunk
+! Zone
+! Note
+|-
+| <code>$b5</code>
+| GHZ
+|
+|-
+| <code>$b4</code>
+| SLZ
+|
+|-
+| <code>$aA</code>
+| SLZ
+| a half-retyped <code>$2A</code>
+|}
+
+<code>FCOL.ASM:395-399</code> strips the loop flag. If Sonic’s <code>af_loop</code> bit is set, it uses chunk+1, the other path. So the layouts were exported by a tool, and the loop flags added by hand.
+
+== RINGCG.LIB: giant ring art ==
+
+<code>bigringcg</code> (<code>:3-211</code>) is <code>$C40</code> bytes (98 tiles) of <code>dc.w</code>, UPPER-case, 8 words a line. It equals <code>artunc/Giant Ring.bin</code>. Nothing is commented out.
+
+== TBL.EQU ==
+
+<code>cf -eb &lt;name>.sym &lt;name>.equ</code> (<code>AL.BAT:49</code>, <code>:68</code>) produces <code>TBL.EQU</code> and <code>ACTTBL.EQU</code> from the separately linked tables. Each lists every <code>.public</code> symbol, sorted alphabetically, as <code>name equ $0xxxxx</code>.
+
+They give the main program the addresses for its <code>.extern</code>s, via the untracked <code>data\data.asm</code> that AL.BAT assembles right after (inference). The users are <code>FCOL.ASM:7</code>, <code>GAME.ASM:12</code>, <code>ENDING.ASM:13</code>, <code>EFECT.ASM</code>, <code>SPRSCR.ASM</code>, <code>SCROLL.ASM</code>, <code>ACTSET.ASM</code>, <code>KASSYA.ASM</code> and <code>BELTC.ASM</code>.
+
+<div class="mw-collapsible mw-collapsed">
+'''Told in Chapter 6: Five Images, One Cartridge'''<br>'''The program knows the data by name'''
+<div class="mw-collapsible-content">
+The data image isn’t in the tree, but the program was linked against it. <code>h:data</code> is in the link (<code>AL.LNK</code>), and <code>AC.EVT</code> lists '''168 data symbols''': <code>logocg $1E700</code> (= [[The Sonic Code Book/Symbol Cross-Reference#row-Nem_SegaLogo|<code>Nem_SegaLogo</code>]]), [[The Sonic Code Book/Symbol Cross-Reference#row-zone1map|<code>zone1map</code>]], [[The Sonic Code Book/Symbol Cross-Reference#row-playcg|<code>playcg</code>]] (Sonic’s art), and so on. Yet <code>AC.S28</code> stops at <code>$1E271</code>. The data bytes came from <code>data\data.s28</code>, loaded separately (<code>S.CMD</code>: <code>ld data\data</code>).
+
+Three sound-bank symbols are in <code>AC.EVT</code> too:
+
+{| class="wikitable"
+! Original
+! Address
+! Disassembly
+|-
+| [[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-sound|<code>sound</code>]]
+| <code>$71B4C</code>
+| [[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-sound|<code>UpdateMusic</code>]]
+|-
+| [[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-pcm_top|<code>pcm_top</code>]]
+| <code>$72E7C</code>
+| [[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-pcm_top|<code>DACDriver</code>]]
+|-
+| [[The Sonic Code Book/EQU.LIB and MACRO.LIB#row-pcm_end|<code>pcm_end</code>]]
+| <code>$745DC</code>
+| —
+|}
+
+[[The Sonic Code Book/Five Images, One Cartridge#The program knows the data by name|Go to Chapter 6: Five Images, One Cartridge →]]
+</div>
+</div>
+
+All 26 symbols, the 25 below plus <code>asettbl</code> in <code>ACTTBL.EQU</code> ([[The Sonic Code Book/Object Placement#ACTTBL.EQU|Object Placement]]), were checked against a re-assembly of the source and against the REV01 symbol map. All match.
+
+{| class="wikitable"
+! Symbol
+! <code>.EQU</code> value
+! Assembled
+! Disassembly
+|- id="row-AngleMap"
+| <code>scddirtbl</code>
+| <code>$062900</code>
+| <code>$62900</code>
+| <code>AngleMap</code><sup>[[The Sonic Code Book/Reading the Symbol Files#ref-AngleMap|19]]</sup>
+|- id="row-CollArray1"
+| <code>scdtbl</code>
+| <code>$062a00</code>
+| <code>$62A00</code>
+| <code>CollArray1</code><sup>[[The Sonic Code Book/Foot Collision#ref-CollArray1|17]]</sup><sup>[[The Sonic Code Book/Reading the Symbol Files#ref-CollArray1|19]]</sup>
+|-
+| <code>scdtblwk</code>
+| <code>$062a00</code>
+| <code>$62A00</code>
+| <code>CollArray1</code><sup>[[The Sonic Code Book/Foot Collision#ref-CollArray1|17]]</sup><sup>[[The Sonic Code Book/Reading the Symbol Files#ref-CollArray1|19]]</sup>
+|-
+| <code>scdtblwk2</code>
+| <code>$063a00</code>
+| <code>$63A00</code>
+| <code>CollArray2</code>
+|- id="row-Col_GHZ"
+| <code>zone1scd</code>
+| <code>$064a00</code>
+| same
+| <code>Col_GHZ</code><sup>[[The Sonic Code Book/Foot Collision#ref-Col_GHZ|17]]</sup>
+|-
+| <code>zone2scd</code>
+| <code>$064b9a</code>
+| same
+| <code>Col_LZ</code>
+|-
+| <code>zone3scd</code>
+| <code>$064c62</code>
+| same
+| <code>Col_MZ</code>
+|-
+| <code>zone4scd</code>
+| <code>$064df2</code>
+| same
+| <code>Col_SLZ</code>
+|-
+| <code>zone5scd</code>
+| <code>$064fe6</code>
+| same
+| <code>Col_SYZ</code>
+|-
+| <code>zone6scd</code>
+| <code>$0651da</code>
+| same
+| <code>Col_SBZ</code>
+|- id="row-SS_1"
+| <code>rotmaptbl0</code>
+| <code>$065432</code>
+| same
+| <code>SS_1</code><sup>[[The Sonic Code Book/Never Linked#ref-SS_1|11]]</sup>
+|-
+| <code>rotmaptbl1</code>
+| <code>$0656ac</code>
+| same
+| <code>SS_2</code>
+|-
+| <code>rotmaptbl2</code>
+| <code>$065abe</code>
+| same
+| <code>SS_3</code>
+|-
+| <code>rotmaptbl3</code>
+| <code>$065e1a</code>
+| same
+| <code>SS_4</code>
+|-
+| <code>rotmaptbl4</code>
+| <code>$0662f4</code>
+| same
+| <code>SS_5</code>
+|- id="row-SS_6"
+| <code>rotmaptbl5</code>
+| <code>$0667a4</code>
+| same
+| <code>SS_6</code><sup>[[The Sonic Code Book/Never Linked#ref-SS_6|11]]</sup>
+|-
+| <code>takicg</code>
+| <code>$066a96</code>
+| same
+| <code>Art_GhzWater</code>
+|-
+| <code>himawaricg</code>
+| <code>$066c96</code>
+| same
+| <code>Art_GhzFlower1</code>
+|-
+| <code>hanacg</code>
+| <code>$067096</code>
+| same
+| <code>Art_GhzFlower2</code>
+|-
+| <code>yogancg1</code>
+| <code>$067516</code>
+| same
+| <code>Art_MzLava1</code>
+|-
+| <code>yogancg2</code>
+| <code>$067816</code>
+| same
+| <code>Art_MzLava2</code>
+|-
+| <code>efirecg</code>
+| <code>$067e16</code>
+| same
+| <code>Art_MzTorch</code>
+|-
+| <code>bomcg</code>
+| <code>$068116</code>
+| same
+| <code>Art_SbzSmoke</code>
+|- id="row-Level_Index"
+| <code>zonemaptbl</code>
+| <code>$068b96</code>
+| <code>$68B96</code>
+| <code>Level_Index</code><sup>[[The Sonic Code Book/Cut Engine Features#ref-Level_Index|13]]</sup><sup>[[The Sonic Code Book/Reading the Symbol Files#ref-Level_Index|19]]</sup>
+|-
+| <code>bigringcg</code>
+| <code>$06a2e4</code>
+| <code>$6A2E4</code>
+| <code>Art_BigRing</code>
+|}
+
+Not exported (no <code>.public</code>): the per-act layout and object-list labels, <code>kassya*</code>, <code>beltc*</code>, <code>ufocg</code>, and the commented <code>rotmaptbl</code>s.
+
+<code>scdtbl</code> is exported although its data is commented out. It now equals <code>scdtblwk</code>.

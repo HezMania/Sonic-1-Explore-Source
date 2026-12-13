@@ -1,0 +1,3218 @@
+{{Sonic_Notes_AI_disclaimer}}
+
+''Appendix O''<br>''Mr. Eggman's paperwork''
+
+Translations of the Japanese comments in <code>BOSS1-7.ASM</code>, <code>B7ETC.ASM</code> and <code>MASIN.ASM</code>, the most heavily annotated files in the original Sonic 1 source tree. See also [[The Sonic Code Book/Source Comments, Translated|Appendix N]], and [[The Sonic Code Book/Who Wrote What|Chapter 10]] for the story.
+
+Source: the original tree (line numbers = original tree). Disasm counterparts from [[The Sonic Code Book/Module Map|Appendix A]] / [[The Sonic Code Book/Symbol Cross-Reference|Appendix B]].
+
+{| class="wikitable"
+! File
+! Lines
+! Lines with Japanese
+! File date (mtime)
+! Disasm counterpart
+|-
+| BOSS1.ASM
+| 748
+| 203
+| 1991-04-29 14:35
+| <code>3D Boss - Green Hill</code> (BossGreenHill), <code>48 Eggman's Swinging Ball</code> (BossBall), <code>BossDefeated</code>/<code>BossMove</code> (sonic.asm 6847–6890), <code>_maps/Eggman</code>, <code>_anim/Eggman</code>, <code>_maps/Boss Items</code>
+|-
+| BOSS2.ASM
+| 454
+| 129
+| 1991-05-15 14:04
+| <code>77 Boss - Labyrinth</code>
+|-
+| BOSS3.ASM
+| 719
+| 255
+| 1991-04-29 14:39
+| <code>73 Boss - Marble</code>, <code>74 MZ Boss Fire</code>
+|-
+| BOSS4.ASM
+| 900
+| 297
+| 1991-04-29 15:46
+| <code>7A Boss - Star Light</code>, <code>7B SLZ Boss Spikeball</code>
+|-
+| BOSS5.ASM
+| 847
+| 278
+| 1991-04-29 14:41
+| <code>75 Boss - Spring Yard</code>, <code>76 SYZ Boss Blocks</code>
+|-
+| BOSS6.ASM
+| 526
+| 137
+| 1991-04-29 02:05
+| <code>82 Eggman - Scrap Brain 2</code> (ScrapEggman), <code>83 SBZ Eggman's Crumbling Floor</code> (FalseFloor), <code>Map_SEgg</code>/<code>Ani_SEgg</code>
+|-
+| BOSS7.ASM
+| 718
+| 156
+| 1991-05-15 00:35
+| <code>85 Boss - Final</code> (BossFinal)
+|-
+| B7ETC.ASM
+| 709
+| 140
+| 1991-04-29 03:00
+| <code>84 FZ Eggman's Cylinders</code> (EggmanCylinder), <code>86 FZ Plasma Ball Launcher</code> (BossPlasma)
+|-
+| MASIN.ASM
+| 320
+| 90
+| 1991-04-21 16:11
+| <code>3E Prison Capsule</code> (Prison)
+|}
+
+No half-width katakana occurs in any of these nine files (checked U+FF61–FF9F). Full-width alphanumerics are used for emphasis (ＺＯＮＥ, ＨＰ, ＣＧ, ＳＩＮ, ＯＨ　ＭＹ　ＧＯＤ).
+
+== 0. Translator’s glossary (jargon used throughout) ==
+
+{| class="wikitable"
+! Term
+! Reading
+! Meaning here
+|-
+| ワーク
+| wāku
+| “work” = an object’s RAM slot (<code>actwk</code> entry, $40 bytes) or a RAM field. ワークアドレス = slot address; ワークの空き = a free slot.
+|-
+| 本体
+| hontai
+| “main body”: the parent object (the airship / Eggman body) that the child parts follow.
+|-
+| おやじ / oyaji
+| oyaji
+| “old man / pops / the boss” — the programmer’s name for Eggman (labels <code>boss1oyaji</code>, <code>bossoyaji</code>, <code>b7oyaji</code>; BOSS6/7 comments).
+|-
+| Ｍｒ．エッグマン / エッグマン / えっぐまん
+|
+| Eggman. Section headers use “Mr. Eggman”; BOSS7/B7ETC also write it in hiragana えっぐまん. “Robotnik” never appears.
+|-
+| 飛行船
+| hikōsen
+| “airship / blimp” = the Egg Mobile.
+|-
+| 飛行機
+| hikōki
+| “aeroplane” = the FZ escape craft.
+|-
+| バックファイア / バーナー / アフターバーナー
+|
+| backfire / burner / afterburner = the exhaust-flame sprites.
+|-
+| パターン
+| patān
+| sprite frame (mapping frame); パターンチェンジ = run the animation script (<code>patchg</code>); パターンナンバー = <code>patno</code>.
+|-
+| マスタ(ー)ナンバー
+| masutā nanbā
+| “master number” = <code>mstno</code>, the animation-script index.
+|-
+| マップ　テーブル
+|
+| “map table” = sprite mappings table.
+|-
+| コリジョン
+| korijon
+| collision (<code>colino</code> = collision type, <code>atariridesub</code> = solid/platform collision).
+|-
+| ダメージング
+| damējingu
+| “damaging” = the post-hit flashing/invulnerable period.
+|-
+| ステータス
+| sutētasu
+| an object’s status block, i.e. its slot fields; “ステータスを増やす” = allocate more object slots.
+|-
+| イニシアル
+| inisharu
+| “initial” = initialisation routine.
+|-
+| モード / アクション
+|
+| mode = routine counter (<code>r_no0</code>/<code>r_no1</code>) value; アクション = an object’s per-frame routine (“action”).
+|-
+| イント
+| into
+| “int” = interrupt, i.e. one V-blank = one frame (“８イント毎” = every 8 frames).
+|-
+| フレームアウト
+| furēmu auto
+| “frame out” = leaving the screen (→ <code>frameout</code> deletes the object).
+|-
+| ＣＧ
+|
+| “computer graphics” = tile art / VRAM pattern data.
+|-
+| リミッター
+| rimittā
+| the right camera limit <code>scralim_right</code>.
+|-
+| 鬼火
+| onibi
+| “demon fire / will-o’-the-wisp” = the FZ plasma balls (<code>onibi</code>).
+|-
+| 製造機
+| seizōki
+| “manufacturing machine” = the prison capsule (<code>masin</code> = machine).
+|-
+| 飛んだら / ジャンプ
+|
+| “if it jumps here” = “if this branch is taken”.
+|}
+
+== 1. Shared boilerplate (collapsed) ==
+
+BOSS2–5 were cloned from BOSS1; these comment blocks are verbatim (or nearly) in every copy.
+
+{| class="wikitable"
+! #
+! Original
+! English
+! Where
+|-
+| B1
+| <code>cddat のうちの左右のビットと（ジャンプ／歩き）のビットを保持。</code>
+| “Keep the left/right bit and the (jump/walk) bit of cddat.” (copies cddat bits 0–1 into actflg render flags; “jump/walk” is how the player object reads bit 1 — for a boss it acts as the y-flip bit)
+| BOSS1:69-70, BOSS2:115-116, BOSS3:117-118, BOSS4:160-161, BOSS5:107-108, BOSS6:101-102 (commented out)
+|-
+| B2
+| <code>上下に小さくフワフワする。</code>
+| “Bob up and down slightly.” (フワフワ = floating gently)
+| BOSS1:91, BOSS3:134, BOSS4:193, BOSS5:138
+|-
+| B3
+| <code>爆発中か？</code> / <code>ダメージを受けきったか？</code> / <code>ダメージを受けたか？</code> / <code>ダメージング中か？</code> / <code>点滅時間の設定。</code> / <code>爆発音。</code> / <code>ダメージ中の点滅。</code> / <code>黒。</code> / <code>白。</code> / <code>カラー設定。</code> / <code>コリジョン再開。</code>
+| “Exploding?” / “Has it taken all the damage it can?” (HP gone) / “Has it taken damage?” / “In the damage period?” / “Set the blink time.” / “Explosion sound.” / “Blinking while damaged.” / “Black.” / “White.” / “Set the colour.” / “Resume collision.”
+| BOSS1:99-120, BOSS2:152-173, BOSS3:158-179, BOSS4:207-228, BOSS5:153-174
+|-
+| B4
+| <code>やられちゃった。</code> / <code>爆発中のモードへ。</code> (<code>爆発のモードへ。</code>) / <code>爆発時間の設定</code>
+| “Got beaten (oops).” (やられちゃった = casual, “it went and got done in”) / “To the exploding mode.” / “Set the explosion time.”
+| BOSS1:123-127, BOSS2:178-181 (<code>爆発の設定</code> “explosion setup”), BOSS3:182-186, BOSS4:231-235, BOSS5:177-181
+|-
+| B5
+| <code>初期化データテーブル。</code> / <code>Ｎつのパーツに分かれる。</code> / <code>以下?pass0まで、本体以外用。</code> / <code>ここで飛んだら少し困る。</code> / <code>本体ポジションをコピー。</code> / <code>左を向く。</code> / <code>(各種)ステータスをセット。</code> / <code>本体のワークのアドレス。</code> / <code>イニシアルの終了。</code>
+| “Initialisation data table.” / “Splits into N parts.” / “From here down to ?pass0: for everything except the body.” / “If it jumps (branches) here, that’s a bit of a problem.” (= no free slot) / “Copy the body position.” / “Face left.” / “Set the (various) status fields.” / “Address of the body’s work slot.” / “End of initialisation.”
+| BOSS2:78-100, BOSS3:82-104, BOSS4:108-130, BOSS5:71-93, BOSS6:55-88
+|-
+| B6
+| <code>基本ポジションを</code> <code>セット。</code>
+| “Set the base position.”
+| BOSS2:72-73, BOSS3:77-78, BOSS4:103-104, BOSS5:66-67, BOSS6:57-58
+|-
+| B7
+| <code>パターンチェンジ。</code> / <code>マスタポジションで移動。</code> / <code>表示用の処置。</code> <code>〃</code>
+| “Pattern change (animate).” / “Move using the master position” (<code>speedset_m</code>, fixed-point xposi_m/yposi_m) / “Measures for display” (copy master → display position)
+| BOSS2:113,148-150; BOSS3:115,140,155-156; BOSS4:157,192,202-204; BOSS5:105,144-146
+|-
+| B8
+| <code>飛行船に乗っているＭｒ．エッグマンのアクション。</code> / <code>(デフォルトの)マスタナンバー。</code> / <code>本体のワークを探し出す。</code> / <code>本体の状態。</code> / <code>黒こげエッグマン。</code> / <code>ダメージングの最中か？？</code> / <code>びっくりエッグマン。</code> / <code>ソニックはダメージ中か？</code> / <code>笑うエッグマン。</code> / <code>マスタナンバーをセット。</code> / <code>逃げている最中か？</code> / <code>画面外まで逃げ切ったのか？</code> / <code>逃げきった。</code>
+| “Action of Mr. Eggman riding in the airship.” / “(Default) master number.” / “Look up the body’s work.” / “The body’s state.” / “Charred Eggman.” / “In the middle of the damage period??” / “Startled Eggman.” / “Is Sonic hurt?” / “Laughing Eggman.” / “Set the master number.” / “In the middle of fleeing?” / “Has he got clean away off-screen?” / “Got away.”
+| BOSS1:304-337, BOSS2:373-405, BOSS3:412-450, BOSS4:423-451, BOSS5:494-553
+|-
+| B9
+| <code>飛行船のバックファイア。</code> / <code>デフォルト</code> / <code>逃げて居る最中か？</code> / <code>逃げの処理。</code> <code>〃</code> / <code>横に移動しないときは、</code> <code>出さない。</code>
+| “The airship’s backfire.” / “Default.” / “In the middle of fleeing?” / “Fleeing processing. (ditto)” / “When it isn’t moving horizontally, don’t show it.”
+| BOSS1:348-360, BOSS2:414-431, BOSS3:459-474, BOSS4:458-472 (472-473 commented out), BOSS5:559-574, BOSS7:520-533
+|-
+| B10
+| <code>飛行船とＭｒ．エッグマン・Ｘを同調させる。</code> / <code>Ｍｒ．エッグマンとバックファイアは</code> <code>パターンチェンジをする。</code> / <code>本体のポジションをもらう。</code> / <code>本体のステータスをもらう。</code>
+| “Synchronise the airship with Mr. Eggman and X” (X = backfire / nozzle / needle / legs) / “Mr. Eggman and the backfire run a pattern change.” / “Get the body’s position.” / “Get the body’s status.”
+| BOSS1:366, BOSS2:439-450, BOSS3:482-493, BOSS4:482-493, BOSS5:582-593, BOSS7:542-550
+|-
+| B11
+| <code>落ちるタイマー。</code> / <code>加速しながら落ちる。</code> / <code>上昇終わりか？</code> / <code>上昇中</code> / <code>アフタバーナー点火</code> / <code>モードを進める。</code> / <code>加速しながら上がる。</code> / <code>上昇終了。</code> / commented <code>;jsr actwkchk ;アフターバーナー</code> <code>;ワークの空きが無かった。</code> <code>;アクションをセット。</code>
+| “Falling timer.” / “Fall while accelerating.” / “Finished rising?” / “Rising.” / “Afterburner ignition.” / “Advance the mode.” / “Rise while accelerating.” / “Rise finished.” / commented out: “Afterburner” / “There was no free work slot.” / “Set the action.”
+| BOSS1:240-273, BOSS2:323-325, BOSS3:336-381, BOSS4:357-398, BOSS5:425-465
+|-
+| B12
+| <code>逃げのスピード。</code> <code>〃</code> / <code>リミッター設定。</code> / <code>リミッター(の方)を先に進める。</code> / <code>画面内に居るか？</code> / <code>出たから消しちゃえ！</code> / <code>移動</code>
+| “Escape speed. (ditto)” / “Limiter setting.” / “Advance the limiter first.” (push <code>scralim_right</code> ahead of the boss) / “Is it on screen?” / “It’s left, so let’s just erase it!” / “Move.”
+| BOSS1:286-298, BOSS2:348-365, BOSS3:394-405, BOSS4:409-419, BOSS5:477-487
+|-
+| B13
+| <code>┌────┐│ＥＸＩＴ│└────┘</code>
+| “EXIT” banner over <code>erase_status: jmp frameout</code> (B7ETC also has an ＥＮＴＲＡＮＣＥ banner, 51-53)
+| BOSS4:68-70, BOSS6:26-28, BOSS7:44-46, B7ETC:45-47
+|-
+| B14
+| <code>; B01              Ｈサイズ 064 Ｖサイズ 056</code>
+| “B01, H size 064, V size 056” — sprite-editor cell name + bounding box. Tool-generated (the same format occurs in ~90 files across the tree).
+| BOSS1 ×22 (593-743), BOSS4 ×2 (894, 897), BOSS5 ×1 (828, cell named <code>BROCK</code>), BOSS6 ×2 (329, 508), BOSS7 ×7 (666-714, incl. 2 commented), B7ETC ×22 (298-384, 616-628, 659-707; the 6 piston lines are identical copies of the first), MASIN ×6 (229-273)
+|-
+| B15
+| <code>マップ　テーブル</code>
+| “Map table” (sprite mappings)
+| BOSS5:817, BOSS6:499, BOSS7:652/694, B7ETC:277/633
+|}
+
+== 2. Per-file tables (file-specific comments) ==
+
+=== BOSS1.ASM — GHZ boss (airship + wrecking ball); also the shared Eggman/boss-item art ===
+
+{| class="wikitable"
+! Line
+! Original
+! English
+! Annotates
+|-
+| 14, 55
+| <code>本体のワークのアドレス。</code>
+| Address of the body’s work slot.
+| <code>actwkadr equ $34</code>
+|-
+| 27
+| <code>r_no0 で選択。</code>
+| Selected by r_no0.
+| <code>boss1_move_tbl</code>
+|-
+| 28-31
+| <code>初期化</code> / <code>飛行船</code> / <code>エッグマン</code> / <code>バックファイア</code>
+| Initialise / airship / Eggman / backfire
+| jump-table entries
+|-
+| 32
+| <code>r_no0 mstno を操作する。</code>
+| Manipulates r_no0 and mstno.
+| <code>boss1tbl</code>
+|-
+| 75-81
+| <code>上からゆっくり降りてくる。</code> / <code>定位置に進む。</code> / <code>待っている。</code> / <code>左右に動く。</code> / <code>爆発する。</code> / <code>落ちる。</code> / <code>逃げる。</code>
+| Slowly comes down from above / advances to its set position / is waiting / moves left and right / explodes / falls / flees
+| <code>boss1move_tbl</code>, r_no1 $00–$0c
+|-
+| 85
+| <code>指定の高さに来たか？</code>
+| Reached the specified height?
+| <code>cmpi.w #$338,yposi_m</code>
+|-
+| 87-88
+| <code>指定の高さまでの降下が終了したので、次のルーチンへ（r_no1を更新）。</code>
+| The descent to the specified height is done, so on to the next routine (update r_no1).
+|
+|-
+| 137
+| <code>飛行船の上にランダムに爆発を起こす。</code>
+| Set off explosions at random over the airship.
+| <code>bossbomb</code> (disasm <code>BossDefeated</code>)
+|-
+| 138-139
+| <code>８イントごとに、１つ爆発を発生する。</code>
+| Spawn one explosion every 8 ints (frames).
+| <code>systemtimer+3 & 7</code>
+|-
+| 160
+| <code>xposi_m & yposi_m を使った移動。</code>
+| Movement using xposi_m & yposi_m.
+| <code>speedset_m</code> (disasm <code>BossMove</code>)
+|-
+| 176-177
+| <code>スピードを設定。</code> <code>〃</code>
+| Set the speed. (ditto)
+|
+|-
+| 179
+| <code>所定の位置に着いたか？</code>
+| Arrived at the designated position?
+| <code>cmpi.w #$2a00,xposi_m</code> — line 180 keeps <code>*cmpi.w #$0200,xposi_m(a0)</code> (test position)
+|-
+| 184
+| <code>次のモードへ。</code>
+| To the next mode.
+|
+|-
+| 185-186
+| <code>*玉を出す</code> / <code>玉用のワークを確保。</code>
+| Put out the ball / Secure a work slot for the ball.
+| spawn <code>btama</code>
+|-
+| 191
+| <code>本体のワークを格納。</code>
+| Store the body’s work [address].
+|
+|-
+| 196
+| <code>待っている。</code>
+| Waiting.
+| <code>boss1_2</code>
+|-
+| 205-206
+| <code>１番最初だけは、ゆっくりと左に向かう。</code>
+| Only the very first time, head left slowly.
+| <code>#64*2-1</code>, <code>#$040</code> (line 203: <code>*cmpi.w #$0200</code>, test position again)
+|-
+| 208-210
+| <code>方向を確認して、スピードの符号を変える。</code>
+| Check the direction and change the sign of the speed.
+|
+|-
+| 215
+| <code>移動カウントダウン。</code>
+| Movement countdown.
+|
+|-
+| 226
+| <code>端で待つモードへ。</code>
+| To the wait-at-the-edge mode.
+| <code>subq.b #word,r_no1</code>
+|-
+| 234
+| <code>（上にある）</code>
+| (It’s above.)
+| <code>bra.w bossbomb</code> — routine is earlier in the file
+|-
+| 236, 238, 239
+| <code>右を向く。</code> / <code>横移動停止。</code> / <code>モードを進める。</code>
+| Face right / stop horizontal movement / advance the mode
+| <code>boss1_4</code>
+|-
+| 291
+| <code>リミッターの方を先に進める。</code>
+| Advance the limiter first.
+| line 289 keeps <code>*cmpi.w #$02c0,scralim_right</code> (test value)
+|-
+| 306
+| <code>マスタナンバー。</code>
+| Master number.
+| <code>moveq #01,d1</code>
+|-
+| 310
+| <code>玉が出るのを待っているのか？？</code>
+| Is it waiting for the ball to come out??
+| r_no1 == 4
+|-
+| 312
+| <code>１ステージの場合。</code>
+| In the case of stage 1.
+| <code>cmpi.w #$2a00,xposi_m(a1)</code> → laughing face only at GHZ’s spot. Implies the routine was meant to be shared by several stages.
+|-
+| 366
+| <code>飛行船とＭｒ．エッグマン・砲丸・鎖を同調させる。</code>
+| Synchronise the airship with Mr. Eggman, the cannonball and the chain.
+| <code>boss1sub</code> — '''comment over-claims''': only the face and flame call <code>boss1sub</code>; ball and chain use <code>btamasub</code> (486-501)
+|-
+| 389
+| <code>ボス用の球のアクション。</code>
+| Action of the boss’s ball.
+| <code>btama</code> (disasm <code>BossBall</code>)
+|-
+| 401-402
+| <code>これが鎖の本体になる</code> / <code>飛行船とのジョイント。</code>
+| This becomes the main body of the chain / the joint with the airship.
+| the btama object itself is the anchor
+|-
+| 417, 418
+| <code>r_no0 = 06 は鎖のアクション。</code> / <code>鎖のパターン</code>
+| r_no0 = 06 is the chain action / chain pattern
+| <code>burankopat</code> (buranko = swing)
+|-
+| 423, 427
+| <code>自分のアドレス。</code> / <code>本体のワークに自分をプッシュ。</code>
+| My own address / push myself into the body’s work
+| slot index list at <code>kusarisuu</code> (“chain count”)
+|-
+| 431
+| <code>本体のアドレスをプッシュ。</code>
+| Push the body’s address.
+|
+|-
+| 435-436
+| <code>r_no0 = 08は鉄球。</code> / <code>鉄球のパターン。</code>
+| r_no0 = 08 is the iron ball / iron-ball pattern
+| <code>ballpat</code>
+|-
+| 443
+| <code>本体からの距離のテーブル。</code>
+| Table of distances from the body.
+| <code>btamalentbl</code>
+|-
+| 447
+| <code>鎖を降ろす。</code>
+| Lower the chain.
+| <code>btamamove</code>
+|-
+| 453
+| <code>ワークアドレスの再生。</code>
+| Rebuild the work address (from the stored slot number).
+|
+|-
+| 458, 466
+| <code>鎖を伸ばす。</code> / <code>鎖が伸びきった。</code>
+| Extend the chain / the chain is fully extended
+|
+|-
+| 477, 483
+| <code>初回に呼ぶ。</code> / <code>レギュラーで呼ぶ</code>
+| Called the first time / called regularly
+| <code>burankoposiset2</code> / <code>burankoposiset</code>
+|-
+| 486, 489, 493, 495, 498
+| <code>飛行船のアドレス</code> / <code>点滅</code> / <code>支点のオフセットを足す。</code> / <code>本体のcddatをコピー。</code> / <code>死んでいたら爆発する。</code>
+| Airship address / blink / add the pivot’s offset / copy the body’s cddat / if it’s dead, explode
+| <code>btamasub</code>
+|-
+| 504-508
+| <code>鎖のアクション</code> / <code>本体は死んでいるのか？それしか見ていない。移動などの処理は本体に依って行われている。</code>
+| Chain action / Is the body dead? That’s all it looks at. Movement and the like is done by the body.
+| <code>btamakusari</code>
+|-
+| 514, 524
+| <code>鉄球のアクション</code> / <code>やられちゃった場合の処理。</code>
+| Iron-ball action / handling for when it’s been beaten
+| <code>btamatama</code>
+|-
+| 526-527
+| <code>lengthと重なっているので流用してバイトで使う。</code>
+| It overlaps <code>length</code>, so it’s borrowed and used as a byte.
+| <code>subq.b #1,boss1_time(a0)</code> — <code>boss1_time</code> ($3c, declared 2 bytes) = <code>length</code> ($3c)
+|-
+| 533
+| <code>mstno で選ぶ。</code>
+| Selected by mstno.
+| <code>boss1chg</code> (disasm <code>Ani_Eggman</code>)
+|-
+| 558
+| <code>汗かきエッグマン。</code>
+| Sweating Eggman.
+| <code>boss1chg6</code> (disasm <code>.facepanic</code>)
+|-
+| 561
+| <code>表示せず（バーナー用）</code>
+| Not displayed (for the burner).
+| <code>boss1chg7</code>
+|-
+| 564, 567, 573
+| <code>バーナー①</code> / <code>②</code> / <code>③</code>
+| Burner 1 / 2 / 3
+|
+|-
+| 570
+| <code>黒こげ</code>
+| Charred.
+| <code>boss1chg10</code>
+|-
+| 577
+| <code>解説</code>
+| Commentary (column heading).
+| <code>boss1pat</code> (disasm <code>Map_Eggman</code>)
+|-
+| 578-590
+| <code>ノーマルな飛行船①。</code> / <code>ノーマルなエッグマン②。</code> / <code>ノーマルエッグマン。</code> / <code>笑うエッグマン①</code> / <code>笑うエッグマン②</code> / <code>驚くエッグマン③</code> / <code>汗とノーマルエッグマン。</code> / <code>黒こげ</code> / <code>バーナー①</code> / <code>バーナー②</code> / <code>無表示</code> / <code>バーナー③</code> / <code>バーナー④</code>
+| Normal airship ① / normal Eggman ② / normal Eggman / laughing Eggman ① / laughing ② / surprised Eggman ③ / sweat and normal Eggman / charred / burner ① / burner ② / no display / burner ③ / burner ④
+| frames 0–12. The ①②③ suffixes don’t index anything consistently.
+|-
+| 647
+| <code>汗！！</code>
+| Sweat!!
+| sweat piece of <code>boss1sp6</code>
+|-
+| 656
+| <code>黒こげ</code>
+| Charred.
+| soot piece of <code>boss1sp7</code> (count written <code>$01+3</code>)
+|-
+| 678
+| <code>追加のバックファイア</code>
+| Additional backfire.
+| <code>boss1sp11/12</code> (disasm <code>.escapeflame1/2</code>)
+|-
+| 693-700
+| <code>鎖のジョイント ①</code> / <code>②</code> / <code>絆創膏。</code> / <code>シーソー爆弾のノズル。</code> / <code>火の玉のノズル。</code> / <code>針。</code> / <code>脚のつけね。</code> / <code>脚。</code>
+| Chain joint ① / ② / '''sticking plaster (band-aid)''' / seesaw-bomb nozzle / fireball nozzle / needle / base of the leg / leg
+| <code>boss2pat</code> = disasm <code>Map_BossItems</code> (<code>.chainanchor1/2</code>, <code>.cross</code>, <code>.widepipe</code>, <code>.pipe</code>, <code>.spike</code>, <code>.legmask</code>, <code>.legs</code>). 702-742 repeat these names as frame labels.
+|}
+
+Notes: no Japanese in the commented <code>;?oyaji_mstno</code> table (342-344) — an abandoned table-driven way to pick the face per r_no1.
+
+=== BOSS2.ASM — LZ boss (climb-and-escape) ===
+
+{| class="wikitable"
+! Line
+! Original
+! English
+! Annotates
+|-
+| 11
+| <code>ワークアサイン。</code>
+| Work assignment (RAM field layout).
+|
+|-
+| 12-13
+| <code>基本になるＸ位置。</code> / <code>Ｙ位置。</code>
+| Base X / Y position.
+| <code>xposi_m</code>, <code>yposi_m</code>
+|-
+| 15
+| <code>汎用タイマー。</code>
+| General-purpose timer.
+| <code>boss_time</code>
+|-
+| 16
+| <code>爆発用タイマー。</code>
+| Timer for the explosion.
+| <code>bomb_flag</code> — '''used as a flag''' (set to −1 at 181, tested non-zero), not a timer
+|-
+| 17
+| <code>汎用(主にダメージングカウント)。</code>
+| General purpose (mainly the damage count).
+| <code>boss_flag</code>
+|-
+| 18
+| <code>ｓｉｎ関数用。</code>
+| For the sin function.
+| <code>boss_angle</code>
+|-
+| 20
+| <code>ヴァリューアサイン。</code>
+| Value assignment (constants).
+|
+|-
+| 22
+| <code>初期位置</code>
+| Initial position.
+| <code>init_H $1e10</code>, <code>init_V $05c0</code>
+|-
+| 24-25
+| <code>移動先①</code> <code>dH=$026( 38)</code> <code>dV=$0a0(160)</code>
+| Destination ①, dH = $26 (38), dV = $A0 (160)
+| <code>h_01 $1e48</code>, <code>v_01 $0500</code>. '''Stale''': actual deltas from init are $38 (56) and $C0 (192), so init was presumably $1e22/$05a0 when written (inference).
+|-
+| 26-27
+| <code>移動先②</code> <code>dH=$028( 40)</code> <code>dV=$040( 64)</code>
+| Destination ②
+| correct ($1e70−$1e48, $500−$4c0)
+|-
+| 28-29
+| <code>移動先③Ｈは、ダミー。</code> <code>dH=$000(  0)</code> <code>dV=$3c0(960)</code>
+| Destination ③: the H is a dummy.
+| <code>h_03</code> (defined, never referenced — matches “dummy”)
+|-
+| 30-31
+| <code>最終移動先。</code> <code>dH=$0dc(220)</code> <code>dV=$07e(126)</code>
+| Final destination.
+| <code>h_04 $1f4c</code>, <code>v_04 $00c0</code>; dV is '''stale''' (actual $40 = 64; would fit v_04 = $82)
+|-
+| 33
+| <code>移動を始めるきっかけ。</code>
+| The trigger to start moving.
+| <code>waitposi_H0 $1da0</code> (Sonic X)
+|-
+| 35
+| <code>画面外に逃げるきっかけ。</code>
+| The trigger to escape off screen.
+| <code>waitposi_H1/V1</code>
+|-
+| 44
+| <code>ＺＯＮＥ２（ＬＡＢＹＲＩＮＴＨ ＺＯＮＥ）のボスのアクション。</code>
+| Boss action for ZONE 2 (LABYRINTH ZONE).
+| <code>boss2</code>
+|-
+| 53-56
+| <code>初期化</code> / <code>飛行船</code> / <code>エッグマン</code> / <code>バックファイア</code>
+| jt entries
+|
+|-
+| 58
+| <code>初期化用のテーブル。</code>
+| Table for initialisation.
+| <code>init_tbl</code>
+|-
+| 67
+| <code>ボス２初期化。</code>
+| Boss 2 initialisation.
+|
+|-
+| 104
+| <code>ボス２のアクション。</code>
+| Boss 2’s action.
+|
+|-
+| 108
+| <code>ソニックのアドレス。</code>
+| Sonic’s address.
+| <code>lea actwk,a1</code>
+|-
+| 121-128
+| <code>待ち①</code> / <code>逃げ①</code> / <code>逃げ②</code> / <code>逃げ③ くねくね</code> / <code>逃げ④</code> / <code>待ち②</code> / <code>逃げ⑤</code> / <code>逃げ⑥</code>
+| Wait ① / escape ① / escape ② / escape ③ “wiggly” / escape ④ / wait ② / escape ⑤ / escape ⑥
+| r_no1 table. Section headers call the same routines <code>移動①–⑥</code> “movement ①–⑥” (185, 209, 233, 289, 339, 356).
+|-
+| 132
+| <code>ソニックを待つ。</code>
+| Wait for Sonic.
+| <code>b2_wait0</code>
+|-
+| 135, 317
+| <code>プレイヤーポジション。</code>
+| Player position.
+|
+|-
+| 138, 140
+| <code>速度をセット。</code> / <code>アクションを進める。</code>
+| Set the speed / advance the action
+|
+|-
+| 145
+| <code>ボス本体の共通部分。</code>
+| Common part of the boss body.
+| <code>boss2move_common</code>
+|-
+| 177
+| <code>in  boss1.asm</code> (English)
+|
+| <code>bra.w bossbomb</code>
+|-
+| 202-203, 226, 239-240
+| <code>移動スピード。</code>
+| Movement speed.
+|
+|-
+| 246
+| <code>モードを進める。</code>
+| Advance the mode.
+|
+|-
+| 249, 255
+| <code>右を向く。</code> / <code>左を向く。</code>
+| Face right / left.
+|
+|-
+| 250
+| <code>左右に揺れるはず。</code>
+| Should sway left and right. (はず = “supposedly”)
+| sine sway in <code>b2_goup2</code>
+|-
+| 265
+| <code>ソニックの縦位置。</code>
+| Sonic’s vertical position.
+|
+|-
+| 268
+| <code>9 cells distance.</code> (English)
+|
+|
+|-
+| 270, 273
+| <code>スピードを半分に。</code> / <code>さらにスピードを半分に。</code>
+| Halve the speed / halve it again.
+| rubber-banding: >9 cells, >14 cells
+|-
+| 276
+| <code>止まってていいよ</code>
+| “You can just stay stopped.” (casual)
+| >19 cells → climb speed 0
+|-
+| 312
+| <code>再びソニックを待つ。</code>
+| Wait for Sonic again.
+| <code>b2_wait1</code>
+|-
+| 321
+| <code>ウエイトタイマー。</code>
+| Wait timer.
+|
+|-
+| 339
+| <code>移動⑤	止まってる。</code>
+| Movement ⑤: stopped.
+| <code>b2_goup4</code>
+|-
+| 350
+| <code>爆発終わり</code>
+| Explosion over.
+|
+|-
+| 383
+| <code>デフォルとのマスタナンバー。</code>
+| Default master number. (typo デフォル'''と''' for デフォル'''ト''')
+|
+|-
+| 418
+| <code>デフォルト</code>
+| Default.
+|
+|}
+
+Copied blocks: B3–B12 (see §1).
+
+=== BOSS3.ASM — MZ boss (pendulum swing, lava fireballs) and its fire object ===
+
+{| class="wikitable"
+! Line
+! Original
+! English
+! Annotates
+|-
+| 16
+| <code>ワークアサイン</code>
+| Work assignment.
+|
+|-
+| 17, 19
+| <code>基本になるポジション。</code> / <code>〃</code>
+| Base position (ditto).
+| <code>xposi_m</code>, <code>yposi_m</code>
+|-
+| 20-22
+| <code>汎用タイマー。</code> / <code>ダメージングカウント用。</code> / <code>ＳＩＮムーブ用。</code>
+| General timer / for the damage count / for the SIN move
+|
+|-
+| 24
+| <code>沸き上がる火の玉用のタイマー。</code>
+| Timer for the welling-up fireballs.
+| <code>canon_cnt equ $34</code> (same offset as <code>actwkadr</code>; only the body uses it)
+|-
+| 26-27
+| <code>;$19f0,xposi(a1) ;ボス３出現位置。</code>
+| Boss 3 appearance position.
+| commented note
+|-
+| 28-29
+| <code>振動時の右端と</code> <code>左端のポジション。</code>
+| Right-end and left-end positions during the oscillation.
+| <code>x_stop_right $1910</code>, <code>x_stop_left $1830</code>
+|-
+| 31
+| <code>左右の振幅 224($e0)dots.</code>
+| Left-right amplitude 224 ($E0) dots.
+| correct
+|-
+| 33
+| <code>左右の振幅の中心 $18a0</code>
+| Centre of the swing, $18A0.
+| <code>x_center</code> (unused)
+|-
+| 34
+| <code>火の球を消す位置。</code>
+| Position at which the fireball is erased.
+| <code>right_edge</code>
+|-
+| 36
+| <code>左右の端で上昇する高さ。(偶数の事！)</code>
+| Height it rises at the left/right ends. (Must be even!)
+| <code>go_up_hight</code> (sic) — only feeds <code>y_stop_lower</code>, which is never used: dead constant
+|-
+| 37-38
+| <code>上限</code> / <code>下限</code>
+| Upper / lower limit.
+|
+|-
+| 39
+| <code>振動時の上向きの加速度の大きさ。</code>
+| Size of the upward acceleration during the swing.
+| <code>up_G</code>
+|-
+| 40
+| <code>〃　下向きの速度の大きさ。</code>
+| (ditto) size of the downward velocity.
+| <code>down_V</code>
+|-
+| 41
+| <code>振動時の横向きの速度の大きさ。</code>
+| Size of the horizontal velocity during the swing.
+| <code>horizon_V</code>
+|-
+| 42
+| <code>端で上昇する速度。</code>
+| Speed of rising at the ends.
+| <code>edge_sp</code>
+|-
+| 43-44
+| <code>沸き上がり火の玉の左の限界。</code> / <code>下の限界。</code>
+| Left / bottom limit of the welling-up fireballs.
+| <code>canon_left</code>, <code>canon_btm</code>
+|-
+| 45
+| <code>ボスが落ちる限界。</code>
+| Limit to which the boss falls.
+| <code>b3_fall_limit</code>
+|-
+| 49
+| <code>ＺＯＮＥ３（Ｍａｒｂｌｅ　Ｚｏｎｅ）ボスのアクション。</code>
+| Boss action for ZONE 3 (Marble Zone).
+|
+|-
+| 63, 70
+| <code>ノズル</code> / <code>ノズル	mstno はダミー。</code>
+| Nozzle / nozzle: mstno is a dummy.
+| 5th part
+|-
+| 74, 107
+| <code>ボス３初期化。</code> / <code>ボス３のアクション。</code>
+|
+|
+|-
+| 123-127
+| <code>右端から出てくる。</code> / <code>左右に振る。</code> / <code>爆発する。</code> / <code>落ちる。</code> / <code>逃げる。</code>
+| Comes out from the right edge / swings left-right / explodes / falls / flees
+| r_no1 table
+|-
+| 130
+| <code>ボス３登場。</code>
+| Boss 3 enters.
+|
+|-
+| 138-139
+| <code>縦スピードを設定。</code> / <code>横スピードを設定。</code>
+| Set the vertical / horizontal speed.
+|
+|-
+| 141-142
+| <code>所定の位置まで</code> <code>移動したか？</code>
+| Has it moved to the set position?
+|
+|-
+| 144
+| <code>次のアクション（振り子）用。</code>
+| For the next action (pendulum).
+| <code>clr.b r_no2</code>
+|-
+| 145
+| <code>スピードをクリア。</code>
+| Clear the speed.
+|
+|-
+| 148
+| <code>飛び上がる火の玉発生用。</code>
+| For spawning the leaping fireballs.
+| random <code>canon_cnt</code>
+|-
+| 151
+| <code>ボス３の共通部分。</code>
+| Boss 3’s common part.
+| (166: blink time 40, not 32)
+|-
+| 192-198
+| <code>振り子の動き。</code> / <code>右から左へ。</code> / <code>上昇する。</code> / <code>左から右へ。</code> / <code>上昇する。</code>
+| Pendulum motion / right to left / rise / left to right / rise
+| r_no2 sub-states
+|-
+| 205
+| <code>要らないかもしれない。</code>
+| Might not be needed.
+| <code>andi.b #word*3,r_no2(a0)</code> — '''it is needed''': <code>go_up_edge</code> advances r_no2 from 6 to 8 and the AND wraps it to 0
+|-
+| 214
+| <code>左右に振る</code>
+| Swing left and right.
+| <code>swing</code>
+|-
+| 218
+| <code>初回か？</code>
+| First time?
+|
+|-
+| 221
+| <code>調整用スピード。（下向き）</code>
+| Adjustment speed (downward).
+|
+|-
+| 226
+| <code>スピードは上向き。</code>
+| Speed is upward.
+|
+|-
+| 229
+| <code>位置補正用の移動。</code>
+| Movement for position correction.
+|
+|-
+| 231-232
+| <code>初めてのスピード設定。(右)</code> / <code>基本になる降下スピード。</code>
+| First speed setting (right) / base descent speed
+|
+|-
+| 235
+| <code>左向きスピード。</code>
+| Leftward speed.
+|
+|-
+| 238-239
+| <code>ダメージ中か？</code> / <code>ダメージ中。</code>
+| Damaged? / Damaged.
+| <code>cmpi.b #40-16,boss3_flag</code> — freezes for the first 16 of the 40 blink frames
+|-
+| 240-241
+| <code>アクションの移動。</code> / <code>加速度をセット。</code>
+| Action movement / set the acceleration
+|
+|-
+| 244-245
+| <code>ここで下の溶岩から</code> <code>火の玉を発生させる。</code>
+| Here, spawn fireballs from the lava below.
+| <code>fire_act</code>
+|-
+| 256
+| <code>get 00 or 01</code> (English)
+|
+| <code>lsr.b #07,d1</code> — result never used (userflag is then set to a fixed $00ff)
+|-
+| 262
+| <code>次回発生用。</code>
+| For the next spawn.
+|
+|-
+| 264
+| <code>方向を判断。</code>
+| Judge the direction.
+|
+|-
+| 268, 274
+| <code>右端に到達したのか。</code> / <code>左端に到達したのか。</code>
+| Reached the right / left end?
+|
+|-
+| 278
+| <code>到達したので次のモードへ。</code>
+| Reached it, so to the next mode.
+|
+|-
+| 280
+| <code>通りすぎたか？</code>
+| Overshot?
+|
+|-
+| 284
+| <code>速度設定。</code>
+| Speed setting.
+| on <code>addq.b #word,r_no2</code> (misplaced comment)
+|-
+| 289-298
+| <code>上昇する</code> / <code>上昇しきったか？</code> / <code>上昇しきった。</code>
+| Rise / fully risen? / fully risen
+| <code>go_up_edge</code>
+|-
+| 301-303
+| <code>静止する。</code> / <code>静止する時間。</code> / <code>向きを反転。</code>
+| Hold still / time to hold still (80) / reverse direction
+|
+|-
+| 306
+| <code>火の玉を落とす。</code>
+| Drop a fireball.
+| spawns <code>b3fire_act</code>
+|-
+| 316
+| <code>タイマー減算。</code>
+| Timer decrement.
+|
+|-
+| 324, 346, 390
+| <code>ボス３爆発</code> / <code>ボス３落下</code> / <code>ボス３逃避行</code>
+| Boss 3 explosion / fall / escape (逃避行 = “flight”, a literary word, as in an elopement)
+|
+|-
+| 328
+| <code>?die で設定してある。</code>
+| It’s set in ?die.
+|
+|-
+| 339
+| <code>なにかを伝える。</code>
+| “Tells [someone] something.”
+| <code>move.b #1,bossflag</code> — the author doesn’t say what (level events unlock the camera on it). Repeated in BOSS4:360, BOSS5:428.
+|-
+| 340
+| <code>落下のため。</code>
+| For the fall.
+|
+|-
+| 354
+| <code>落ちる限界か？</code>
+| At the fall limit?
+|
+|-
+| 382
+| <code>BGM No.</code>
+|
+| <code>#$83</code>
+|-
+| 421
+| <code>移動中か？</code>
+| Moving?
+| face logic
+|-
+| 423
+| <code>端で上昇中か？</code>
+| Rising at an end?
+|
+|-
+| 425
+| <code>しかも最上位点で待っているのか？</code>
+| And waiting at the very top, too?
+| → laughing face while it drops the fireball
+|-
+| 500
+| <code>飛行船のノズル。</code>
+| The airship’s nozzle.
+| <code>boss3nozzle</code>
+|-
+| 511
+| <code>スプライト表示用。</code>
+| For the sprite display.
+| <code>boss2pat</code>, patno 4
+|-
+| 520
+| <code>ＺＯＮＥ３（Ｍａｒｂｌｅ　Ｚｏｎｅ）ボスの落とす火の玉。</code>
+| The fireball the Zone 3 boss drops.
+| <code>b3fire</code> (disasm <code>BossFire</code>, <code>74 MZ Boss Fire</code>)
+|-
+| 531-534
+| <code>初期設定。</code> 0 / <code>走る炎。</code> 2 / <code>燃え移る炎。</code> 4 / <code>消滅</code> 5
+| Initial setup / running flame / spreading flame (fire that “catches” onto things) / vanish
+| index comment 5 should be 6
+|-
+| 536-537
+| <code>発生</code> / <code>ステータスセット。</code>
+| Spawn / set status
+|
+|-
+| 539
+| <code>パターンベースアドレス。</code>
+| Pattern base address.
+|
+|-
+| 543
+| <code>恐らく要らない。</code>
+| Probably not needed.
+| <code>yposi_m</code> set at init (it is overwritten in <code>b3f_dupe</code>, so true)
+|-
+| 544
+| <code>横のサイズ。</code>
+| Horizontal size.
+|
+|-
+| 546, 551
+| <code>for r_no0 of mother</code> / <code>of child</code> (English)
+|
+|
+|-
+| 554
+| <code>ちろちろ用。</code>
+| For the flickering. (ちろちろ = small flame flickering)
+| initial 30-frame delay
+|-
+| 555
+| <code>シュボッ。</code>
+| “Shubo!” (whoosh of ignition)
+| sound $AE
+|-
+| 565
+| <code>加速度に影響されない移動。</code>
+| Movement not affected by acceleration (gravity).
+| <code>speedset2</code>
+|-
+| 568
+| <code>フレームアウトのチェック。</code>
+| Frame-out check.
+|
+|-
+| 576
+| <code>b3f == "boss 3 fire".</code> (English)
+|
+|
+|-
+| 577-580
+| <code>落ちる。</code> / <code>左右に分かれる。</code> / <code>子を生みながら走る。</code> / <code>再び落ちる。そして消える</code>
+| Fall / split left and right / run while giving birth to children / fall again, and then vanish
+| r_no1 table
+|-
+| 587, 593
+| <code>上向きだ！！</code> / <code>下向きだ！！</code>
+| It’s facing up!! / facing down!!
+| <code>bset #cd_up</code> / <code>bclr #cd_down</code>
+|-
+| 590
+| <code>コリジョン発生。</code>
+| Collision on.
+|
+|-
+| 592, 678
+| <code>加速だ！！</code>
+| Accelerate!!
+|
+|-
+| 594, 647, 688
+| <code>地面とのコリジョンだ</code> / <code>コリジョンだ</code>
+| Collision with the ground!
+| <code>emycol_d</code>
+|-
+| 597, 627, 668
+| <code>モードチェンジ。</code>
+| Mode change.
+|
+|-
+| 607, 696, 707
+| <code>プライオリティを上げる。</code>
+| Raise the priority.
+| <code>bset #7,sproffset</code>
+|-
+| 608, 624
+| <code>横の移動速度	＋</code> / <code>－</code>
+| Horizontal speed + / −
+|
+|-
+| 610
+| <code>基本位置を保持。</code>
+| Keep the base position.
+|
+|-
+| 612
+| <code>３回落ちる。</code>
+| Falls 3 times.
+|
+|-
+| 613
+| <code>分身を発生させる。</code>
+| Spawn a double (分身 = ninja-style clone).
+|
+|-
+| 619-621
+| <code>ステータスを</code> <code>そっくり</code> <code>コピーする。</code>
+| Copy the status exactly.
+|
+|-
+| 625
+| <code>分身もモードチェンジ。</code>
+| The double changes mode too.
+|
+|-
+| 631, 634
+| <code>子どもを作る。</code> / <code>火の玉を残す。</code>
+| Make a child / leave a fireball behind
+| <code>make_child</code>
+|-
+| 639
+| <code>上位$00　下位$34</code>
+| Upper $00, lower $34.
+| <code>move.w #103,userflag(a1)</code> — '''stale''': 103 = $0067, lower byte is $67 (disasm <code>move.w #$67,obSubtype(a1)</code>); the child’s burn time was presumably retuned from $34 (inference)
+|-
+| 644
+| <code>子を生みながら走る。</code>
+| Run while giving birth to children.
+| <code>b3f_walk</code>
+|-
+| 649
+| <code>ブロックの上から落ちた。</code>
+| Fell off the block.
+|
+|-
+| 651
+| <code>画面外に出たかを判断。</code>
+| Judge whether it went off screen.
+|
+|-
+| 656-658
+| <code>基本ポジションと現在のポジションを比較して、違っていて、かつ16ドットの倍数ならば落とす。</code>
+| Compare the base and current positions; if they differ and it’s a multiple of 16 dots, drop [a child].
+| tests bit 4 change
+|-
+| 663
+| <code>最落下用。</code>
+| For the re-fall (最 is a typo for 再).
+|
+|-
+| 671
+| <code>こいつは子供と同じになる。</code>
+| This guy becomes the same as a child.
+|
+|-
+| 686
+| <code>プライオリティを戻す。</code>
+| Restore the priority.
+|
+|-
+| 691
+| <code>もう何回落ちたかな？</code>
+| How many times has it fallen now, I wonder?
+|
+|-
+| 693
+| <code>縦には動かさない。</code>
+| Don’t move it vertically.
+|
+|-
+| 697
+| <code>もう一度落ちろ！</code>
+| Fall once more!
+|
+|-
+| 704
+| <code>子のアクション。</code>
+| The child’s action.
+|
+|-
+| 710
+| <code>燃えつきの後 r_no0+=2</code>
+| After it burns out, r_no0 += 2.
+|
+|-
+| 711-712
+| <code>位置の調整。</code> / <code>コリジョンを無くす。</code>
+| Adjust position / remove collision
+|
+|-
+| 717
+| <code>消滅。</code>
+| Vanish.
+|
+|}
+
+=== BOSS4.ASM — SLZ boss (seesaws + spiked bombs) ===
+
+{| class="wikitable"
+! Line
+! Original
+! English
+! Annotates
+|-
+| 16-17
+| <code>ワークアサイン</code> / <code>１．ボス専用</code>
+| Work assignment / 1. Boss only
+|
+|-
+| 18
+| <code>;userflag+1 equ $29 ;1:良く使うワークだね。</code>
+| “A work field that gets used a lot, huh.”
+| commented-out equ
+|-
+| 19-21
+| <code>シーソーのワークアドレスの下位①</code> / <code>〃②</code> / <code>〃③</code>
+| Low word of the seesaw work addresses ①②③
+| <code>b4siso0-2</code>
+|-
+| 23
+| <code>２．ボスとパーツ共用。</code>
+| 2. Shared by the boss and its parts.
+|
+|-
+| 24-25
+| <code>移動の基本になる横位置。</code> / <code>縦位置。</code>
+| Base horizontal / vertical position for movement.
+|
+|-
+| 26-28
+| <code>汎用のタイマー</code> / <code>汎用のフラグ</code> / <code>三角関数用ワーク。</code>
+| General timer / general flag / work for the trig functions
+|
+|-
+| 30
+| <code>３．おやじ・バックファイア・ノズル用</code>
+| 3. For the old man, the backfire and the nozzle.
+| <code>actwkadr</code>
+|-
+| 33
+| <code>４．ソニック用。</code>
+| 4. For Sonic.
+| <code>jumpflag equ $3c</code>
+|-
+| 36
+| <code>５．シーソーの爆弾用。</code>
+| 5. For the seesaw bomb.
+|
+|-
+| 37-39
+| <code>xposi_m 相当</code> etc.
+| equivalent to xposi_m / yposi_m / yspeed_m
+|
+|-
+| 40-41
+| <code>左下０，水平１，右下２</code> / <code>パターンナンバーとイコールになる。</code>
+| Down-left 0, level 1, down-right 2. Equals the pattern number.
+| <code>sisoo_flag</code>
+|-
+| 47
+| <code>ナンバーアサイン。</code>
+| Number assignment.
+|
+|-
+| 48
+| <code>左側スクロールの限界。</code>
+| Limit of the left-side scroll.
+| <code>screen_l $2000</code>
+|-
+| 49-50
+| <code>移動時の左端と</code> <code>右端のポジション。</code>
+| Left-end and right-end positions while moving.
+|
+|-
+| 51
+| <code>基準になる縦位置。</code>
+| Reference vertical position.
+|
+|-
+| 52
+| <code>1fc8</code>
+| (old value)
+| <code>end_scr_limit $2160</code>
+|-
+| 54
+| <code>通常の横スピード。今回は絶対１以下！！！</code>
+| Normal horizontal speed. This time, absolutely 1 or less!!!
+| <code>horizon_V equ $0200</code> — '''contradicts the value''' (2 px/frame; disasm <code>move.w #$200,obVelX</code>). The attack test at 278-281 is an exact <code>beq</code> on X, which only can’t skip at ≤1 px/frame. It still works because the boss’s X stays even after the 1 px/frame entry (start $2188, entry ends on even X) — inference.
+|-
+| 55-57
+| <code>上昇するスピード。</code> / <code>降下するスピード。</code> / <code>攻撃中の停止時間。</code>
+| Rising speed / falling speed / stop time while attacking
+| <code>rise_V</code>, <code>fall_V</code> unused; <code>fire_wait 40</code>
+|-
+| 58-64
+| (no comment)
+|
+| <code>xs0..xs5</code> fixed seesaw-X constants, never used
+|-
+| 75
+| <code>ＺＯＮＥ４（ＳＴＡＲ ＬＩＧＨＴ ＺＯＮＥ）のボス。</code>
+| ZONE 4 (STAR LIGHT ZONE) boss.
+|
+|-
+| 97
+| <code>ボス４初期化。</code>
+|
+|
+|-
+| 105-106
+| <code>コリジョンの大きさ。</code> / <code>ＨＰ</code>
+| Collision size / HP
+|
+|-
+| 131
+| <code>シーソーを捜せ！！	３台あるはずだ！</code>
+| Find the seesaws!! There should be three!
+| object-list scan
+|-
+| 132
+| <code>ワークの先頭。</code>
+| Start of the work table.
+|
+|-
+| 133
+| <code>ばっふぁ。</code>
+| “Buffah.” (バッファ written jokily in hiragana)
+|
+|-
+| 137, 139
+| <code>こいつはシーソーか？</code> / <code>しかもボス用か？</code>
+| Is this guy a seesaw? / And is it a boss one?
+| <code>userflag</code> ≠ 0
+|-
+| 141, 143
+| <code>下位アドレスだけ保存。</code> / <code>アドレスを進める。</code>
+| Save only the low address / advance the address
+|
+|-
+| 148, 175, 188, 241, 295
+| <code>ボス４のアクション。</code> / <code>ボス４登場。</code> / <code>ボス４の共通部分。</code> / <code>ボス４左右に移動。</code> / <code>ボス４攻撃。</code>
+| Boss 4’s action / enters / common part / moves left-right / attack
+|
+|-
+| 166-171
+| <code>右端から出てくる。</code> / <code>左右に振る。</code> / <code>攻撃する。</code> / <code>爆発する。</code> / <code>落ちる。</code> / <code>逃げる。</code>
+| r_no1 table
+|
+|-
+| 245-258
+| <code>横位置を得る。</code> / <code>左から右へ。</code> / <code>どちらを向いているか？</code> / <code>右から左へ。</code> / <code>左端に来たかな？</code> / <code>まだ。</code> / <code>方向転換。</code> / <code>右端へ着いたか？</code> / <code>方向を転換。</code>
+| Get X / left to right / which way is it facing? / right to left / reached the left end? / not yet / turn round / reached the right end? / change direction
+|
+|-
+| 260
+| <code>位置をみて、ここで攻撃するかを判断。</code>
+| Look at the position and decide whether to attack here.
+|
+|-
+| 261-265
+| <code>ボス横位置。</code> / <code>符号拡張用。</code> / <code>シーソー３台。</code> / <code>格納元。</code> / <code>中心からのオフセット。</code>
+| Boss X / for sign extension / three seesaws / storage source / offset from centre
+|
+|-
+| 273
+| <code>シーソーのアドレスを取り出す。</code>
+| Fetch the seesaw’s address.
+|
+|-
+| 275-276
+| <code>ソニックが乗っていたら</code> <code>落とさない。</code>
+| If Sonic is on it, don’t drop [a bomb].
+|
+|-
+| 278-279
+| <code>シーソーの中心位置。</code> / <code>シーソーの端。</code>
+| Seesaw centre / seesaw end
+|
+|-
+| 285
+| <code>ここにきたら攻撃は無しよ。</code>
+| If we get here, no attack, OK?
+|
+|-
+| 288-290
+| <code>どのシーソーの上か記録。</code> / <code>モードを攻撃へ。</code> / <code>攻撃中は止まる。</code>
+| Record which seesaw it’s over / mode → attack / stop while attacking
+|
+|-
+| 305
+| <code>ここでジャンプは非常に困る。</code>
+| A jump (branch) here would be very troublesome.
+|
+|-
+| 311
+| <code>シーソーのアドレス。</code>
+|
+|
+|-
+| 312
+| <code>?Does_this_siso_have_a_ball???</code> (English)
+|
+|
+|-
+| 320
+| <code><nowiki>?There_are_no_balls_Then_go_ATTACK!!	鉄球を作る。</nowiki></code>
+| … make an iron ball.
+|
+|-
+| 322-323
+| <code>ボスアドレスをプッシュ。</code> / <code>シーソーアドレスをセット。</code>
+|
+|
+|-
+| 325
+| <code>movea は ccr が変化しない。</code>
+| movea doesn’t change the CCR.
+| justifies <code>bne</code> after <code>movea.l (sp)+,a0</code>
+|-
+| 326
+| <code>ワークがなけりゃしかたない。</code>
+| If there’s no work slot, it can’t be helped.
+|
+|-
+| 330
+| <code>ボスのyposiを記録。</code>
+| Record the boss’s yposi.
+| <code>addi.w #$20,yposi(a1)</code> — comment describes the previous line
+|-
+| 332
+| <code>シーソーのアドレスを記録。</code>
+|
+|
+|-
+| 360
+| <code>なにかを伝える。</code>
+| Tells something.
+| <code>bossflag</code>
+|-
+| 473, 475
+| <code>爆発中？？</code> / <code>攻撃中？？</code>
+| Exploding?? / Attacking??
+| <code>boss4fire</code> — burner shown by default, hidden in attack/bomb/fall
+|-
+| 500
+| <code>飛行船のノズル。</code>
+|
+|
+|-
+| 518
+| <code>ボスがシーソーに落とす鉄球のアクション。</code>
+| Action of the iron ball the boss drops on the seesaw.
+| <code>b4sball</code> (disasm <code>BossSpikeball</code>)
+|-
+| 528
+| <code>横位置からフレームアウトを判断。</code>
+| Decide frame-out from the X position.
+|
+|-
+| 547
+| <code>イニシアル。</code>
+| Initial.
+|
+|-
+| 551-558
+| <code>マップアドレス。</code> / <code>オフセットデータ。</code> / <code>パターンナンバーをセット</code> / <code>スクロールに乗る。</code> / <code>内部的なプライオリティ。</code> / <code>コリジョンのデータ。</code> / <code>横の大きさ。</code> / <code>本体になるシーソーのアドレス。</code>
+| Map address / offset data / set pattern number / ride the scroll / internal priority / collision data / horizontal size / address of the seesaw that is its “body”
+|
+|-
+| 562-563
+| <code>自分の位置。</code> / <code>シーソーのどちら側にあるのか？</code>
+| My position / which side of the seesaw is it on?
+|
+|-
+| 571
+| <code>堕ちていく・・・</code>
+| “Falling, falling…” — written with 堕 (fall from grace), not 落: a mock-dramatic choice
+| <code>b4sb_fall</code>
+|-
+| 574
+| <code>落下。</code>
+| Fall.
+|
+|-
+| 586, 781
+| <code>基本縦位置にオフセットを加える。</code>
+| Add the offset to the base Y.
+|
+|-
+| 588
+| <code>まだシーソーにとどかない。</code>
+| Hasn’t reached the seesaw yet.
+|
+|-
+| 590, 784
+| <code>シーソーについた。</code>
+| Reached the seesaw.
+|
+|-
+| 593-595, 786-788
+| <code>どちらを向いているのか。</code> / <code>左</code> / <code>右</code>
+| Which way is it facing / left / right
+|
+|-
+| 597
+| <code>時限爆弾。</code>
+| Time bomb.
+| <code>#30*08</code> = 240 frames
+|-
+| 606, 610
+| <code>シーソーに乗っている。</code> / <code>本体のワークアドレス。</code>
+| Sitting on the seesaw / the body’s work address
+| <code>b4sb_wait</code>
+|-
+| 612-616
+| <code>本体とシーソーフラグを比較</code> <code>①水平→傾き</code> <code>②傾き→反転</code> <code>③変化せず ?jump4</code> <code>を求める。</code>
+| Compare the body and the seesaw flag to find: ① level→tilted, ② tilted→flipped, ③ unchanged (?jump4).
+|
+|-
+| 618-619
+| <code>①水平→傾きの場合のyspeed</code> / <code>〃 xspeed</code>
+| yspeed / xspeed for case ①
+| <code>-$818</code>, <code>-$114</code>
+|-
+| 623-624
+| <code>a10	以下②傾き→反転の場合</code> / <code>0de</code>
+| Old values $A10 / $0DE; “below: case ② tilted→flipped”
+| current <code>-$0960</code>, <code>-$00f4</code>
+|-
+| 625
+| <code>ソニックのyspeed。</code>
+| Sonic’s yspeed.
+| reads <code>sysp_m(a1)</code> of the seesaw — the seesaw’s copy of the lander’s speed (inference)
+|-
+| 627-628
+| <code>-$e00</code> / <code>-$096</code>
+| old values
+| current <code>-$a20</code>, <code>-$080</code>
+|-
+| 630
+| <code>①②の共通部分。</code>
+| Common part of ① and ②.
+|
+|-
+| 634-636
+| <code>横の位置を中心と比べて、必要ならば横向きのスピードを符号反転する。</code>
+| Compare X with the centre and, if needed, invert the sign of the horizontal speed.
+|
+|-
+| 637
+| <code>gray</code> (English)
+|
+| <code>patno 1</code>
+|-
+| 641-642
+| <code>アクションを進める。</code> / <code>ジャンプに移行。</code>
+| Advance / go to the jump.
+|
+|-
+| 645
+| <code>本体と sisoo_flag が同じ場合。</code>
+| When the body and sisoo_flag are the same.
+|
+|-
+| 647-648
+| <code>傾き： 左　平　右</code> / <code>本体のpatno　0 , 1 & 2</code>
+| Tilt: left / flat / right ↔ body’s patno 0, 1 & 2
+|
+|-
+| 649-659
+| <code>中心からの距離の大きさ。</code> / <code>中心からどちら側にいるのか。</code> / <code>左側の場合。</code> / <code>中心位置。</code> / <code>縦位置オフセット。</code> / <code>新縦位置。</code>
+| Distance from centre / which side of centre / left-side case / centre / Y offset / new Y
+|
+|-
+| 662-663
+| <code>ずれるのは困るので</code> <code>小数点以下を切り捨てる。</code>
+| Drift would be a problem, so truncate the fraction.
+|
+|-
+| 664
+| <code>時限爆弾の処理。</code>
+| Time-bomb handling.
+| blink speeds up at 120 and 60 (672-686)
+|-
+| 689
+| <code>飛び上がっている。</code>
+| Flying up.
+| <code>b4sb_jump</code>
+|-
+| 692-693
+| <code>ボスとのコリジョン。</code> / <code>ボスを探す。</code>
+| Collision with the boss / find the boss
+|
+|-
+| 702
+| <code>ここでジャンプはぜってーまじー。</code>
+| Jumping here would be seriously bad. (slang: ぜってー = 絶対 “absolutely”, まじー = まずい “bad”)
+| boss not found
+|-
+| 704, 706
+| <code>ボス</code> / <code>爆弾</code>
+| boss / bomb
+|
+|-
+| 711-738
+| <code>boss left edge</code> … (English)
+|
+| <code>special_colision0/1</code> (sic)
+|-
+| 747, 749, 753
+| <code>自分も爆発。</code> / <code>ボスとコリジョン発生。</code> / <code>移動もしない。</code>
+| Explode myself too / collision with the boss / don’t move either
+| bomb hits boss: <code>subq.b #1,colicnt(a1)</code>
+|-
+| 758, 768
+| <code>上昇</code> / <code>降下</code>
+| Rising / falling
+|
+|-
+| 762
+| <code>もとの位置から$30以上あがったか？</code>
+| Risen $30 or more from the original spot?
+| code uses <code>$2f</code>
+|-
+| 764
+| <code>まだ上がってないからもう一回移動。</code>
+| Not up there yet, so move once more.
+| double move = double speed
+|-
+| 790
+| <code>分裂しない。</code>
+| Doesn’t split.
+| <code>userflag</code> ≠ “SP”
+|-
+| 793
+| <code>sisoo_fjagを統一する。</code>
+| Unify the sisoo_fjag (typo for flag).
+|
+|-
+| 795-796
+| <code>パターンナンバーと比較。</code> / <code>同じならば問題はない。</code>
+| Compare with the pattern number / if same, no problem
+|
+|-
+| 798-799
+| <code>ソニックは乗っていたのか？？</code> / <code>いなかった。</code>
+| Was Sonic on it?? / He wasn’t.
+|
+|-
+| 800-801
+| <code>本体のアクションを操作。①</code> / <code>②</code>
+| Manipulate the body’s (seesaw’s) action ① ②
+|
+|-
+| 803-805
+| <code>ソニックを打ち上げる。</code> / <code>自分のＹスピードを反転して</code> <code>ソニックに入れてやる。</code>
+| Launch Sonic / invert my Y speed and give it to Sonic
+|
+|-
+| 806
+| <code>今は水平か？</code>
+| Is it level now?
+| halve if level
+|-
+| 810-812
+| <code>ソニックはジャンプ中だ。</code> / <code>ソニックは何にも乗っていない。</code> / <code>jumpflagをクリア。</code>
+| Sonic is mid-jump / Sonic is standing on nothing / clear jumpflag
+|
+|-
+| 815
+| <code>ここでボールにしてやる。</code>
+| Here we turn him into a ball.
+| <code>ballset</code>
+|-
+| 817-823
+| <code>アクションのモードを変更。</code> / <code>サウンド。</code> / <code>スピードを０クリア。</code> / <code>ウエイトに変更。</code>
+| Change the action mode / sound / zero the speed / change to wait
+|
+|-
+| 836
+| <code>爆発。</code>
+| Explosion.
+| <code>b4sb_bomb</code>
+|-
+| 864
+| <code>画面内にいる。</code>
+| It’s on screen.
+|
+|-
+| 870
+| <code>飛び散るスピード。</code>
+| Scatter speeds.
+| <code>speedtbl</code>
+|-
+| 876
+| <code>爆発後の球。</code>
+| The ball after the explosion.
+| <code>b4sb_mini</code>
+|-
+| 883
+| <code>強引なパターンチェンジ。</code>
+| A brute-force pattern change.
+| <code>systemtimer</code> bit → patno
+|}
+
+=== BOSS5.ASM — SYZ boss (block-stealing needle) ===
+
+{| class="wikitable"
+! Line
+! Original
+! English
+! Annotates
+|-
+| 15
+| <code>どのブロックの上にいるのか。</code>
+| Which block it’s above.
+| <code>boss_blk</code>
+|-
+| 16
+| <code>壊れるブロックのアドレスの下位。</code>
+| Low word of the address of the block to be broken.
+| <code>b5blkadr</code>
+|-
+| 18
+| <code>連続攻撃を避けるため。本体専用。</code>
+| To avoid consecutive attacks. Body only.
+| <code>attack_flag</code>
+|-
+| 21
+| <code>針専用。本体からのＹオフセット。</code>
+| Needle only. Y offset from the body.
+| <code>needle_offset</code>
+|-
+| 23
+| <code>スクロールのリミット。</code>
+| Scroll limit.
+| <code>screen_l $2c00</code>
+|-
+| 24-25
+| <code>:移動の左端の限界。</code> / <code>;右端の限界。</code>
+| Left-end / right-end movement limit.
+| note <code>:</code> instead of <code>;</code> on 24 and 30-32; it assembles, so the 2500AD assembler apparently ignores text after the operand (inference)
+|-
+| 26-28
+| <code>床の高さ。</code> / <code>最終的なスクロールのリミット。</code> / <code>高さのマックス</code>
+| Floor height / final scroll limit / height max
+|
+|-
+| 30-32
+| <code>:通常の横スピード。</code> / <code>:上昇するスピード。</code> / <code>:降下するスピード。</code>
+| Normal horizontal / rising / falling speed
+|
+|-
+| 38
+| <code>ＺＯＮＥ５（ＳＰＲＩＮＧ　ＹＡＲＤ）用　ボスのアクション。</code>
+| Boss action for ZONE 5 (SPRING YARD).
+|
+|-
+| 51, 57
+| <code>針</code> / <code>針 mstno はダミー。</code>
+| Needle / needle: mstno is a dummy
+| 5th part
+|-
+| 60, 63
+| <code>ボス５初期化。</code> / <code>出現位置。</code>
+| Init / appearance position
+|
+|-
+| 69
+| <code>ＨＰ</code>
+| HP
+|
+|-
+| 113-118
+| r_no1 table as BOSS4
+|
+|
+|-
+| 150-151
+| <code>床の上のどの部分にいるのか？</code> / <code>ここにいる。</code>
+| Over which part of the floor is it? / It’s here.
+| X/32 → <code>boss_blk</code>
+|-
+| 204
+| <code>攻撃していいよ。</code>
+| “You can attack now.”
+| <code>clr.b attack_flag</code> on turnaround
+|-
+| 207
+| <code>攻撃位置にいるのか。</code>
+| At an attack position?
+|
+|-
+| 210-211
+| <code>中心±１で攻撃</code> <code>だからちょっとずれる。</code>
+| Attacks at centre ±1, so it’s a little off.
+|
+|-
+| 216
+| <code>攻撃したばっかりなのでダメ。</code>
+| Just attacked, so no.
+|
+|-
+| 217-220
+| <code>ソニックの位置を得る。</code> / <code>1/32ブロックのナンバー。</code> / <code>同じブロックにいるのか？</code>
+| Get Sonic’s position / block number (X/32) / is he under the same block?
+|
+|-
+| 221
+| <code>いないっぴょーん。</code>
+| “He’s not there~ (boing!)” — ぴょーん is a cartoon hop sound used as a jokey sentence-ender
+|
+|-
+| 223
+| <code>うまくいかなかったら消す。</code>
+| Delete this if it doesn’t work out.
+| snap-to-block-centre code; still present
+|-
+| 229-232
+| <code>壊すブロックのアドレス。</code> / <code>アクションを進める。</code> / <code>r_no2相当。</code> / <code>横移動は無くなる。</code>
+| Address of the block to break / advance / equivalent of r_no2 / no more horizontal movement
+|
+|-
+| 238
+| <code>ボス５攻撃。</code>
+|
+|
+|-
+| 247-250
+| <code>落ちる</code> / <code>待つ</code> / <code>上がる</code> / <code>落とす</code>
+| Fall / wait / rise / drop
+| attack sub-states (also 532-538)
+|-
+| 253
+| <code>ソニックめがけて落ちる。</code>
+| Fall aiming at Sonic.
+| <code>atk_fall</code>
+|-
+| 256-257
+| <code>降下スピードをセット。</code> / <code>高さを確認する。</code>
+|
+|
+|-
+| 266
+| <code>壊れるブロックのアドレス。</code>
+|
+|
+|-
+| 267-268
+| <code>まず、ついてこい。</code>
+| “First, follow me.” (imperative)
+| written to the block’s <code>userflag+1</code> and to the boss’s own
+|-
+| 269-270
+| <code>ボスのアドレス。</code> / <code>振動する時間。</code>
+| Boss address / vibration time (50)
+|
+|-
+| 272
+| <code>もう落ちたら困る。</code>
+| It’d be a problem if it fell any further.
+| <code>clr.w yspeed</code>
+|-
+| 279
+| <code>落ちたところで揺れる。</code>
+| Shake where it landed.
+| <code>atk_wait</code>
+|-
+| 286
+| <code>次のアクションの初期速度。</code>
+| Initial speed of the next action.
+|
+|-
+| 287-288
+| <code>ブロックを持っていなければ</code> <code>ゆっくり上がる。</code>
+| If it isn’t holding a block, rise slowly.
+|
+|-
+| 291
+| <code>もう振動しない。</code>
+| No more vibration.
+|
+|-
+| 298
+| <code>横の振幅。</code>
+| Horizontal amplitude.
+| '''wrong axis''': it’s added to yposi (cf. 377 <code>縦の振幅</code>)
+|-
+| 299
+| <code>振動の方向。</code>
+| Vibration direction.
+|
+|-
+| 311, 314
+| <code>元の高さに戻る。</code> / <code>元の高さを取り出す。</code>
+| Return to / fetch the original height
+| <code>atk_rise</code>
+|-
+| 315-316
+| <code>ブロックがある場合と無い場合では</code> <code>高さの限界が違う。</code>
+| The height limit differs with and without a block.
+|
+|-
+| 322, 325
+| <code>ブロックがない場合の待ち時間</code> / <code>ブロックがある場合の待ち時間</code>
+| Wait time without (8) / with (45) a block
+|
+|-
+| 327-328
+| <code>アクションを進める。</code> / <code>もう上昇しない。</code>
+|
+|
+|-
+| 338
+| <code>ブロックを振り落とす。</code>
+| Shake the block off.
+| <code>atk_drop</code>
+|-
+| 348-349
+| <code>ブロックのアドレス。</code> / <code>分裂のスイッチ。</code>
+| Block address / split switch
+| <code>userflag+1 = 10</code>
+|-
+| 351
+| <code>攻撃はおわった。</code>
+| The attack’s over.
+|
+|-
+| 356
+| <code>ブロック持ってないぞー。</code>
+| “Not holding a block anymore!”
+| <code>clr.b userflag+1(a0)</code>
+|-
+| 357-358
+| <code>アクションを戻す。</code> / <code>攻撃したよ。</code>
+| Go back / “I attacked.”
+|
+|-
+| 366
+| <code>基本の高さに戻す。</code>
+| Back to the base height.
+|
+|-
+| 374, 377
+| <code>初期化。</code> / <code>縦の振幅。</code>
+| Initialise / vertical amplitude
+|
+|-
+| 390
+| <code>ブロックをぶっこわす。</code>
+| Smash the block (rough: “bust it up”).
+| <code>break_block</code>
+|-
+| 394-397
+| English
+|
+|
+|-
+| 403
+| <code>これが目的。</code>
+| This is the goal.
+|
+|-
+| 412, 433, 473
+| <code>ボス５爆発</code> / <code>ボス５落下</code> / <code>ボス５逃避行</code>
+|
+|
+|-
+| 425
+| <code>落ちるタイマー。</code>
+| Falling timer.
+| value −1 (vs −38/−24 elsewhere)
+|-
+| 466
+| <code>BGM No.</code>
+|
+| <code>#$85</code>
+|-
+| 507
+| <code>画面外まで逃げ切ったのか？</code>
+| Got clean away off-screen?
+| '''misdescribes''': the code compares actno of body and face (is the body slot still the boss)
+|-
+| 519-524
+| <code>爆発中</code> / <code>落ちる</code> / <code>黒こげエッグマン。</code> / <code>汗かきエッグマン。</code>
+| Exploding / falling / charred Eggman / sweating Eggman
+| nested face table mirroring the body state
+|-
+| 541
+| <code>汗かきエッグマン。</code>
+| Sweating Eggman.
+| while vibrating on the block
+|-
+| 600-605
+| <code>飛行船の針。</code> <code>攻撃時の本体	r_no1 == word * 2</code> <code>降下中	userflag == word * 0</code> <code>待機中 1</code> <code>上昇中 2</code> <code>振動中 3</code>
+| The airship’s needle. Body during attack: r_no1 == 2·word. Descending 0, standing by 1, rising 2, vibrating 3.
+| state 3 is “drop” in the jt (250)
+|-
+| 610-611
+| <code>針。</code> / <code>本体の状態。</code>
+|
+|
+|-
+| 620-644
+| <code>本体からのオフセット。</code> / <code>攻撃中か？</code> / <code>振動中か？</code> / <code>振動中。</code> / <code>降下中か？</code> / <code>ちがう。</code> / <code>降下中。</code> / <code>出きったか？</code> / <code>まだ出す。</code> / <code>引っ込みきったか？</code> / <code>まだ引き込む</code> / <code>新オフセット。</code> / <code>突き出し位置。</code>
+| Offset from body / attacking? / vibrating? / vibrating / descending? / no / descending / fully out? / keep pushing it out / fully retracted? / keep pulling in / new offset / thrust position
+| <code>bossneedle</code>
+|-
+| 648, 655
+| <code>コリジョンデータ。</code>
+| Collision data.
+| needle hurts only when not damaged and not carrying a block
+|-
+| 664
+| <code>ボスのアタックで崩れるブロック。</code>
+| Blocks that crumble from the boss’s attack.
+| <code>b5blk</code> (disasm <code>BossBlock</code>)
+|-
+| 679
+| <code>一気に１０個ブロックを置くぞ！</code>
+| Let’s place 10 blocks in one go!
+|
+|-
+| 682-683
+| <code>ブロックの番号</code> / <code>左端。</code>
+| Block number / left edge
+|
+|-
+| 692-700
+| <code>スプライト表示用。</code> / <code>スクロールに乗る。</code> / <code>横の大きさ。</code> / <code>縦の大きさ。</code> / <code>スプライトプライオリティ。</code> / <code>横位置。</code> / <code>縦位置。</code>
+|
+|
+|-
+| 702-703
+| <code>二桁使うぞ！</code> / <code>だから$0101だ。</code>
+| “We’re using both digits!” / “That’s why it’s $0101.”
+| the index goes in both bytes of userflag; the boss writes the high one, so “bytes differ” = “boss touched me” (719)
+|-
+| 704
+| <code>次の奴のポジション。</code>
+| Next guy’s position.
+|
+|-
+| 712-714
+| <code>通常のアクションだ。</code> <code>①プレイヤーとコリジョンをとる。</code> <code>②ボスからフラグを受け取って、アクションを進める。</code>
+| The normal action: ① do collision with the player; ② receive a flag from the boss and advance.
+|
+|-
+| 719
+| <code>ボスに操作されたか？</code>
+| Has the boss operated on it?
+|
+|-
+| 723, 732, 741
+| <code>分割。</code> / <code>オフセット。</code> / <code>コリジョンをとる。</code>
+| Split / offset / do collision
+|
+|-
+| 751, 755
+| <code>分割された後のアクション。</code> / <code>画面外に出るまで、落下を続ける。</code>
+| Action after splitting / keep falling until off screen
+|
+|-
+| 763
+| <code>分割してステータスを増やす。</code>
+| Split and multiply the statuses (object slots).
+| <code>break_work</code>
+|-
+| 799
+| <code>パターンナンバーを進める</code>
+|
+|
+|-
+| 802
+| <code>*b9,d0</code>
+| old sound $B9 (now $CB); same in BOSS6:484
+|
+|-
+| 805, 807
+| <code>バラけるスピード。</code> / <code>h0 v0 h1 v1 h2 v2 h3 h3</code>
+| Scatter speeds (last header column should read v3)
+| 809 keeps an older <code>-$200</code> speed row commented out
+|-
+| 811
+| <code>オリジナルからのオフセット。</code>
+| Offset from the original.
+|
+|-
+| 821-825, 833-845
+| <code>完全</code> / <code>左上</code> / <code>右上</code> / <code>左下</code> / <code>右下</code>
+| Whole / top-left / top-right / bottom-left / bottom-right
+| <code>b5blk_pat</code>
+|}
+
+=== BOSS6.ASM — SBZ2 Eggman (switch + crumbling floor); also the standing-Eggman art used by FZ ===
+
+{| class="wikitable"
+! Line
+! Original
+! English
+! Annotates
+|-
+| 13-14
+| <code>スイッチのＸ位置。</code> / <code>Ｙ</code>
+| Switch X / Y position
+|
+|-
+| 19-22
+| <code>汎用のタイマー</code> / <code>汎用のフラグ</code> / <code>三角関数用ワーク。</code> / <code>本体のワークのアドレス。</code>
+|
+|
+|-
+| 33
+| <code>ＺＯＮＥ６（ＳＣＲＡＰ ＢＲＡＩＮ）用　ボス１のアクション。</code>
+| Action of '''boss 1''' for ZONE 6 (SCRAP BRAIN).
+| SBZ has two boss files: this is the first, BOSS7 the last
+|-
+| 42-44
+| <code>初期化 00</code> / <code>エッグマン 04</code> / <code>スイッチ 06</code>
+| Init / Eggman / switch
+| offsets written wrong (actual 00/02/04)
+|-
+| 48-49
+| <code>エッグマン</code> / <code>スイッチ</code>
+|
+| <code>boss6_tbl</code>
+|-
+| 52
+| <code>ボス６初期化。</code>
+|
+|
+|-
+| 60
+| <code>ＨＰ</code>
+| HP
+| 16 — never read; this Eggman can’t be hit
+|-
+| 74
+| <code>本体を覚える</code>
+| Remember the body.
+|
+|-
+| 76
+| <code>位置を設定。</code>
+| Set position.
+|
+|-
+| 78
+| <code>ステータスをセット。</code>
+|
+| <code>clr.b r_no1(a0)</code> — clears the body’s, not the switch’s (a1) (copy-paste slip, harmless)
+|-
+| 87
+| <code>来たからパターンを変える。</code>
+| “It has arrived, so change the pattern.”
+| stale copy of 195; here it just sets patno 0 at init
+|-
+| 91
+| <code>ボス６のアクション。</code>
+|
+|
+|-
+| 107-110
+| <code>ソニックを待つ。</code> / <code>笑う。</code> / <code>飛ぶ。</code> / <code>終わる。</code>
+| Wait for Sonic / laugh / jump / finish
+| r_no1 table
+|-
+| 116-117
+| <code>ソニックは来たか？</code> / <code>移動したか？</code>
+| Has Sonic come? / Has it moved? (second is a stale copy)
+| within $80 px
+|-
+| 119
+| <code>カウンター</code>
+| Counter (180 frames)
+|
+|-
+| 125, 130
+| <code>ボス６の共通部分。</code> / <code>マスタポジションで移動。</code>
+| Common part / “move by master position”
+| stale: the code is <code>speedset2</code>
+|-
+| 137-138
+| <code>しゃがむ</code> / <code>ウエイトカウンタ。</code>
+| Crouch / wait counter
+|
+|-
+| 146
+| <code>次回移動速度をセット。</code>
+| Set the next movement speed.
+| jump onto the switch
+|-
+| 158
+| <code>スイッチにスイッチ（？？）</code>
+| “Switch to the switch (??)” — pun on setting <code>"SW"</code> in userflag
+|
+|-
+| 168
+| <code>ブロックをさがせ！</code>
+| Find the block!
+|
+|-
+| 176
+| <code>落ちろ！！</code>
+| Fall!!
+| <code>move.w #"GO",userflag(a1)</code>
+|-
+| 183
+| <code>スイッチ</code>
+| Switch
+| <code>boss6swtch</code>
+|-
+| 192
+| <code>ボスは所定の位置に来たのか？</code>
+| Has the boss come to the set position?
+|
+|-
+| 195-196
+| <code>来たからパターンを変える。</code> / <code>アクションも進める。</code>
+| It’s arrived, so change the pattern / advance the action too
+|
+|-
+| 203-209, 211-229
+| <code>立っているおやじ</code> / <code>立って笑っているおやじ</code> / <code>しゃがんでジャンプするおやじ</code> / <code>立って怒っているおやじ</code> / <code>逃げるおやじ</code> / <code>飛び乗るおやじ</code> / <code>両手を広げたおやじ</code>; 229 <code>どっひゃー</code>
+| Standing old man / standing laughing / crouching and jumping / standing angry / fleeing / jumping aboard / with both arms spread; “Dohyaa!” (cry of shock)
+| <code>boss7chg</code> (disasm <code>Ani_SEgg</code>)
+|-
+| 234-244
+| <code>立ちボス。</code> / <code>立ち笑いボス①</code> / <code>②</code> / <code>しゃがみボス。</code> / <code>飛びボス。</code> / <code>立ち驚きボス。①</code> / <code>どっひゃー　と驚くボス。</code> / <code>走り①</code> / <code>走り②</code> / <code>立ち驚きボス。②</code> / <code>風防・背もたれ</code>
+| Standing boss / standing-laughing ① ② / crouching / jumping / standing-surprised ① / boss surprised with a “Dohyaa!” / running ① ② / standing-surprised ② / windshield & seat-back
+| <code>boss7pat</code> (disasm <code>Map_SEgg</code>: <code>.stand .laugh1 .laugh2 .jump1 .jump2 .surprise .starjump .running1 .running2 .intube .cockpit</code>)
+|-
+| 246
+| <code>いっとくが、全部のパターンは左向きだ。</code>
+| “Just so you know, all the patterns face left.”
+|
+|-
+| 318
+| <code>立ち怒りボス②</code>
+| Standing '''angry''' boss ②
+| same frame the index (243) calls “surprised ②”; b7chg03 “angry” = frames 5+9
+|-
+| 324
+| <code>白ベタ</code>
+| Solid white (fill).
+| 4 pieces of frame 9 (disasm <code>.intube</code>)
+|-
+| 330, 333
+| <code>風防</code> / <code>背もたれ</code>
+| Windshield / seat-back
+| <code>b7pat10</code> (disasm <code>.cockpit</code>)
+|-
+| 337
+| <code>ＺＯＮＥ６（ＳＣＲＡＰ ＢＲＡＩＮ）用　ブロック。</code>
+| Block for ZONE 6.
+| <code>b6blk</code> (disasm <code>FalseFloor</code>)
+|-
+| 345, 350-351
+| <code>マスター</code> / <code>個別。</code> / <code>ばらける。</code>
+| Master / individual / scatter
+|
+|-
+| 358, 361-362
+| <code>スクロールに乗る。</code> / <code>左端。</code> / <code>ブロックは８個。</code>
+| Ride scroll / left edge / eight blocks
+|
+|-
+| 367, 379-380
+| <code>子のアドレス。</code> / <code>次の奴のＸポジション。</code> / <code>アクションを変える。</code>
+| Child’s address / next guy’s X / change action
+|
+|-
+| 389
+| <code>ブロックのインデックス。</code>
+| Block index.
+|
+|-
+| 400-404
+| <code>x16/2</code>, <code>H size</code>, <code>center X position.</code> (English)
+|
+|
+|-
+| 436-437
+| <code>個別のブロック。</code> / <code>ボスに操作されたか？</code>
+| Individual block / operated on by the boss?
+|
+|-
+| 488-495
+| <code>バラけるスピード。</code> / <code>オリジナルからのオフセット。</code>
+|
+|
+|-
+| 503-507
+| <code>完全</code> / <code>左上</code> / <code>右上</code> / <code>左下</code> / <code>右下</code>
+|
+| <code>b6blk_pat</code>
+|-
+| 511
+| <code>H 16 V 16 右上</code>
+| “top-right”
+| on <code>b6blk01</code>, which the index (504) calls 左上 top-left — mismatch
+|}
+
+=== BOSS7.ASM — Final Zone boss ===
+
+{| class="wikitable"
+! Line
+! Original
+! English
+! Annotates
+|-
+| 7-8
+| <code>エンディングにいくのはここをサーチして下さい(Eが６こ)</code> <code>EEEEEE</code>
+| “To find where it goes to the ending, please search for this (six E’s).”
+| marker repeated at 511 before <code>move.b #endingmd,gmmode</code>
+|-
+| 18-19
+| <code>汎用フラグ１(主にOUT)</code> / <code>汎用フラグ２(主に IN)</code>
+| General flag 1 (mainly OUT) / general flag 2 (mainly IN)
+| <code>b7flag0/1</code> (out to the parts / in from them)
+|-
+| 20-21
+| <code>r_no1の代わり。</code> / <code>汎用ワーク</code>
+| Replaces r_no1 / general work (1 byte; B7ETC:25 says 4)
+| <code>subr</code>, <code>bywork</code>
+|-
+| 22-23
+| <code>ランプのアドレス。下位</code> / <code>ピストンのアドレス。下位</code>
+| Lamp / piston address, low word
+|
+|-
+| 33-35
+| <code>ピストン専用。</code> / <code>ボスが乗っているかどうか。</code> / <code>00 == no ride ff == ride</code>
+| Piston only / whether the boss is riding
+| <code>boss_ride</code>
+|-
+| 37-41
+| <code>ＣＧのロード状況。</code> + <code>dco pistoncg ,$300*$20&#32;;$9c</code> …
+| Graphics load status (which art at which VRAM tile)
+| notes, commented
+|-
+| 51
+| <code>最後の大ボスだーっ！！</code>
+| “It’s the last big boss!!”
+|
+|-
+| 61
+| <code>様々なステータスを確保。</code>
+| Allocate various statuses (slots).
+| <code>b7init</code>
+|-
+| 63-68
+| <code>エッグマン本体。</code> / <code>コンソールパネル。</code> / <code>待機している飛行機の脚。</code> / <code>飛行機に乗ってから。</code> / <code>待機している飛行機。</code> / <code>飛行機に乗ってから。</code>
+| Eggman himself / console panel / legs of the waiting aircraft / after boarding the aircraft (face) / the waiting aircraft / after boarding (flame)
+|
+|-
+| 71-87
+| <code>ok</code> / <code>OK</code>
+| checklist marks per part (b7oyaji row has none)
+| <code>b7init_word</code>
+|-
+| 97
+| <code>スクロールを止める</code>
+| Stop the scroll.
+| commented <code>scralim_right</code> write
+|-
+| 101
+| <code>６つのパートに分かれる。</code>
+| Splits into six parts.
+|
+|-
+| 105
+| <code>飛んだら好ましくない。</code>
+| Branching here is undesirable.
+|
+|-
+| 122
+| <code>ピストン×４とランプを出す。</code>
+| Spawn pistons ×4 and the lamp.
+|
+|-
+| 132-133, 137, 140
+| <code>ＩＤナンバー。</code> / <code>ピストン４台。</code> / <code>アドレスを記録。</code> / <code>ピストンの番号。</code>
+|
+|
+|-
+| 145-146
+| <code>ＨＰ</code> / <code>*move.b #01,colicnt(a0) ;TEST</code>
+| HP 8; a TEST line with HP 1 left commented
+|
+|-
+| 148
+| <code>初期化。</code>
+|
+| <code>b7flag0 = -1</code>
+|-
+| 169
+| <code>条件が揃うまで動かない。</code>
+| Doesn’t move until the conditions are met.
+| <code>tst.l divdevwk</code> (art queue empty; disasm <code>v_plc_buffer</code>) + camera ≥ $2450; stirs <code>ranum</code> every frame
+|-
+| 183
+| <code>移動はピストンに任せる。</code>
+| Leave movement to the pistons.
+|
+|-
+| 186
+| <code>ピストンで攻撃する。</code>
+| Attack with the pistons.
+|
+|-
+| 192
+| <code>組み合わせ番号を得る。0.4.8,c</code>
+| Get the combination number.
+|
+|-
+| 195
+| <code>どっちに乗るか。</code>
+| Which one to ride.
+| sign of the untouched high word of <code>random</code>
+|-
+| 200
+| <code>この時点で、ｄ０の方にエッグマンは乗る。</code>
+| At this point, Eggman rides the d0 one.
+|
+|-
+| 205, 208
+| <code>ナンバーを記録。</code> / <code>ピストンのアドレス。</code>
+|
+|
+|-
+| 209, 214
+| <code>いくぜ！</code>
+| “Here we go!”
+| piston trigger flags
+|-
+| 210, 215
+| <code>(乗ってる)</code> / <code>(乗ってない)</code>
+| (riding) / (not riding)
+|
+|-
+| 216
+| <code>ピストンカウンタ。</code>
+| Piston counter.
+|
+|-
+| 222
+| <code>ダメージングと行動中かだけを見る。</code>
+| Only check damage and whether in action.
+|
+|-
+| 224-225
+| <code>終了</code> / <code>ダメージ中&#32;???</code>
+| End / “damaged&#32;???”
+| label <code>?damaging</code>
+|-
+| 233
+| <code>コリジョンをとる。</code>
+| Do collision.
+|
+|-
+| 242, 256
+| <code>ダメージングの最中か</code>
+| In the damage period?
+|
+|-
+| 245
+| <code>コリジョン発生。</code>
+| Collision occurred.
+|
+|-
+| 246
+| <code>適当。</code>
+| Arbitrary.
+| <code>addq.w #07,ranum</code> (stir RNG on contact)
+|-
+| 249-255
+| <code>右向きのスピード。</code> / <code>どっちにいるのか。</code> / <code>左向きのスピード。</code> / <code>スピードをセット</code>
+| Rightward speed / which side is he on / leftward speed / set the speed
+| knock Sonic back
+|-
+| 259-261
+| <code>ＨＰ減算。</code> / <code>怒ってる時間。</code> / <code>爆発音。</code>
+| HP decrement / time spent angry (100) / explosion sound
+|
+|-
+| 266, 269
+| <code>怒ってる</code> / <code>笑ってる。</code>
+| Angry / laughing
+|
+|-
+| 277, 298, 301
+| <code>鬼火で攻撃だ！！</code> / <code>鬼火で攻撃する。</code>
+| Attack with the will-o’-wisps!!
+| lamp phase
+|-
+| 284-287
+| <code>やられた。</code> / <code>初期位置。</code> / <code>縦コリジョン用。</code>
+| Got beaten / initial position / for vertical collision
+|
+|-
+| 290-294
+| <code>出てくるピストンの組み合わせ。</code> / <code>下２本</code> / <code>外２本</code> / <code>上２本</code> / <code>中２本</code>
+| Combinations of pistons that come out: bottom two / outer two / top two / middle two
+| consistent with B7ETC:74-77 (0 BL, 1 BR, 2 TL, 3 TR)
+|-
+| 303, 309
+| <code>アドレスを引き出す。</code> / <code>ちょっと変更。</code>
+| Pull out the address / a small change
+|
+|-
+| 317, 319
+| <code>終わったか？</code> / <code>モードを戻す。</code>
+| Finished? / go back a mode
+|
+|-
+| 330
+| <code>ＯＨ　ＭＹ　ＧＯＤ！！</code>
+| (full-width English)
+| <code>b7m_giveup</code>
+|-
+| 335-337
+| <code>加速度に影響されない移動。</code> / <code>両手を広げたアクション。</code> / <code>加速だ！！</code>
+| Movement unaffected by gravity / arms-spread action / accelerate!!
+|
+|-
+| 345, 366, 434, 437, 444, 445, 462
+| <code>5/1 wed</code>
+| dated edits (1991-05-01 was a Wednesday)
+| zone_flag advance moved from 462 (commented) to 345; collision disabled once flying (435-445); <code>bra ?00</code> at 366
+|-
+| 350
+| <code>走って逃げる。</code>
+| Run away.
+| <code>b7m_run</code>
+|-
+| 368-388
+| <code>14</code> … <code>19</code>, <code>$0300</code> … <code>$0080</code>
+| cell distances and resulting speeds (no Japanese)
+|
+|-
+| 394
+| <code>ジャンプ用のスピード。</code>
+| Speed for the jump.
+|
+|-
+| 402
+| <code>飛行機に飛び乗る。</code>
+| Jump onto the aircraft.
+|
+|-
+| 423
+| <code>上昇速度。</code>
+| Rising speed.
+|
+|-
+| 424
+| <code>なんと戦闘までするか！</code>
+| “What — he’s even going to fight?!”
+| <code>colicnt = 1</code>: the fleeing ship can still be hit
+|-
+| 448, 467
+| <code>鳥になって・・・①</code> / <code>②</code>
+| “Becoming a bird… ①/②”
+| fly-away states
+|-
+| 450, 469
+| <code>飛んで逃げる。</code>
+| Fly away.
+|
+|-
+| 458
+| <code>横移動速度。</code>
+|
+|
+|-
+| 472
+| <code>カウンター</code>
+|
+|
+|-
+| 484
+| <code>死んだらもうこりじょん取らない。</code>
+| Once dead, no more collision (こりじょん in hiragana).
+|
+|-
+| 486
+| <code>落ちていく。</code>
+| Falling away.
+|
+|-
+| 493
+| <code>ソニックのコントロール。</code>
+| Sonic’s control.
+| <code>plautoflag</code>, <code>swdata</code>
+|-
+| 499
+| <code>*move.b #07,mstno+actwk00 ;上を見る</code>
+| “Look up” — commented out
+| replaced by <code>swdata = $0100</code> (fake Up press) at 500
+|-
+| 509
+| <code>はみ出たら消す。</code>
+| Erase once it sticks out (off screen).
+|
+|-
+| 512
+| <code>エンディングだぜ！！</code>
+| “It’s the ending, man!!” (だぜ = swaggering)
+|
+|-
+| 527
+| <code>普段は出さない。</code>
+| Not shown normally.
+| b7fire
+|-
+| 560
+| <code>おやじは、マスターナンバーと位置を操作。</code>
+| The old man manipulates the master number and position.
+| <code>b7oyaji</code>
+|-
+| 568, 603
+| <code>空なのかおやじ込みなのか。</code>
+| Is it empty, or with the old man in it?
+| <code>cmpi.l #boss1pat,patbase(a1)</code>
+|-
+| 575
+| <code>デフォルトのマスターナンバー</code>
+|
+|
+|-
+| 590
+| <code>ダメージ中のmstno</code>
+| mstno while damaged
+|
+|-
+| 599
+| <code>引き込み脚のアクション。</code>
+| Action of the retracting legs.
+| <code>b7leg</code>
+|-
+| 602, 643
+| <code>右向きだ！</code>
+| Facing right!
+|
+|-
+| 608, 619
+| <code>位置をもらう。</code> / <code>引き込み終了。</code>
+| Take the position / retraction finished
+|
+|-
+| 624
+| <code>コントロールパネルのアクション。（いるだけ）</code>
+| Control panel action (it just sits there).
+| <code>b7console</code>
+|-
+| 638
+| <code>えっぐまんを待つ飛行機（乗るまで）</code>
+| The aircraft waiting for Eggman (until he gets in).
+| <code>b7ufo</code>
+|-
+| 653
+| <code>新しい黒こげ。</code>
+| The new charred [sprites].
+| <code>brokenchg</code>, disasm <code>FZ Damaged Eggmobile</code>
+|-
+| 665, 675
+| <code>黒こげおやじ（大）</code> / <code>（小）</code>
+| Charred old man (large) / (small)
+|
+|-
+| 671-673, 681-683
+| <code>ぶち壊れライト</code> / <code>ぼろぼろエンジン</code> / <code>エンジンのケツ</code>
+| Smashed-up light / battered engine / the engine’s butt
+|
+|-
+| 694
+| <code>マップ　テーブル	脚</code>
+| Map table: legs
+| <code>b7legpat</code>
+|}
+
+=== B7ETC.ASM — FZ pistons, lamp (plasma launcher), onibi (plasma balls) ===
+
+Lines 13-19 are English (<code>;slide speed.</code> ×4, <code>maximum of offset.</code>, <code>action start switch.</code>, <code>action stop switch.</code>); <code>start_scroll</code>/<code>erase_scroll</code> are never used.
+
+{| class="wikitable"
+! Line
+! Original
+! English
+! Annotates
+|-
+| 21-30
+| <code>;BOSS7 assign</code> + same field comments as BOSS7:18-26
+|
+| <code>bywork equ $35 ;4:</code> (BOSS7 says 1)
+|-
+| 32-33
+| <code>Piston & Lamp Status.</code> / <code>ボスが乗っているかどうか。</code>
+| … whether the boss is riding
+|
+|-
+| 37
+| <code>ピストン用移動量。</code>
+| Movement amount for the pistons.
+| <code>y_offset</code>
+|-
+| 39-41
+| <code>ランプ専用</code> / <code>鬼火の数。</code> / <code>鬼火の数。バックアップ</code>
+| Lamp only / number of wisps / number of wisps, backup
+|
+|-
+| 51-54
+| <code>ＥＮＴＲＡＮＣＥ</code> box / <code>ピストンのアクション。</code>
+| Entrance / piston action
+| <code>piston</code> (disasm <code>EggmanCylinder</code>)
+|-
+| 70
+| <code>ピストンのイニシアル。</code>
+| Piston initial.
+|
+|-
+| 73-77
+| <code>基本位置。</code> / <code>左下</code> / <code>右下</code> / <code>左上</code> / <code>右上</code>
+| Base position: bottom-left / bottom-right / top-left / top-right
+| <code>init_table</code>
+|-
+| 79, 100
+| <code>データテーブル</code> / <code>モードを進める。</code>
+|
+|
+|-
+| 104
+| <code>アクションを待つ。</code>
+| Wait for the action.
+| <code>piston_sleep</code>
+|-
+| 111-112
+| <code>移動無し。</code> / <code>ボスからのフラグを見る。</code>
+| No movement / look at the flag from the boss
+|
+|-
+| 119-123
+| <code>ピストンの共通部分。</code> <code>① 移動</code> <code>② ボスの移動</code> <code>③ コリジョン</code> <code>④ 表示枚数設定</code>
+| Piston common part: ① movement, ② moving the boss, ③ collision, ④ set the number of sprite pieces shown
+|
+|-
+| 126-127
+| <code>新しい縦位置を</code> <code>計算する。</code>
+| Compute the new Y.
+|
+|-
+| 132-133
+| <code>上下に動いているのか？</code> / <code>動いていない。</code>
+| Moving up/down? / Not moving.
+|
+|-
+| 136
+| <code>えっぐまんは乗っていない。</code>
+| Eggman isn’t riding (hiragana).
+|
+|-
+| 138, 141
+| <code>床側のピストン</code> / <code>天井側のピストン</code>
+| Floor-side / ceiling-side piston
+|
+|-
+| 145
+| <code>ボスの位置を操作する。</code>
+| Drive the boss’s position.
+|
+|-
+| 149, 155, 174
+| <code>コリジョンをとる。</code> / <code>パターンナンバー。</code> / <code>ここでセット。</code>
+|
+|
+|-
+| 161, 169
+| <code>まだ大丈夫。</code>
+| Still OK.
+|
+|-
+| 188, 191
+| <code>ピストンの移動。</code> / <code>移動量を求める。</code>
+| Piston movement / work out the movement amount
+|
+|-
+| 204, 240
+| <code>床のピストン。</code> / <code>天井のピストン。</code>
+| Floor / ceiling piston
+|
+|-
+| 207, 244
+| <code>$00 == go_back, $ff == come_out</code> (English)
+|
+|
+|-
+| 208-209, 224
+| <code>出てくる。</code> / <code>引っ込む</code>
+| Come out / retract
+|
+|-
+| 210, 219
+| <code>ボス本体</code>
+| Boss body
+|
+|-
+| 220
+| <code>終了コード</code>
+| End code.
+| <code>subq.w #1,b7flag1(a1)</code>
+|-
+| 222
+| <code>モードを進める。</code>
+| “Advance the mode” — it actually goes back (<code>subq</code>)
+|
+|-
+| 234, 271
+| <code>今度は引っ込むよ。</code>
+| “Now it retracts.”
+|
+|-
+| 280-385
+| <code>ピストン</code> (×6 on piece counts) / <code>コンソール</code>
+| Piston / console
+| <code>pistonpat</code>, <code>console_smp</code>
+|-
+| 393
+| <code>ランプのアクション</code>
+| Lamp action.
+| <code>lamp</code> (disasm <code>BossPlasma</code>)
+|-
+| 401-404
+| <code>ランプ発生</code> / <code>フラグ待ち</code> / <code>鬼火発生</code> / <code>攻撃終了待ち。</code>
+| Lamp spawn / wait for flag / spawn wisps / wait for the attack to end
+|
+|-
+| 416
+| (no Japanese) <code>;move.b #$80+11,colino(a0)</code>
+| lamp collision commented out
+|
+|-
+| 430, 459
+| <code>探る。</code>
+| Probe (check the flag).
+|
+|-
+| 434-435
+| <code>攻撃用</code> / <code>パターンチェンジ用</code>
+| For the attack / for the pattern change
+|
+|-
+| 464
+| <code>４飛び</code>
+| In steps of 4.
+| <code>andi.w #$1e</code> on <code>index</code> — feeds a2, whose <code>lea ?positbl</code> (466) is commented out: dead arithmetic
+|-
+| 469
+| <code>鬼火の数。</code>
+|
+|
+|-
+| 475-476
+| <code>全てに共通。</code>
+| Common to all.
+|
+|-
+| 482, 484
+| <code>初めはコリジョン無し。</code> / <code>初めの点滅の時間。</code>
+| No collision at first / initial blink time
+|
+|-
+| 494
+| <code>左端</code>
+| Left edge.
+| <code>$2578</code>, with <code>muls #-79</code> spacing (492-493: commented <code>lsl #6</code>/<code>neg</code> version)
+|-
+| 499-500
+| <code>鬼火が増えた。</code> / <code>バックアップ。</code>
+| One more wisp / backup
+|
+|-
+| 509
+| <code>;?positbl: ;12 箇所</code>
+| “12 locations”
+| commented table of '''16''' X values in 4 rows “A type, B, C, D”: cut fixed-position patterns
+|-
+| 522
+| <code>終了。</code>
+| End.
+|
+|-
+| 543-545
+| <code>移動先までの距離が出る。</code> / <code>1/16</code> / <code>移動スピードを設定。</code>
+| Gives the distance to the target / 1/16 (×16 in 8.8 = 1/16 of the distance per frame) / set speed
+| <code>onibi_birth</code>
+|-
+| 555-557
+| <code>加速度に依らない移動。</code> / <code>現在位置。</code> / <code>移動先。</code>
+|
+|
+|-
+| 610-613
+| <code>赤</code> / <code>白</code> / <code>稲妻</code> / <code>逆さ稲妻</code>
+| Red / white / lightning / upside-down lightning
+| <code>lamppat</code>
+|-
+| 617, 621, 625, 629
+| <code>赤ランプ</code> / <code>白ランプ</code> / <code>輝くランプ①</code> / <code>②</code>
+| Red lamp / white lamp / shining lamp ① ②
+| disasm <code>.red .white .sparking1 .sparking2</code>
+|-
+| 634
+| <code>鬼火</code>
+| Will-o’-wisp
+| <code>onibichg</code>
+|-
+| 655-657
+| <code>00の左右反転</code> / <code>01の左右反転</code> / <code>表示せず。</code>
+| L-R flip of 00 / of 01 / not displayed
+| <code>onibipat</code>
+|}
+
+=== MASIN.ASM — prison capsule (“the machine”) ===
+
+{| class="wikitable"
+! Line
+! Original
+! English
+! Annotates
+|-
+| 11
+| <code>see friend.asm</code> (English)
+|
+| <code>runaway_tm</code>
+|-
+| 12
+| <code>初めにマシンに乗っている動物の数。</code>
+| Number of animals riding in the machine at the start.
+| <code>animal_num defl 08</code>
+|-
+| 22-27
+| <code>スクロールＡに対する相対ポジションを計算する。１度セットされた後にソニックが逆に移動してフレームアウトした場合は、２重にセットされないように、セットを取り消す。</code>
+| Compute the position relative to scroll A. If, after it has been set once, Sonic moves back the other way and it frames out, cancel the set so it doesn’t get set twice.
+| standard frame-out check
+|-
+| 28
+| <code>xposi > $280+scra_h_posit　??</code>
+|
+|
+|-
+| 34-41
+| <code>イニシアル。</code> / <code>製造機本体。</code> / <code>爆破スイッチ。</code> / <code>以下の３つは同一。</code> / <code>製造機を爆発させる。</code> / <code>〃</code> / <code>ウサギ等を出す。</code> / <code>ラウンドクリア。</code>
+| Initial / the manufacturing machine itself / detonation switch / the following three are identical / make the machine explode / (ditto) / release the rabbits etc. / round clear
+| r_no0 table. “Identical”: <code>masincenter</code> and <code>masincenter2</code> are labels on <code>masinbomb</code> (112-115)
+|-
+| 43-46
+| <code>本体</code> / <code>スイッチ</code> / <code>爆発</code> / <code>爆発</code>
+| Body / switch / explosion / explosion
+| <code>masintbl</code>; entries 3–4 reachable only via userflag 2/3
+|-
+| 47
+| <code>ここには本体と爆破スイッチしか来ない。</code>
+| Only the body and the detonation switch come here.
+| yet 60-63 still handle <code>userflag == 2</code>
+|-
+| 48-51
+| <code>マップテーブルのベースアドレス。</code> / <code>ＣＧオフセット。</code> / <code>スクロールＡに乗る。</code> / <code>基本になる初期位置を設定。</code>
+|
+|
+|-
+| 52-53
+| <code>userflagから自分が本体なのか</code> <code>スイッチなのかを見分ける。</code>
+| Tell from userflag whether I’m the body or the switch.
+|
+|-
+| 56
+| <code>４つのデータをセット。</code>
+| Set the four data.
+|
+|-
+| 60, 62-63
+| <code>userflagが２か？？</code> / <code>userflagが２の場合。</code>
+| Is userflag 2?? / The case where userflag is 2.
+| sets <code>colino 6</code>, <code>colicnt 8</code>: a hittable 8-HP part (see post-<code>end</code> <code>masincenter</code>, 283-312)
+|-
+| 68
+| <code>エネミー製造機のアクション（居るだけ）</code>
+| Enemy-factory action (it just sits there).
+| <code>masinmove</code>
+|-
+| 69
+| <code>爆発が終わったか？</code>
+| Explosion finished?
+| <code>bossflag == 2</code>
+|-
+| 71-75
+| <code>コリジョン用のデータセット①②③④</code> / <code>コリジョンをとる。</code>
+| Collision data setup ①–④ / do collision
+|
+|-
+| 76
+| <code>爆発後</code>
+| After the explosion.
+|
+|-
+| 77, 96
+| <code>恐らく、いい加減な値が入っている。</code>
+| Probably holds some haphazard value.
+| <code>tst.b r_no1(a0)</code> (written by <code>atariridesub</code>)
+|-
+| 80-81
+| <code>もうソニックは乗れない。</code> / <code>だからジャンプと同じになる。</code>
+| Sonic can’t ride it any more / so it becomes the same as a jump
+|
+|-
+| 83
+| <code>爆発し終ったらpatnoを変更。</code>
+| Change patno once the explosion’s over.
+|
+|-
+| 87-94
+| <code>爆破スイッチのアクション。</code> / <code>コリジョン作業。始め</code> … <code>終り</code> / <code>パターンチェンジ①②</code>
+| Detonation-switch action / collision work: start … end / pattern change ① ②
+|
+|-
+| 98-100
+| <code>位置を８ドット下げる。</code> / <code>masinbomb に移行。</code> / <code>タイマー設定（１秒）</code>
+| Lower it 8 dots / go to masinbomb / timer (1 second)
+|
+|-
+| 106-107
+| <code>ソニックはもう乗れない。</code> / <code>落ちる。</code>
+| Sonic can’t ride any more / he falls
+|
+|-
+| 115
+| <code>爆発パターンを８イント毎に出す。</code>
+| Put out an explosion every 8 ints.
+|
+|-
+| 127-128
+| <code>(00 to 255)/4 = (00 to 63)</code>, <code>-32</code> (English)
+|
+|
+|-
+| 141-145
+| <code>爆発が終わった。</code> / <code>モードを進める（masinusagi）</code> / <code>パターンナンバーを変更。</code> / <code>タイマーを設定。</code> / <code>ポジションを下げる。</code>
+|
+|
+|-
+| 147-149
+| <code>はじめにｎ匹出す。</code> / <code>留まるタイマー。</code> / <code>ｘ方向オフセット。(+-28)</code>
+| Release n first / timer for staying put / X offset (±28)
+|
+|-
+| 152
+| <code>ワークが残っていなかった場合。</code>
+| When no work slots were left.
+|
+|-
+| 156-159
+| <code>横に並べる位置をずらす。</code> <code>〃</code> / <code>特殊タイマーセット。</code> / <code>タイマーを変える。</code>
+| Stagger them side by side / set the special timer / change the timer
+|
+|-
+| 165
+| <code>ウサギ達を逃がす。</code>
+| Let the rabbits go.
+| <code>masinusagi</code>
+|-
+| 166-167
+| <code>８イント毎に１匹出す。</code> <code>（ウサギは１羽２羽です。念のため。）</code>
+| Release one (匹, ''hiki'') every 8 ints. “(Rabbits are counted 1 ''wa'', 2 ''wa''. Just to be sure.)” — a joke on the traditional bird counter 羽 used for rabbits
+|
+|-
+| 174-176
+| <code>出現位置をずらす</code> / <code>幅　32(0～31)</code> / <code>幅　26(0～25)</code>
+| Offset the appearance position / width 32 (0–31) / width 26 (0–25)
+| after <code>subq #6</code> the range is actually −6…25
+|-
+| 182
+| <code>特殊タイマーセット。</code>
+|
+|
+|-
+| 185
+| <code>もう出さなくていいのかな？</code>
+| No need to put out any more, I wonder?
+|
+|-
+| 194-197
+| <code>ワーク数</code> / <code>アクションナンバー</code> / <code>レングス</code> / <code>スタートアドレス</code>
+| Work count / action number / length / start address
+| <code>masinclear</code>
+|-
+| 203
+| <code>もう終わったかな？</code>
+| Finished yet, I wonder? (commented)
+|
+|-
+| 207
+| <code>さようなら。</code>
+| Goodbye.
+| <code>jmp frameout</code> after <code>goleset</code>
+|}
+
+After <code>end</code> (282): <code>masincenter</code> / <code>masincenter2</code> (283-320), no Japanese. The centre part rises a pixel per hit (<code>yposi = yposi_m + colicnt − 8</code>, with <code>colicnt</code> counting down from 8), plays $AC when hit, and on death sets <code>scralim_right = $1fbf</code> and <code>bossflag = 1</code>. In live code those labels alias <code>masinbomb</code>. <code>masinsp4</code> (patno 4, M05) is referenced by nothing; masintbl’s 4th entry uses patno 5 (disasm <code>.unusedthing2</code>).
+
+== 3. Narrative per boss ==
+
+'''GHZ (BOSS1).''' The notes describe a 7-state airship: “slowly comes down from above, advances to its set position, waits, moves left and right, explodes, falls, flees”. On arrival it lowers a chain, link by link (<code>鎖を降ろす</code>, distance table <code>btamalentbl</code>); the ball object is “the chain’s main body”, and links only watch for the body’s death (504-508). Eggman’s faces have names: normal, laughing (when Sonic is hurt, or while waiting for the ball “in stage 1”), startled (on hit), sweating, charred. Leftovers: test-map positions <code>$0200</code>/<code>$02c0</code> commented beside the real <code>$2a00</code>/<code>$2ac0</code> (180, 203, 289); an afterburner explosion object commented out at the re-ignition point (271-277, cut in every boss); the ship mapping still has Eggman’s head pieces commented out (596-597), so the face was split into its own object; <code>boss1sub</code> claims to sync the ball and chain but doesn’t (366). <code>boss2pat</code> carries art for four bosses plus a “sticking plaster” and “leg base / leg” frames that no code in the tree selects (inference: unused art). The old code style (<code>*</code> state comments, column-1 labels) is broken only by <code>boss1_5</code> (248-282), which uses the indented style of BOSS3–5’s identical fall routine: it was retrofitted by the later author.
+
+'''LZ (BOSS2).''' Named states are “wait ①, escape ①–⑥, wait ②”; the boss never attacks. It waits for Sonic to pass X $1da0, then climbs in legs to tuned waypoints (<code>移動先①–④</code>). The “wiggly” leg ③ sways (<code>左右に揺れるはず</code>, “should sway”) and rubber-bands: climb speed halves when Sonic is
+
+<blockquote>
+9 cells below, halves again at >14, stops at >19 (“止まってていいよ”). If beaten during the climb, <code>bomb_flag</code> doubles its speed. The dH/dV comments (24-31) don’t match the current constants, so the start point and final waypoint were moved after they were written. Two code/comment mismatches survive into the ROM: the face tests its own <code>bomb_flag</code> (a0) instead of the body’s, so the “charred Eggman” face (387) never shows (disasm <code>77</code>: <code>tst.b objoff_3D(a0)</code> in the face routine); and the flame’s “don’t show when not moving” check (430-432) sits behind a <code>?pass</code> label nothing branches to (dead in disasm too).
+</blockquote>
+
+'''MZ (BOSS3).''' Described as a “pendulum” (振り子): swing right↔left between $1910 and $1830 under an upward acceleration, rise at each end, hold 80 frames at the top (Eggman laughs) and drop a fireball. Meanwhile lava fireballs “well up” at random intervals. The dropped fire is a “running flame” (mother) that splits into a “double” (分身) and leaves “spreading flames” (children) every 16 px, re-falling up to 3 times. Self-doubt notes: <code>要らないかもしれない</code> on an AND that is in fact required (205), <code>恐らく要らない</code> (543), <code>なにかを伝える</code> on <code>bossflag</code> (339). The “must be even!” height (36) is dead (feeds only the unused <code>y_stop_lower</code>). The child-timer comment says $34, the code says $67 (639). The lava-fireball spawner computes a random 0/1 it never uses (256).
+
+'''SLZ (BOSS4).''' Design notes describe three seesaws found by scanning the object list (“Find the seesaws!! There should be three!”). Unused <code>xs0..xs5</code> constants suggest an earlier fixed-position plan (inference). The boss stops for 40 frames over a seesaw end and drops a spiked bomb. It won’t drop on a seesaw Sonic is standing on, or one that already has a ball. The bomb is a 240-frame “time bomb” whose blink speeds up. It launches Sonic with its own inverted Y speed (halved if the seesaw was level), can hit the boss on the way up, and explodes into 4 shards (“SP” marker) only if its timer runs out. The constant comment “absolutely 1 or less!!!” (54) contradicts the shipped <code>$0200</code>. Retuning traces: old launch speeds <code>a10/0de/-e00/-096</code> (623-628), old scroll limit <code>1fc8</code> (52). Tone is the loosest in the set: <code>ぜってーまじー</code>, <code>ばっふぁ</code>, <code>堕ちていく・・・</code>, Engrish label comments.
+
+'''SYZ (BOSS5).''' “Place 10 blocks in one go!”: the floor is 10 objects whose index is stored in both bytes of <code>userflag</code> (“We’re using both digits! That’s why $0101”), so the boss can signal a block by writing the high byte (“First, follow me” = −1, split switch = 10). The boss tracks which 32-px block it’s over, attacks only at block centre ±1 (“so it’s a little off”), only when Sonic is under the same block, and not twice before turning round (<code>attack_flag</code>). Sequence: fall, shake 50 frames, rise (slower without a block), hover 45 frames, shake the block off into 4 pieces. While carrying a block the needle doesn’t hurt. Comment slips: “horizontal amplitude” on a vertical shake (298); the needle header calls state 3 “vibrating” where the jt says “drop”; “got away off-screen?” on an actno identity check (507). A <code>:</code> is used as the comment separator on 24 and 30-32, and the sound was changed from $B9 to $CB (802, also BOSS6:484). Only BOSS5’s face routine uses a nested jump table that mirrors the body states, which is more structured than the copy-paste face logic of BOSS1–4.
+
+'''SBZ2 (BOSS6).''' Headed “boss 1 of ZONE 6”. Eggman waits until Sonic is within $80 px, laughs 3 s, crouches, jumps to the switch (writing <code>"SW"</code> — “switch to the switch (??)”), then tells the floor <code>"GO"</code> (“Fall!!”). The 8 blocks crumble one by one into 4 pieces each. HP 16 is set but never used. The standing-Eggman animations/mappings (<code>boss7chg</code>/<code>boss7pat</code>) live here and are reused by FZ. Names: “standing / laughing / crouching-jumping / angry / fleeing / jumping-aboard / arms-spread old man”, with <code>どっひゃー</code> for the shocked pose. The author contradicts himself on frame 9 (“surprised ②” in the index, “angry ②” at the data, 243 vs 318). Several comments are stale copies (87, 117, 130), and the jt offsets are mis-numbered (42-44).
+
+'''FZ (BOSS7 + B7ETC).''' “It’s the last big boss!!”, with a search marker <code>EEEEEE</code> for the ending jump. Six parts plus four pistons and a lamp. Eggman doesn’t move until the art queue is empty and the camera reaches $2450, and stirs the RNG while waiting. Each round picks a random piston pair (“bottom two / outer two / top two / middle two”) and a random one of the two to ride (“Here we go!”). Hits make him angry for 100 frames. After each piston round he attacks with the “will-o’-wisps” (鬼火 = plasma balls) from the “lamp”. At 0 HP: “OH MY GOD!!”, run, jump aboard the waiting “aeroplane”, and “becoming a bird…” fly off. The escaping ship can still be hit (“What — he’s even going to fight?!”). Edits dated “5/1 wed” (1991-05-01) move the <code>zone_flag</code> advance and turn off his platform collision once airborne. Cut/abandoned: a <code>;TEST</code> HP=1 line (146), a commented “Sonic looks up” (499) replaced by a simulated Up press, a 16-entry fixed plasma-position table “12 箇所” (B7ETC:509-514) replaced by random spacing (its index arithmetic still runs, 463-468), lamp collision (B7ETC:416), and unused <code>start_scroll</code>/<code>erase_scroll</code>. The damaged ship has a “smashed-up light, battered engine and the engine’s butt”.
+
+'''Prison capsule (MASIN).''' Called the “manufacturing machine” / “enemy factory” (製造機, エネミー製造機) with a “detonation switch”. Comment 37-39 says “the following three are identical” and the code aliases them. The post-<code>end</code> originals show a third, hittable 8-HP “centre” part (<code>masintbl</code> entries 3–4, <code>userflag == 2</code> path at 60-63) that sank as it was hit. That is a cut “smash the capsule” mechanic, and line 47 (“only the body and switch come here”) was written after it was cut. 8 animals ride in the machine. Joke at 167 about counting rabbits with the bird counter.
+
+== 4. Programmer-style observations ==
+
+* '''Two styles, probably two stages of authorship.''' BOSS1 and MASIN use column-1 labels, <code>*</code> state comments, <code>?worknai</code> (“no work”) labels, <code>;z=0:ok z=1:no</code>, <code>*	globals	on</code>. BOSS2–7 and B7ETC use indented <code>?jt:</code> tables, <code>;----</code> section rules with <code>;	ボスＮ初期化。</code> headers, <code>ワークアサイン</code> / <code>ヴァリューアサイン</code> / <code>ナンバーアサイン</code> blocks (BOSS2-4), <code>┌ＥＸＩＴ┐</code> banners, the misspellings <code>reguler</code> and <code>distination</code>, <code><nowiki>!!</nowiki></code> exclamations, and slang. BOSS2–5 copy BOSS1’s comments verbatim (§1), and BOSS1’s own <code>boss1_5</code> was rewritten in the second style. Whether that is two people or one person whose style changed can’t be settled from these files.
+* '''Same hand elsewhere (pointer, not verified in depth):''' <code>reguler</code> also in FRIEND.ASM; <code>?jt:</code> in SCRCHK.ASM; <code>イニシアル</code> and dense Japanese in SISOO.ASM (131/424 lines, BOSS4’s seesaw) and FRIEND.ASM (127/609, the animals; MASIN says “see friend.asm”).
+* '''Dates.''' BOSS1/3/4/5 were saved 1991-04-29 between 14:35 and 15:46, and BOSS6/B7ETC at 02:05 and 03:00 the same day. 1991-04-29 was a Monday and a Japanese public holiday (Greenery Day, start of Golden Week). BOSS2 and BOSS7 are dated 1991-05-15; BOSS7’s inline <code>5/1 wed</code> stamps match 1991-05-01 being a Wednesday. MASIN is the oldest (1991-04-21). No initials or names occur in any of the nine files.
+* '''Zone numbering.''' Headers number zones by internal ID + 1, not play order: ZONE2 = Labyrinth, ZONE3 = Marble, ZONE4 = Star Light, ZONE5 = Spring Yard, ZONE6 = Scrap Brain. BOSSn follows the same numbering, and SBZ’s two fights are “boss 1 of zone 6” (BOSS6) and the “last big boss” (BOSS7).
+* '''Names for Eggman.''' He is <code>Ｍｒ．エッグマン</code> in section headers, <code>エッグマン</code> in face names, <code>おやじ</code> (“the old man”) in labels and in BOSS6/7, <code>えっぐまん</code> in hiragana in BOSS7/B7ETC, and <code>ボス</code> in mapping names. “Robotnik” never appears. His face states are 笑う (laughing), びっくり (startled), 汗かき (sweating), 黒こげ (charred), 怒ってる (angry), 驚く (surprised), and どっひゃー (shocked).
+* '''Craft and part names.''' 飛行船 (airship) = Egg Mobile; 飛行機 (aeroplane) = FZ escape craft; バックファイア/バーナー (backfire/burner) = exhaust; ノズル (nozzle); 針 (needle); 鉄球 (iron ball); 鬼火 (will-o’-wisp) = plasma balls; ランプ (lamp) = plasma launcher; 製造機 (factory) = capsule; 絆創膏 (sticking plaster) = disasm <code>.cross</code>.
+* '''ASCII magic words''' in <code>userflag</code> as inter-object messages: <code>"SP"</code> (split, BOSS4), <code>"SW"</code> (switch), <code>"GO"</code> (BOSS6).
+* '''“Should never happen” branches get graded comments''': <code>少し困る</code> “a bit of a problem” (actwkchk2 failures, BOSS2-6), <code>好ましくない</code> “undesirable” (BOSS7:105), <code>非常に困る</code> “very troublesome” (BOSS4:305), <code>ぜってーまじー</code> “seriously bad” (BOSS4:702), <code>しかたない</code> “can’t be helped” (BOSS4:326).
+* '''Self-doubt and notes-to-self''': <code>要らないかもしれない</code> / <code>恐らく要らない</code> (might / probably not needed), <code>恐らく、いい加減な値が入っている</code> (probably a haphazard value), <code>はず</code> (supposedly), <code>なにかを伝える</code> (tells ''something''), <code>うまくいかなかったら消す</code> (delete if it doesn’t work), <code>（？？）</code>, <code>???</code>, <code>TEST</code>.
+* '''Personification and imperatives aimed at objects''': いくぜ！ (here we go), 落ちろ！！ (fall!!), もう一度落ちろ！ (fall once more), まず、ついてこい (first, follow me), 攻撃していいよ (you can attack now), 止まってていいよ (you can stay stopped), さようなら (goodbye), and exclamations (エンディングだぜ！！, 最後の大ボスだーっ！！, ＯＨ　ＭＹ　ＧＯＤ！！, 鳥になって・・・).
+* '''Playful orthography''': loanwords written in hiragana (ばっふぁ, こりじょん, えっぐまん), 堕ちる for “fall”, onomatopoeia (シュボッ, ちろちろ, フワフワ, くねくね, ぴょーん), circled numbers ①–④ for sub-cases, and Engrish label comments (<code><nowiki>?There_are_no_balls_Then_go_ATTACK!!</nowiki></code>).
+* '''Tuning by editing in place''': old values are kept as trailing comments (<code>;1fc8</code>, <code>;a10</code>, <code>;-$e00</code>, <code>*b9,d0</code>, <code>;$0300</code>…) instead of being deleted, and <code>*</code>-commented test values (<code>$0200</code>, <code>$02c0</code>, HP 1) mark debug placements.
+* '''Stale copy-paste comments''' are common in later files (BOSS6:87/117/130, BOSS2/3 index numbers, BOSS2 dH/dV, BOSS3:639).
+* '''Sprite-size headers''' (<code>; Bxx Ｈサイズ nnn Ｖサイズ nnn</code>) are emitted by the art tool and name the editor’s cells (B01, BB13, BA01, E01, MM01, M01, BROCK). They are not hand comments.
