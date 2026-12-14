@@ -30,10 +30,20 @@ Circ_Main:	; Routine 0
 		move.w	yposi(a0),circ_origY(a0)
 
 Circ_Platform:	; Routine 2
+	if CB_SolidOrbit
+		move.w	xposi(a0),-(sp)
+		bsr.w	Circ_Types
+		move.w	(sp)+,d4	; previous X for rider carry
+		moveq	#$18+$B,d1
+		moveq	#8,d2
+		moveq	#9,d3
+		jmp	(atariridesub).l
+	else
 		moveq	#0,d1
 		move.b	sprhsize(a0),d1
 		jsr	(rideonchk).l
 		bra.w	Circ_Types
+	endif
 ; ===========================================================================
 
 Circ_Action:	; Routine 4

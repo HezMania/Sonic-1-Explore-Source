@@ -83,27 +83,24 @@ loc_1B1C0:
 		lea	(v_ssbuffer3).w,a4
 		move.w	#$10-1,d7
 
-loc_1B20C:
-		move.w	#$F,d6
-
-loc_1B210:
-		moveq	#0,d0
-		move.b	(a0)+,d0
-		beq.s	loc_1B268
+; SPRSCR 141-183. Emit the same renderer for both directions. Reverse
+; the grid and its precomputed coordinate pairs together on alternate frames.
+SSGridCell:	macro skipcell
+		beq.s	skipcell
 		cmpi.b	#$4E,d0
-		bhi.s	loc_1B268
+		bhi.s	skipcell
 		move.w	(a4),d3
 		addi.w	#$120,d3
 		cmpi.w	#$70,d3
-		blo.s	loc_1B268
+		blo.s	skipcell
 		cmpi.w	#$1D0,d3
-		bhs.s	loc_1B268
+		bhs.s	skipcell
 		move.w	2(a4),d2
 		addi.w	#$F0,d2
 		cmpi.w	#$70,d2
-		blo.s	loc_1B268
+		blo.s	skipcell
 		cmpi.w	#$170,d2
-		bhs.s	loc_1B268
+		bhs.s	skipcell
 		lea	(v_ssblocktypes).l,a5
 		lsl.w	#3,d0
 		lea	(a5,d0.w),a5
@@ -115,8 +112,36 @@ loc_1B210:
 		moveq	#0,d1
 		move.b	(a1)+,d1
 		subq.b	#1,d1
-		bmi.s	loc_1B268
+		bmi.s	skipcell
 		jsr	(spatsetsub).l
+		endm
+
+	if CB_ReverseWalls
+CBSSGrid:
+		btst	#0,(v_vbla_byte).w
+		beq.w	loc_1B20C
+		lea	15*$80+16(a0),a0
+		lea	255*4(a4),a4
+CBSSBackRow:
+		move.w	#$F,d6
+CBSSBackCell:
+		moveq	#0,d0
+		move.b	-(a0),d0
+		SSGridCell CBSSBackNext
+CBSSBackNext:
+		subq.w	#4,a4
+		dbf	d6,CBSSBackCell
+		lea	-$70(a0),a0
+		dbf	d7,CBSSBackRow
+		bra.w	CBSSGridEnd
+	endif
+loc_1B20C:
+		move.w	#$F,d6
+
+loc_1B210:
+		moveq	#0,d0
+		move.b	(a0)+,d0
+		SSGridCell loc_1B268
 
 loc_1B268:
 		addq.w	#4,a4
@@ -124,6 +149,9 @@ loc_1B268:
 
 		lea	$70(a0),a0
 		dbf	d7,loc_1B20C
+	if CB_ReverseWalls
+CBSSGridEnd:
+	endif
 
 		move.b	d5,(linkdata).w
 		cmpi.b	#$50,d5

@@ -32,6 +32,12 @@ OPL_Main:
 		lea	(asettbl).l,a0
 		movea.l	a0,a1
 		adda.w	(a0,d0.w),a0
+	if CB_TestZone
+		tst.b	(cbTestZoneMode).w
+		beq.s	.regularList
+		lea	(CBZoneObjects).l,a0
+.regularList:
+	endif
 		move.l	a0,(asetadr).w
 		move.l	a0,(asetadr+4).w
 		adda.w	2(a1,d0.w),a1

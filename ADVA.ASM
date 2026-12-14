@@ -11,6 +11,12 @@
 ; ---------------------------------------------------------------------------
 
 adva:	; disasm: GM_Title
+	if CB_StageRecorder
+		clr.b	(cbTapeMode).w
+	endif
+	if CB_TestZone
+		clr.b	(cbTestZoneMode).w
+	endif
 	if CB_TestStages
 		clr.b	(cbSSRequest).w
 	endif
@@ -328,7 +334,7 @@ LevSel_Credits:
 
 LevSel_Level_SS:
 		add.w	d0,d0			; double selected line for word-based indexing
-	if CB_TestStages|CB_SelectDebug
+	if CB_TestStages|CB_SelectDebug|CB_TestZone
 		lea	LevSel_Ptrs(pc),a1
 		move.w	(a1,d0.w),d0
 	else
@@ -343,6 +349,19 @@ LevSel_Debug:
 		sne	(debugflag).w
 		andi.b	#1,(debugflag).w
 LevSel_DebugDone:
+	endif
+	if CB_TestZone
+		clr.b	(cbTestZoneMode).w
+		cmpi.w	#id_EndZ<<8,d0
+		bne.s	.notTest
+		move.b	#1,(cbTestZoneMode).w
+		btst	#bitC,(swdata1).w
+		beq.s	.west
+		addq.b	#1,(cbTestZoneMode).w
+.west:
+		moveq	#0,d0		; GHZ resources with an independent layout
+		bra.w	LevSel_Level
+.notTest:
 	endif
 		cmpi.w	#id_SS<<8,d0		; check if selected level Special Stage (0700 is used as dummy value)
 		bne.s	LevSel_Level		; if not, branch
@@ -415,6 +434,9 @@ LevSel_Ptrs:
 		dc.b id_LZ, 3		; Scrap Brain Zone 3
 		dc.b id_SBZ, 2		; Final Zone
 		dc.b id_SS, 0		; Special Stage
+	if CB_TestZone
+		dc.b id_EndZ,0		; menu discriminator, never dispatch the ending
+	endif
 		dc.b $80, 0		; Sound Test
 	else
 		; correct level order
@@ -438,6 +460,9 @@ LevSel_Ptrs:
 		dc.b id_LZ, 3		; Scrap Brain Zone 3
 		dc.b id_SBZ, 2		; Final Zone
 		dc.b id_SS, 0		; Special Stage
+	if CB_TestZone
+		dc.b id_EndZ,0		; menu discriminator, never dispatch the ending
+	endif
 		dc.b $80, 0		; Sound Test
 	endif
 LevSel_PtrsEnd:	even
@@ -599,7 +624,7 @@ LevSel_NoMove:
 ; Subroutine to load level select text
 ; ---------------------------------------------------------------------------
 
-levsel_line_count:	equ 21	; total number of lines
+levsel_line_count:	equ 21+CB_TestZone	; total number of lines
 levsel_line_length:	equ 24	; characters per line
 levsel_sndtest_row:	equ levsel_line_count-1  ; row index of the sound test
 levsel_sndtest_col:	equ levsel_line_length-8 ; column offset for the sound test number 
@@ -732,6 +757,9 @@ LevelMenuText:
 		dc.b "                 STAGE 3"
 		dc.b "FINAL ZONE              "
 		dc.b "SPECIAL STAGE           "
+	if CB_TestZone
+		dc.b "TEST STAGE              "
+	endif
 		dc.b "SOUND SELECT            "
 		even
 	else
@@ -756,6 +784,9 @@ LevelMenuText:
 		dc.b "                 STAGE 3"
 		dc.b "FINAL ZONE              "
 		dc.b "SPECIAL STAGE           "
+	if CB_TestZone
+		dc.b "TEST STAGE              "
+	endif
 		dc.b "SOUND SELECT            "
 		even
 	endif

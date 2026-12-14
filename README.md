@@ -1,13 +1,16 @@
 # Sonic 1 Explore Source
 
-The default build is a **561,354-byte REV01 Restoration Pass 3**. Run **build.bat** in this folder and open **s1built.bin** in a Genesis / Mega Drive emulator. The previous build is saved as **s1built.prev.bin** until the next build.
+The default build is a **565,386-byte REV01 Restoration Pass 4**. Run **build.bat** in this folder and open **s1built.bin** in a Genesis / Mega Drive emulator. The preserved Pass 3 ROM is **s1built.restore65.bin**. The normal build script also rotates **s1built.prev.bin**.
 
-[Pass 3 playtest guide](PASS3.md) covers the current ROM. On Level Select, **hold A while selecting a level** to enable debug without entering the extra cheat. Release A once the menu accepts the stage. **B** toggles object placement. To play without debug, release A before selecting with Start. The previous 50-switch ROM is saved in **s1built.restore50.bin**.
+[Pass 4 playtest guide](PASS4.md) covers TEST STAGE, the input recorder and the new gameplay settings. [Pass 3 guide](PASS3.md) covers the earlier Green Hill route and PHOTO. On Level Select, **hold A while selecting a level** to enable debug without entering the extra cheat. Release A once the menu accepts the stage. **B** toggles object placement. To play without debug, release A before selecting with Start. The previous 50-switch ROM is saved in **s1built.restore50.bin**.
 
 [Restoration review and playtest guide](RESTORATION.md) covers the evidence, controls, placement coordinates, fixes and remaining gaps. The source is based on the Sonic Retro Sonic 1 disassembly, identified in the supplied project as commit 00e847c, and the supplied [Sonic Code Book](https://hiddenpalace.org/The_Sonic_Code_Book) notes. Those notes include unverified interpretations. The ROM combines features from different points in development.
 
 ## Try the additions
 
+* On **TEST STAGE**, press **C** to start east beside **YASHI**, **KUMO1** and **IWA**. Press **A + C** together for the same start with debug. The palm also appears in the normal Green Hill debug list. See the [scenery guide](PASS4.md#act-scenery) for tile sources and coordinates. **s1built.restore80.bin** preserves the previous junction build.
+* Choose **Scrap Brain Act 1** for the rebuilt junction center. The first wheel is at X $0590, Y $0470. To preview just the center, enable debug, press **B**, then tap **A + C** together from the ring. Release both buttons and tap **C** to place a full junction. **s1built.restore79.bin** preserves Pass 4 before the junction change.
+* Select **TEST STAGE** just below SPECIAL STAGE. Use **A** for debug, **Start** for normal play or **C** for the east start. The test automatically records. Hold a direction and tap Start to replay (Left), record again (Right), switch starts (Up) or return to the title (Down).
 * On the overseas title screen enter **Up, Down, Left, Right**. After the chime hold **A** and press **Start**. On **SPECIAL STAGE** press **B** for the early 36 by 36 layout or **C** for the 64 by 64 test field. **Start** and **A** keep normal stage selection.
 * On either test map, **A** and **B** adjust rotation, **Start** stops it, **C** jumps and **Up** resets the map. Press **Down + Start** to leave. These maps contain walls and empty cells. They award no emeralds.
 * Hold **B** during a normal level title card to try the earlier run, brake, slope and jump values for that load. Release B before the next title card to return to the usual settings.
@@ -17,7 +20,7 @@ The default build is a **561,354-byte REV01 Restoration Pass 3**. Run **build.ba
 
 Edit the switches near the top of **sonic.asm** and run **build.bat**. For a retail comparison set **CodeBook = 0**, keep the other stock options and run **chkbitperfect.bat**. Revision 0, 1 and 2 select REV00, REV01 and REVXB. To return to the restoration, set **Revision = 1** and **CodeBook = 1**, then rebuild.
 
-All 65 feature switches are enabled by default. Some need the input listed below. To disable an individual option change its leading number to 0, preserving the expression that follows it.
+All 81 feature switches are enabled by default. Some need the input listed below. To disable an individual option change its leading number to 0, preserving the expression that follows it.
 
 | Switch | Default behavior |
 |---|---|
@@ -85,7 +88,8 @@ The first 23 switches above stay active. For the previous build, leave those val
 | CB_SwitchDoor | Press the two-pixel switch to raise a gate. |
 | CB_FHole | Place the recessed ground and display-only overlay. |
 | CB_ACTTests | Inspect priority, column animation and indexed placeholder tests. |
-| CB_Scenery | Place a scrolling cloud and four other scenery placeholders. |
+| CB_Scenery | Place a scrolling cloud and four stationary scenery objects. |
+| CB_SceneryArt | Use the resident Green Hill palm and the supplied cloud and rock on the Test Stage. |
 | CB_MarbleTests | Place the two cut platform sizes and a flame in Marble. |
 | CB_NormalBounce | Project ball impacts onto the surface normal. The B profile adds floor rebounds. |
 | CB_HogCycle | Use a frame-2 shot and a 256-update walking phase. |
@@ -93,6 +97,21 @@ The first 23 switches above stay active. For the previous build, leave those val
 | CB_PhotoStep | Pause and single-step poses or reverse the frame viewer. |
 | CB_PhotoStages | Use Down + B for the six-zone PHOTO studio in debug. |
 | CB_OldAnimations | Hold B through the title card to try the earlier animation banks. |
+| CB_TestZone | Enable the TEST STAGE menu row, separate object list and RAM-built foreground. |
+| CB_StageRecorder | Record and replay up to 512 controller runs in TEST STAGE. |
+| CB_PlasmaTable | Cycle four reconstructed plasma patterns in Final Zone. |
+| CB_LampTouch | Enable the plasma launcher's earlier contact damage. |
+| CB_SaveRings | Preserve ring count and life award flags on checkpoint reload. |
+| CB_SBZBarriers | Interpret the ten marked SBZ2 monitor records as invisible walls. |
+| CB_SineCater | Apply a non-accumulating sine wave to Caterkiller segments. |
+| CB_LiveBat | Track live player height and sound the initial swoop. |
+| CB_SineBubbles | Drive Labyrinth bubble drift with the sine routine. |
+| CB_EarlyBurro | Add the falling Burrobot to the Labyrinth debug list. |
+| CB_SolidOrbit | Enable solid sides and undersides on circling Star Light platforms. |
+| CB_TouchSpikes | Add contact-only spikes to the Green Hill debug list. |
+| CB_RatchetBrick | Add the stepped Marble brick to the debug list. |
+| CB_ReverseWalls | Alternate Special Stage wall traversal direction. |
+| CB_JunctionCenter | Restore the separate 48x48 center in Scrap Brain and add the junction to its debug list. |
 
 ## Source and checks
 

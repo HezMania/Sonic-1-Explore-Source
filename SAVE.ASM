@@ -180,8 +180,10 @@ playload:	; disasm: Lamp_LoadInfo
 		move.w	(plyposi_s).w,(v_player+yposi).w
 		move.w	(plring_s).w,(plring).w
 		move.b	(plring_f2_s).w,(plring_f2).w
+	if CB_SaveRings=0
 		clr.w	(plring).w
 		clr.b	(plring_f2).w
+	endif
 		move.l	(pltime_s).w,(pltime).w
 		move.b	#59,(v_timecent).w
 		subq.b	#1,(v_timesec).w

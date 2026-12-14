@@ -31,6 +31,13 @@ Burro_Main:	; Routine 0
 		move.b	#4,sprpri(a0)
 		move.b	#5,colino(a0)
 		move.b	#$C,sprhsize(a0)
+	if CB_EarlyBurro
+		tst.b	userflag(a0)
+		bpl.s	.buried
+		move.b	#8,r_no1(a0)
+		bra.s	Burro_Action
+.buried:
+	endif
 		addq.b	#6,r_no1(a0) ; run "Burro_ChkSonic" routine
 		move.b	#2,mstno(a0)
 
@@ -49,6 +56,19 @@ Burro_Action:	; Routine 2
 		dc.w Burro_ChkSonic-.index
 ; ===========================================================================
 
+	if CB_EarlyBurro
+		dc.w .fall-.index
+.fall:
+		jsr	(speedset).l
+		jsr	(emycol_d).l
+		tst.w	d1
+		bpl.s	.air
+		add.w	d1,yposi(a0)
+		clr.w	yspeed(a0)
+		clr.b	r_no1(a0)
+.air:
+		rts
+	endif
 .changedir:
 		subq.w	#1,burro_timedelay(a0)
 		bpl.s	.nochg

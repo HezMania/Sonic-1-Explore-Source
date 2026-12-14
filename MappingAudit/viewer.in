@@ -36,7 +36,7 @@ td,th{padding:4px;border-bottom:1px solid var(--edge)}th{color:var(--dim)}footer
 <select id="pick" aria-label="Findings"></select>
 <select hidden id="all" aria-label="All tables"></select><select hidden id="frames" aria-label="Frame"></select>
 <button id="previous" aria-label="Previous frame">←</button><button id="next" aria-label="Next frame">→</button>
-<button id="browse">All 132 tables</button>
+<button id="browse">All tables</button>
 </div>
 <div class="grid">
 <section>
@@ -87,6 +87,9 @@ say('build','s1built.bin · SHA-256 '+data.hash)
 // Keep the switch hypothesis near its source while preserving stable item IDs.
 const switchTest=pick.querySelector('option[value="'+data.items.findIndex(a=>a.family==='Switch hypothesis')+'"]').parentElement
 pick.insertBefore(switchTest,pick.children[1])
+say('browse','All '+Object.keys(data.tables).length+' tables')
+const sceneryGroup=[...pick.children].find(g=>g.label==='ACT scenery')
+if(sceneryGroup)pick.insertBefore(sceneryGroup,pick.children[0])
 function fillFrames(){
  frames.replaceChildren()
  data.tables[all.value].frames.forEach((f,i)=>option(frames,i+'  '+f.name,i))
@@ -114,6 +117,10 @@ function choose(){
  ox=Math.min(...cells.map(c=>c.x));oy=Math.min(...cells.map(c=>c.y))
  width=cells.length?Math.max(...cells.map(c=>c.x))+8-ox:0
  height=cells.length?Math.max(...cells.map(c=>c.y))+8-oy:0
+ if(item.family==='ACT scenery'){
+   const [w,h]=[[88,48],null,null,[80,80],[80,64]][item.index]
+   ox=-w/2;oy=-h/2;width=w;height=h
+ }
  say('title',item.title);say('status',item.status);say('family',item.family);say('note',item.note)
  say('origin',item.table?(item.offset?'Base for estimate · ':'')+item.table+' ['+item.index+']  ·  '+hex(item.addr,6):'CodeBook 30 · YUKA.ASM 447–471 · local origin')
  say('stats',width+'×'+height+' px  /  '+item.p.length+' pieces  /  '+cells.length+' placements  /  '+counts.size+' distinct IDs')
@@ -145,7 +152,7 @@ function draw(){
  cvs.width=(width||24)*scale;cvs.height=(height||8)*scale
  ctx.imageSmoothingEnabled=false
  say('real',showArt?'Show X tiles':'Test current art')
- say('bank',showArt?({green:'Current GHZ patterns at these IDs · palette line 2',button:'Complete switchcg · SYZ example',fire:'Current firecg · palette line 0'})[item.art]:
+ say('bank',showArt?({green:'Current GHZ patterns at these IDs · palette line 2',button:'Complete switchcg · SYZ example',junction:'SBZ junction wheel / tiles $00 to $08 / palette line 2',cloud:'KUMO1 / Test Stage / palette line 3',rock:'IWA / Test Stage / palette line 2',fire:'Current firecg · palette line 0'})[item.art]:
  (item.art==='button'?'Effective VRAM IDs after the object base is added.':'X colors follow tile IDs. H and V indicate horizontal and vertical flips.'))
  for(const b of $('colors').children)b.classList.toggle('active',+b.dataset.tile===sel)
  const tiles=new Map()

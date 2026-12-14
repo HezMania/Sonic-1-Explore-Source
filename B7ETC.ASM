@@ -333,6 +333,9 @@ BossPlasma_Index:
 ; ===========================================================================
 
 BossPlasma_Main:	; Routine 0
+	if CB_LampTouch
+		move.b	#$8B,colino(a0)
+	endif
 		move.w	#boss_fz_x+$138,xposi(a0)
 		move.w	#boss_fz_y+$2C,yposi(a0)
 		move.w	#make_art_tile(ArtTile_FZ_Boss,0,0),sproffset(a0)
@@ -349,6 +352,9 @@ BossPlasma_Generator:; Routine 2
 		movea.l	objoff_34(a0),a1
 		cmpi.b	#6,objoff_34(a1)
 		bne.s	loc_1A850
+	if CB_LampTouch
+		clr.b	colino(a0)
+	endif
 		move.b	#yarare2_act,actno(a0)
 		move.b	#0,r_no0(a0)
 		jmp	(actionsub).l
@@ -386,8 +392,17 @@ lamp_fire:; Routine 4 [disasm: BossPlasma_MakeBalls]
 		tst.b	objoff_29(a0)
 		beq.w	loc_1A954
 		clr.b	objoff_29(a0)
+	if CB_PlasmaTable
+; The old counter advances four entries per volley. Convert its entry
+; index to a byte offset for the four rows of four absolute X words.
+		move.w	objoff_30(a0),d0
+		andi.w	#$0C,d0
+		add.w	d0,d0
+		lea	(CBFZTargets).l,a2
+	else
 		add.w	objoff_30(a0),d0
 		andi.w	#$1E,d0
+	endif
 		adda.w	d0,a2
 		addq.w	#4,objoff_30(a0)
 		clr.w	objoff_32(a0)
@@ -410,6 +425,9 @@ BossPlasma_Loop:
 		move.b	#4,actflg(a1)
 		bset	#7,actflg(a1)
 		move.l	a0,objoff_34(a1)
+	if CB_PlasmaTable
+		move.w	(a2)+,d0
+	else
 		jsr	(random).l
 		move.w	objoff_32(a0),d1
 		muls.w	#-$4F,d1
@@ -417,6 +435,7 @@ BossPlasma_Loop:
 		andi.w	#$1F,d0
 		subi.w	#$10,d0
 		add.w	d1,d0
+	endif
 		move.w	d0,objoff_30(a1)
 		addq.w	#1,objoff_32(a0)
 		move.w	objoff_32(a0),objoff_38(a0)

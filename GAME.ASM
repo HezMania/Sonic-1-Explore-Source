@@ -49,6 +49,15 @@ Level_NoMusicFade:
 		moveq	#0,d0
 		move.b	(a2),d0
 		beq.s	loc_37FC
+	if CB_SceneryArt&CB_TestZone
+CBChooseScenery:
+		cmpi.b	#plcid_GHZ,d0
+		bne.s	.standard
+		tst.b	(cbTestZoneMode).w
+		beq.s	.standard
+		moveq	#plcid_TestScenery,d0
+.standard:
+	endif
 		bsr.w	divdevset		; load level patterns
 
 loc_37FC:
@@ -161,6 +170,12 @@ Level_SkipTtlCard:
 		bsr.w	scroll
 		bset	#2,(scrflaga).w
 		bsr.w	mapinit ; load block mappings and palettes
+	if CB_TestZone
+		tst.b	(cbTestZoneMode).w
+		beq.s	.loaded
+		jsr	(CBTestMapSet).l
+.loaded:
+	endif
 		bsr.w	mapwrt
 		jsr	(scdcnv).l
 		bsr.w	scdset
@@ -183,6 +198,17 @@ Level_ChkWater:
 		bne.s	.skipKeys
 		move.b	(swdata1).w,d0
 		andi.b	#btnB+btnC,d0
+	if CB_StageRecorder
+		tst.b	(cbTestZoneMode).w
+		beq.s	.noTape
+		cmpi.b	#1,(cbTapeMode).w
+		bne.s	.takeKeys
+		move.b	(cbTapeKeys).w,d0
+		bra.s	.noTape
+.takeKeys:
+		move.b	d0,(cbTapeKeys).w
+.noTape:
+	endif
 		move.b	d0,(cbStartKeys).w
 .skipKeys:
 	endif
@@ -292,6 +318,12 @@ Level_ClrCardArt:
 		jsr	(divdevset).l	; load animal gfx (level no. + $15)
 
 Level_StartGame:
+	if CB_StageRecorder
+		tst.b	(cbTestZoneMode).w
+		beq.s	.normal
+		jsr	(CBTapeInit).l
+.normal:
+	endif
 		bclr	#7,(gmmode).w ; subtract $80 from mode to end pre-level stuff
 
 ; ---------------------------------------------------------------------------
@@ -302,8 +334,46 @@ gameloop:	; disasm: Level_MainLoop
 		bsr.w	pause
 		move.b	#8,(int_flg).w
 		bsr.w	sync
+	if CB_TestZone
+		tst.b	(cbTestZoneMode).w
+		beq.s	.noTestInput
+		btst	#bitStart,(v_jpadpress1).w
+		beq.s	.noTestInput
+		btst	#bitDn,(swdata1).w
+		bne.s	.leaveTest
+	if CB_StageRecorder
+		btst	#bitL,(swdata1).w
+		beq.s	.newTake
+		tst.w	(cbTapeEnd).w
+		beq.s	.noTestInput
+		move.b	#1,(cbTapeMode).w
+		bra.s	.reload
+.newTake:
+		btst	#bitR,(swdata1).w
+		bne.s	.reload
+	endif
+		btst	#bitUp,(swdata1).w
+		beq.s	.noTestInput
+		eori.b	#3,(cbTestZoneMode).w
+.reload:
+		clr.b	(plflag).w
+		clr.b	(v_jpadpress1).w
+		bra.w	game
+.leaveTest:
+		clr.b	(cbTestZoneMode).w
+		clr.b	(plflag).w
+		move.b	#advamd,(gmmode).w
+		rts
+.noTestInput:
+	endif
 		addq.w	#1,(gametimer).w ; add 1 to level timer
 		bsr.w	swbufset
+	if CB_StageRecorder
+		tst.b	(cbTestZoneMode).w
+		beq.s	.noTape
+		jsr	(CBTapeInput).l
+.noTape:
+	endif
 	if CB_Pose
 		tst.w	(debugflag).w
 		beq.s	.play
@@ -1235,6 +1305,10 @@ SyncEnd:
 
 
 clearcheck:	; disasm: SignpostArtLoad
+	if CB_TestZone
+		tst.b	(cbTestZoneMode).w
+		bne.s	.exit
+	endif
 		tst.w	(editmode).w	; is debug mode being used?
 		bne.w	.exit		; if yes, branch
 		cmpi.b	#2,(v_act).w	; is act number 02 (act 3)?

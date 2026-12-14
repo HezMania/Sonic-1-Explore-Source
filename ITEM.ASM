@@ -23,6 +23,21 @@ Mon_Index:	dc.w Mon_Main-Mon_Index
 ; ===========================================================================
 
 Mon_Main:	; Routine 0
+	if CB_SBZBarriers
+; ZONE6ACT 1093-1371 marks ten remembered $A6 entries as scoli.
+; Intercept only these size codes in SBZ2 before any item selection.
+		cmpi.w	#(id_SBZ<<8)+1,(stageno).w
+		bne.s	.box
+		tst.b	cdsts(a0)
+		beq.s	.box
+		move.b	userflag(a0),d0
+		andi.b	#$F9,d0
+		cmpi.b	#$11,d0
+		bne.s	.box
+		move.b	#scoli_act,actno(a0)
+		jmp	(scoli).l
+.box:
+	endif
 		addq.b	#2,r_no0(a0)
 		move.b	#$E,sprvs(a0)
 		move.b	#$E,sprhs(a0)

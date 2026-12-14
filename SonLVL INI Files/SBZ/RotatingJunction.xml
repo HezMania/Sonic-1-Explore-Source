@@ -9,13 +9,19 @@
       <ArtFile filename="../artnem/SBZ Junction Wheel.nem"/>
       <MapFile type="ASM" filename="../_maps/Rotating Junction.asm" frame="16" startpal="2" />
     </ImageFromMappings>
+    <ImageFromMappings id="center">
+      <ArtFile filename="../artnem/SBZ Junction Wheel.nem"/>
+      <MapFile type="ASM" filename="../_maps/Rotating Junction.asm" frame="17" startpal="2" />
+    </ImageFromMappings>
   </Images>
   <DefaultImage>
+    <ImageRef image="center"/>
     <ImageRef image="gap"/>
     <ImageRef image="circle"/>
   </DefaultImage>
   <Display>
     <DisplayOption>
+      <ImageRef image="center"/>
       <ImageRef image="gap"/>
       <ImageRef image="circle"/>
     </DisplayOption>

@@ -149,20 +149,53 @@ CBActMap: mappingsTable
     if CB_Scenery
 ; $80..$84 = cloud, tree, pole, palm, rock. Convert placed cloud position
 ; into scroll Z space once. Retire off-range cloud emitters with the level.
+    if CB_SceneryArt
+; Shared by initial placement and the debug cursor. High byte of patbase
+; is restored by Debug_ShowItem when the pointer holds a placement ID.
+CBSceneryBind:
+        moveq   #0,d0
+        move.b  patno(a0),d0
+        add.w   d0,d0
+    if CB_TestZone
+        tst.b   (cbTestZoneMode).w
+        beq.s   .green
+        move.l  #CBSceneryMap.test,patbase(a0)
+        move.w  .testBases(pc,d0.w),sproffset(a0)
+        rts
+.testBases:
+        dc.w    $6000+ArtTile_CBCloud,$23E8,$23E8,CBYashiBase,$4000+ArtTile_CBRock
+    endif
+.green:
+        move.l  #CBSceneryMap,patbase(a0)
+        move.w  .greenBases(pc,d0.w),sproffset(a0)
+        rts
+.greenBases:
+        dc.w    $23E8,$23E8,$23E8,CBYashiBase,$23E8
+    endif
 CBScenery:
         tst.b   r_no0(a0)
         bne.s   .tick
         move.b  #2,r_no0(a0)
+    if CB_SceneryArt=0
         move.l  #CBSceneryMap,patbase(a0)
         move.w  #$23E8,sproffset(a0)
+    endif
         move.b  #4,actflg(a0)
         move.b  #6,sprpri(a0)
         move.b  #44,sprhsize(a0)
         move.b  userflag(a0),d0
         andi.b  #7,d0
         cmpi.b  #4,d0
+    if CB_SceneryArt
+        bhi.w   .delete
+    else
         bhi.s   .delete
+    endif
         move.b  d0,patno(a0)
+    if CB_SceneryArt
+        bsr.w   CBSceneryBind
+        tst.b   patno(a0)
+    endif
         bne.s   .fixed
         move.b  #af_scrz,actflg(a0)
         move.w  xposi(a0),objoff_30(a0)
@@ -215,6 +248,18 @@ CBSceneryMap: mappingsTable
         spritePiece -8,-16,2,4,8,0,0,0,0
 .f2_End
 .f3:    spriteHeader
+    if CB_SceneryArt
+; GHZ chunk 2, blocks $C1-$D4. $39/$3A duplicate the trunk at $2C.
+; The supplied YASHI.png uses one extra pixel of left padding.
+        spritePiece -39,-32,4,4,$00,0,0,0,0
+        spritePiece -7,-40,4,4,$10,0,0,0,0
+        spritePiece 25,-40,1,1,$20,0,0,0,0
+        spritePiece -39,0,4,2,$21,0,0,0,0
+        spritePiece -7,-8,3,4,$29,0,0,0,0
+        spritePiece 25,-16,1,3,$35,0,0,0,0
+        spritePiece -23,16,1,1,$38,0,0,0,0
+        spritePiece -7,24,1,2,$39,0,0,0,0
+    else
         spritePiece -40,-40,4,4,0,0,0,0,0
         spritePiece -8,-40,4,4,0,0,0,0,0
         spritePiece 24,-40,2,4,0,0,0,0,0
@@ -224,6 +269,7 @@ CBSceneryMap: mappingsTable
         spritePiece -40,24,4,2,0,0,0,0,0
         spritePiece -8,24,4,2,0,0,0,0,0
         spritePiece 24,24,2,2,0,0,0,0,0
+    endif
 .f3_End
 .f4:    spriteHeader
         spritePiece -40,-32,4,4,4,0,0,0,0
@@ -233,5 +279,29 @@ CBSceneryMap: mappingsTable
         spritePiece -8,0,4,4,4,0,0,0,0
         spritePiece 24,0,2,4,4,0,0,0,0
 .f4_End
+    if CB_SceneryArt&CB_TestZone
+; Same frame numbers and origins as the five debug entries. KUMO1 uses
+; six cropped rectangles. The complete 80x64 IWA follows it in VRAM.
+.test:  dc.w    .kumo-.test,.f1-.test,.f2-.test,.f3-.test,.iwa-.test
+.kumo:  spriteHeader
+        spritePiece -44,-16,4,3,0,0,0,0,0
+        spritePiece -12,-24,4,4,12,0,0,0,0
+        spritePiece 20,-16,2,3,28,0,0,0,0
+        spritePiece -36,8,3,1,34,0,0,0,0
+        spritePiece -12,8,4,2,37,0,0,0,0
+        spritePiece 20,16,1,1,45,0,0,0,0
+.kumo_End
+.iwa:   spriteHeader
+        spritePiece -40,-32,4,4,0,0,0,0,0
+        spritePiece -8,-32,4,4,16,0,0,0,0
+        spritePiece 24,-32,2,4,32,0,0,0,0
+        spritePiece -40,0,4,4,40,0,0,0,0
+        spritePiece -8,0,4,4,56,0,0,0,0
+        spritePiece 24,0,2,4,72,0,0,0,0
+.iwa_End
+        even
+CBSceneryCG:
+        binclude "artnem/ACT Scenery.nem"
+    endif
         even
     endif

@@ -107,7 +107,12 @@ def test(rom,s):
                     if s['CB_TestStages']:
                         check(p.read('cbSSRequest')==keys&0x30,'test stage request')
                 else:
-                    check(dest=='PlayLevel' and p.read('stageno',2)==tgt&0x3fff,'selected stage')
+                    expected=tgt&0x3fff
+                    if s.get('CB_TestZone'):
+                        stage=expected==0x600
+                        check(p.read('cbTestZoneMode')==((2 if keys&32 else 1) if stage else 0),'test stage start')
+                        if stage: expected=0
+                    check(dest=='PlayLevel' and p.read('stageno',2)==expected,'selected stage')
                     p.execute('Level_ChkDebug',stop=('Level_ChkWater',))
                     check(p.read('debugflag')==int(bool(keys&64)),'A released during card')
                 count+=1
@@ -146,6 +151,9 @@ def test(rom,s):
             check(0<rom[f]<=16,name+' piece count')
             for j in range(rom[f]):
                 _,shape,tile,_=struct.unpack_from('>bBHb',rom,f+1+j*5)
+                if name=='CBSceneryMap' and s.get('CB_SceneryArt') and i==3:
+                    check((tile&2047)+(1+shape//4)*(1+shape%4)<=0x3b,'palm tiles')
+                    continue
                 check((tile&2047)+(1+shape//4)*(1+shape%4)<=limit,name+' tile span')
     print('Object dispatch, placeholder cues and mapping footprints checked')
     p.write('stageno',0,2)

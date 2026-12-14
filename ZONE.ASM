@@ -78,6 +78,23 @@ Card_ActNumber:
 		subq.b	#1,d0
 
 Card_MakeSprite:
+	if CB_TestZone
+; Use the resident title-card letters and indicate which of the two starts
+; is active. Keep the four objects and their travel/exit logic unchanged.
+		tst.b	(cbTestZoneMode).w
+		beq.s	.normal
+		cmpi.b	#2,d1
+		blo.s	.number
+		moveq	#15,d0
+		sub.b	d1,d0
+		bra.s	.normal
+.number:
+		tst.b	d1
+		beq.s	.normal
+		moveq	#6,d0
+		add.b	(cbTestZoneMode).w,d0
+.normal:
+	endif
 		move.b	d0,patno(a1)	; display frame number d0
 		move.l	#Map_Card,patbase(a1)
 		move.w	#make_art_tile(ArtTile_Title_Card,0,1),sproffset(a1)
@@ -793,6 +810,25 @@ Map_Card:	mappingsTable
 	mappingsTableEntry.w	M_Card_Act3	; Act number 3
 	mappingsTableEntry.w	M_Card_Oval	; Blue oval
 	mappingsTableEntry.w	M_Card_FZ	; Final Zone
+	if CB_TestZone
+	mappingsTableEntry.w	M_Card_Test
+	mappingsTableEntry.w	M_Card_Stage
+M_Card_Test:	spriteHeader
+	spritePiece	12,-8,2,2,$42,0,0,0,0	; T
+	spritePiece	28,-8,2,2,$10,0,0,0,0	; E
+	spritePiece	44,-8,2,2,$3E,0,0,0,0	; S
+	spritePiece	60,-8,2,2,$42,0,0,0,0	; T
+M_Card_Test_End
+	even
+M_Card_Stage:	spriteHeader
+	spritePiece	-48,-8,2,2,$3E,0,0,0,0	; S
+	spritePiece	-32,-8,2,2,$42,0,0,0,0	; T
+	spritePiece	-16,-8,2,2,0,0,0,0,0	; A
+	spritePiece	0,-8,2,2,$18,0,0,0,0	; G
+	spritePiece	16,-8,2,2,$10,0,0,0,0	; E
+M_Card_Stage_End
+	even
+	endif
 
 M_Card_GHZ:	spriteHeader	; GREEN HILL
 	spritePiece	-$4C, -8, 2, 2, $18, 0, 0, 0, 0	; G

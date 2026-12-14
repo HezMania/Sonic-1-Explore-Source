@@ -117,6 +117,10 @@ DLE_GHZx:	dc.w DLE_GHZ1-DLE_GHZx
 ; ===========================================================================
 
 DLE_GHZ1:
+	if CB_TestZone
+		tst.b	(cbTestZoneMode).w
+		bne.s	locret_6E08
+	endif
 		move.w	#$300,(scralim_n_down).w ; set lower y-boundary
 		cmpi.w	#$1780,(scra_h_posit).w ; has the camera reached $1780 on x-axis?
 		blo.s	locret_6E08	; if not, branch

@@ -16,48 +16,28 @@ assert s['Revision'] == 1 and s['CB_LavaMarkers'] and s['CB_HogBurst'], 'Build t
 def word(a):
     return unpack_from('>H',rom,a)[0]
 
+if __package__:
+    from .romgfx import unpack_nem
+else:
+    from romgfx import unpack_nem
+
 def nem_data(key):
-    """Read Nemesis tile data, including inline escapes and optional XOR mode."""
-    ptr = s[key]
-    header = word(ptr)
-    ptr += 2
-    codes = {}
-    nib = 0
-    while rom[ptr] != 255:
-        if rom[ptr] & 128:
-            nib = rom[ptr] & 15
-            ptr += 1
-        info, code = rom[ptr:ptr+2]
-        ptr += 2
-        codes[info & 15,code] = (((info >> 4) & 7) + 1, nib)
-    bit = (ptr+1)*8
-    def read(n):
-        nonlocal bit
-        val = 0
-        for _ in range(n):
-            val = val*2 + (rom[bit//8] >> (7-bit%8) & 1)
-            bit += 1
-        return val
-    out = bytearray()
-    length = (header & 32767)*64
-    while len(out) < length:
-        code = 0
-        for n in range(1,9):
-            code = code*2+read(1)
-            if n==6 and code==63:
-                run,value = read(3)+1,read(4)
-                break
-            if (n,code) in codes:
-                run,value = codes[n,code]
-                break
-        else:
-            raise ValueError((key, bit))
-        out.extend([value]*run)
-    assert len(out)==length
-    if header & 32768:
-        for i in range(8,length):
-            out[i] ^= out[i-8]
-    return [''.join(format(v,'x') for v in out[i:i+64]) for i in range(0,length,64)]
+    out=unpack_nem(rom,s[key])
+    return [''.join(format(v,'x') for v in out[i:i+64]) for i in range(0,len(out),64)]
+
+def read_frames(label,names,filename):
+    start=s[label]
+    frames = []
+    for i,name in enumerate(names):
+        addr = start + unpack_from('>h',rom,start+2*i)[0]
+        assert 0 <= addr < len(rom)
+        pieces = []
+        for j in range(rom[addr]):
+            y,shape,attr,x = unpack_from('>bBHb',rom,addr+1+j*5)
+            assert shape < 16,(label,i,addr)
+            pieces.append([x,y,1+(shape>>2),1+(shape&3),attr & 2047,attr>>11])
+        frames.append(dict(name=name,addr=addr,p=pieces))
+    return dict(file=filename,base=start,frames=frames)
 
 def read_tables():
     tables = {}
@@ -65,25 +45,19 @@ def read_tables():
         if p.stem in ('_MapMacros','Sonic - Dynamic Gfx Script','Rings'):
             continue  # macros, DPLC data, and the alternative REV00 include
         src = p.read_text(encoding='utf-8-sig',errors='replace')
+        if p.stem == 'Rotating Junction' and not s.get('CB_JunctionCenter'):
+            src = re.sub(r'(?ims)^\s*if\s+CB_JunctionCenter\b.*?^\s*endif\b','',src)
         if p.stem == 'Lava Tag':
             src = re.sub(r'(?ims)^\s*else\b.*?^\s*endif\b','',src)
         groups = re.split(r'(?m)^(\w+):\s*mappingsTable\b',src)
         assert len(groups)>1,p.name
         for label,body in zip(groups[1::2],groups[2::2]):
-            start = s[label]
             names = re.findall(r'(?mi)^\s*mappingsTableEntry\.w\s+([^\s;]+)',body)
             assert names and label not in tables
-            frames = []
-            for i,name in enumerate(names):
-                addr = start + unpack_from('>h',rom,start+2*i)[0]
-                assert 0 <= addr < len(rom)
-                pieces = []
-                for j in range(rom[addr]):
-                    y,shape,attr,x = unpack_from('>bBHb',rom,addr+1+j*5)
-                    assert shape < 16,(label,i,addr)
-                    pieces.append([x,y,1+(shape>>2),1+(shape&3),attr & 2047,attr>>11])
-                frames.append(dict(name=name,addr=addr,p=pieces))
-            tables[label]=dict(file=p.stem,base=start,frames=frames)
+            tables[label]=read_frames(label,names,p.stem)
+    if s.get('CB_SceneryArt'):
+        label='CBSceneryMap.test' if s['CB_TestZone'] else 'CBSceneryMap'
+        tables[label]=read_frames(label,['KUMO1','TREE','BOO','YASHI','IWA'],'PASS3ACT')
     return tables
 
 def loads():
@@ -231,6 +205,27 @@ assert [bounds(i['p'])[2:] for i in items[:3]]==[[64,144],[48,32],[32,48]]
 assert set().union(*(set(tally(i['p'])) for i in items[3:7]))==set(range(44,76))
 assert set().union(*(set(tally(i['p'])) for i in items[8:12])) & set(tally(items[0]['p'])) == set(range(0xca,0xce))
 
+if s.get('CB_JunctionCenter'):
+    center=mapped('Map_Jun_internal',17,'MAWARU / Junction center','Scrap Brain','Rebuilt / frame $11',
+        'Four mirrored 3 by 3 quadrants use the same nine tiles as the moving opening. '
+        'Select a tile to find all four copies. The Code Book gives the size and piece count. '
+        'The offsets and flips follow the surviving rotation frames.',art='junction')
+    assert bounds(center['p'])==[-24,-24,48,48] and tally(center['p'])==Counter({i:4 for i in range(9)})
+    assert all(source_at('SBZ',s['ArtTile_SBZ_Junction']+i)==[s['mawaricg']] for i in range(9))
+    items.append(center)
+
+if s.get('CB_SceneryArt'):
+    scene='CBSceneryMap.test' if s['CB_TestZone'] else 'CBSceneryMap'
+    if s['CB_TestZone']:
+        items.append(mapped(scene,0,'KUMO1 / Moving cloud','ACT scenery','Supplied PNG',
+            'The Test Stage uses 46 tiles in six pieces. The outer transparent cells are omitted. '
+            'The object moves left on scroll Z and wraps after 512 pixels.',art='cloud'))
+        items.append(mapped(scene,4,'IWA / Rock','ACT scenery','Supplied PNG',
+            'The test rock uses 80 tiles immediately after KUMO1. This is a stationary scenery object.',art='rock'))
+    items.append(mapped(scene,3,'YASHI / Palm','ACT scenery','Resident Green Hill tiles',
+        'Eight pieces in column order use the existing $00 through $3A patterns. '
+        'The one-pixel offset matches YASHI.png. The two final tiles repeat the trunk.',art='green'))
+
 def hx(v,d=2):
     return f'$' + format(v,'0'+str(d)+'X') if v is not None else ''
 
@@ -257,6 +252,13 @@ def pal(at):
     return ['#'+''.join(f'{round(((word(at+2*i)>>shift)&14)*255/14):02x}' for shift in (0,4,8)) for i in range(16)]
 art = { 'green': [0,ghz[:238],pal(s['Pal_GHZ']+32)], 'fire':[0,fire,pal(s['Pal_Sonic'])],
         'button':[0x50f,button,pal(s['Pal_Sonic'])] }
+if s.get('CB_JunctionCenter'):
+    art['junction']=[0,nem_data('mawaricg')[:9],pal(s['Pal_SBZ1']+32)]
+if 'CBSceneryCG' in s:
+    scene_tiles=nem_data('CBSceneryCG')
+    assert len(scene_tiles)==126
+    art['cloud']=[0,scene_tiles[:46],pal(s['Pal_GHZ']+64)]
+    art['rock']=[0,scene_tiles[46:],pal(s['Pal_GHZ']+32)]
 tile=(ROOT/'placeholderX.png').read_bytes()
 assert tile[:8]==b'\x89PNG\r\n\x1a\n' and unpack_from('>II',tile,16)==(8,8)
 data=dict(items=items,tables=tables,art=art,hash=sha256(rom).hexdigest(),

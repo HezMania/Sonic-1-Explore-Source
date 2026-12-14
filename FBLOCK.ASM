@@ -64,6 +64,26 @@ Brick_TypeIndex:dc.w Brick_Type00-Brick_TypeIndex
 		dc.w Brick_Type02-Brick_TypeIndex
 		dc.w Brick_Type03-Brick_TypeIndex
 		dc.w Brick_Type04-Brick_TypeIndex
+	if CB_RatchetBrick
+		dc.w Brick_Step-Brick_TypeIndex
+		dc.w Brick_Type00-Brick_TypeIndex,Brick_Type00-Brick_TypeIndex
+; FBLOCK 92-104. Count active updates only, stop at the surviving Y limit.
+Brick_Step:
+		addq.b	#1,objoff_34(a0)
+		andi.b	#$3F,objoff_34(a0)
+		bne.s	.wait
+		move.w	yposi(a0),d0
+		cmp.w	objoff_32(a0),d0
+		bhs.s	.wait
+		addi.w	#16,d0
+		cmp.w	objoff_32(a0),d0
+		bls.s	.store
+		move.w	objoff_32(a0),d0
+.store:
+		move.w	d0,yposi(a0)
+.wait:
+		rts
+	endif
 ; ===========================================================================
 
 Brick_Type00:

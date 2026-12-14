@@ -80,6 +80,11 @@ ptr_PLC_TryAgain:	dc.w PLC_TryAgain-divdevtbl
 ptr_PLC_EggmanSBZ2:	dc.w PLC_EggmanSBZ2-divdevtbl
 ptr_PLC_FZBoss:		dc.w PLC_FZBoss-divdevtbl
 
+	if CB_SceneryArt&CB_TestZone
+ptr_PLC_TestScenery:	dc.w PLC_TestScenery-divdevtbl
+plcid_TestScenery:	equ (ptr_PLC_TestScenery-divdevtbl)/2
+	endif
+
 plcm:	macro gfx,vram
 		dc.l gfx
 		dc.w (vram)*$20
@@ -118,9 +123,11 @@ PLC_GameOverend:
 ; ---------------------------------------------------------------------------
 ; Pattern load cues - Green Hill
 ; ---------------------------------------------------------------------------
-PLC_GHZ:	dc.w ((PLC_GHZ2-PLC_GHZ-2)/6)-1
+; The Test Stage foreground uses only the X bank. The second terrain
+; stream is available for scenery while all enemy and debug art stays live.
+GHZArtList:	macro terrain
 		plcm	enkeicg,   ArtTile_Level                  ; GHZ main patterns
-		plcm	zone1cg,   ArtTile_Level+$1CD             ; GHZ secondary patterns
+		plcm	terrain,   ArtTile_Level+$1CD             ; GHZ secondary patterns
 		plcm	greencg,     ArtTile_GHZ_Flower_Stalk       ; flower stalk
 		plcm	jyamacg,   ArtTile_GHZ_Purple_Rock        ; purple rock
 		plcm	kanicg,  ArtTile_Crabmeat               ; crabmeat enemy
@@ -131,6 +138,10 @@ PLC_GHZ:	dc.w ((PLC_GHZ2-PLC_GHZ-2)/6)-1
 		plcm	togecg,    ArtTile_Spikes                 ; spikes
 		plcm	jumpcg,   ArtTile_Spring_Horizontal      ; horizontal spring
 		plcm	jump2cg,   ArtTile_Spring_Vertical        ; vertical spring
+		endm
+
+PLC_GHZ:	dc.w ((PLC_GHZ2-PLC_GHZ-2)/6)-1
+		GHZArtList zone1cg
 
 PLC_GHZ2:	dc.w ((PLC_GHZ2end-PLC_GHZ2-2)/6)-1
 		plcm	burankocg,     ArtTile_GHZ_MZ_Swing           ; swinging platform
@@ -139,10 +150,16 @@ PLC_GHZ2:	dc.w ((PLC_GHZ2end-PLC_GHZ2-2)/6)-1
 		plcm	tamacg,      ArtTile_GHZ_Giant_Ball         ; giant ball
 		plcm	brkabecg,  ArtTile_GHZ_SLZ_Smashable_Wall ; breakable wall
 		plcm	kagebcg,  ArtTile_GHZ_Edge_Wall          ; normal wall
-	if CB_EnemyTest|CB_FHole|CB_SwitchDoor|CB_ACTTests|CB_Scenery
+	if CB_EnemyTest|CB_FHole|CB_SwitchDoor|CB_ACTTests|CB_Scenery|CB_TestZone
 		plcm EnemyXcg,$3E8
 	endif
 PLC_GHZ2end:
+
+	if CB_SceneryArt&CB_TestZone
+PLC_TestScenery:	dc.w ((PLC_TestSceneryend-PLC_TestScenery-2)/6)-1
+		GHZArtList CBSceneryCG
+PLC_TestSceneryend:
+	endif
 ; ---------------------------------------------------------------------------
 ; Pattern load cues - Labyrinth
 ; ---------------------------------------------------------------------------

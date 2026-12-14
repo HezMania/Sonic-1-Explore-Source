@@ -1,6 +1,6 @@
 # Restoration Pass 3
 
-Open **s1built.bin** in a Genesis or Mega Drive emulator. The normal Windows build is **build.bat**. The previous 50-switch ROM is preserved in **s1built.restore50.bin**. The main build still uses the original project art. Where a mapping has no recovered graphics, the diagnostic cells come from **placeholderX.png**. No new artwork was drawn.
+For this earlier build, open **s1built.restore65.bin** in a Genesis or Mega Drive emulator. See [Pass 4](PASS4.md) for the current ROM. The normal Windows build is **build.bat**. The previous 50-switch ROM is preserved in **s1built.restore50.bin**. The main build still uses the original project art. Where a mapping has no recovered graphics, the diagnostic cells come from **placeholderX.png**. No new artwork was drawn.
 
 ## Start testing
 
@@ -54,6 +54,6 @@ Set **Pass3 = 0&CodeBook** in **sonic.asm** to rebuild Pass 2, or set **CodeBook
 
 Run **python -B pass3_build.py** to build in a temporary project subfolder. Use **--publish** to replace the main ROM and listing after verification. **python -B verify_restoration.py** checks the current ROM and listing. **python -B pass3_probe.py** exercises selected 68000 instructions against simulated RAM and inputs. The X-mask checks use the local Windows bitmap decoder.
 
-The default REV01 build is **561,354 bytes**, checksum **$4296**. SHA-256 is **d35401b5652edbdc001a1a6357561384975e0f604fc19234a647379f6e4c5e3f**. It retains 4,085 original placements, 14 earlier additions, 10 new placements and 12 paths. Pass 2 reproduced its earlier SHA-256 and stock REV01 matched the retail hash. Restored REV00 and REVXB also assembled.
+The Pass 3 REV01 build is **561,354 bytes**, checksum **$4296**. SHA-256 is **d35401b5652edbdc001a1a6357561384975e0f604fc19234a647379f6e4c5e3f**. It retains 4,085 original placements, 14 earlier additions, 10 new placements and 12 paths. Pass 2 reproduced its earlier SHA-256 and stock REV01 matched the retail hash. Restored REV00 and REVXB also assembled.
 
 The checks cover 160 stage/button combinations, the ENEMY trace, graphics destinations, bridge allocation and release, diagonal positions, switch and gate timing, hole contact, velocity projections, animation boundaries, Ball Hog movement, the title rise, cloud wrap, Marble states and PHOTO controls. Some external calls, including rendering and selected collision helpers, are simulated. Full emulator or hardware playtesting is still needed, especially for sprite limits, the elevated route, stage transitions, PHOTO and the changed movement in demos.

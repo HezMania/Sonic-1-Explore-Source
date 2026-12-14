@@ -40,18 +40,37 @@ jun_switch = objoff_38		; which switch will reverse the disc
 
 Jun_Main:	; Routine 0
 		addq.b	#2,r_no0(a0)
+	if CB_JunctionCenter
+		moveq	#2,d1			; rim first, then the optional center
+	else
 		move.w	#1,d1
+	endif
 		movea.l	a0,a1
 		bra.s	.makeitem
 ; ===========================================================================
 
 .repeat:
 		bsr.w	actwkchk
+	if CB_JunctionCenter
+		bne.s	.ready			; no free slot, keep the working junction
+	else
 		bne.s	.fail
+	endif
 		_move.b	#mawaru_act,actno(a1)
 		addq.b	#4,r_no0(a1) ; goto Jun_Display next
 		move.w	xposi(a0),xposi(a1)
 		move.w	yposi(a0),yposi(a1)
+	if CB_JunctionCenter
+		tst.w	d1
+		bne.s	.rim
+; The extra frame is documented. Its use as a fixed rear layer is inferred.
+; Use the rim's display and culling path. Only the moving gap handles Sonic.
+		move.b	#5,sprpri(a1)
+		move.b	#$11,patno(a1)		; mawarusp17
+		bra.s	.makeitem
+
+.rim:
+	endif
 		move.b	#3,sprpri(a1)
 		move.b	#$10,patno(a1) ; use large circular sprite
 
@@ -64,6 +83,7 @@ Jun_Main:	; Routine 0
 .fail:
 		dbf	d1,.repeat
 
+.ready:
 		move.b	#$30,sprhsize(a0)
 		move.b	#4,sprpri(a0)
 		move.w	#$3C,objoff_30(a0)

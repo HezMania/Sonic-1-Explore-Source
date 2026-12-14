@@ -184,6 +184,12 @@ LevSz_SonicPos:
 
 SetScreen:
 LevSz_SkipStartPos:
+	if CB_TestZone
+		tst.b	(cbTestZoneMode).w
+		beq.s	.normalStart
+		jsr	(CBZoneStart).l
+.normalStart:
+	endif
 		subi.w	#160,d1		; is Sonic more than 160px from left edge?
 		bcc.s	SetScr_WithinLeft ; if yes, branch
 		moveq	#0,d1
@@ -1945,6 +1951,12 @@ LevSz_SonicPos:
 
 SetScreen:
 LevSz_SkipStartPos:
+	if CB_TestZone
+		tst.b	(cbTestZoneMode).w
+		beq.s	.normalStart
+		jsr	(CBZoneStart).l
+.normalStart:
+	endif
 		subi.w	#160,d1		; is Sonic more than 160px from left edge?
 		bcc.s	SetScr_WithinLeft ; if yes, branch
 		moveq	#0,d1

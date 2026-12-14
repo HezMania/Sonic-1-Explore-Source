@@ -62,6 +62,10 @@ Bas_Action:	; Routine 2
 		add.b	d7,d0
 		andi.b	#7,d0
 		bne.s	.nodrop
+	if CB_LiveBat
+		move.w	#sfx_Basaran,d0
+		jsr	(soundset).l
+	endif
 		move.b	#1,mstno(a0)
 		addq.b	#2,r_no1(a0)
 
@@ -74,11 +78,20 @@ Bas_Action:	; Routine 2
 		addi.w	#$18,yspeed(a0)	; make basaran fall
 		move.w	#$80,d2
 		bsr.w	.chkdistance
+	if CB_LiveBat
+		move.w	(v_player+yposi).w,d0
+		sub.w	yposi(a0),d0
+		bcs.s	.levelOut
+	else
 		move.w	objoff_36(a0),d0
 		sub.w	yposi(a0),d0
 		bcs.s	.chkdel
+	endif
 		cmpi.w	#$10,d0		; is basaran close to Sonic vertically?
 		bhs.s	.dropmore	; if not, branch
+	if CB_LiveBat
+.levelOut:
+	endif
 		move.w	d1,xspeed(a0)	; make basaran fly horizontally
 		move.w	#0,yspeed(a0)	; stop basaran falling
 		move.b	#2,mstno(a0)

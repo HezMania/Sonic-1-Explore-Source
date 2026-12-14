@@ -47,6 +47,17 @@ Spik_Main:	; Routine 0
 		move.w	yposi(a0),spik_origY(a0)
 
 Spik_Solid:	; Routine 2
+	if CB_TouchSpikes
+; Bit 3 is unused in the shipped movement nibble. Opt in with $08/$18.
+		btst	#3,userflag(a0)
+		beq.s	.solid
+		move.b	#$83,colino(a0)
+		tst.b	patno(a0)
+		beq.w	Spik_Display
+		move.b	#$82,colino(a0)
+		bra.w	Spik_Display
+.solid:
+	endif
 		bsr.w	Spik_Type0x	; make the object move
 		move.w	#4,d2
 		cmpi.b	#5,patno(a0)	; is object type $5x ?

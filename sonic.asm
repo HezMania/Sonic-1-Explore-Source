@@ -187,7 +187,28 @@ CB_EarlyTitle = 1&Pass3
 CB_PhotoStep = 1&Pass3&CB_Pose
 CB_PhotoStages = 1&Pass3&CB_Pose
 CB_OldAnimations = 1&Pass3&CB_EarlyMotion
+
+; Pass 4. Keep the earlier 65-switch configuration with Pass4 = 0.
+Pass4 = 1&Pass3
+CB_TestZone = 1&Pass4
+CB_StageRecorder = 1&Pass4&CB_TestZone
+CB_PlasmaTable = 1&Pass4
+CB_LampTouch = 1&Pass4
+CB_SaveRings = 1&Pass4
+CB_SBZBarriers = 1&Pass4
+CB_SineCater = 1&Pass4
+CB_LiveBat = 1&Pass4
+CB_SineBubbles = 1&Pass4
+CB_EarlyBurro = 1&Pass4
+CB_SolidOrbit = 1&Pass4
+CB_TouchSpikes = 1&Pass4
+CB_RatchetBrick = 1&Pass4
+CB_ReverseWalls = 1&Pass4
 ;	| Debug controller 2 B, C or Up shows speeds, BG scroll or boundaries.
+CB_JunctionCenter = 1&Pass4
+;	| Restore the separate 48x48 junction center and SBZ debug entry.
+CB_SceneryArt = 1&Pass4&CB_Scenery
+;	| Green Hill reconstruction of the ACT scenery frames.
 
 ; ===========================================================================
 ; AS-specific macros and assembler settings

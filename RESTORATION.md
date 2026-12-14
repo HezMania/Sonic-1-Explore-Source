@@ -2,7 +2,7 @@
 
 ## Current build
 
-[Restoration Pass 3](PASS3.md) has 65 enabled options and 4,109 placements. In Level Select, **A** or **A + Start** enables debug on a valid stage. Use **Start** alone for normal play. The earlier pass notes and their test results are preserved below.
+[Restoration Pass 4](PASS4.md) has 79 enabled options, the 4,109 placements from [Pass 3](PASS3.md), and a separate 20-object Test Stage. In Level Select, **A** or **A + Start** enables debug on a valid stage. Use **Start** alone for normal play. The earlier pass notes and their test results are preserved below.
 
 ## What this ROM represents
 

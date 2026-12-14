@@ -19,6 +19,9 @@ Map_Jun_internal:	mappingsTable
 	mappingsTableEntry.w	.gapE
 	mappingsTableEntry.w	.gapF
 	mappingsTableEntry.w	.circle
+	if CB_JunctionCenter
+	mappingsTableEntry.w	.mawarusp17
+	endif
 
 .gap0:	spriteHeader
 	spritePiece	-$30, -$18, 2, 2, $22, 0, 0, 0, 0
@@ -178,5 +181,16 @@ Map_Jun_internal:	mappingsTable
 	spritePiece	$18, $18, 3, 3, $11, 1, 1, 0, 0
 	spritePiece	$28, 0, 2, 4, $1A, 1, 1, 0, 0
 .circle_End
+
+	if CB_JunctionCenter
+; MAWARU.ASM:193,392-401. Standalone 48x48 center (frame $11).
+; Recenter the four mirrored $0A pieces shared by .gap0 through .gapF.
+.mawarusp17:	spriteHeader
+	spritePiece	-$18, -$18, 3, 3, 0, 0, 0, 0, 0
+	spritePiece	   0, -$18, 3, 3, 0, 1, 0, 0, 0
+	spritePiece	-$18,    0, 3, 3, 0, 0, 1, 0, 0
+	spritePiece	   0,    0, 3, 3, 0, 1, 1, 0, 0
+.mawarusp17_End
+	endif
 
 	even

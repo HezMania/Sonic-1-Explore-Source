@@ -75,10 +75,16 @@ Bub_ChkWater:	; Routine 4
 .wobble:
 		move.b	direc(a0),d0
 		addq.b	#1,direc(a0)
+	if CB_SineBubbles
+		add.b	d0,d0
+		jsr	(sinset).l
+		asr.w	#6,d0
+	else
 		andi.w	#$7F,d0
 		lea	(awasintbl).l,a1
 		move.b	(a1,d0.w),d0
 		ext.w	d0
+	endif
 		add.w	bub_origX(a0),d0
 		move.w	d0,xposi(a0)	; change bubble's x-axis position
 		tst.b	bub_inhalable(a0)

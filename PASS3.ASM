@@ -4,7 +4,7 @@
     if CB_EnemyTest
         include "EnemyTest/ENEMY.ASM"
     else
-    if CB_FHole|CB_SwitchDoor|CB_ACTTests|CB_Scenery
+    if CB_FHole|CB_SwitchDoor|CB_ACTTests|CB_Scenery|CB_TestZone
 EnemyXcg:
         binclude "EnemyX.nem"
         even
@@ -31,6 +31,9 @@ CBPhotoObjects:
         rts
 
 CBPhotoNext:
+    if CB_TestZone
+        clr.b   (cbTestZoneMode).w
+    endif
         addq.b  #1,(stageno).w
         cmpi.b  #id_EndZ,(stageno).w
         blo.s   .act1

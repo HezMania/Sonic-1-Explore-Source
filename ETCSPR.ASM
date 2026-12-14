@@ -332,6 +332,13 @@ Invis_Solid:	; Routine 2
 		rts
 
 .delete:
+	if CB_SBZBarriers
+; Converted monitors have a respawn bit. Ordinary scoli objects do not.
+		tst.b	cdsts(a0)
+		beq.s	.deleteNow
+		jmp	(frameoutchk).l
+.deleteNow:
+	endif
 		jmp	(frameout).l
 
 ; ---- end _incObj/71 Invisible Barriers.asm

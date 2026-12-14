@@ -223,6 +223,13 @@ Debug_ShowItem:
 		move.l	(a2,d0.w),patbase(a0) ; load mappings for item
 		move.w	6(a2,d0.w),sproffset(a0) ; load VRAM setting for item
 		move.b	5(a2,d0.w),patno(a0) ; load frame number for item
+	if CB_SceneryArt&CB_TestZone
+		cmpi.l	#CBSceneryMap+(act05_act<<24),patbase(a0)
+		bne.s	.done
+		jsr	(CBSceneryBind).l
+		move.b	#act05_act,patbase(a0)	; C places the ID in the high byte
+.done:
+	endif
 		rts
 ; End of function Debug_ShowItem
 
@@ -300,8 +307,12 @@ dbug:	macro map,object,subtype,frame,vram
 		dbug CBSceneryMap,act05_act,$80,0,$23E8
 		dbug CBSceneryMap,act05_act,$81,1,$23E8
 		dbug CBSceneryMap,act05_act,$82,2,$23E8
-		dbug CBSceneryMap,act05_act,$83,3,$23E8
+		dbug CBSceneryMap,act05_act,$83,3,CBYashiBase
 		dbug CBSceneryMap,act05_act,$84,4,$23E8
+	endif
+	if CB_TouchSpikes
+		dbug	togepat,toge_act,$08,0,make_art_tile(ArtTile_Spikes,0,0)
+		dbug	togepat,toge_act,$18,1,make_art_tile(ArtTile_Spikes,0,0)
 	endif
 .GHZend:
 
@@ -338,6 +349,9 @@ dbug:	macro map,object,subtype,frame,vram
 		dbug	boupat,	bou_act,	0,	0,	make_art_tile(ArtTile_LZ_Pole,2,0)
 		dbug	benpat,	ben_act,	2,	0,	make_art_tile(ArtTile_LZ_Flapping_Door,2,0)
 		dbug	savepat,	save_act,	1,	0,	make_art_tile(ArtTile_Lamppost,0,0)
+	if CB_EarlyBurro
+		dbug	mogurapat,mogura_act,$80,0,make_art_tile(ArtTile_Burrobot,0,0)
+	endif
 .LZend:
 
 .MZ:
@@ -378,6 +392,9 @@ dbug:	macro map,object,subtype,frame,vram
 		dbug CBMarbleMap,act06_act,0,0,$4371
 		dbug CBMarbleMap,act06_act,1,1,$4371
 		dbug CBMarbleMap,act06_act,2,2,$4371
+	endif
+	if CB_RatchetBrick
+		dbug	fblockpat,fblock_act,5,0,make_art_tile(ArtTile_Level,2,0)
 	endif
 .MZend:
 
@@ -459,6 +476,10 @@ dbug:	macro map,object,subtype,frame,vram
 		dbug	scolipat,	scoli_act, $11,	0,	make_art_tile(ArtTile_Monitor,0,1)
 		dbug	butapat,	buta_act,	4,	0,	make_art_tile(ArtTile_Ball_Hog,1,0)
 		dbug	savepat,	save_act,	1,	0,	make_art_tile(ArtTile_Lamppost,0,0)
+	if CB_JunctionCenter
+; The early SBZ list included mawaru. Preview the center, place the full junction.
+		dbug	mawarupat,	mawaru_act,	0,	$11,	make_art_tile(ArtTile_SBZ_Junction,2,0)
+	endif
 .SBZend:
 
 .Ending:

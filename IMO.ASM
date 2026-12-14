@@ -11,6 +11,13 @@
 ; ---------------------------------------------------------------------------
 
 imo:	; disasm: Caterkiller
+	if CB_SineCater
+; Remove only our previous offset. Leave the timer and segment queue intact.
+		move.b	objoff_29(a0),d0
+		ext.w	d0
+		sub.w	d0,yposi(a0)
+		clr.b	objoff_29(a0)
+	endif
 		moveq	#0,d0
 		move.b	r_no0(a0),d0
 		move.w	Cat_Index(pc,d0.w),d1
@@ -124,7 +131,11 @@ Cat_Head:	; Routine 2
 
 .display:
 		out_of_range.w	Cat_ChkGone
+	if CB_SineCater
+		jmp	(CBCaterBob).l
+	else
 		jmp	(actionsub).l
+	endif
 
 Cat_ChkGone:
 		lea	(flagworkcnt).w,a2
@@ -378,7 +389,11 @@ loc_16C64:
 	endif
 
 .display:
+	if CB_SineCater
+		jmp	(CBCaterBob).l
+	else
 		jmp	(actionsub).l
+	endif
 
 ; ===========================================================================
 Cat_FragSpeed:	dc.w -$200, -$180, $180, $200
@@ -414,7 +429,11 @@ loc_16CC0:	; Routine $C
 loc_16CE0:
 		tst.b	actflg(a0)
 		bpl.w	Cat_ChkGone
+	if CB_SineCater
+		jmp	(CBCaterBob).l
+	else
 		jmp	(actionsub).l
+	endif
 
 ; ---- end _incObj/78 Caterkiller.asm
 		include	"_anim/Caterkiller.asm"
