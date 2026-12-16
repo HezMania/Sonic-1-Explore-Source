@@ -13,10 +13,21 @@ namespace S1ObjectDefinitions.GHZ
 
 		public override void Init(ObjectData data)
 		{
-			byte[] artfile = ObjectHelper.OpenArtFile("../artnem/GHZ Spiked Log.nem", CompressionType.Nemesis);
+			// Default Pass 5 mapping. The game splits these 44 tiles across
+			// four VRAM destinations. Here the source stays in file order.
+			byte[] artfile = ObjectHelper.OpenArtFile("../artnem/Unused - GHZ Log.nem", CompressionType.Nemesis);
+			int tile = 0;
+			imgs.Clear();
 			for (int i = 0; i < 8; i++)
 			{
-				imgs.Add(ObjectHelper.MapASMToBmp(artfile, "../_maps/Spiked Pole Helix.asm", i, 2));
+				int rows = (i == 2 || i == 6) ? 2 : 3;
+				BitmapBits frame = new BitmapBits(16, rows * 8);
+				for (int x = 0; x < 2; x++)
+					for (int y = 0; y < rows; y++)
+						frame.DrawBitmap(BitmapBits.FromTile(artfile, tile++), x * 8, y * 8);
+				for (int j = 0; j < frame.Bits.Length; j++)
+					if (frame.Bits[j] != 0) frame.Bits[j] += 32;
+				imgs.Add(new Sprite(frame, -8, i < 2 || i == 7 ? -16 : -8));
 			}
 		}
 
@@ -27,7 +38,7 @@ namespace S1ObjectDefinitions.GHZ
 
 		public override string Name
 		{
-			get { return "Helix of spikes on a pole"; }
+			get { return "Rideable spike bridge"; }
 		}
 
 		public override bool RememberState
@@ -55,7 +66,7 @@ namespace S1ObjectDefinitions.GHZ
 		public override Sprite GetSprite(ObjectEntry obj)
 		{
 			List<Sprite> sprs = new List<Sprite>();
-			int spikeoffset = Math.Min(0x16, (int)obj.SubType) << 3;
+			int spikeoffset = (Math.Min(0x16, (int)obj.SubType) / 2) * 16;
 			for (int i = 0; i < Math.Min(0x16, (int)obj.SubType); i++)
 			{
 				Sprite tmp = new Sprite(imgs[i & 7]);

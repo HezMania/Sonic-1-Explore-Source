@@ -1,6 +1,8 @@
 # Sonic 1 Explore Source
 
-The default build is a **565,386-byte REV01 Restoration Pass 4**. Run **build.bat** in this folder and open **s1built.bin** in a Genesis / Mega Drive emulator. The preserved Pass 3 ROM is **s1built.restore65.bin**. The normal build script also rotates **s1built.prev.bin**.
+The default build is a **569,080-byte REV01 Restoration Pass 5**. Run **build.bat** in this folder and open **s1built.bin** in a Genesis / Mega Drive emulator. The preserved Pass 3 ROM is **s1built.restore65.bin**. The normal build script also rotates **s1built.prev.bin**.
+
+[Pass 5 playtest guide](PASS5.md) covers the spike bridge, gate, FHOLE, goggles, buttons, short star trail and editable terrain. Open [TestStageTiles.html](MappingAudit/TestStageTiles.html) locally to inspect all 243 slots. **s1built.restore81.bin** preserves the final Pass 4 build.
 
 [Pass 4 playtest guide](PASS4.md) covers TEST STAGE, the input recorder and the new gameplay settings. [Pass 3 guide](PASS3.md) covers the earlier Green Hill route and PHOTO. On Level Select, **hold A while selecting a level** to enable debug without entering the extra cheat. Release A once the menu accepts the stage. **B** toggles object placement. To play without debug, release A before selecting with Start. The previous 50-switch ROM is saved in **s1built.restore50.bin**.
 
@@ -20,10 +22,17 @@ The default build is a **565,386-byte REV01 Restoration Pass 4**. Run **build.ba
 
 Edit the switches near the top of **sonic.asm** and run **build.bat**. For a retail comparison set **CodeBook = 0**, keep the other stock options and run **chkbitperfect.bat**. Revision 0, 1 and 2 select REV00, REV01 and REVXB. To return to the restoration, set **Revision = 1** and **CodeBook = 1**, then rebuild.
 
-All 81 feature switches are enabled by default. Some need the input listed below. To disable an individual option change its leading number to 0, preserving the expression that follows it.
+All 88 feature switches are enabled by default. Some need the input listed below. To disable an individual option change its leading number to 0, preserving the expression that follows it.
 
 | Switch | Default behavior |
 |---|---|
+| CB_LogArt | Use the original 44 log tiles and a local 12-update timer in Green Hill. |
+| CB_GatePieces | Use the two prototype edge door mappings with X tiles. |
+| CB_HolePieces | Use both prototype FHOLE mappings with X tiles. |
+| CB_Goggles | Draw the nine surviving lens orientations on visible faces in Labyrinth and Test Stage. |
+| CB_FlashButtons | Use the original button flash in Spring Yard, Scrap Brain and Test Stage. |
+| CB_ShortStars | Run the earlier short invincibility trail. |
+| CB_TestTerrain | Enable the separate terrain and graphics bank and three test placements. |
 | CB_HeadBump | Stop when walking into a low ceiling. |
 | CB_ApexCurl | Jump upright, curl late on ascent, uncurl on a jump out of a roll. |
 | CB_VictoryJump | Jump with the zone-clear pose while the results card is up. |

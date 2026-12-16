@@ -99,6 +99,9 @@ Level_ClrRam:
 		move.b	#1,(waterspeed).w	; enable water
 
 Level_LoadPal:
+	if CB_LogArt|CB_Goggles|CB_TestTerrain
+		jsr	(CBLoadPass5Art).l
+	endif
 	if CB_HogBurst
 		cmpi.b	#id_SBZ,(stageno).w
 		bne.s	.skipBurst

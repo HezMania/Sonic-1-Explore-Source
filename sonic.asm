@@ -208,6 +208,16 @@ CB_ReverseWalls = 1&Pass4
 CB_JunctionCenter = 1&Pass4
 ;	| Restore the separate 48x48 junction center and SBZ debug entry.
 CB_SceneryArt = 1&Pass4&CB_Scenery
+
+; Pass 5. Disable the group to reproduce the 81-option scenery build.
+Pass5 = 1&Pass4
+CB_TestTerrain = 1&Pass5&CB_TestZone&CB_SceneryArt
+CB_LogArt = 1&Pass5&CB_SpikeBridge
+CB_GatePieces = 1&Pass5&CB_SwitchDoor
+CB_HolePieces = 1&Pass5&CB_FHole
+CB_Goggles = 1&Pass5&CB_Aqualung
+CB_FlashButtons = 1&Pass5
+CB_ShortStars = 1&Pass5
 ;	| Green Hill reconstruction of the ACT scenery frames.
 
 ; ===========================================================================

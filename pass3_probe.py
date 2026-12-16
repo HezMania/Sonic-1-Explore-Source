@@ -146,6 +146,9 @@ def test(rom,s):
     for name,frames,limit in [('CBGateMap',2,24),('CBHoleMap',2,24),('CBActMap',20,24),
                               ('CBSceneryMap',5,24),('CBMarbleMap',6,12),('thashipat',8,28)]:
         if name not in s: continue
+        if name=='CBGateMap' and s.get('CB_GatePieces'):limit=0xf9
+        if name=='CBHoleMap' and s.get('CB_HolePieces'):limit=0xb2
+        if name=='thashipat' and s.get('CB_LogArt'):limit=0x7b0
         for i in range(frames):
             f=s[name]+w(s[name]+2*i)
             check(0<rom[f]<=16,name+' piece count')
@@ -214,8 +217,10 @@ def test(rom,s):
         p.spawn(0x100,0x200,0x17,8)
         p.put(obj+36,1,2)
         p.put(pl+8,2,0x100);p.put(pl+12,2,0x1e5);p.put(pl+22,1,19);p.put(pl+34,1,0)
-        for phase in range(8):
-            p.write('sys_patno',phase)
+        if s.get('CB_LogArt'):p.put(obj+s['patbase'],4,s['thashipat'])
+        for tick in range(96 if s.get('CB_LogArt') else 8):
+            phase=tick//12 if s.get('CB_LogArt') else tick
+            p.write('sys_patno',tick&7)
             p.execute('Hel_Action',('actionsub',))
             check(p.get(obj+36,1)==4 and p.get(obj+32,1)==(0x84 if phase==0 else 0),'spike ride')
         p.put(pl+8,2,0x138)

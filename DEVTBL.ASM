@@ -146,7 +146,9 @@ PLC_GHZ:	dc.w ((PLC_GHZ2-PLC_GHZ-2)/6)-1
 PLC_GHZ2:	dc.w ((PLC_GHZ2end-PLC_GHZ2-2)/6)-1
 		plcm	burankocg,     ArtTile_GHZ_MZ_Swing           ; swinging platform
 		plcm	hashicg,    ArtTile_GHZ_Bridge             ; bridge
+	if CB_LogArt=0
 		plcm	togehcg2, ArtTile_GHZ_Spike_Pole         ; spiked pole
+	endif
 		plcm	tamacg,      ArtTile_GHZ_Giant_Ball         ; giant ball
 		plcm	brkabecg,  ArtTile_GHZ_SLZ_Smashable_Wall ; breakable wall
 		plcm	kagebcg,  ArtTile_GHZ_Edge_Wall          ; normal wall

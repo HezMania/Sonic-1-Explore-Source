@@ -60,8 +60,13 @@ def zone(rom,s):
         a0=0xa440+128*j
         check(p.ram[a0:a0+64]==before[a0:a0+64],'background preservation')
     for i in range(256):
-        check(p.get(0xff3200+2*i,2)==(0x200a if i//16>=12 and i//16<15 and i%16<4 else 0),'4x3 patch')
-        check(p.get(0xff0800+2*i,2)==(0x2001 if i//16==8 else 0),'floor span')
+        patch=0x200a if 12<=i//16<15 and i%16<4 else 0
+        floor=0x2001 if i//16==8 else 0
+        if s.get('CB_TestTerrain'):
+            if patch and i//16==12:patch=0x2001
+            if i//16 in (9,10):floor=0xa
+        check(p.get(0xff3200+2*i,2)==patch,'4x3 patch')
+        check(p.get(0xff0800+2*i,2)==floor,'floor span')
     for mode,x,y in [(1,0x620,0x16b),(2,0xee0,0x16c)]:
         p.write('cbTestZoneMode',mode)
         p.execute('CBZoneStart')

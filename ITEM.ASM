@@ -59,6 +59,17 @@ Mon_Main:	; Routine 0
 
 .notbroken:
 		move.b	#$46,colino(a0)
+	if CB_TestTerrain&CB_ShortStars
+		tst.b	(stageno).w
+		bne.s	.ordinary
+		tst.b	(cbTestZoneMode).w
+		beq.s	.ordinary
+		cmpi.b	#5,userflag(a0)
+		bne.s	.ordinary
+		move.b	#5,mstno(a0)
+		bra.w	Mon_Solid
+.ordinary:
+	endif
 	if CB_Aqualung
 		; Keep an explicit goggles monitor, even under randomization.
 		; Also designate one existing box in each water act for testing.

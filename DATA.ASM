@@ -78,6 +78,8 @@ diefirecg:	binclude	"artnem/Unused - Fireball.nem" ; unused fireball [disasm: Ne
 		even
 backtocg:	binclude	"artnem/Unused - SStage Flash.nem" ; entry to special stage flash [disasm: Nem_Warp]
 		even
+	endif
+	if (Revision=0)|CB_Goggles
 akuacg:	binclude	"artnem/Unused - Goggles.nem" ; unused goggles [disasm: Nem_Goggle]
 		even
 	endif

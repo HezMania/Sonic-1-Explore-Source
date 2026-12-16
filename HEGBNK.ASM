@@ -94,6 +94,9 @@ SoundDriver:	include "s1.sounddriver.asm"
 	if Pass4
 		include "PASS4.ASM"
 	endif
+	if Pass5
+		include "PASS5.ASM"
+	endif
 ; end of 'ROM'
 		even
 EndOfRom:

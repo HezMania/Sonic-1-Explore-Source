@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Test Stage | Tile inspector</title>
+<style>
+*{box-sizing:border-box}body{background:#101822;color:#ecf3ff;font:16px/1.48 system-ui,sans-serif;margin:0}
+main{max-width:1140px;margin:auto;padding:32px 20px}h1{font-size:clamp(28px,4vw,44px);letter-spacing:-1.5px;margin:4px 0}h2{font-size:20px;margin:0 0 12px}
+p{color:#b9c8da;margin:7px 0 18px}header,footer{font:13px/1.5 ui-monospace,Consolas,monospace;color:#8adbd0;letter-spacing:1.5px}
+section,aside{padding:20px;border:1px solid #364657;border-radius:13px;background:#162332}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 276px;gap:18px;margin:20px 0}
+canvas{image-rendering:pixelated;display:block}button,select{cursor:pointer;color:inherit;font:inherit;background:#1e3449;border:1px solid #4a5f74;border-radius:5px;padding:6px}
+button:hover,button:focus-visible,button[aria-current=true]{outline:2px solid #fff;outline-offset:1px;z-index:1}
+#grid{display:grid;grid-template-columns:repeat(18,minmax(0,1fr));gap:4px}
+#grid button{position:relative;border:0;padding:0 0 2px;border-radius:3px;border-bottom:3px solid var(--tone);background:#273848;color:#e2eaf7;font:11px/1.2 Consolas,monospace}
+#grid canvas{width:100%;padding:3px}#grid .vacant{background:#111d2b;color:#8393a9}
+.key{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}.key button{font-size:13px;border-left:5px solid var(--tone);text-align:left}
+#tile{width:144px;height:144px;background:#23354c;margin:16px auto}
+code,output{font:14px/1.65 Consolas,monospace;color:#a5f1d4}output{display:block;min-height:80px}
+#detail{font-size:14px;overflow-wrap:anywhere}label,small{display:block;color:#c2cfe0;font-size:14px;margin:12px 0 5px}select{width:100%}
+#strip{width:100%;max-width:1024px;background:#23354c;border-radius:4px}.preview{margin-bottom:20px}
+#step{vertical-align:middle;accent-color:#84e1c4;width:min(55%,300px)}footer{margin-top:24px;word-break:break-all;letter-spacing:0}
+@media(max-width:940px){.layout{grid-template-columns:1fr}#grid{grid-template-columns:repeat(15,minmax(0,1fr))}aside{display:grid;grid-template-columns:1fr 1fr;gap:16px}}
+@media(max-width:620px){main{padding:18px 10px}section,aside{padding:12px}#grid{grid-template-columns:repeat(9,minmax(0,1fr))}#tile{width:104px;height:104px}#grid button{font-size:10px}}
+</style>
+<main>
+<header>SONIC 1 &nbsp; / &nbsp; RESTORATION PASS 5</header>
+<h1>Test Stage tile inspector</h1>
+<p id="summary"></p>
+<section class="preview">
+<h2>Object and terrain preview</h2>
+<canvas width="512" height="64" id="strip" aria-label="Eight bridge segments, both gate poses, two holes, a switch and terrain"></canvas>
+<label>Bridge phase <input id="step" type="range" min="0" max="7" value="0"> <span id="phase"></span></label>
+<small>The bridge shares its tiles with Green Hill outside this range. The gate and both pit frames use the supplied X. The last two blocks show the floor materials.</small>
+</section>
+<div class="layout">
+<section>
+<h2>$24B &ndash; $33D</h2>
+<div class="key" id="key"></div>
+<div id="grid" aria-label="Test Stage patterns in VRAM order"></div>
+</section>
+<aside>
+<div><h2 id="title">Terrain</h2><canvas width="8" height="8" id="tile" aria-label="Selected pattern"></canvas>
+<label for="pal">Palette line</label>
+<select id="pal"><option value="-1">Automatic</option><option value="0">0 / Sonic</option><option value="1">1 / GHZ</option><option value="2">2 / GHZ</option><option value="3">3 / GHZ</option></select></div>
+<div><output id="where"></output><p id="detail"></p></div>
+</aside>
+</div>
+<section>
+<h2>Editing the floor</h2>
+<p>Open <code>artunc/Test Stage Terrain.bin</code> as Genesis 4bpp graphics, two tiles across. Each block uses four 8&times;8 tiles in row order. The first block is grass and the second is soil. Rebuild with <code>python -B pass3_build.py --publish</code> and refresh this snapshot with <code>python -B MappingAudit/test_tiles.py</code>.</p>
+<small>Additional complete tiles load after the soil. Assign them to a block in <code>CBGroundBlocks</code> to make them visible. Unassigned slots have no guaranteed contents.</small>
+</section>
+<footer id="hash"></footer>
+</main>
+<script>
+const data=@@DATA@@;
+const el=id=>document.getElementById(id), hex=(n,w=3)=>'$'+n.toString(16).toUpperCase().padStart(w,'0');
+const tones=['#fc8784','#f0c177','#ac9afa','#71c6ff','#7be5ac','#61738b'];
+const group=n=>data.groups.find(g=>n>=g[0]&&n<=g[1]);
+const buttons=new Map();
+let selected=0x2b3;
+function draw(ctx,n,x,y,pal,flip=0){
+  const raw=data.tiles[n];if(!raw)return;
+  for(let i=0;i<64;i++){
+    const c=parseInt(raw[i],16);if(!c)continue;
+    const u=i%8,v=i>>3;
+    ctx.fillStyle=data.colors[pal*16+c];
+    ctx.fillRect(x+(flip&1?7-u:u),y+(flip&2?7-v:v),1,1);
+  }
+}
+function preview(){
+ const ctx=el('strip').getContext('2d'),phase=Number(el('step').value);
+ ctx.clearRect(0,0,512,64);
+ function frame(key,index,base,x,y){
+  for(const [dy,size,tile,dx] of data.frames[key][index].slice().reverse()){
+   const word=(base+tile)&65535,cols=(size>>2)+1,rows=(size&3)+1,flip=word>>11&3;
+   for(let c=0;c<cols;c++)for(let r=0;r<rows;r++){
+    const n=(word&2047)+(flip&1?cols-1-c:c)*rows+(flip&2?rows-1-r:r);
+    draw(ctx,n,x+dx+c*8,y+dy+r*8,word>>13&3,flip);
+   }
+  }
+ }
+ for(let i=0;i<8;i++)frame('thashipat',(phase+i)%8,0x4000,18+16*i,32);
+ frame('CBGateMap',0,0x27b-0xea,164,32);frame('CBGateMap',1,0x427b-0xea,195,32);
+ frame('CBHoleMap',0,0x428a-0x89,252,32);frame('CBHoleMap',1,0x428a-0x89,328,32);
+ frame('switch2pat',phase%4,0x273,394,38);
+ for(let i=0;i<8;i++)for(let j=0;j<4;j++)draw(ctx,0x2b3+i,434+16*j+(i%2)*8,16+(i>>1)*8,2);
+ el('phase').textContent=phase+' / 7';
+}
+function pick(n){
+ const [first,last,name,line]=group(n);
+ if(buttons.has(selected))buttons.get(selected).removeAttribute('aria-current');
+ selected=n;buttons.get(n).setAttribute('aria-current','true');
+ const pal=+el('pal').value,ctx=el('tile').getContext('2d');
+ ctx.clearRect(0,0,8,8);draw(ctx,n,0,0,pal<0?line:pal);
+ el('title').textContent=hex(n)+' / '+name;
+ el('where').innerText='VRAM '+hex(n*32,4)+'\n'+hex(first)+' to '+hex(last)+'\n'+(last-first+1)+' slots';
+ const info={
+ Goggles:'Lens '+(1+((n-first)>>2))+' of 9. Each lens uses four tiles in column order.',
+ Switch:'The first four tiles hold the alternate flash. The other eight hold the idle and pressed frames.',
+ 'Edge door':'Original pattern '+hex(n-first+0xea)+'. The moving gate uses palette 0 and the stationary variant uses palette 2.',
+ FHOLE:'Original pattern '+hex(n-first+0x89)+'. '+(n<0x29b?'ANA_A, 64 by 32 pixels.':'ANA_B, 64 by 48 pixels.'),
+ Terrain:'Test Stage Terrain.bin at byte '+hex((n-first)*32,4)+'. '+(n<0x2b7?'Block $01, grass.':n<0x2bb?'Block $0A, soil.':'Available to map.'),
+ Free:'No pattern loaded by the Test Stage. Append terrain data up to file offset '+hex((n-0x2b3)*32,4)+' to reach this slot.'};
+ el('detail').textContent=info[name];
+}
+function refresh(){
+ for(const [n,b] of buttons){
+   const c=b.firstChild.getContext('2d'),p=Number(el('pal').value);
+   c.clearRect(0,0,8,8);draw(c,n,0,0,p<0?group(n)[3]:p);
+ }
+ pick(selected);
+}
+for(const [i,g] of data.groups.entries()){
+ const [first,last,name]=g;
+ const b=document.createElement('button');
+ b.textContent=name+' '+(last-first+1);b.style.setProperty('--tone',tones[i]);
+ b.onclick=()=>{pick(first);buttons.get(first).focus({preventScroll:true})};el('key').append(b);
+ for(let n=first;n<=last;n++){
+  const t=document.createElement('button'),canvas=document.createElement('canvas');
+  canvas.width=canvas.height=8;t.append(canvas,hex(n).slice(1));t.title=hex(n)+' '+name;t.style.setProperty('--tone',tones[i]);
+  if(!data.tiles[n])t.className='vacant';
+  t.onclick=()=>pick(n);buttons.set(n,t);el('grid').append(t);
+ }
+}
+const free=data.groups.find(g=>g[2]==='Free');
+el('summary').textContent='243 slots in Green Hill’s second tile bank. '+(free?(free[0]-0x24b)+' loaded and '+(free[1]-free[0]+1)+' free.':'All slots loaded.')+' Select a tile for its VRAM address and source.';
+el('hash').textContent='ROM checksum $'+data.checksum+' / SHA-256 '+data.sha;
+el('pal').onchange=refresh;el('step').oninput=preview;refresh();preview();
+</script></html>

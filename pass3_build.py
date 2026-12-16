@@ -36,12 +36,17 @@ def build(options=(), publish=False, probe=True):
             assert rom == (ROOT/'s1built.restore50.bin').read_bytes(), 'Pass 2 regression'
         if options == ['Pass4=0'] and (ROOT/'s1built.restore65.bin').exists():
             assert rom == (ROOT/'s1built.restore65.bin').read_bytes(), 'Pass 3 regression'
+        if options == ['Pass5=0'] and (ROOT/'s1built.restore81.bin').exists():
+            assert rom == (ROOT/'s1built.restore81.bin').read_bytes(), 'Pass 4 regression'
         if probe and s.get('Pass3'):
             from pass3_probe import test
             test(rom,s)
             if s.get('Pass4'):
                 from pass4_probe import test_pass4
                 test_pass4(rom,s)
+            if s.get('Pass5'):
+                from pass5_probe import test_pass5
+                test_pass5(rom,s)
         if publish:
             assert not options
             for row in (work/'objpos').glob('CB_*'):

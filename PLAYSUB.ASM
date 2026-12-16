@@ -479,7 +479,9 @@ Shi_Stars:	; Routine 4
 		move.w	(plposiwkadr).w,d0 ; get index value for tracking data
 		move.b	mstno(a0),d1
 		subq.b	#1,d1
+	if CB_ShortStars=0
 		bra.s	.trail
+	endif
 ; ===========================================================================
 
 .trail_unused:	;	unused older trailing code that makes a much shorter trail

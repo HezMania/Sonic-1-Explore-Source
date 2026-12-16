@@ -23,7 +23,7 @@ Hel_Index:	dc.w Hel_Main-Hel_Index
 
 hel_frame = objoff_3E		; start frame (different for each spike)
 
-;  $29-38 are used for child object addresses
+;  $29-3D can hold 21 child object addresses
 ; ===========================================================================
 
 Hel_Main:	; Routine 0
@@ -34,7 +34,11 @@ Hel_Main:	; Routine 0
 		tst.b	(stageno).w
 		bne.s	.keepPole
 		move.l	#thashipat,patbase(a0)
+	if CB_LogArt
+		move.w	#$4000,sproffset(a0)
+	else
 		move.w	#make_art_tile(ArtTile_GHZ_Bridge,2,0),sproffset(a0)
+	endif
 .keepPole:
 	endif
 		move.b	#7,cddat(a0)
@@ -133,6 +137,26 @@ Hel_Action:	; Routine 2, 4
 
 
 Hel_RotateSpikes:
+	if CB_LogArt
+		cmpi.l	#thashipat,patbase(a0)
+		bne.s	.pole
+		; A local 12-tick counter. Each segment starts at its own phase.
+		subq.b	#1,pattim(a0)
+		bpl.s	.same
+		move.b	#11,pattim(a0)
+		move.b	hel_frame(a0),d0
+		add.b	patcnt(a0),d0
+		andi.b	#7,d0
+		move.b	d0,patno(a0)
+		addq.b	#1,patcnt(a0)
+		clr.b	colino(a0)
+		tst.b	d0
+		bne.s	.same
+		move.b	#$84,colino(a0)
+.same:
+		rts
+.pole:
+	endif
 		move.b	(sys_patno).w,d0
 		move.b	#0,colino(a0) ; make object harmless
 		add.b	hel_frame(a0),d0

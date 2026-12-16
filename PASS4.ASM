@@ -61,10 +61,14 @@ CBTestMapSet:
         dbf     d0,.block
         lea     24(a1),a1
         dbf     d1,.patch
+    if CB_TestTerrain
+        jsr     (CBGroundBlocks).l
+    else
         move.l  #$43E843E9,(blockwk+8).w
         move.l  #$43EA43EB,(blockwk+12).w
         move.l  #$23EC23ED,(blockwk+$50).w
         move.l  #$23EE23EF,(blockwk+$54).w
+    endif
         rts
 
 ; Demonstration course. Each list needs a preceding sentinel for backtracking.
@@ -79,6 +83,15 @@ CBZoneObjects:
         dc.w    $06C0,$0170,$0500
     endif
         dc.w    $0700,$0140,$A504
+    if CB_TestTerrain&CB_FlashButtons
+        dc.w    $0700,$0178,(switch2_act<<8)+$2F
+    endif
+    if CB_TestTerrain&CB_Goggles
+        dc.w    $0740,$0170,$A508
+    endif
+    if CB_TestTerrain&CB_ShortStars
+        dc.w    $0780,$0170,$A505
+    endif
         dc.w    $07D0,$0170,$4100
         dc.w    $0810,$0098,$A502
     if CB_Diagonal

@@ -222,7 +222,19 @@ Debug_ShowItem:
 		lsl.w	#3,d0
 		move.l	(a2,d0.w),patbase(a0) ; load mappings for item
 		move.w	6(a2,d0.w),sproffset(a0) ; load VRAM setting for item
-		move.b	5(a2,d0.w),patno(a0) ; load frame number for item
+		move.b	5(a2,d0.w),patno(a0) ; load frame number
+	if CB_GatePieces
+		cmpi.l	#CBGateMap+(act04_act<<24),patbase(a0)
+		bne.s	.notGate
+		jmp	(CBGateBind).l
+.notGate:
+	endif
+	if CB_HolePieces
+		cmpi.l	#CBHoleMap+(act03_act<<24),patbase(a0)
+		bne.s	.notPit
+		jmp	(CBHoleBind).l
+.notPit:
+	endif
 	if CB_SceneryArt&CB_TestZone
 		cmpi.l	#CBSceneryMap+(act05_act<<24),patbase(a0)
 		bne.s	.done
@@ -285,7 +297,11 @@ dbug:	macro map,object,subtype,frame,vram
 		dbug shimapat2,shima_act,$0E,0,$4000
 	endif
 	if CB_SpikeBridge
+	if CB_LogArt
+		dbug thashipat,thashi_act,8,0,$4000
+	else
 		dbug thashipat,thashi_act,8,0,$438E
+	endif
 	endif
 	if CB_SwitchDoor
 		dbug Map_Swi,switch_act,0,0,$3FF7

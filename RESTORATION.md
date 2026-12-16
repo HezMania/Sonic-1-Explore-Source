@@ -2,6 +2,10 @@
 
 ## Current build
 
+[Restoration Pass 5](PASS5.md) adds seven switches and brings the Test Stage to 25 placements. The 20 normal layouts and 12 paths retain the Pass 4 contents. The [tile inspector](MappingAudit/TestStageTiles.html) shows the current Test Stage graphics allocations.
+
+## Pass 4 baseline
+
 [Restoration Pass 4](PASS4.md) has 79 enabled options, the 4,109 placements from [Pass 3](PASS3.md), and a separate 20-object Test Stage. In Level Select, **A** or **A + Start** enables debug on a valid stage. Use **Start** alone for normal play. The earlier pass notes and their test results are preserved below.
 
 ## What this ROM represents

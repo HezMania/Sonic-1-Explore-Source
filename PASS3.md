@@ -1,6 +1,6 @@
 # Restoration Pass 3
 
-For this earlier build, open **s1built.restore65.bin** in a Genesis or Mega Drive emulator. See [Pass 4](PASS4.md) for the current ROM. The normal Windows build is **build.bat**. The previous 50-switch ROM is preserved in **s1built.restore50.bin**. The main build still uses the original project art. Where a mapping has no recovered graphics, the diagnostic cells come from **placeholderX.png**. No new artwork was drawn.
+For this earlier build, open **s1built.restore65.bin** in a Genesis or Mega Drive emulator. See [Pass 5](PASS5.md) for the current ROM. The normal Windows build is **build.bat**. The previous 50-switch ROM is preserved in **s1built.restore50.bin**. The main build still uses the original project art. Where a mapping has no recovered graphics, the diagnostic cells come from **placeholderX.png**. No new artwork was drawn.
 
 ## Start testing
 

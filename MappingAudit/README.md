@@ -1,5 +1,7 @@
 # Sprite mappings and tile reuse
 
+Open [TestStageTiles.html](TestStageTiles.html) for the Pass 5 Test Stage bank, original spike log, buttons and recovered mapping previews. Run **python -B MappingAudit/test_tiles.py** after publishing a new build to refresh that snapshot.
+
 Open **TileExplorer.html** in a browser. Each distinct tile number has a consistent X color. Click a tile to isolate all its copies, including ones under other pieces. Click the same spot again to cycle through overlapping tiles. **Test current art** draws the specified bank with the selected mapping. **All 133 tables** shows the raw offsets of every decoded sprite entry, including active frames.
 
 The files in this folder are independent of the ROM build. The 802 frame entries include shared pointers and empty frames. This count describes the inventory, not the number of missing graphics.

@@ -40,6 +40,24 @@ But_Main:	; Routine 0
 		move.w	#make_art_tile(ArtTile_Button+4,0,0),sproffset(a0)	; SYZ, LZ and SBZ specific code
 
 But_IsMZ:
+	if CB_FlashButtons
+		cmpi.b	#id_SYZ,(stageno).w
+		beq.s	.blink
+		cmpi.b	#id_SBZ,(stageno).w
+		beq.s	.blink
+	if CB_TestTerrain
+		tst.b	(stageno).w
+		bne.s	.normal
+		tst.b	(cbTestZoneMode).w
+		beq.s	.normal
+		move.w	#ArtTile_TestButton+4,sproffset(a0)
+	else
+		bra.s	.normal
+	endif
+.blink:
+		bset	#5,userflag(a0)	; original unpressed blink, keep switch number
+.normal:
+	endif
 		move.b	#4,actflg(a0)
 		move.b	#$10,sprhsize(a0)
 		move.b	#4,sprpri(a0)

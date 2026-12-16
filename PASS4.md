@@ -1,6 +1,6 @@
 # Restoration Pass 4
 
-Open **s1built.bin** in a Mega Drive or Genesis emulator. **s1built.restore65.bin** is the preserved Pass 3 ROM.
+For this earlier pass, open **s1built.restore81.bin** in a Mega Drive or Genesis emulator. See [Pass 5](PASS5.md) for the current ROM. Set **Pass5 = 0&Pass4** before following the older build comparisons below. **s1built.restore65.bin** is the preserved Pass 3 ROM.
 
 ## First run
 

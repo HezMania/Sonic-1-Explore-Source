@@ -433,6 +433,27 @@ ArtTile_GHZ_MZ_Swing:		equ $380
 ArtTile_MZ_SYZ_Caterkiller:	equ $4FF
 ArtTile_GHZ_SLZ_Smashable_Wall:	equ $50F
 
+; Pass 5 uses the gaps between the actual level loads, including the HUD.
+    if CB_LogArt
+ArtTile_Log01:   equ $33E   ; 12 tiles after GHZ 2nd bank
+ArtTile_Log234:  equ $398   ; 16 tiles replace the pole in Green Hill
+ArtTile_Log56:   equ $6C0   ; 10 tiles after monitors
+ArtTile_Log7:    equ $7AA   ; 6 tiles after checkpoints
+    endif
+    if CB_Goggles
+ArtTile_Mask05:  equ $1C6   ; LZ after terrain
+ArtTile_Mask6:   equ $2FA   ; LZ after gargoyle
+ArtTile_Mask78:  equ $6C0   ; LZ after monitors
+    endif
+    if CB_TestTerrain
+ArtTile_TestMask:   equ $24B
+ArtTile_TestButton: equ ArtTile_TestMask+36
+ArtTile_TestGate:   equ ArtTile_TestButton+12
+ArtTile_TestHole:   equ ArtTile_TestGate+15
+ArtTile_TestGround: equ ArtTile_TestHole+41
+ArtTile_TestEnd:    equ $33E   ; exclusive
+    endif
+
 ; Green Hill Zone
     if CB_SceneryArt
 CBYashiBase:    equ $4000

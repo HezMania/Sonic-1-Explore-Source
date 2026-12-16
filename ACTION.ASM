@@ -554,7 +554,11 @@ patset:	; disasm: BuildSprites
 		move.w	d3,d1
 		sub.w	d0,d1
 		cmpi.w	#320,d1
+	if CB_Goggles
+		bge.w	.skipObject
+	else
 		bge.s	.skipObject	; right edge out of bounds
+	endif
 		addi.w	#128,d3		; VDP sprites start at 128px
 
 		btst	#4,d4		; is assume height flag on?
@@ -590,6 +594,12 @@ patset:	; disasm: BuildSprites
 		bhs.s	.skipObject
 
 	.drawObject:
+	if CB_Goggles
+		tst.b	(plpower_a).w
+		beq.s	.noMask
+		jsr	(CBDrawGoggles).l
+.noMask:
+	endif
 		movea.l	patbase(a0),a1
 		moveq	#0,d1
 		btst	#5,d4		; is static mappings flag on?
@@ -633,6 +643,9 @@ patset:	; disasm: BuildSprites
 
 BuildSpr_Draw:
 		movea.w	sproffset(a0),a3
+	if CB_Goggles
+CBPieceWithBase:
+	endif
 		btst	#0,d4
 		bne.s	BuildSpr_FlipX
 		btst	#1,d4
